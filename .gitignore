@@ -5,3 +5,4 @@ __pycache__/
 image_data/
 *.log
 video_data/
+*.pkl
