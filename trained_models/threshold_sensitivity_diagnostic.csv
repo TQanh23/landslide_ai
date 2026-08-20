@@ -1,0 +1,7 @@
+model,threshold_to_catch_any_event_day,val_false_alarms_at_that_threshold,threshold_to_catch_all_event_days,val_false_alarms_at_that_threshold_all
+logreg,0.0,206,0.0,262
+random_forest,0.01325,48,0.0,365
+extra_trees,0.01893,55,0.01242,82
+xgboost,0.0007600000244565308,127,0.0007200000109151006,131
+lightgbm,0.0,365,0.0,365
+ensemble,0.00655,56,0.00438,83

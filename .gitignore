@@ -7,3 +7,4 @@ image_data/
 video_data/
 *.pkl
 *_raw_chunk_*
+*joblib
