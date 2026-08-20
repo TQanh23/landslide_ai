@@ -1,0 +1,5 @@
+{
+  "sklearn_balanced_weight_positive": 607.6666666666666,
+  "xgb_scale_pos_weight_start": 607.6666666666666,
+  "lgbm_scale_pos_weight_start": 607.6666666666666
+}

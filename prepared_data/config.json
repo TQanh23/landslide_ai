@@ -1,0 +1,24 @@
+{
+  "data_path": "satelite_data/data/master_dataset/YenBai_001_master_dataset_without_fos_labeled_2017_2023.csv",
+  "date_col": "date",
+  "location_col": "location",
+  "target_col": "landslide_label",
+  "output_dir": "prepared_data",
+  "known_events": [
+    [
+      "2017-08-01",
+      "2017-08-03"
+    ],
+    [
+      "2023-08-04",
+      "2023-08-06"
+    ]
+  ],
+  "train_years": [
+    2017,
+    2021
+  ],
+  "val_year": 2022,
+  "test_year": 2023,
+  "n_features": 52
+}
