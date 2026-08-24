@@ -1,4 +1,6 @@
 {
+  "primary_model": "ExtraTrees_alone",
+  "primary_threshold": 0.05550000000000001,
   "ensemble_configs": {
     "ExtraTrees_alone": {
       "extra_trees": 1.0
@@ -83,9 +85,10 @@
     "ET_XGB_LGB_70_20_10": 0.039200000000000006,
     "ET_XGB_LGB_60_30_10": 0.033800000000000004,
     "Equal_3Way_33_33_33": 0.0191,
+    "primary": 0.05550000000000001,
     "ensemble": 0.0191
   },
-  "frozen_threshold": 0.0191,
+  "frozen_threshold": 0.05550000000000001,
   "max_false_alarm_rate": 0.02,
   "feature_cols": [
     "temperature_2m_mean_c",
