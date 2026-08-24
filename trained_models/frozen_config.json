@@ -1,15 +1,91 @@
 {
-  "ensemble_members": [
-    "extra_trees",
-    "xgboost",
-    "lightgbm"
-  ],
-  "ensemble_weights": {
-    "extra_trees": 0.3333333333333333,
-    "xgboost": 0.3333333333333333,
-    "lightgbm": 0.3333333333333333
+  "ensemble_configs": {
+    "ExtraTrees_alone": {
+      "extra_trees": 1.0
+    },
+    "XGBoost_alone": {
+      "xgboost": 1.0
+    },
+    "LightGBM_alone": {
+      "lightgbm": 1.0
+    },
+    "ET_XGB_90_10": {
+      "extra_trees": 0.9,
+      "xgboost": 0.1
+    },
+    "ET_XGB_80_20": {
+      "extra_trees": 0.8,
+      "xgboost": 0.2
+    },
+    "ET_XGB_70_30": {
+      "extra_trees": 0.7,
+      "xgboost": 0.3
+    },
+    "ET_XGB_50_50": {
+      "extra_trees": 0.5,
+      "xgboost": 0.5
+    },
+    "ET_LGBM_90_10": {
+      "extra_trees": 0.9,
+      "lightgbm": 0.1
+    },
+    "ET_LGBM_80_20": {
+      "extra_trees": 0.8,
+      "lightgbm": 0.2
+    },
+    "ET_LGBM_70_30": {
+      "extra_trees": 0.7,
+      "lightgbm": 0.3
+    },
+    "ET_LGBM_50_50": {
+      "extra_trees": 0.5,
+      "lightgbm": 0.5
+    },
+    "ET_XGB_LGB_80_15_05": {
+      "extra_trees": 0.8,
+      "xgboost": 0.15,
+      "lightgbm": 0.05
+    },
+    "ET_XGB_LGB_70_20_10": {
+      "extra_trees": 0.7,
+      "xgboost": 0.2,
+      "lightgbm": 0.1
+    },
+    "ET_XGB_LGB_60_30_10": {
+      "extra_trees": 0.6,
+      "xgboost": 0.3,
+      "lightgbm": 0.1
+    },
+    "Equal_3Way_33_33_33": {
+      "extra_trees": 0.3333333333333333,
+      "xgboost": 0.3333333333333333,
+      "lightgbm": 0.3333333333333333
+    }
   },
-  "frozen_threshold": 0.02,
+  "config_thresholds": {
+    "logreg": 0.0271,
+    "random_forest": 0.09620000000000001,
+    "extra_trees": 0.05550000000000001,
+    "xgboost": 0.0038,
+    "lightgbm": 0.0001,
+    "ExtraTrees_alone": 0.05550000000000001,
+    "XGBoost_alone": 0.0038,
+    "LightGBM_alone": 0.0001,
+    "ET_XGB_90_10": 0.05020000000000001,
+    "ET_XGB_80_20": 0.044800000000000006,
+    "ET_XGB_70_30": 0.039400000000000004,
+    "ET_XGB_50_50": 0.0286,
+    "ET_LGBM_90_10": 0.05,
+    "ET_LGBM_80_20": 0.0444,
+    "ET_LGBM_70_30": 0.038900000000000004,
+    "ET_LGBM_50_50": 0.027800000000000002,
+    "ET_XGB_LGB_80_15_05": 0.044700000000000004,
+    "ET_XGB_LGB_70_20_10": 0.039200000000000006,
+    "ET_XGB_LGB_60_30_10": 0.033800000000000004,
+    "Equal_3Way_33_33_33": 0.0191,
+    "ensemble": 0.0191
+  },
+  "frozen_threshold": 0.0191,
   "max_false_alarm_rate": 0.02,
   "feature_cols": [
     "temperature_2m_mean_c",
