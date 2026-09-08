@@ -1,0 +1,15 @@
+feature,domain,pearson_max,spearman_max,VIF_initial,decision,reason
+elevation,Terrain,0.907 (temperature_mean),0.881 (temperature_mean),30.18,KEEP,terrain setting
+slope,Terrain,0.927 (roughness),0.962 (roughness),43.97,KEEP,direct slope-instability mechanism
+aspect,Terrain,0.151 (B4_mean),0.156 (B4_mean),4.43,KEEP,slope orientation
+roughness,Terrain,0.927 (slope),0.962 (slope),30.86,KEEP,terrain complexity
+clay,Soil,0.775 (sand),0.771 (sand),324.87,KEEP,soil texture/water retention
+sand,Soil,0.775 (clay),0.771 (clay),371.00,REMOVE,redundant for soil texture
+gamma,Soil,0.783 (elevation),0.784 (elevation),235.59,KEEP,geotechnical property
+temperature_mean,Climate,0.907 (elevation),0.881 (elevation),665.43,KEEP,representative climate variable
+soil_moisture_mean,Hydrology,0.788 (rainfall_max_3d),0.901 (rainfall_max_3d),1344.74,KEEP,hydrological state
+rainfall_mean_annual,Rainfall,0.572 (temperature_mean),0.357 (temperature_mean),559.77,KEEP,long-term precipitation
+rainfall_max_3d,Rainfall,0.788 (soil_moisture_mean),0.901 (soil_moisture_mean),25.82,KEEP,multi-day rainfall loading
+B4_mean,Optical,0.848 (NDVI_mean),0.897 (NDVI_mean),84.31,KEEP,surface spectral information
+B8_mean,Optical,0.388 (NDVI_mean),0.348 (NDVI_mean),131.07,KEEP,NIR information
+NDVI_mean,Vegetation,0.848 (B4_mean),0.897 (B4_mean),427.44,KEEP,vegetation condition

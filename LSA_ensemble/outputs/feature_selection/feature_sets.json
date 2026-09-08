@@ -34,12 +34,18 @@
     "VARI_mean"
   ],
   "REDUCED-PHYSICAL": [
+    "elevation",
+    "slope",
     "aspect",
     "roughness",
     "clay",
+    "gamma",
     "temperature_mean",
     "soil_moisture_mean",
+    "rainfall_mean_annual",
     "rainfall_max_3d",
-    "B4_mean"
+    "B4_mean",
+    "B8_mean",
+    "NDVI_mean"
   ]
 }
