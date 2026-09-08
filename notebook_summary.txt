@@ -1,0 +1,243 @@
+
+--- Cell 0 (markdown) ---
+# 05 — Feature Selection for Yên Bái Landslide Susceptibility Assessment
+
+This notebook constructs three candidate feature sets: **FULL**, **REDUCED-VIF**, and **REDUCED-PHYSICAL**. `lon`/`lat` are spatial coordinates only; `clay` is the soil feature (there is no `day` feature).
+
+The selection logic is: **physical-domain construction → redundancy screening → spatial-CV comparison**. Target-based selection is diagnostic only and should be nested inside spatial CV if used later.
+
+--- Cell 1 (markdown) ---
+## Feature domains
+
+| Domain | Features |
+|---|---|
+| Topography | elevation, slope, aspect, roughness |
+| Soil/geotechnical | clay, sand, gamma |
+| Temperature | temperature_mean, temperature_min, temperature_max |
+| Soil moisture | soil_moisture_mean, soil_moisture_min, soil_moisture_max |
+| Precipitation | rainfall_mean_annual, rainfall_max_1d, rainfall_max_3d |
+| Optical/vegetation | B2, B3, B4, B8, NDVI, ExG, GLI, NGRDI, VARI |
+
+**FULL = 25 environmental predictors.**
+
+--- Cell 2 (code) ---
+
+--- Cell 3 (code) ---
+STREAM: Shape: (2450, 28)
+
+Target distribution:
+landslide_presence
+0    1198
+1    1252
+Name: count, dtype: int64
+
+Duplicate coordinates: 0
+
+--- Cell 4 (code) ---
+OUTPUT: <Figure size 1600x1300 with 2 Axes>
+OUTPUT: feature_1          feature_2  spearman_r     abs_r
+184    temperature_mean    temperature_max    0.992105  0.992105
+599          NGRDI_mean          VARI_mean    0.990140  0.990140
+28                slope          roughness    0.961676  0.961676
+183    temperature_mean    temperature_min    0.941046  0.941046
+417             B2_mean            B3_mean    0.926127  0.926127
+209     temperature_min    temperature_max    0.920136  0.920136
+443             B3_mean            B4_mean    0.919866  0.919866
+261  soil_moisture_mean  soil_moisture_min    0.907494  0.907494
+523           NDVI_mean         NGRDI_mean    0.904701  0.904701
+265  soil_moisture_mean    rainfall_max_3d    0.900518  0.900518
+
+--- Cell 5 (code) ---
+
+--- Cell 6 (markdown) ---
+## FULL
+
+All 25 physically motivated environmental predictors are retained initially. This is the baseline candidate set; no target correlation is used to remove variables.
+
+--- Cell 7 (code) ---
+STREAM: FULL: 25 features
+OUTPUT: feature           VIF
+0                B3_mean  1.801440e+15
+1                B4_mean  3.216857e+14
+2                B2_mean  2.196878e+14
+3               ExG_mean  9.898021e+13
+4       temperature_mean  7.576707e+04
+5        temperature_max  5.087270e+04
+6     soil_moisture_mean  9.471886e+03
+7      soil_moisture_max  9.425759e+03
+8             NGRDI_mean  2.064826e+03
+9      soil_moisture_min  1.227766e+03
+10  rainfall_mean_annual  1.155774e+03
+11             VARI_mean  9.641716e+02
+12              GLI_mean  9.030958e+02
+13             NDVI_mean  5.463233e+02
+14                  sand  4.899596e+02
+15       temperature_min  4.687614e+02
+16                  clay  4.072295e+02
+17                 gamma  3.055574e+02
+18       rainfall_max_1d  2.548865e+02
+19               B8_mean  2.357308e+02
+20       rainfall_max_3d  1.200087e+02
+21                 slope  4.509901e+01
+22             elevation  3.922971e+01
+23             roughness  3.128723e+01
+24                aspect  4.618894e+00
+
+--- Cell 8 (markdown) ---
+## REDUCED-VIF
+
+Start from FULL and iteratively remove the highest-VIF feature until `max(VIF) <= 10`. VIF measures redundancy/multicollinearity; it does not establish physical importance.
+
+--- Cell 9 (code) ---
+STREAM: Iteration 1: remove B3_mean (VIF=1.8e+15)
+Iteration 2: remove temperature_mean (VIF=7.58e+04)
+Iteration 3: remove soil_moisture_mean (VIF=9.23e+03)
+Iteration 4: remove soil_moisture_max (VIF=3.45e+03)
+Iteration 5: remove NGRDI_mean (VIF=1.89e+03)
+Iteration 6: remove rainfall_mean_annual (VIF=926)
+Iteration 7: remove temperature_max (VIF=870)
+Iteration 8: remove NDVI_mean (VIF=484)
+Iteration 9: remove soil_moisture_min (VIF=327)
+Iteration 10: remove gamma (VIF=214)
+Iteration 11: remove GLI_mean (VIF=199)
+Iteration 12: remove rainfall_max_1d (VIF=170)
+Iteration 13: remove B4_mean (VIF=113)
+Iteration 14: remove sand (VIF=90.6)
+Iteration 15: remove B8_mean (VIF=67)
+Iteration 16: remove clay (VIF=61.6)
+Iteration 17: remove slope (VIF=42.4)
+Iteration 18: remove ExG_mean (VIF=17.9)
+Iteration 19: remove rainfall_max_3d (VIF=15.1)
+Iteration 20: remove B2_mean (VIF=12.1)
+
+REDUCED-VIF: 5 features
+['elevation', 'aspect', 'roughness', 'temperature_min', 'VARI_mean']
+OUTPUT: feature       VIF
+0        roughness  4.511720
+1  temperature_min  4.141645
+2           aspect  3.945016
+3        VARI_mean  3.533171
+4        elevation  3.386495
+OUTPUT: <Figure size 1000x500 with 1 Axes>
+
+--- Cell 10 (markdown) ---
+## REDUCED-PHYSICAL
+
+The candidate set keeps representative variables from distinct physical domains: terrain, soil, climate, hydrology, precipitation, and optical/vegetation. It is then passed through the same VIF pruning procedure. This set is a physically informed candidate, not an already validated optimum.
+
+--- Cell 11 (code) ---
+STREAM: Physical candidates BEFORE VIF:
+OUTPUT: feature          VIF
+0     soil_moisture_mean  1344.740047
+1       temperature_mean   665.434156
+2   rainfall_mean_annual   559.768578
+3              NDVI_mean   427.439541
+4                   sand   371.000554
+5                   clay   324.866446
+6                  gamma   235.585482
+7                B8_mean   131.073138
+8                B4_mean    84.312152
+9                  slope    43.967582
+10             roughness    30.860589
+11             elevation    30.175585
+12       rainfall_max_3d    25.820904
+13                aspect     4.426095
+STREAM: Iteration 1: remove soil_moisture_mean (VIF=1.34e+03)
+Iteration 2: remove temperature_mean (VIF=623)
+Iteration 3: remove rainfall_mean_annual (VIF=454)
+Iteration 4: remove NDVI_mean (VIF=389)
+Iteration 5: remove gamma (VIF=201)
+Iteration 6: remove sand (VIF=72)
+Iteration 7: remove clay (VIF=47.1)
+Iteration 8: remove slope (VIF=43.3)
+Iteration 9: remove B8_mean (VIF=22.1)
+
+REDUCED-PHYSICAL: 5 features
+['elevation', 'aspect', 'roughness', 'rainfall_max_3d', 'B4_mean']
+OUTPUT: feature       VIF
+0          B4_mean  6.758170
+1  rainfall_max_3d  5.929778
+2           aspect  4.209598
+3        elevation  4.023802
+4        roughness  3.979084
+
+--- Cell 12 (code) ---
+STREAM: FULL
+OUTPUT: domain  n_selected  \
+0            Topography           4   
+1                  Soil           3   
+2           Temperature           3   
+3         Soil moisture           3   
+4         Precipitation           3   
+5  Optical / vegetation           9   
+
+                                   selected_features  
+0                elevation, slope, aspect, roughness  
+1                                  clay, sand, gamma  
+2  temperature_mean, temperature_min, temperature...  
+3  soil_moisture_mean, soil_moisture_min, soil_mo...  
+4  rainfall_mean_annual, rainfall_max_1d, rainfal...  
+5  B2_mean, B3_mean, B4_mean, B8_mean, NDVI_mean,...
+STREAM: REDUCED-VIF
+OUTPUT: domain  n_selected             selected_features
+0            Topography           3  elevation, aspect, roughness
+1                  Soil           0                              
+2           Temperature           1               temperature_min
+3         Soil moisture           0                              
+4         Precipitation           0                              
+5  Optical / vegetation           1                     VARI_mean
+STREAM: REDUCED-PHYSICAL
+OUTPUT: domain  n_selected             selected_features
+0            Topography           3  elevation, aspect, roughness
+1                  Soil           0                              
+2           Temperature           0                              
+3         Soil moisture           0                              
+4         Precipitation           1               rainfall_max_3d
+5  Optical / vegetation           1                       B4_mean
+OUTPUT: feature_set  n_features  \
+0              FULL          25   
+1       REDUCED-VIF           5   
+2  REDUCED-PHYSICAL           5   
+
+                                            features  
+0  elevation, slope, aspect, roughness, clay, san...  
+1  elevation, aspect, roughness, temperature_min,...  
+2  elevation, aspect, roughness, rainfall_max_3d,...
+
+--- Cell 13 (markdown) ---
+## Optional target-association diagnostic
+
+Target correlation is reported only as a diagnostic. Because landslide inventories and environmental variables are spatially structured, marginal correlation can partly reflect shared spatial gradients. If target-based selection (MI/RFE/Boruta/SHAP/permutation importance) is used later, perform it inside each training fold of spatial CV.
+
+--- Cell 14 (code) ---
+OUTPUT: spearman_r_target
+rainfall_max_1d               -0.829038
+rainfall_max_3d               -0.821439
+soil_moisture_min             -0.797587
+soil_moisture_mean            -0.764736
+temperature_mean              -0.637202
+temperature_max               -0.630807
+temperature_min               -0.599783
+gamma                         -0.446332
+VARI_mean                     -0.242182
+B2_mean                       -0.233047
+sand                          -0.215699
+NGRDI_mean                    -0.183783
+rainfall_mean_annual          -0.161178
+soil_moisture_max             -0.132751
+NDVI_mean                     -0.074193
+B8_mean                       -0.068927
+aspect                        -0.068393
+B3_mean                       -0.053108
+ExG_mean                       0.035116
+B4_mean                        0.045754
+GLI_mean                       0.087126
+slope                          0.160532
+roughness                      0.163764
+clay                           0.364801
+elevation                      0.639557
+
+--- Cell 15 (markdown) ---
+## Final rule
+
+Do not choose the final feature set from VIF alone. Compare FULL, REDUCED-VIF and REDUCED-PHYSICAL under identical **spatial cross-validation** using AUROC/PR-AUC, recall/F1, calibration, fold stability, SHAP stability and physical plausibility. The next modeling notebook should make the final selection.
