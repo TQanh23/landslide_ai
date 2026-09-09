@@ -1,0 +1,10 @@
+{
+    "experiment": "spatial_susceptibility_benchmark",
+    "cv_strategy": "StratifiedGroupKFold",
+    "spatial_block_size_m": 5000,
+    "best_feature_set": "REDUCED-PHYSICAL",
+    "best_model": "ET",
+    "best_roc_auc": 0.9974421559894819,
+    "best_pr_auc": 0.997342006857995,
+    "best_brier": 0.02028338775510204
+}
