@@ -28,9 +28,21 @@
   ],
   "REDUCED-VIF": [
     "elevation",
+    "slope",
     "aspect",
     "roughness",
+    "clay",
+    "sand",
+    "gamma",
     "temperature_min",
+    "temperature_max",
+    "soil_moisture_min",
+    "soil_moisture_max",
+    "rainfall_mean_annual",
+    "rainfall_max_3d",
+    "B3_mean",
+    "B8_mean",
+    "ExG_mean",
     "VARI_mean"
   ],
   "REDUCED-PHYSICAL": [
