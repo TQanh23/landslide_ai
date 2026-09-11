@@ -1,0 +1,26 @@
+Feature,Domain,Source,Acquisition,Tier,Leakage_Risk
+elevation,Topography,SRTMGL1_003,2000-02,Tier 1: Static Pre-conditioning,Zero (17y pre-failure)
+slope,Topography,SRTMGL1_003,2000-02,Tier 1: Static Pre-conditioning,Zero (17y pre-failure)
+aspect,Topography,SRTMGL1_003,2000-02,Tier 1: Static Pre-conditioning,Zero (17y pre-failure)
+roughness,Topography,SRTMGL1_003,2000-02,Tier 1: Static Pre-conditioning,Zero (17y pre-failure)
+clay,Soil Geotechnical,OpenLandMap SOL_CLAY,Legacy (<2015),Tier 1: Static Pre-conditioning,Zero (quasi-static)
+sand,Soil Geotechnical,OpenLandMap SOL_SAND,Legacy (<2015),Tier 1: Static Pre-conditioning,Zero (quasi-static)
+gamma,Soil Geotechnical,OpenLandMap BULKDENS,Legacy (<2015),Tier 1: Static Pre-conditioning,Zero (quasi-static)
+rainfall_mean_annual,Hydrometeorology,GPM IMERG v07,2017-2023 Composite,Tier 2: Baseline Climate,Low (Long-term mean proxy)
+temperature_mean,Climate,ERA5-Land,2017-2023 Composite,Tier 2: Baseline Climate,Low (Thermal baseline)
+rainfall_max_1d,Trigger Rainfall,ERA5-Land Daily,2017-2023 Max,Tier 3: Dynamic Event / Lookahead,HIGH: Captures future storms post-2017 events
+rainfall_max_3d,Trigger Rainfall,ERA5-Land Daily,2017-2023 Max,Tier 3: Dynamic Event / Lookahead,HIGH: Captures future storms post-2017 events
+soil_moisture_mean,Hydrometeorology,ERA5-Land Layer2,2017-2023 Composite,Tier 2: Baseline Hydrology,Moderate: 2017-2023 mean
+soil_moisture_min,Hydrometeorology,ERA5-Land Layer2,2017-2023 Min,Tier 3: Dynamic Event / Lookahead,HIGH: Post-failure extremes
+soil_moisture_max,Hydrometeorology,ERA5-Land Layer2,2017-2023 Max,Tier 3: Dynamic Event / Lookahead,HIGH: Post-failure extremes
+temperature_min,Climate,ERA5-Land,2017-2023 Min,Tier 2: Baseline Climate,Low
+temperature_max,Climate,ERA5-Land,2017-2023 Max,Tier 2: Baseline Climate,Low
+B2_mean,Optical Blue,Sentinel-2 L2A,2017-2023 Mean,Tier 3: Post-Event Optical Contamination,SEVERE: 2018-2023 post-scar bare soil
+B3_mean,Optical Green,Sentinel-2 L2A,2017-2023 Mean,Tier 3: Post-Event Optical Contamination,SEVERE: 2018-2023 post-scar bare soil
+B4_mean,Optical Red,Sentinel-2 L2A,2017-2023 Mean,Tier 3: Post-Event Optical Contamination,SEVERE: 2018-2023 post-scar bare soil
+B8_mean,Optical NIR,Sentinel-2 L2A,2017-2023 Mean,Tier 3: Post-Event Optical Contamination,SEVERE: Canopy loss reflection
+NDVI_mean,Vegetation Index,Sentinel-2 (B8-B4)/(B8+B4),2017-2023 Mean,Tier 3: Post-Event Optical Contamination,CRITICAL: Scars drop NDVI; causes circularity
+ExG_mean,Vegetation Index,Sentinel-2,2017-2023 Mean,Tier 3: Post-Event Optical Contamination,CRITICAL: Optical scar signature
+GLI_mean,Vegetation Index,Sentinel-2,2017-2023 Mean,Tier 3: Post-Event Optical Contamination,CRITICAL: Optical scar signature
+NGRDI_mean,Vegetation Index,Sentinel-2,2017-2023 Mean,Tier 3: Post-Event Optical Contamination,CRITICAL: Optical scar signature
+VARI_mean,Vegetation Index,Sentinel-2,2017-2023 Mean,Tier 3: Post-Event Optical Contamination,CRITICAL: Optical scar signature
