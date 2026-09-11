@@ -88,53 +88,76 @@ flowchart TD
 ```
 landslide_ai/
 │
-├── 📊 Datasets & Raw Readings
-│   ├── Raw_Sensor_Data_Landslide_Monitoring.xlsx  # Multi-sheet field sensor readings
-│   ├── Processed_Node1.csv                         # Filtered time-series for Sensor Node 1
-│   ├── Processed_Node2.csv                         # Filtered time-series for Sensor Node 2
-│   ├── ReadMe_Dataset_Description.txt              # Dataset variable dictionary & metadata
-│   ├── openweather_data.csv                        # Accumulated weather log from API
-│   ├── wsn_landslide_data.csv                      # WSN monitoring log
-│   ├── hanoi_openmeteo_2020_2025.csv               # Historical OpenMeteo Hanoi dataset
-│   ├── hanoi_weather_2023_2026.csv                 # Hourly Hanoi weather series
-│   └── local_dem.tif                               # Digital Elevation Model raster sample
+├── 📡 wsn_data/                                   # Module IoT & Mạng Cảm Biến Hiện Trường
+│   ├── Raw_Sensor_Data_Landslide_Monitoring.xlsx  # Dữ liệu đo thô từ trạm (Node1, Node2)
+│   ├── ReadMe_Dataset_Description.txt              # Mô tả thông số và từ điển biến cảm biến
+│   ├── Processed_Node1.csv / Processed_Node2.csv  # Chuỗi thời gian cảm biến đã tiền xử lý
+│   ├── wsn_landslide_data.csv / *_cleaned.csv      # Log giám sát tổng hợp mạng WSN
+│   ├── preprocess_raw_sensor_data.ipynb            # Pipeline tách và tiền xử lý dữ liệu thô
+│   ├── isolation_forest_raw_sensor_data.ipynb      # Phát hiện bất thường cảm biến (Unsupervised)
+│   ├── xgboost_raw_sensor_data.ipynb               # Hồi quy XGBoost dự đoán góc nghiêng & rung chấn
+│   ├── wsn.ipynb / RF_wsn_data.ipynb               # Kỹ thuật đặc trưng Peak/RMS & cảnh báo mức rủi ro
+│   ├── validate_wsn_data.ipynb                     # Kiểm định dữ liệu mạng WSN
+│   ├── movement_detect_model.pkl / *_features.pkl  # Mô hình phát hiện chuyển động mặt đất
+│   └── *.png (XGB_Predictions, Anomaly_Plot,...)   # Biểu đồ đánh giá phát hiện bất thường & dự báo
 │
-├── 📓 Processing & Model Notebooks
-│   ├── isolation_forest_raw_sensor_data.ipynb      # Unsupervised sensor anomaly detection
-│   ├── xgboost_raw_sensor_data.ipynb               # XGBoost model predicting tilt/rotation
-│   ├── wsn.ipynb                                   # Peak/RMS feature engineering & warning system
-│   ├── dataset_gen.ipynb                           # Landlab Monte Carlo physical slope simulation
-│   ├── densenet-121.ipynb                          # U-Net DenseNet-121 PyTorch segmentation
-│   ├── json_to_mask.ipynb                          # Converts LabelMe JSON masks to PNG
-│   ├── openmeteo_data.ipynb                        # Open-Meteo weather API data extraction
-│   ├── openweather_logger.ipynb / .py              # Real-time weather fetcher script
-│   ├── preprocess_raw_sensor_data.ipynb            # Sensor cleaning pipeline
-│   └── rain.ipynb                                  # Rain model training notebook
+├── 🌦️ HN_data/                                    # Khí Tượng, Thủy Văn & Mô Phỏng Vật Lý
+│   ├── openweather_data.csv / openweather_logger.* # Thu thập dữ liệu thời tiết trực tiếp từ API
+│   ├── openmeteo_data.ipynb                        # Trích xuất dữ liệu lịch sử từ Open-Meteo
+│   ├── hanoi_openmeteo_*.csv / hanoi_weather_*.csv # Tập dữ liệu khí tượng Hà Nội
+│   ├── hanoi_weather_forecasting.ipynb             # Dự báo chuỗi thời gian khí tượng (nhiệt, ẩm, mưa)
+│   ├── rain.ipynb                                  # Huấn luyện mô hình kích hoạt sạt lở do mưa lũ
+│   ├── dataset_gen.ipynb                           # Mô phỏng cân bằng mái dốc Monte Carlo (Landlab)
+│   ├── local_dem.tif / slope_evelation.ipynb       # Raster DEM & phân tích độ dốc cao trình
+│   ├── LSTM_model.ipynb / XGBoost.ipynb            # Mô hình chuỗi thời gian khí tượng sâu
+│   └── *_models.pkl / *_features.pkl               # Mô hình dự báo mưa & ước lượng thời tiết
 │
-├── 📂 Regional Data Subdirectories
-│   ├── HN_data/                                    # Hanoi weather series, LSTM, XGBoost & physics labels
-│   ├── sapa_data/                                  # Sapa regional EWS features & silver standard dataset
-│   ├── wsn_data/                                   # WSN validation notebooks & clean datasets
-│   ├── ndvi_data/                                  # Sentinel-2, ERA5-Land, GPM IMERG, SRTM crawlers
-│   ├── image_data/                                 # RGB landslide photos, LabelMe JSONs & Mask PNGs
-│   └── video_data/                                 # Real-world field landslide incident video archive
+├── 🏔️ sapa_data/                                  # Dữ Liệu & Đặc Trưng Sạt Lở Khu Vực Sa Pa
+│   ├── Sapa_2023.csv                               # Dữ liệu đo đạc Sa Pa năm 2023
+│   ├── sapa_ews_features.csv                       # Đặc trưng cảnh báo sớm khu vực Sa Pa
+│   └── sapa_silver_standard_dataset.csv            # Tập dữ liệu chuẩn bạc Silver Standard
 │
-├── 🤖 Saved Models & Artifacts (.pkl)
-│   ├── landslide_model.pkl                         # Saved Landslide risk prediction model
-│   ├── movement_detect_model.pkl                   # Saved Ground Movement detector
-│   ├── rain_models.pkl                             # Saved Rainfall trigger forecasting model
-│   ├── weather_value_models.pkl                    # Saved Weather estimator model
-│   └── *_features.pkl                              # Pickled feature column lists
+├── 🛰️ satelite_data/                              # Viễn Thám Vệ Tinh, GIS & Cào Dữ Liệu
+│   ├── data/                                       # Kho dữ liệu Master GIS (Sentinel-2, ERA5, GPM, SRTM, COOLR)
+│   ├── Sentinel-2_data_crawl.ipynb                 # Trích xuất băng phổ Sentinel-2 (B2, B3, B4, B8)
+│   ├── era5_land_data_crawl.ipynb                  # Cào dữ liệu tái phân tích ERA5-Land
+│   ├── GPM_IMERG_data_crawl.ipynb                  # Cào lượng mưa vệ tinh GPM IMERG
+│   ├── srtm_data_crawl.ipynb / OpenLandMap_*.ipynb # Trích xuất độ cao số SRTM & thổ nhưỡng
+│   ├── landslide_inventory_data_crawl.ipynb        # Dữ liệu vị trí sạt lở lịch sử NASA COOLR
+│   ├── clean_sentinel_data.ipynb / merge_data.*    # Làm sạch & ghép nối dữ liệu viễn thám
+│   ├── lsa_batch_export_optimized.ipynb            # Xuất batch dữ liệu lớn trên Earth Engine
+│   └── verify_sentinel2_causal_filling.*           # Kiểm định tính bất biến nhân quả (Zero Lookahead Leakage)
 │
-├── 📈 Visualizations & Outputs
-│   ├── Anomaly_Detection_Plot.png                  # Isolation Forest anomaly plot
-│   ├── Node1_Detected_Anomalies.csv                # Flagged sensor anomaly rows
-│   ├── XGB_Predictions.png                         # Ground movement prediction charts
-│   └── XGB_Feature_Importance.png                  # Feature importance distribution
+├── 🔍 LSA_ensemble/                               # Ensemble Nhạy Cảm Sạt Lở & Kiểm Định Không Gian
+│   ├── landslide_data_preparation.ipynb            # Pipeline chuẩn bị dữ liệu không gian LSA
+│   ├── landslide_model_training.ipynb              # Huấn luyện ensemble mô hình (XGBoost, RF, ExtraTrees,...)
+│   ├── landslide_shap_analysis.ipynb               # Phân tích giải thích mô hình SHAP (XAI)
+│   ├── landslide_2017_vs_2023_analysis.ipynb       # Phân tích so sánh thời gian 2017 vs 2023
+│   ├── 01_data_audit.ipynb                         # Kiểm định chất lượng dữ liệu không gian
+│   ├── 02_spatial_feature_audit.ipynb              # Kiểm định rò rỉ đặc trưng không gian
+│   ├── 03_feature_selection.ipynb                  # Lựa chọn đặc trưng dựa trên VIF & vật lý
+│   ├── 04_spatial_susceptibility_models*.ipynb     # Mô hình nhạy cảm sạt lở không gian
+│   ├── LANDSLIDE_AUDIT_REPORT.md                   # Báo cáo kiểm định toàn diện (Audit Report)
+│   ├── run_advanced_audits.py / audit_*.py         # Pipeline tự động kiểm định AOA & Conformal
+│   └── outputs/                                    # Kết quả kiểm định, metric và model checkpoints
 │
-└── ⚙️ Configuration
-    ├── .gitignore                                  # Git exclusion list
-    └── README.md                                   # Main Project Documentation
+├── 📂 prepared_data/                              # Tập dữ liệu chia tách (train.csv, val.csv, test.csv)
+├── 🤖 trained_models/                             # Trọng số mô hình ML (.joblib) & kết quả dự đoán
+├── 📊 shap_outputs/                               # Giá trị SHAP (.npz) & biểu đồ giải thích mô hình
+│
+├── 👁️ image_data/                                 # Thị Giác Máy Tính (Computer Vision)
+│   ├── json_to_mask.ipynb                          # Chuyển đổi nhãn đa giác LabelMe sang PNG Mask
+│   ├── densenet-121.ipynb                          # Phân đoạn sạt lở quang học U-Net DenseNet-121
+│   ├── Dataset landslide/                          # Ảnh quang học RGB hiện trường sạt lở
+│   ├── Label/                                      # File JSON tọa độ đa giác gán nhãn LabelMe
+│   └── Masks/                                      # Ảnh mặt nạ nhị phân 1-kênh phục vụ huấn luyện
+│
+├── 🎥 video_data/                                 # Kho Video Hiện Trường Sạt Lở Thực Tế (27 clips)
+│
+├── ⚙️ Cấu hình dự án
+│   ├── requirements.txt                            # Danh sách thư viện đồng bộ cho toàn bộ dự án
+│   ├── .gitignore                                  # Danh sách loại trừ Git (đã dọn dẹp cache & pkl)
+│   └── README.md                                   # Tài liệu dự án
 ```
 
 ---
@@ -156,10 +179,10 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the required dependencies:
+Install the required dependencies using the unified requirements file:
 
 ```bash
-pip install numpy pandas matplotlib scikit-learn xgboost torch segmentation-models-pytorch opencv-python requests landlab
+pip install -r requirements.txt
 ```
 
 ---
@@ -172,16 +195,16 @@ To start collecting live weather metrics using OpenWeather API:
 $env:OPENWEATHER_API_KEY="YOUR_API_KEY_HERE"
 
 # Run logger
-python openweather_logger.py
+python HN_data/openweather_logger.py
 ```
 
 ---
 
 ### 3. Running Sensor Anomaly & Movement Warning Pipeline
-Open and execute `wsn.ipynb` or `isolation_forest_raw_sensor_data.ipynb` in Jupyter Notebook or VS Code to process WSN data and generate 5-minute movement alert levels:
+Open and execute `wsn_data/wsn.ipynb` or `wsn_data/isolation_forest_raw_sensor_data.ipynb` in Jupyter Notebook or VS Code to process WSN data and generate 5-minute movement alert levels:
 
 ```python
-# Alert Rules (wsn.ipynb)
+# Alert Rules (wsn_data/wsn.ipynb)
 # - NGUY HIỂM (DANGER): Peak acceleration or rotation > 1.5x of 95th percentile threshold
 # - CÓ RUNG (WARNING): Peak or RMS metrics cross 95th percentile threshold
 # - BÌNH THƯỜNG (NORMAL): Metrics within baseline range
@@ -192,8 +215,8 @@ Open and execute `wsn.ipynb` or `isolation_forest_raw_sensor_data.ipynb` in Jupy
 ### 4. Training Image Segmentation Model (DenseNet-121)
 To train the U-Net DenseNet-121 segmentation model on landslide optical photos:
 
-1. Ensure masks are generated via `json_to_mask.ipynb`.
-2. Run `densenet-121.ipynb`.
+1. Ensure masks are generated via `image_data/json_to_mask.ipynb`.
+2. Run `image_data/densenet-121.ipynb`.
 
 ```python
 import torch

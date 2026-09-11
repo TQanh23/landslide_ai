@@ -8,3 +8,7 @@ video_data/
 *.pkl
 *_raw_chunk_*
 *joblib
+.cache.sqlite
+*.sqlite
+.ipynb_checkpoints/
+notebook_summary.txt
