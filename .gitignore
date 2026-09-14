@@ -14,3 +14,4 @@ video_data/
 notebook_summary.txt
 .agent/
 *.agent/
+*.agents/

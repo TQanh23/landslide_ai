@@ -1,0 +1,32 @@
+temporal_cutoff:
+  policy: STRICT_PRE_EVENT
+  rule: observation_date < event_date
+  same_day_policy: SAME_DAY_AMBIGUOUS
+
+negative_policy:
+  policy: FIXED_GLOBAL_CUTOFF
+  event_date_assignment: END_OF_STUDY_PERIOD
+
+annual_features:
+  partial_year_policy: COMPLETE_CALENDAR_YEARS_ONLY
+
+rainfall_max_3d:
+  policy: LEGACY_SEMANTIC_PRE_EVENT
+  calendar_year_reset: true
+  event_centered: false
+
+missing_source:
+  policy: RETAIN_WITH_EXPLICIT_MISSING
+  imputation_allowed: true_only_if_pre_event
+
+evaluation:
+  model: ExtraTrees
+  feature_set: REDUCED-PHYSICAL
+  hyperparameters_locked: true
+  seeds:
+    - 17
+    - 29
+    - 41
+    - 53
+    - 67
+  spatial_cv: true

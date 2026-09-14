@@ -1,0 +1,1253 @@
+model_row_id,lon,lat,label,coolr_event_id,event_date,event_source,coordinate_match_type,temporal_precision,cutoff_rule_candidate,cutoff_datetime_candidate
+0,104.09438755,21.80989411,1,9741,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1,104.08049225,21.81189513,1,9786,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+2,104.07015917,21.80903675,1,9742,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+3,104.09157499,21.81100791,1,9773,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+4,104.09104235,21.81109531,1,9774,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+5,104.09607198,21.81125843,1,9775,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+6,104.0680603,21.81196094,1,9776,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+7,104.08131425,21.81194487,1,9777,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+8,104.09476059,21.81210947,1,9778,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+9,104.09108445,21.81208928,1,9779,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+10,104.06849446,21.81214406,1,9780,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+11,104.07550869,21.81209315,1,9781,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+12,104.08997136,21.81217349,1,9782,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+13,104.07972237,21.81125846,1,9783,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+14,104.07115889,21.8115267,1,9800,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+15,104.06893417,21.811469,1,9799,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+16,104.07222419,21.81135201,1,9798,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+17,104.08678437,21.81129767,1,9797,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+18,104.09215002,21.81186929,1,9796,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+19,104.07648131,21.81128554,1,9795,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+20,104.07382242,21.8110448,1,9794,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+21,104.07493144,21.81159305,1,9793,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+22,104.09500727,21.81134294,1,9784,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+23,104.09432895,21.8115199,1,9791,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+24,104.07406108,21.811543,1,9790,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+25,104.07695979,21.81210126,1,9789,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+26,104.08605768,21.81147433,1,9788,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+27,104.09384553,21.81147208,1,9787,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+28,104.07933686,21.81103046,1,9772,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+29,104.09249459,21.81092262,1,9771,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+30,104.07063149,21.81080102,1,9770,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+31,104.07551739,21.81073811,1,9769,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+32,104.08239653,21.8091052,1,9743,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+33,104.0972456,21.80923221,1,9744,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+34,104.08167128,21.809056,1,9745,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+35,104.08287936,21.80924339,1,9746,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+36,104.09076326,21.80933216,1,9747,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+37,104.11136558,21.80994118,1,9748,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+38,104.0921176,21.80933961,1,9749,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+39,104.11180537,21.80922082,1,9750,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+40,104.08437995,21.80907104,1,9751,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+41,104.11228739,21.80949444,1,9752,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+42,104.11262765,21.80922525,1,9753,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+43,104.09047304,21.80933056,1,9754,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+44,104.07033748,21.81138657,1,9785,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+45,104.09405209,21.8093954,1,9755,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+46,104.09463167,21.80953409,1,9757,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+47,104.08955317,21.809461,1,9758,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+48,104.09376102,21.80952931,1,9759,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+49,104.08413523,21.80952138,1,9760,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+50,104.09298568,21.80975091,1,9761,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+51,104.10948084,21.80966001,1,9762,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+52,104.10807812,21.80965243,1,9763,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+53,104.0680207,21.81060563,1,9764,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+54,104.08141964,21.81059037,1,9765,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+55,104.08054726,21.81085653,1,9766,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+56,104.08262773,21.81077776,1,9767,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+57,104.07653344,21.81069862,1,9768,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+58,104.07915436,21.809313,1,9756,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+59,104.09273245,21.81155631,1,9792,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+60,104.09120742,21.80793434,1,9837,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+61,104.07633446,21.81155573,1,9801,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+62,104.08124859,21.81465468,1,9906,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+63,104.07902179,21.81491329,1,9907,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+64,104.07524682,21.81520838,1,9908,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+65,104.09300304,21.8146745,1,9909,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+66,104.07583076,21.81466961,1,9910,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+67,104.08821287,21.81487397,1,9911,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+68,104.07306489,21.8160092,1,9912,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+69,104.07243839,21.81564432,1,9905,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+70,104.06847897,21.81453796,1,9913,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+71,104.07108721,21.81513986,1,9915,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+72,104.0920322,21.81521121,1,9916,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+73,104.07631128,21.81516917,1,9917,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+74,104.07174663,21.81789891,1,9918,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+75,104.08199977,21.81822726,1,9919,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+76,104.07953135,21.81843936,1,9920,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+77,104.0810306,21.81849289,1,9921,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+78,104.08792322,21.81478203,1,9914,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+79,104.08250508,21.81484235,1,9904,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+80,104.08047523,21.81456004,1,9903,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+81,104.07997853,21.8165899,1,9902,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+82,104.07382982,21.81741374,1,9885,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+83,104.07518627,21.81710516,1,9886,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+84,104.06851273,21.81679663,1,9887,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+85,104.07102892,21.8166753,1,9888,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+86,104.07944327,21.81708379,1,9889,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+87,104.08428016,21.81715586,1,9890,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+88,104.08273255,21.81710209,1,9891,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+89,104.07760514,21.81707352,1,9892,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+90,104.06759338,21.81683661,1,9893,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+91,104.08385114,21.81615974,1,9894,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+92,104.07833795,21.81594838,1,9895,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+93,104.07156334,21.81631695,1,9896,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+94,104.08578485,21.81635114,1,9897,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+95,104.07233758,21.81627613,1,9898,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+96,104.07049742,21.81658196,1,9899,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+97,104.08423638,21.8164329,1,9900,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+98,104.0768338,21.81666269,1,9901,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+99,104.07121512,21.81780558,1,9922,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+100,104.07315349,21.81727444,1,9884,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+101,104.07338895,21.81826949,1,9923,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+102,104.0801095,21.81880394,1,9925,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+103,104.06912608,21.81919407,1,9947,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+104,104.06878572,21.81946317,1,9948,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+105,104.08039656,21.81930241,1,9949,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+106,104.07221405,21.82043103,1,9950,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+107,104.07274731,21.82025335,1,9951,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+108,104.06767023,21.81990856,1,9952,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+109,104.06649903,21.82148288,1,9953,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+110,104.07057637,21.81933775,1,9946,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+111,104.06707863,21.82162166,1,9954,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+112,104.07211031,21.82151451,1,9956,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+113,104.07748089,21.82136394,1,9957,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+114,104.06639496,21.82261152,1,9958,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+115,104.06750521,21.82297916,1,9959,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+116,104.06930058,21.82213107,1,9960,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+117,104.0672692,21.82207443,1,9961,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+118,104.06732606,21.82076484,1,9962,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+119,104.06737004,21.82144263,1,9955,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+120,104.07299645,21.81912551,1,9945,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+121,104.07962347,21.81916259,1,9944,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+122,104.07696356,21.8190574,1,9943,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+123,104.07821806,21.81956128,1,9926,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+124,104.07681439,21.81968894,1,9927,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+125,104.06679542,21.82053599,1,9928,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+126,104.07434158,21.82057848,1,9929,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+127,104.07898567,21.82055929,1,9930,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+128,104.07666203,21.82081733,1,9931,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+129,104.06636417,21.81990118,1,9932,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+130,104.0787464,21.82015143,1,9933,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+131,104.06994286,21.82005689,1,9934,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+132,104.07937756,21.81979359,1,9935,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+133,104.07744005,21.8201893,1,9936,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+134,104.07332982,21.81994043,1,9937,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+135,104.07850454,21.82015008,1,9938,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+136,104.07797302,21.82005677,1,9939,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+137,104.07976252,21.82011193,1,9940,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+138,104.06650694,21.82026335,1,9941,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+139,104.06680157,21.81958747,1,9942,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+140,104.08296606,21.81841331,1,9924,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+141,104.08219845,21.80982681,1,9740,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+142,104.06797713,21.81733564,1,9883,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+143,104.08244923,21.81601645,1,9881,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+144,104.0682171,21.81015504,1,9823,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+145,104.1105419,21.81016259,1,9824,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+146,104.07663337,21.81020232,1,9825,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+147,104.08209768,21.81045863,1,9826,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+148,104.11779656,21.81033702,1,9827,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+149,104.07779337,21.81034431,1,9828,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+150,104.08180832,21.81032151,1,9829,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+151,104.08461261,21.81051776,1,9822,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+152,104.09085258,21.81050706,1,9830,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+153,104.06663643,21.80775213,1,9832,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+154,104.09546359,21.80800288,1,9833,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+155,104.09585225,21.80773399,1,9834,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+156,104.10015708,21.8077575,1,9835,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+157,104.10900748,21.80798617,1,9836,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+158,104.09657126,21.80877683,1,9838,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+159,104.0940626,21.80772418,1,9839,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+160,104.08901482,21.81045176,1,9831,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+161,104.07852151,21.80994185,1,9821,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+162,104.0923068,21.8100182,1,9820,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+163,104.08021415,21.80999645,1,9819,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+164,104.08576631,21.81165339,1,9802,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+165,104.0794785,21.81157329,1,9803,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+166,104.09094105,21.81181747,1,9804,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+167,104.07589623,21.81200498,1,9805,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+168,104.08185871,21.8100056,1,9806,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+169,104.07634431,21.81002002,1,9807,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+170,104.08567875,21.81020748,1,9808,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+171,104.08258339,21.81014514,1,9809,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+172,104.07581138,21.81015255,1,9810,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+173,104.07488859,21.81073459,1,9811,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+174,104.08413121,21.81015373,1,9812,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+175,104.07711533,21.81047603,1,9813,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+176,104.09409421,21.81038937,1,9814,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+177,104.09331944,21.81052063,1,9815,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+178,104.09351377,21.81038618,1,9816,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+179,104.09153061,21.81037529,1,9817,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+180,104.10996146,21.81015947,1,9818,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+181,104.07891915,21.80827279,1,9840,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+182,104.07949944,21.81586452,1,9882,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+183,104.09454373,21.80813335,1,9841,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+184,104.0827855,21.80879117,1,9843,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+185,104.08048216,21.81347601,1,9865,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+186,104.09122243,21.81321928,1,9866,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+187,104.09059276,21.81335132,1,9867,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+188,104.08744867,21.81333398,1,9868,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+189,104.09204445,21.81326897,1,9869,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+190,104.08358046,21.8130867,1,9870,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+191,104.07574329,21.8132237,1,9871,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+192,104.08169171,21.81343757,1,9864,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+193,104.0693549,21.81372985,1,9872,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+194,104.07370825,21.81375433,1,9874,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+195,104.08846016,21.81401711,1,9875,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+196,104.06658256,21.81606301,1,9876,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+197,104.07689057,21.81535309,1,9877,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+198,104.07142318,21.81554827,1,9878,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+199,104.0830317,21.8157035,1,9879,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+200,104.07461364,21.81588238,1,9880,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+201,104.11395281,21.8139752,1,9873,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+202,104.07491606,21.81398695,1,9863,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+203,104.0688747,21.81318511,1,9862,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+204,104.07269189,21.81383896,1,9861,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+205,104.06708295,21.81349118,1,9844,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+206,104.06664938,21.81321771,1,9845,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+207,104.07782554,21.81287399,1,9846,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+208,104.08271094,21.8129012,1,9847,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+209,104.07690534,21.81304952,1,9848,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+210,104.07913038,21.81306195,1,9849,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+211,104.09421687,21.81395845,1,9850,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+212,104.1134199,21.81410785,1,9851,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+213,104.08739572,21.8140564,1,9852,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+214,104.08478283,21.81417745,1,9853,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+215,104.09353768,21.81427091,1,9854,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+216,104.0797039,21.81414921,1,9855,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+217,104.07989565,21.8144213,1,9856,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+218,104.07858963,21.81441402,1,9857,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+219,104.07409783,21.81334999,1,9858,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+220,104.08952404,21.81406815,1,9859,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+221,104.07961091,21.81356149,1,9860,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+222,104.10513571,21.80832659,1,9842,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+223,104.07895943,21.80953776,1,9739,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+224,104.09213127,21.80717154,1,9705,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+225,104.09637183,21.8097243,1,9737,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+226,104.08892257,21.80209485,1,9582,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+227,104.08190881,21.80214636,1,9581,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+228,104.07378378,21.80201066,1,9580,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+229,104.09598414,21.80213365,1,9579,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+230,104.08224479,21.80255475,1,9578,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+231,104.07097561,21.80244659,1,9577,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+232,104.07315676,21.80173612,1,9576,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+233,104.07543115,21.80156819,1,9575,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+234,104.06711037,21.80179243,1,9574,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+235,104.11621572,21.79993947,1,9573,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+236,104.12424292,21.80025324,1,9572,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+237,104.12535591,21.8001688,1,9571,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+238,104.12321238,21.80268696,1,9583,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+239,104.11592497,21.80002825,1,9570,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+240,104.06823565,21.79981132,1,9568,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+241,104.12245556,21.79988239,1,9567,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+242,104.11713607,21.79971854,1,9566,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+243,104.10770491,21.7996227,1,9565,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+244,104.1256494,21.79962831,1,9564,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+245,104.06997798,21.79964046,1,9563,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+246,104.06814125,21.79944943,1,9562,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+247,104.08506154,21.80076359,1,9561,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+248,104.06914964,21.80058435,1,9560,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+249,104.11969397,21.80063559,1,9559,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+250,104.07408385,21.80047657,1,9558,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+251,104.12225521,21.80101058,1,9557,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+252,104.11655401,21.79998645,1,9569,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+253,104.07954086,21.80181699,1,9584,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+254,104.08631162,21.80194492,1,9585,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+255,104.07397609,21.80219242,1,9586,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+256,104.09771969,21.80304654,1,9613,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+257,104.07121424,21.80294479,1,9612,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+258,104.08876461,21.80412662,1,9611,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+259,104.09887344,21.80418208,1,9610,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+260,104.07299655,21.80408405,1,9609,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+261,104.08209019,21.80404449,1,9608,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+262,104.10719382,21.80404659,1,9607,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+263,104.09055564,21.80391064,1,9606,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+264,104.09016927,21.80381818,1,9605,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+265,104.07909199,21.80393747,1,9604,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+266,104.08750935,21.80375833,1,9603,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+267,104.07387151,21.80341141,1,9602,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+268,104.09544359,21.80348579,1,9601,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+269,104.10564997,21.80340586,1,9600,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+270,104.11672671,21.80337512,1,9599,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+271,104.09583082,21.80344274,1,9598,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+272,104.07938623,21.80330673,1,9597,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+273,104.08446479,21.80333496,1,9596,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+274,104.07875688,21.80339356,1,9595,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+275,104.06656575,21.80373164,1,9594,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+276,104.09167749,21.80242621,1,9593,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+277,104.08684079,21.80239955,1,9592,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+278,104.07944066,21.80235847,1,9591,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+279,104.0913392,21.80237918,1,9590,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+280,104.1040125,21.80226774,1,9589,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+281,104.12219859,21.80236538,1,9588,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+282,104.0878087,21.80231455,1,9587,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+283,104.12104907,21.8005073,1,9556,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+284,104.09478632,21.8003203,1,9555,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+285,104.08390506,21.80007964,1,9554,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+286,104.08753223,21.80014488,1,9553,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+287,104.08300824,21.79659659,1,9521,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+288,104.0761885,21.79660377,1,9520,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+289,104.07546477,21.7963287,1,9519,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+290,104.08591214,21.79629649,1,9518,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+291,104.07357883,21.79627297,1,9517,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+292,104.07154752,21.79626156,1,9516,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+293,104.06966101,21.79629612,1,9515,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+294,104.09133072,21.79605537,1,9514,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+295,104.08073999,21.7958161,1,9513,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+296,104.0921057,21.79587895,1,9512,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+297,104.09578199,21.79580877,1,9511,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+298,104.07232484,21.79572389,1,9510,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+299,104.07106678,21.79580716,1,9509,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+300,104.09237937,21.80617916,1,9715,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+301,104.08913784,21.80629683,1,9714,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+302,104.08773488,21.80633425,1,9713,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+303,104.12444742,21.80639745,1,9712,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+304,104.08212387,21.80634834,1,9711,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+305,104.07153184,21.80619879,1,9710,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+306,104.10138096,21.80541533,1,9679,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+307,104.09436758,21.80537702,1,9678,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+308,104.10157555,21.80523571,1,9677,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+309,104.09722215,21.80525714,1,9676,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+310,104.1020995,21.79877927,1,9644,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+311,104.11839968,21.79873155,1,9643,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+312,104.06998556,21.79846609,1,9642,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+313,104.06800171,21.79859042,1,9641,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+314,104.10582507,21.79857362,1,9640,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+315,104.07632404,21.79809512,1,9639,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+316,104.07042318,21.7981072,1,9638,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+317,104.10127897,21.79850379,1,9637,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+318,104.07903077,21.79838125,1,9636,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+319,104.09073638,21.79826542,1,9635,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+320,104.07433932,21.79835503,1,9634,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+321,104.08938214,21.79825796,1,9633,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+322,104.11772532,21.79827625,1,9632,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+323,104.08582853,21.80185191,1,9631,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+324,104.08534859,21.80126205,1,9630,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+325,104.08491272,21.80134997,1,9629,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+326,104.09444179,21.80126698,1,9628,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+327,104.09187751,21.80138841,1,9627,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+328,104.08070569,21.8011911,1,9626,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+329,104.12534576,21.80184004,1,9625,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+330,104.09821439,21.80128762,1,9624,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+331,104.07456432,21.80097613,1,9623,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+332,104.08567311,21.80347716,1,9622,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+333,104.09660554,21.80331147,1,9621,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+334,104.10207078,21.80338644,1,9620,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+335,104.07764617,21.80311634,1,9619,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+336,104.0846594,21.80315536,1,9618,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+337,104.1164883,21.79492705,1,9645,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+338,104.08770825,21.80290121,1,9616,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+339,104.08563084,21.79489467,1,9646,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+340,104.08833839,21.79504515,1,9648,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+341,104.09519097,21.80520086,1,9675,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+342,104.08406578,21.80522987,1,9674,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+343,104.08387203,21.80527397,1,9673,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+344,104.09069447,21.80490514,1,9672,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+345,104.09238649,21.80504996,1,9671,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+346,104.09296747,21.80496281,1,9670,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+347,104.08667937,21.80497333,1,9669,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+348,104.08348681,21.80500081,1,9668,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+349,104.08324554,21.80490913,1,9667,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+350,104.12086979,21.80610743,1,9666,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+351,104.11453239,21.80625425,1,9665,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+352,104.09542657,21.80619588,1,9664,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+353,104.10234325,21.80623362,1,9663,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+354,104.10809966,21.80617447,1,9662,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+355,104.08768794,21.80610815,1,9661,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+356,104.12493248,21.80617417,1,9660,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+357,104.09842654,21.80603161,1,9659,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+358,104.10036156,21.80599699,1,9658,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+359,104.11308273,21.80602062,1,9657,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+360,104.09078493,21.80589938,1,9656,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+361,104.08169058,21.80602974,1,9655,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+362,104.09199499,21.80577052,1,9654,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+363,104.07937064,21.8057458,1,9653,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+364,104.0838182,21.80613189,1,9652,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+365,104.09664443,21.78167531,1,9651,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+366,104.09312534,21.79525217,1,9650,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+367,104.07155538,21.79504203,1,9649,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+368,104.09757828,21.79473451,1,9647,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+369,104.06630935,21.8208946,1,9964,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+370,104.07086168,21.7976128,1,9493,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+371,104.07844923,21.82123384,1,9966,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+372,104.08661073,21.78527893,1,9405,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+373,104.08994765,21.78529733,1,9406,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+374,104.09271362,21.78382193,1,9407,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+375,104.09745439,21.78362204,1,9408,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+376,104.09599904,21.7843368,1,9409,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+377,104.09837099,21.7839884,1,9410,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+378,104.06696241,21.78729215,1,9411,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+379,104.06730036,21.7873844,1,9412,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+380,104.06792935,21.78734278,1,9413,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+381,104.07222976,21.78795418,1,9414,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+382,104.08020977,21.78795361,1,9415,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+383,104.09046595,21.78746834,1,9416,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+384,104.08297014,21.78738175,1,9417,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+385,104.09181951,21.78756612,1,9418,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+386,104.08103394,21.78764201,1,9419,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+387,104.08582091,21.78780407,1,9420,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+388,104.08340367,21.78765517,1,9421,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+389,104.0847558,21.78797885,1,9422,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+390,104.09572749,21.78907816,1,9423,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+391,104.08126654,21.78908874,1,9424,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+392,104.08823016,21.78921764,1,9425,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+393,104.08368437,21.78914733,1,9426,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+394,104.07903638,21.78993455,1,9427,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+395,104.08687486,21.78939084,1,9428,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+396,104.09582308,21.78925936,1,9429,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+397,104.07633039,21.78955809,1,9430,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+398,104.09402912,21.78997225,1,9431,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+399,104.08853747,21.78650915,1,9404,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+400,104.08528291,21.78874966,1,9432,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+401,104.06706674,21.78611833,1,9403,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+402,104.0819174,21.78561428,1,9401,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+403,104.09658477,21.77575772,1,9373,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+404,104.1011144,21.77835709,1,9374,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+405,104.10053155,21.77876045,1,9375,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+406,104.10309375,21.77890988,1,9376,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+407,104.08968885,21.78032722,1,9377,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+408,104.08755703,21.78094785,1,9378,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+409,104.09988879,21.78101545,1,9379,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+410,104.08524608,21.77930896,1,9380,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+411,104.09032208,21.77960799,1,9381,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+412,104.09902536,21.7798815,1,9382,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+413,104.10406711,21.77792142,1,9383,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+414,104.06810985,21.77438009,1,9384,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+415,104.10167417,21.78165755,1,9386,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+416,104.08966918,21.78344384,1,9387,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+417,104.09837975,21.78258818,1,9388,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+418,104.09654007,21.78289432,1,9389,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+419,104.08642444,21.78414865,1,9390,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+420,104.10407618,21.78424527,1,9391,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+421,104.09193302,21.78490172,1,9392,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+422,104.09623688,21.78497048,1,9393,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+423,104.09347916,21.78513606,1,9394,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+424,104.08550415,21.78436941,1,9395,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+425,104.09498261,21.78446675,1,9396,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+426,104.09188722,21.78449494,1,9397,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+427,104.06663382,21.78575453,1,9398,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+428,104.07998122,21.78587453,1,9399,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+429,104.08109468,21.78570005,1,9400,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+430,104.10082416,21.78612475,1,9402,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+431,104.10766076,21.77550167,1,9372,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+432,104.06691727,21.78679503,1,9433,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+433,104.0852463,21.78689749,1,9435,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+434,104.0966243,21.79260631,1,9467,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+435,104.09865416,21.79284325,1,9468,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+436,104.07644596,21.79416604,1,9469,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+437,104.10314301,21.79431311,1,9470,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+438,104.08959929,21.79451006,1,9471,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+439,104.09207327,21.79334926,1,9472,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+440,104.10392134,21.79359462,1,9473,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+441,104.09047583,21.79356632,1,9474,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+442,104.10803118,21.79379753,1,9475,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+443,104.07639991,21.79380443,1,9476,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+444,104.08761921,21.79404744,1,9477,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+445,104.07090943,21.79020524,1,9478,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+446,104.07337535,21.79030943,1,9479,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+447,104.09194667,21.79041252,1,9480,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+448,104.06729786,21.7952439,1,9481,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+449,104.06906806,21.82068433,1,9965,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+450,104.07213429,21.79527113,1,9482,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+451,104.088626,21.79545326,1,9483,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+452,104.06947163,21.79566268,1,9484,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+453,104.07397011,21.79559762,1,9485,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+454,104.09002744,21.79564166,1,9486,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+455,104.10511642,21.79585959,1,9487,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+456,104.06699832,21.79668763,1,9488,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+457,104.06956194,21.79665692,1,9489,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+458,104.11802381,21.79692274,1,9490,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+459,104.11860392,21.79697101,1,9491,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+460,104.10021746,21.79809148,1,9492,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+461,104.109006,21.7925832,1,9466,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+462,104.0672086,21.786616,1,9434,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+463,104.10271983,21.79236851,1,9465,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+464,104.09633496,21.79246922,1,9463,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+465,104.08742229,21.78695469,1,9436,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+466,104.08834116,21.78695976,1,9437,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+467,104.09661245,21.78677933,1,9438,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+468,104.09138397,21.7876089,1,9439,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+469,104.08442243,21.78716395,1,9440,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+470,104.09375627,21.7872154,1,9441,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+471,104.08567983,21.78717091,1,9442,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+472,104.09709296,21.78727883,1,9443,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+473,104.0733646,21.79198065,1,9444,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+474,104.09329089,21.79200085,1,9445,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+475,104.07462466,21.79158118,1,9446,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+476,104.09435744,21.79160017,1,9447,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+477,104.09537336,21.79156056,1,9448,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+478,104.10407541,21.79215001,1,9449,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+479,104.0903945,21.7911267,1,9450,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+480,104.09436085,21.79105815,1,9451,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+481,104.09827799,21.79112474,1,9452,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+482,104.10060028,21.79100189,1,9453,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+483,104.09600463,21.79115749,1,9454,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+484,104.09455118,21.79155606,1,9455,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+485,104.09725189,21.79279042,1,9456,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+486,104.10252271,21.79295465,1,9457,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+487,104.10213552,21.79299771,1,9458,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+488,104.10624646,21.79302,1,9459,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+489,104.09125735,21.79235104,1,9460,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+490,104.07384765,21.79207369,1,9461,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+491,104.0917902,21.79221846,1,9462,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+492,104.10581427,21.79252079,1,9464,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+493,104.08830955,21.77666086,1,9371,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+494,104.08982623,21.78154757,1,9385,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+495,104.09134675,21.7704893,1,9369,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+496,104.0669025,21.83386158,1,9999,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+497,104.06898447,21.83360232,1,10000,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+498,104.06733643,21.83408988,1,10001,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+499,104.07052758,21.8343789,1,10002,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+500,104.07492689,21.80477241,1,10040,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+501,104.09524105,21.80493011,1,10041,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+502,104.08798587,21.80489021,1,10042,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+503,104.08484254,21.80478248,1,10037,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+504,104.06442912,21.79757649,1,10055,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+505,104.06119573,21.79647408,1,10056,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+506,104.08909604,21.80525769,1,10043,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+507,104.05988193,21.79768619,1,10054,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+508,104.06578422,21.79744865,1,10053,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+509,104.06390063,21.79703147,1,10052,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+510,104.05882853,21.79605409,1,10050,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+511,104.0647284,21.79617793,1,10051,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+512,104.06134554,21.79575222,1,10048,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+513,104.05990728,21.79380175,1,10047,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+514,104.06362658,21.79454559,1,10046,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+515,104.06280175,21.79494744,1,10045,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+516,104.06358057,21.79418397,1,10044,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+517,104.05795974,21.79577812,1,10049,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+518,103.92493128,21.83562964,1,34723,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+519,103.92890477,21.84553507,1,34681,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+520,103.92986493,21.87413583,1,30692,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+521,103.91421078,21.85948192,1,34758,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+522,103.940345,21.87546579,1,30585,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+523,103.94005976,21.8829945,1,30594,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+524,103.96972646,21.80541525,1,34427,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+525,103.94829677,21.84589733,1,34595,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+526,103.90879958,21.88048143,1,34879,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+527,103.95603999,21.79609849,1,34415,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+528,103.96713407,21.798589,1,34428,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+529,103.92528222,21.86034227,1,34775,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+530,103.93292355,21.85441034,1,34664,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+531,103.95962858,21.83016185,1,34533,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+532,103.93382919,21.84515018,1,34637,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+533,103.93228329,21.84232112,1,35297,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+534,103.94381386,21.81957719,1,34505,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+535,103.95645885,21.83485985,1,34557,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+536,103.93313864,21.85508957,1,34661,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+537,103.91780973,21.88852163,1,30785,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+538,103.94779867,21.84416529,1,34943,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+539,103.93847059,21.86498367,1,34841,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+540,103.94261831,21.88429107,1,30592,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+541,103.96611523,21.79337025,1,34420,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+542,103.92625578,21.85713857,1,34684,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+543,103.94948543,21.84215025,1,34584,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+544,103.92461431,21.86019511,1,34774,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+545,103.96477941,21.79629094,1,34397,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+546,103.92892741,21.84912367,1,34673,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+547,103.96575297,21.80859631,1,34516,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+548,103.94590072,21.83738242,1,30799,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+549,103.91377758,21.868794,1,30666,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+550,103.91408625,21.88428511,1,34886,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+551,103.9401913,21.8458294,1,34941,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+552,103.95308534,21.79950596,1,34408,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+553,103.95422871,21.78889866,1,34352,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+554,103.9258822,21.85048213,1,34679,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+555,103.94610803,21.91325718,1,30575,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+556,103.96164363,21.83495041,1,34563,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+557,103.91583092,21.84399485,1,35288,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+558,103.94166297,21.86233468,1,34853,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+559,103.91845428,21.84276033,1,35316,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+560,103.94502022,21.86089829,1,35345,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+561,103.93588952,21.84075783,1,34700,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+562,103.93239148,21.83360328,1,34732,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+563,103.93428201,21.85799893,1,34797,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+564,103.94783263,21.83010524,1,34499,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+565,103.91417682,21.88573413,1,34899,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+566,103.9415158,21.85336885,1,34654,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+567,103.95692299,21.83862957,1,34564,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+568,103.92166657,21.87112461,1,30691,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+569,103.92252002,21.86474594,1,34799,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+570,103.93358014,21.8415729,1,34755,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+571,103.94721001,21.84461811,1,34596,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+572,103.95703619,21.83990879,1,34566,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+573,103.93867436,21.85013119,1,34627,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+574,103.93789324,21.84292004,1,34621,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+575,103.94770811,21.84032765,1,34542,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+576,103.94692699,21.84742559,1,34593,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+577,103.93341033,21.83448627,1,34731,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+578,103.96811895,21.8105208,1,34517,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+579,103.9397498,21.82944866,1,34489,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+580,103.92751235,21.85230473,1,34669,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+581,103.93676119,21.85185191,1,34647,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+582,103.93471219,21.85685556,1,34665,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+583,103.96745527,21.85254153,1,35327,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+584,103.91056558,21.87260236,1,34873,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+585,103.92061817,21.86739494,1,34868,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+586,103.93671591,21.84136913,1,34701,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+587,103.91845596,21.83978426,1,34716,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+588,103.94246672,21.85152361,1,34657,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+589,103.9423422,21.8627875,1,34847,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+590,103.91404097,21.88531528,1,34885,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+591,103.95070804,21.83462212,1,34554,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+592,103.93810833,21.84211628,1,34940,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+593,103.94651827,21.91039309,1,30570,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+594,103.94075733,21.82072056,1,34481,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+595,103.93082926,21.85039156,1,34674,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+596,103.92674528,21.84091722,1,34933,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+597,103.91048634,21.88375305,1,34896,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+598,103.93898001,21.86804021,1,34836,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+599,103.92684339,21.87657987,1,30698,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+600,103.93779136,21.82649401,1,34488,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+601,103.94964391,21.8083699,1,35148,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+602,103.93639894,21.84747088,1,34634,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+603,103.9475383,21.8415729,1,34543,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+604,103.92588311,21.83849735,1,34934,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+605,103.91082595,21.85661783,1,34757,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+606,103.92318793,21.83915032,1,34711,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+607,103.93536877,21.85818006,1,34802,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+608,103.95746637,21.79042693,1,34347,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+609,103.9485345,21.80834726,1,35147,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+610,103.90450673,21.86725746,1,30661,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+611,103.95281365,21.79985689,1,34409,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+612,103.95157972,21.81000005,1,35149,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+613,103.94618818,21.88209555,1,30595,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+614,103.95821352,21.84204836,1,34600,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+615,103.92184079,21.89167739,1,34914,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+616,103.9622323,21.79685696,1,34393,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+617,103.93301926,21.83876001,1,35298,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+618,103.94028187,21.85292735,1,34653,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+619,103.93007078,21.85743291,1,34795,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+620,103.94050828,21.83268632,1,34744,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+621,103.91866566,21.87176398,1,30685,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+622,103.95652677,21.83958049,1,34568,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+623,103.936048,21.83276556,1,34494,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+624,103.95736449,21.84053142,1,34570,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+625,103.92142938,21.88075639,1,30704,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+626,103.94213572,21.84210746,1,35309,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+627,103.96091912,21.79650603,1,34391,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+628,103.93967056,21.83847109,1,34740,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+629,103.91661437,21.85003688,1,35290,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+630,103.94513836,21.85424053,1,34656,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+631,103.93576499,21.81956587,1,34475,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+632,103.92421142,21.83988769,1,30557,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+633,103.97091511,21.79910974,1,34432,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+634,103.9210682,21.87953632,1,34902,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+635,103.92153513,21.87233067,1,34862,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+636,103.92960664,21.85563295,1,34688,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+637,103.9068751,21.88422851,1,34884,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+638,103.91350891,21.71764749,1,35201,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+639,103.90981843,21.88127386,1,34892,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+640,103.9365461,21.85420657,1,34642,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+641,103.93459898,21.83496173,1,34729,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+642,103.96562723,21.85305196,1,35323,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+643,103.92570107,21.86221015,1,34830,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+644,103.95975311,21.83373912,1,34528,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+645,103.94693831,21.80915102,1,35146,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+646,103.96243607,21.78651004,1,34371,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+647,103.91331646,21.8697496,1,34872,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+648,103.93317357,21.83642154,1,35302,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+649,103.95258724,21.83976162,1,34576,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+650,103.96105497,21.78512894,1,34361,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+651,103.93645554,21.8549424,1,34690,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+652,103.95019862,21.83602586,1,34552,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+653,103.957206,21.78511762,1,34334,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+654,103.95883615,21.78999675,1,34370,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+655,103.93224432,21.83277688,1,34734,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+656,103.95824748,21.79015523,1,34345,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+657,103.91554604,21.84284342,1,35289,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+658,103.93381787,21.85313112,1,34645,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+659,103.93929047,21.87176626,1,30601,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+660,103.93669327,21.84978026,1,34632,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+661,103.94262521,21.80990949,1,34457,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+662,103.93285562,21.85172738,1,34809,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+663,103.9539705,21.8465826,1,35330,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+664,103.93388579,21.86826662,1,34832,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+665,103.91145729,21.87663143,1,30684,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+666,103.95555321,21.79429853,1,34418,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+667,103.91474284,21.88386625,1,34907,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+668,103.96565109,21.80766803,1,34515,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+669,103.93902529,21.83178068,1,34745,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+670,103.95364005,21.7916835,1,34339,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+671,103.93645554,21.81464145,1,35144,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+672,103.9239384,21.84970451,1,35292,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+673,103.95383249,21.8457728,1,34603,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+674,103.92366339,21.86018379,1,34772,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+675,103.95064012,21.83498438,1,34553,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+676,103.930467,21.85887061,1,34793,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+677,103.96003612,21.80153233,1,34402,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+678,103.95494387,21.85566345,1,35339,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+679,103.95120614,21.82841849,1,34526,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+680,103.93364806,21.85360658,1,34689,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+681,103.94064412,21.84728975,1,34611,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+682,103.93399899,21.85296131,1,34646,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+683,103.92780669,21.86091962,1,34778,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+684,103.91739184,21.88889255,1,34911,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+685,103.94481006,21.82053943,1,34504,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+686,103.91666732,21.86682891,1,34821,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+687,103.92730858,21.83551644,1,34709,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+688,103.93757627,21.81879607,1,34476,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+689,103.93929869,21.8202778,1,30552,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+690,103.92772744,21.83971634,1,34705,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+691,103.91402965,21.87031563,1,34871,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+692,103.95616451,21.7958834,1,34416,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+693,103.96095308,21.83512022,1,34561,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+694,103.92901798,21.87282877,1,34860,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+695,103.94499119,21.82518083,1,34497,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+696,103.92514637,21.83790506,1,34722,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+697,103.9133957,21.85422921,1,34760,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+698,103.94044035,21.82139979,1,34480,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+699,103.95462493,21.84035029,1,34575,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+984,104.07679607,21.83762113,1,10003,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+985,104.07106785,21.84061532,1,10004,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+986,104.07644494,21.83956145,1,10005,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+987,104.06920677,21.83662993,1,10006,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+988,104.06993303,21.83654369,1,10007,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+989,104.06629177,21.82360467,1,10008,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+990,104.06774532,21.82325153,1,10009,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+991,104.08537418,21.81246428,1,10010,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+992,104.09291882,21.81268657,1,10011,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+993,104.08987148,21.8126698,1,10012,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+994,104.08719302,21.77733225,1,9370,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+995,104.07182092,21.81387924,1,10014,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+996,104.084454,21.81263985,1,10015,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+997,104.07657196,21.8122346,1,10016,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+998,104.07864581,21.81319475,1,10017,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+999,104.0923876,21.81254815,1,10018,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1000,104.07681121,21.81264247,1,10019,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1001,104.07821539,21.81242447,1,10020,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1002,104.06829835,21.81254948,1,10021,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1003,104.08164651,21.81294045,1,10022,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1004,104.08919287,21.81289191,1,10023,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1005,104.0879796,21.81351759,1,10024,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1006,104.08745611,21.80452592,1,10025,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1007,104.0745926,21.82667777,1,9998,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1008,104.07377139,21.82649249,1,9997,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1009,104.06927166,21.82660268,1,9996,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1010,104.07909292,21.8264771,1,9995,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1011,104.06889503,21.81752149,1,9967,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1012,104.08417997,21.81769734,1,9968,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1013,104.07469993,21.81750896,1,9969,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1014,104.07469848,21.8177348,1,9970,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1015,104.0665213,21.81805012,1,9971,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1016,104.07793882,21.81784327,1,9972,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1017,104.07822906,21.81784489,1,9973,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1018,104.07493947,21.81787166,1,9974,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1019,104.07754953,21.81820245,1,9975,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1020,104.07769581,21.81802259,1,9976,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1021,104.07827482,21.81825167,1,9977,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1022,104.0809404,21.82504197,1,9978,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1023,104.08219756,21.82513931,1,9979,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1024,104.08789085,21.80461867,1,10026,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1025,104.07571422,21.82528381,1,9980,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1026,104.07464766,21.82563918,1,9982,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1027,104.08190587,21.82536353,1,9983,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1028,104.08330557,21.82586818,1,9984,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1029,104.08195828,21.82473145,1,9985,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1030,104.08017391,21.82386329,1,9986,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1031,104.0672097,21.82379054,1,9987,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1032,104.08036135,21.8248129,1,9988,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1033,104.06625659,21.8290248,1,9989,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1034,104.06899763,21.83156977,1,9990,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1035,104.07025688,21.83135103,1,9991,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1036,104.08177597,21.83055731,1,9992,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1037,104.06876072,21.83080056,1,9993,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1038,104.06745193,21.83119969,1,9994,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1039,104.0765363,21.82533358,1,9981,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1040,104.10211492,21.80406423,1,10027,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1041,104.08706972,21.81206713,1,10013,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1042,104.08784534,21.80416672,1,10029,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1043,104.04904432,21.79821136,1,10061,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1044,104.06601024,21.79988909,1,10062,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1045,104.05623947,21.79996906,1,10063,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1046,104.06432418,21.79884065,1,10064,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1047,104.06226843,21.80257806,1,10065,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1048,104.05762849,21.80205479,1,10066,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1049,104.05772995,21.80133266,1,10067,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1050,104.05463303,21.80154081,1,10068,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1051,104.05729465,21.80133017,1,10069,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1052,104.0555514,21.8016364,1,10070,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1053,104.05864684,21.80165407,1,10071,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1054,104.05511551,21.80172425,1,10072,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1055,104.06387774,21.80055456,1,10073,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1056,104.08431509,21.80405684,1,10028,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1057,104.05848019,21.80495049,1,10075,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1058,104.05741404,21.8052606,1,10076,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1059,104.05857397,21.80540272,1,10077,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1060,104.05217936,21.80690191,1,10078,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1061,104.06296514,21.80700863,1,10079,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1062,104.05130724,21.80712275,1,10080,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1063,104.05449894,21.80723139,1,10081,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1064,104.06209392,21.80709402,1,10082,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1065,104.06088266,21.80740332,1,10083,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1066,104.06286575,21.80741459,1,10084,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1067,104.06742542,21.79795479,1,9494,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1068,104.07238406,21.80155111,1,9367,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1069,104.1050655,21.76509853,1,9368,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1070,104.06384288,21.79847656,1,10060,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1071,104.05824668,21.79627662,1,10059,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1072,104.05637954,21.80073775,1,10074,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1073,104.06240456,21.79652612,1,10057,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1074,104.06317721,21.79671118,1,10058,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1075,104.09959755,21.80441188,1,10030,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1076,104.0757028,21.80446057,1,10031,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1077,104.09340477,21.80464902,1,10032,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1078,104.09669463,21.80453154,1,10033,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1079,104.08464993,21.80464591,1,10034,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1080,104.09853119,21.80476742,1,10035,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1081,104.08406952,21.80464269,1,10036,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1082,104.09379086,21.80478665,1,10038,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1083,104.0946612,21.80483659,1,10039,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1084,103.94027055,21.83402213,1,34749,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1085,103.91495793,21.88742089,1,34897,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1086,103.9401913,21.86708929,1,34839,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1087,103.91967857,21.85437638,1,34768,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1088,103.94885148,21.85019911,1,34624,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1089,103.9562664,21.7954419,1,34417,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1090,103.92964061,21.86235732,1,34786,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1091,103.95180613,21.83985219,1,34577,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1092,103.93371598,21.83878806,1,34698,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1093,103.95004013,21.83992011,1,34580,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1094,103.94102902,21.84958781,1,34628,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1095,103.92102888,21.83689618,1,34930,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1096,103.92059553,21.87323631,1,34863,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1097,103.95953772,21.84452902,1,35321,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1098,103.96665861,21.79562303,1,34429,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1099,103.96867366,21.78254786,1,34366,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1100,103.91921443,21.88893783,1,34910,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1101,103.9401347,21.86464406,1,34843,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1102,103.92065214,21.87106278,1,34865,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1103,103.91830879,21.8605234,1,34784,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1104,103.93881201,21.84089668,1,35306,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1105,103.93875266,21.83255179,1,35314,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1106,103.95233819,21.84459547,1,34572,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1107,103.94415559,21.9093371,1,30571,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1108,103.93068209,21.85944795,1,34792,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1109,103.9488628,21.83626359,1,34754,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1110,103.9351084,21.84076915,1,34696,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1111,103.96458696,21.80283418,1,34426,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1112,103.94814961,21.84049745,1,34538,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1113,103.9230634,21.83772393,1,34712,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1114,103.93544802,21.83207501,1,34495,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1115,103.94902334,21.8782923,1,30603,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1116,103.90817696,21.87730037,1,34878,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1117,103.94570438,21.83669377,1,34534,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1118,103.95335703,21.78888734,1,34350,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1119,103.95014201,21.80784916,1,34456,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1120,103.95597207,21.83436175,1,34558,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1121,103.95642489,21.85025572,1,34856,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1122,103.93386158,21.90673131,1,30566,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1123,103.91141462,21.88001729,1,34882,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1124,103.94871563,21.835607,1,34548,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1125,103.92300064,21.84559735,1,35293,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1126,103.97085851,21.79944936,1,34433,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1127,103.94493713,21.8631418,1,35347,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1128,103.95242875,21.8453313,1,34606,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1129,103.92863908,21.84791208,1,35294,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1130,103.90997691,21.88416059,1,34895,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1131,103.91067354,21.8570688,1,30665,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1132,103.94050828,21.83721451,1,34738,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1133,103.95439852,21.83496173,1,34556,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1134,103.95315144,21.8527552,1,35334,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1135,103.94469686,21.85215756,1,34658,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1136,103.93478011,21.8474822,1,34938,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1137,103.91984312,21.82992843,1,35317,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1138,103.97083587,21.79965312,1,34434,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1139,103.91661072,21.85301792,1,34763,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1140,103.94981372,21.82880339,1,34503,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1141,103.9014073,21.87461741,1,34874,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1142,103.94723265,21.83498438,1,34549,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1143,103.92786329,21.85090098,1,34670,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1144,103.93922906,21.84313513,1,34620,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1145,103.95478341,21.79101559,1,34340,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1146,103.95130802,21.80100026,1,34442,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1147,103.91664468,21.8594706,1,34765,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1148,103.94758358,21.82362992,1,34507,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1149,103.96514054,21.85281455,1,35324,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1150,103.94987032,21.84273891,1,34590,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1151,103.93981773,21.82979959,1,34752,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1152,103.91728995,21.867927,1,34810,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1153,103.91572409,21.84482578,1,35287,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1154,103.95334571,21.79520417,1,34378,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1155,103.95782863,21.78302332,1,34358,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1156,103.96211909,21.79893993,1,34399,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1157,103.91740754,21.8865004,1,30706,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1158,103.95034578,21.84501433,1,34598,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1159,103.92426337,21.82979959,1,35142,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1160,103.92889345,21.84501433,1,34680,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1161,103.90950145,21.87745885,1,34876,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1162,103.9534476,21.84243326,1,34592,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1163,103.94217239,21.86208563,1,34848,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1164,103.91028257,21.8827342,1,34890,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1165,103.95246271,21.79066466,1,34337,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1166,103.95667394,21.785661,1,34335,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1167,103.95131934,21.80258513,1,34438,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1168,103.92992362,21.85232737,1,34808,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1169,103.9613493,21.78335162,1,34363,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1170,103.94790056,21.83990879,1,34541,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1171,103.93252733,21.84894254,1,34676,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1172,103.95812514,21.84399485,1,35322,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1173,103.92822554,21.8278185,1,35139,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1174,103.95913412,21.85434583,1,35329,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1175,103.9358782,21.83264103,1,34493,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1176,103.96200589,21.79786449,1,34394,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1177,103.9516816,21.80081914,1,34441,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1178,103.95851918,21.79063069,1,34344,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1179,103.92199656,21.87432145,1,30702,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1180,103.95376457,21.80958119,1,35151,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1181,103.92854252,21.84595393,1,34682,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1182,103.93103303,21.8507425,1,34675,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1183,103.95506643,21.84498037,1,34605,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1184,103.95806636,21.79130992,1,34342,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1185,103.94607796,21.84233137,1,34545,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1186,103.91731259,21.89396413,1,34912,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1187,103.94055356,21.84825199,1,34610,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1188,103.93656875,21.8124566,1,34470,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1189,103.96078327,21.79819278,1,34400,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1190,103.9359348,21.84921423,1,34639,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1191,103.94394971,21.84558035,1,34616,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1192,103.93519897,21.83498438,1,34747,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1193,103.93069341,21.86058,1,34791,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1194,103.93183678,21.85675368,1,34807,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1195,103.95316458,21.79915502,1,34407,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1196,103.93506312,21.82046019,1,34473,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1197,103.94291954,21.84228609,1,34742,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1198,103.94122147,21.84032765,1,34547,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1199,103.95445719,21.85826306,1,35331,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1200,103.93944415,21.86750814,1,34837,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1201,103.9419007,21.84771993,1,34613,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1202,103.93209336,21.83880749,1,35299,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1203,103.91642959,21.86501764,1,34819,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1204,103.93487958,21.90799242,1,30567,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1205,103.93552726,21.82601855,1,34484,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1206,103.93817626,21.85481787,1,34691,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1207,103.93981773,21.86388559,1,34854,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1208,103.94196862,21.86181394,1,34849,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1209,103.91959933,21.85830459,1,34780,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1210,103.92977645,21.855882,1,34796,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1211,103.92587088,21.8604102,1,34785,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1212,103.93989697,21.85325565,1,34652,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1213,103.95330043,21.79140049,1,34338,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1214,103.91538811,21.88880199,1,34908,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1215,103.9162938,21.87215585,1,30680,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1216,103.96535675,21.80259645,1,34425,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1217,103.95049295,21.83225614,1,34523,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1218,103.96355679,21.79724186,1,34395,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1219,103.92819158,21.83892391,1,34706,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1220,103.94778735,21.84478792,1,34944,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1221,103.95942482,21.79507965,1,34381,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1222,103.91593149,21.86437237,1,34824,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1223,103.93519897,21.81399619,1,34464,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1224,103.92317344,21.83874368,1,34931,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1225,103.94900996,21.84692749,1,34594,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1226,104.00704024,21.89732585,1,30576,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1227,103.91431266,21.88693411,1,34898,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1228,104.00095872,21.81186837,1,35319,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1229,103.93784796,21.83026373,1,34492,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1230,103.93639894,21.82535064,1,34483,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1231,103.94079129,21.86689684,1,34840,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1232,103.95258724,21.8337844,1,34555,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1233,103.96183608,21.79505701,1,34385,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1234,103.94186674,21.86479123,1,34845,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1235,103.94898732,21.82535064,1,34509,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1236,103.92874629,21.8738363,1,34858,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1237,103.98774845,21.79911309,1,30766,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1238,103.94091581,21.83353535,1,34750,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1239,103.91166367,21.87769659,1,34881,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1240,103.95742109,21.83984087,1,34565,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1241,103.92676593,21.89723499,1,30564,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1242,103.92558787,21.86260637,1,34789,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1243,103.94425536,21.86144036,1,34852,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1244,103.95151179,21.83213161,1,34524,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1245,103.92109364,21.83784846,1,34714,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1246,103.93107831,21.86194978,1,34831,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1247,103.96784699,21.8532775,1,35326,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1248,103.92417281,21.84072386,1,34721,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1249,103.96157571,21.78793642,1,34362,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1250,103.91090042,21.86692746,1,30675,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1251,103.94730057,21.84191252,1,34544,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1252,103.91867105,21.8393654,1,34717,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1253,103.9423422,21.8116302,1,34460,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1254,103.94812697,21.84128989,1,34583,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1255,103.95385513,21.79769468,1,34406,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1256,103.95186944,21.85755084,1,35344,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1257,103.93847059,21.85495372,1,34692,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1258,103.91824087,21.86115735,1,34826,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1259,103.94845526,21.83302593,1,34518,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1260,103.94601003,21.82158091,1,34506,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1261,103.95430795,21.79428721,1,35153,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1262,103.96802505,21.85040486,1,35325,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1263,103.96145118,21.83324102,1,34530,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1264,103.95650413,21.78834395,1,34348,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1265,103.93585555,21.84008992,1,34699,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1266,103.93385183,21.83484853,1,34730,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1267,103.93286494,21.84271285,1,35296,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1268,103.96017197,21.79703809,1,34380,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1269,103.95860974,21.79032504,1,34343,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1270,103.94476478,21.84699542,1,34615,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1271,103.94363139,21.8597706,1,35349,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1272,103.91390512,21.86918358,1,34870,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1273,103.94021394,21.8512406,1,34625,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1274,103.93542538,21.82003001,1,34474,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1275,103.94183277,21.86055736,1,34851,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1276,103.95222555,21.85305196,1,35336,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1277,103.96579825,21.80200779,1,34424,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1278,103.92067478,21.85801025,1,34771,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1279,103.95383249,21.79978897,1,34404,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1280,103.93712345,21.85661783,1,34801,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1281,103.91221837,21.87674566,1,34880,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1282,103.949859,21.84210496,1,34586,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1283,103.93971584,21.83035429,1,34490,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1284,103.91741448,21.86551574,1,34820,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1285,103.95384381,21.79891729,1,34405,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1286,103.95077596,21.83793902,1,34578,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1287,103.95421978,21.85266024,1,35335,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1288,103.91054294,21.88325495,1,34888,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1289,103.93355677,21.86235906,1,30782,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1290,103.94511519,21.86187166,1,35348,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1291,103.94039507,21.83316178,1,34743,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1292,103.94898732,21.84234269,1,34587,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1293,103.93464426,21.83981822,1,34939,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1294,103.94852318,21.84052009,1,34539,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1295,103.93390843,21.84032765,1,34697,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1296,103.92040309,21.8789758,1,34901,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1297,103.95504379,21.78830999,1,34353,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1298,103.93802909,21.86977224,1,34833,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1299,103.94024791,21.8308524,1,34751,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1300,103.93571971,21.85437638,1,34667,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1301,103.92319925,21.86112339,1,34790,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1302,103.93794985,21.84255778,1,34622,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1303,103.95795315,21.79046089,1,34346,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1304,103.96360208,21.79579284,1,34388,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1305,103.9254407,21.86291202,1,34788,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1306,103.96250399,21.79537398,1,34387,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1307,103.92734255,21.86031963,1,34777,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1308,103.92276907,21.85967436,1,34781,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1309,103.94241012,21.84971233,1,34607,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1310,103.94891371,21.85738465,1,35341,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1311,103.93387447,21.83064863,1,34496,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1312,103.93931962,21.83810883,1,34735,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1313,103.95221366,21.80188326,1,34440,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1314,103.93579895,21.81299998,1,34469,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1315,103.94338092,21.85920164,1,35350,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1316,103.92944816,21.85231605,1,34668,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1317,103.9443912,21.81148304,1,34461,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1318,103.93741778,21.84504829,1,34636,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1319,103.94707416,21.80592468,1,34453,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1320,103.94605532,21.85045949,1,34659,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1321,103.91843332,21.84388228,1,34719,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1322,103.91399569,21.88320966,1,34906,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1323,103.95806636,21.83224482,1,34560,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1324,103.92960664,21.85487448,1,34685,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1325,103.91787862,21.8609649,1,34825,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1326,103.95054955,21.8208564,1,34508,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1327,103.95151179,21.82969771,1,34525,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1328,103.91073539,21.88287005,1,34887,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1329,103.93237825,21.83686074,1,35315,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1330,103.94557986,21.85005195,1,34660,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1331,103.94830809,21.84336154,1,34589,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1332,103.96181344,21.83564096,1,34562,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1333,103.935165,21.82081112,1,34472,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1334,103.96078327,21.83266367,1,34529,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1335,103.94073469,21.83898051,1,34741,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1572,104.08083729,21.7957263,1,9508,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1573,104.11067449,21.79652198,1,9507,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1574,104.09195633,21.79655567,1,9506,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1575,104.0882723,21.79784531,1,9505,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1576,104.0789401,21.79743218,1,9504,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1577,104.09281894,21.79782517,1,9503,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1578,104.06737998,21.79750284,1,9502,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1579,104.09064478,21.79745186,1,9501,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1580,104.07274937,21.79739755,1,9500,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1581,104.07623397,21.79705572,1,9499,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1582,104.07323563,21.79699376,1,9498,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1583,104.06859261,21.79696765,1,9497,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1584,104.08875567,21.79789314,1,9496,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1585,104.0698935,21.79774286,1,9495,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1586,104.09002088,21.79668053,1,9522,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1587,104.07213292,21.80299513,1,9614,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1588,104.06927263,21.79651978,1,9523,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1589,104.07308037,21.79857382,1,9525,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1590,104.0714747,21.8000554,1,9552,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1591,104.07045727,21.8003207,1,9551,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1592,104.08167993,21.80011245,1,9550,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1593,104.1046511,21.80069025,1,9549,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1594,104.07384551,21.7999332,1,9548,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1595,104.07422721,21.8007484,1,9547,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1596,104.08414287,21.80071333,1,9546,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1597,104.07098784,21.80054953,1,9545,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1598,104.06943925,21.80067632,1,9544,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1599,104.0679909,21.80026163,1,9543,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1600,104.067458,21.80039413,1,9542,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1601,104.10461059,21.79942527,1,9541,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1602,104.11975034,21.79932596,1,9540,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1603,104.07462487,21.79907935,1,9539,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1604,104.11849393,21.79913858,1,9538,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1605,104.12299199,21.79916252,1,9537,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1606,104.10591984,21.79889033,1,9536,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1607,104.07327238,21.79880075,1,9535,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1608,104.06824208,21.79881762,1,9534,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1609,104.12105734,21.79915224,1,9533,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1610,104.11917271,21.79887118,1,9532,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1611,104.12211837,21.79965475,1,9531,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1612,104.1189751,21.79954768,1,9530,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1613,104.07612247,21.79935875,1,9529,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1614,104.08618343,21.7992792,1,9528,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1615,104.08749274,21.7987444,1,9527,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1616,104.07709413,21.79868663,1,9526,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1617,104.10661097,21.79663557,1,9524,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1618,104.07058924,21.80985222,1,9738,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1619,104.08635283,21.80307439,1,9615,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1620,104.08678813,21.8030768,1,9617,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1621,104.07433519,21.82157218,1,9963,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1622,104.07984422,21.80732938,1,9704,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1623,104.08303741,21.80721163,1,9703,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1624,104.07447678,21.80707354,1,9702,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1625,104.09561296,21.80732615,1,9701,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1626,104.10170826,21.80722391,1,9700,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1627,104.08187541,21.80738586,1,9699,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1628,104.09933876,21.80712066,1,9698,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1629,104.08269998,21.80702908,1,9697,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1630,104.08047532,21.80697154,1,9696,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1631,104.09125807,21.80757326,1,9695,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1632,104.08448875,21.80717452,1,9694,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1633,104.08405257,21.80730761,1,9706,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1634,104.11302351,21.80778193,1,9693,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1635,104.08666676,21.80696073,1,9691,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1636,104.08153971,21.80693229,1,9690,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1637,104.1062102,21.80666112,1,9689,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1638,104.08453913,21.80685861,1,9688,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1639,104.08376552,21.80680915,1,9687,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1640,104.10031545,21.80563538,1,9686,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1641,104.10302435,21.80560494,1,9685,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1642,104.0829516,21.80549471,1,9684,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1643,104.07995164,21.8056587,1,9683,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1644,104.09968722,21.80554162,1,9682,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1645,104.09344802,21.80546232,1,9681,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1646,104.08860922,21.80575188,1,9680,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1647,104.06789635,21.80739789,1,9692,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1648,104.08922715,21.80747173,1,9707,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1649,104.09154942,21.80739418,1,9708,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1650,104.06688354,21.80694047,1,9709,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1651,104.06725498,21.80933656,1,9736,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1652,104.09429649,21.80899022,1,9735,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1653,104.09507068,21.80894929,1,9734,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1654,104.10639107,21.80869475,1,9733,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1655,104.08438397,21.80843869,1,9732,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1656,104.11398533,21.8086905,1,9731,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1657,104.08510979,21.80839754,1,9730,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1658,104.09095959,21.80888154,1,9729,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1659,104.08056196,21.80855296,1,9728,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1660,104.06817721,21.8088449,1,9727,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1661,104.08017703,21.80823463,1,9726,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1662,104.09498927,21.80650968,1,9725,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1663,104.08961953,21.80661567,1,9724,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1664,104.08676637,21.80650958,1,9723,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1665,104.08550822,21.80659296,1,9722,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1666,104.09170051,21.80644645,1,9721,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1667,104.08057523,21.80647523,1,9720,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1668,104.10925827,21.80654208,1,9719,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1669,104.08821913,21.80624659,1,9718,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1670,104.08260784,21.80630585,1,9717,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1671,104.11699781,21.8064933,1,9716,2017-08-02,Rainfall-induced landslide inventories for Lower Mekong,EXACT,DATE,STRICT_PRE_EVENT,2017-08-02
+1672,103.91024861,21.88045878,1,34875,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1673,103.96064743,21.83197312,1,34532,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1674,103.91363343,21.85759139,1,34827,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1675,103.95054955,21.83763337,1,34579,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1676,103.91373532,21.86771191,1,34869,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1677,103.96355679,21.81474334,1,34514,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1678,103.93924038,21.8499727,1,34626,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1679,103.9152749,21.85747819,1,34829,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1680,103.96181344,21.79347214,1,34384,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1681,103.96230022,21.79909842,1,34398,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1682,103.95782863,21.84879537,1,34599,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1683,103.95369665,21.80941139,1,35152,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1684,103.93630837,21.84808218,1,34633,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1685,103.92780669,21.82707135,1,35140,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1686,103.93832342,21.8688666,1,34834,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1687,103.95348156,21.79506833,1,34379,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1688,103.94850054,21.83116937,1,34521,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1689,103.95623244,21.80684164,1,34435,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1690,103.96459828,21.78091771,1,34368,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1691,103.93665931,21.85465939,1,34666,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1692,103.91957669,21.86254977,1,34814,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1693,103.93153113,21.89213021,1,34919,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1694,103.95708147,21.84134649,1,34602,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1695,103.95737581,21.78662324,1,34336,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1696,103.91875104,21.844897,1,35286,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1697,103.92900666,21.85025572,1,34672,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1698,103.91718807,21.85951588,1,34766,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1699,103.94820621,21.83055806,1,34501,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1700,103.93719763,21.83472407,1,35312,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1701,103.92360678,21.85420657,1,34683,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1702,103.94644028,21.82917192,1,34753,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1703,103.91839936,21.88830388,1,34909,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1704,103.91429002,21.8900812,1,34915,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1705,103.94014602,21.83470136,1,34748,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1706,103.93248205,21.85293867,1,34663,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1707,103.9494741,21.83884466,1,34537,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1708,103.92899534,21.85462543,1,34686,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1709,103.92100307,21.86251581,1,34783,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1710,103.9220672,21.83289008,1,34725,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1711,103.94238748,21.86434973,1,34844,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1712,103.93496124,21.81570558,1,34468,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1713,103.93196131,21.89408866,1,34917,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1714,103.93438389,21.84675769,1,34937,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1715,103.96850385,21.79229481,1,34421,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1716,103.96070403,21.81703008,1,34512,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1717,103.91937292,21.86117999,1,34815,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1718,103.95316458,21.7953287,1,34377,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1719,103.9388102,21.85498768,1,34693,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1720,103.93656875,21.84877273,1,34631,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1721,103.93191602,21.84880669,1,34677,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1722,103.93841399,21.83671641,1,34736,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1723,103.92895006,21.85065193,1,34671,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1724,103.92578168,21.83734538,1,34935,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1725,103.91537679,21.8539462,1,34762,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1726,103.94038375,21.91082034,1,34920,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1727,103.9527894,21.8263894,1,30744,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1728,103.96339831,21.81218491,1,34513,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1729,103.94023658,21.85508957,1,34650,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1730,103.93364806,21.85553107,1,34662,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1731,103.92729726,21.84174271,1,34703,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1732,103.95922909,21.85689797,1,35328,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1733,103.93938755,21.84722183,1,34629,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1734,103.92593586,21.8778774,1,30617,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1735,103.94837602,21.85207832,1,34623,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1736,103.95694563,21.78825339,1,34349,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1737,103.93664799,21.83621831,1,34728,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1738,103.94012338,21.837373,1,34737,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1739,103.94439511,21.86705121,1,30734,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1740,103.90690952,21.88257138,1,30717,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1741,103.95903992,21.80541525,1,34436,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1742,103.96048894,21.79923427,1,34401,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1743,103.94176485,21.81194718,1,34462,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1744,103.93785928,21.82094697,1,34486,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1745,103.95928897,21.84080311,1,34569,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1746,103.93565179,21.8405767,1,34695,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1948,103.93364806,21.84569356,1,34694,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1949,103.95872295,21.79234009,1,34369,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1950,103.90941089,21.88188517,1,34893,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1951,103.93044436,21.85836119,1,34794,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1952,103.91046369,21.88097953,1,34894,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1953,103.92489053,21.83642525,1,34936,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1954,103.95052691,21.8037851,1,34437,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1955,103.93767245,21.83331149,1,35313,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1956,103.93776872,21.81834325,1,34477,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1957,103.94224031,21.85373111,1,34655,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1958,103.94666662,21.83429383,1,34550,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1959,103.95707015,21.84225213,1,34601,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1960,103.93121496,21.84791208,1,35295,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1961,103.91091651,21.88249647,1,34889,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+1962,103.9640549,21.79590604,1,34396,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+2299,103.96275304,21.79581548,1,34389,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+2300,103.92095779,21.87082505,1,34866,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+2301,103.92395772,21.86048944,1,34773,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+2302,103.93021784,21.8378816,1,35301,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+2303,103.93579895,21.85340281,1,34640,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+2304,103.91642444,21.8496689,1,35291,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+2305,103.91787862,21.86903641,1,34823,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+2306,103.95259347,21.8552435,1,30781,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+2307,103.94728925,21.84327097,1,34597,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05
+2308,103.91679185,21.88392285,1,34900,2023-08-05,Bao Tin Tuc,EXACT,DATE,STRICT_PRE_EVENT,2023-08-05

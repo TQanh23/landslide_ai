@@ -1,0 +1,14 @@
+feature,source,original_semantic,temporal_rule,cutoff_dependency,aggregation_rule,partial_period_policy,source_provenance_required,expected_output,status,unresolved_question
+elevation,USGS/SRTMGL1_003,"ee.Image(""USGS/SRTMGL1_003"").select(""elevation"")",STATIC,NONE,NONE,N/A,YES,Elevation value,RECONSTRUCTABLE,None
+slope,USGS/SRTMGL1_003,ee.Terrain.products(elevation).slope,STATIC,NONE,NONE,N/A,YES,Slope value,RECONSTRUCTABLE,None
+aspect,USGS/SRTMGL1_003,ee.Terrain.products(elevation).aspect,STATIC,NONE,NONE,N/A,YES,Aspect value,RECONSTRUCTABLE,None
+roughness,USGS/SRTMGL1_003,elevation.focal_max(1) - elevation.focal_min(1),STATIC,NONE,NONE,N/A,YES,Roughness value,RECONSTRUCTABLE,None
+clay,OpenLandMap/SOL/SOL_CLAY-WFRACTION_USDA-3A1A1A_M/v02,b60,STATIC,NONE,NONE,N/A,YES,Clay fraction,RECONSTRUCTABLE,None
+gamma,OpenLandMap/SOL/SOL_BULKDENS-FINEEARTH_USDA-4A1H_M/v02,bulk_density * 10 * 9.81 / 1000,STATIC,NONE,NONE,N/A,YES,Gamma value,RECONSTRUCTABLE,None
+temperature_mean,ECMWF/ERA5_LAND,Mean of annual means 2017-2023,STRICT_PRE_EVENT,YES,Mean of pre-cutoff annual means,PENDING_REVIEW,YES,Aggregated pre-event temperature mean,SEMANTICALLY_AMBIGUOUS,How to aggregate incomplete event year?
+soil_moisture_mean,ECMWF/ERA5_LAND,Mean of annual means 2017-2023,STRICT_PRE_EVENT,YES,Mean of pre-cutoff annual means,PENDING_REVIEW,YES,Aggregated pre-event SM mean,SEMANTICALLY_AMBIGUOUS,How to aggregate incomplete event year?
+rainfall_mean_annual,NASA/GPM_L3/IMERG_V07,Mean of annualized means 2017-2023,STRICT_PRE_EVENT,YES,Mean of pre-cutoff annualized means,PENDING_REVIEW,YES,Aggregated pre-event annualized rainfall,SEMANTICALLY_AMBIGUOUS,How to handle annualization factor (24*365.25) for incomplete event year?
+rainfall_max_3d,ECMWF/ERA5_LAND,Max across years of annual max of backward 3-day sum,STRICT_PRE_EVENT,YES,Max across pre-cutoff years of annual max 3-day sum,PENDING_REVIEW,YES,Max 3-day rainfall from pre-event period,SEMANTICALLY_AMBIGUOUS,Calendar-year-reset vs. event-centered cutoff interaction?
+B4_mean,COPERNICUS/S2_SR_HARMONIZED,Mean of annual means 2017-2023 (cloud mask < 20),STRICT_PRE_EVENT,YES,Mean of pre-cutoff annual means,PENDING_REVIEW,YES,Aggregated pre-event B4 mean,SEMANTICALLY_AMBIGUOUS,How to aggregate incomplete event year?
+B8_mean,COPERNICUS/S2_SR_HARMONIZED,Mean of annual means 2017-2023 (cloud mask < 20),STRICT_PRE_EVENT,YES,Mean of pre-cutoff annual means,PENDING_REVIEW,YES,Aggregated pre-event B8 mean,SEMANTICALLY_AMBIGUOUS,How to aggregate incomplete event year?
+NDVI_mean,Derived from B4_mean and B8_mean,(B8 - B4)/(B8 + B4),DERIVED,YES,Calculated from pre-cutoff B4/B8,N/A,NO,NDVI derived from reconstructed B4/B8,DEPENDENT,None
