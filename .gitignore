@@ -11,4 +11,6 @@ video_data/
 .cache.sqlite
 *.sqlite
 .ipynb_checkpoints/
-notebook_summary.txt
+notebook_summary.txt
+.agent/
+*.agent/
