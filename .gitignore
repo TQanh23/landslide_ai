@@ -16,3 +16,5 @@ notebook_summary.txt
 *.agent/
 *.agents/
 data/
+reports/
+results/
