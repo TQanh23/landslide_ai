@@ -15,3 +15,4 @@ notebook_summary.txt
 .agent/
 *.agent/
 *.agents/
+data/m3_6

@@ -1,0 +1,5 @@
+source,collection_id,band,scale,projection,temporal_range,spatial_extraction_method,cloud_mask,batch_count,export_destination,status
+ERA5 Temperature,ECMWF/ERA5_LAND/HOURLY,temperature_2m,11132,EPSG:4326,2017-01-01 to 2023-12-31,reduceRegions(ee.Reducer.first()),None,35,data/m3_6/raw/era5_temperature/,COMPLETED
+ERA5 Soil Moisture,ECMWF/ERA5_LAND/HOURLY,volumetric_soil_water_layer_1,11132,EPSG:4326,2017-01-01 to 2023-12-31,reduceRegions(ee.Reducer.first()),None,35,data/m3_6/raw/era5_soil_moisture/,COMPLETED
+GPM Rainfall,NASA/GPM_L3/IMERG_V07,precipitationCal,11132,EPSG:4326,2017-01-01 to 2023-12-31,reduceRegions(ee.Reducer.first()),None,35,data/m3_6/raw/rainfall/,COMPLETED
+Sentinel-2,"COPERNICUS/S2_SR_HARMONIZED, COPERNICUS/S2_HARMONIZED","B4, B8",10,EPSG:32648,2017-01-01 to 2023-12-31,getRegion,"CLOUDY_PIXEL_PERCENTAGE < 20, QA60(bits 10,11), SCL(neq 3,8,9,10,11)",10,data/m3_6/raw/sentinel2/,COMPLETED

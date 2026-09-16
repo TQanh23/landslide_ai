@@ -1,0 +1,14 @@
+feature,total_samples,positive_samples,negative_samples,reconstructed,missing,insufficient_support,source_unavailable,semantically_unresolved,coverage_percentage
+elevation,1252,1252,0,1252,0,0,0,0,100.0
+slope,1252,1252,0,1252,0,0,0,0,100.0
+aspect,1252,1252,0,1252,0,0,0,0,100.0
+roughness,1252,1252,0,1252,0,0,0,0,100.0
+clay,1252,1252,0,1252,0,0,0,0,100.0
+gamma,1252,1252,0,1252,0,0,0,0,100.0
+temperature_mean,1252,1252,0,0,1252,0,1252,0,0.0
+soil_moisture_mean,1252,1252,0,0,1252,0,1252,0,0.0
+rainfall_mean_annual,1252,1252,0,0,1252,0,1252,0,0.0
+rainfall_max_3d,1252,1252,0,0,1252,0,1252,0,0.0
+B4_mean,1252,1252,0,0,1252,0,1252,0,0.0
+B8_mean,1252,1252,0,0,1252,0,1252,0,0.0
+NDVI_mean,1252,1252,0,0,1252,0,1252,0,0.0
