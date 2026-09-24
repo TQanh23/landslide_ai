@@ -1,0 +1,94 @@
+{
+  "stage": "M9",
+  "overall_status": "PASS",
+  "timestamp": "2026-09-18T09:33:41.746173+00:00",
+  "total_gates": 12,
+  "passed_gates": 12,
+  "failed_gates": 0,
+  "gates": [
+    {
+      "gate_id": "M9-01_UPSTREAM_FREEZE",
+      "status": "PASS",
+      "observed_value": "M5 SHA256 matched byte-exact (9051c8dff78f8ee1...)",
+      "expected_value": "Byte-identical frozen upstream M5 dataset",
+      "reason": "Frozen upstream inputs verified uncorrupted before experiment."
+    },
+    {
+      "gate_id": "M9-02_SUPPORTED_POPULATION",
+      "status": "PASS",
+      "observed_value": "N=1732 (534 pos, 1198 neg)",
+      "expected_value": "N=1732 (534 pos, 1198 neg)",
+      "reason": "Exact row and class counts verified for supported population."
+    },
+    {
+      "gate_id": "M9-03_FEATURE_SCHEMA",
+      "status": "PASS",
+      "observed_value": "Exact configuration-specific approved feature lists only",
+      "expected_value": "Configuration-specific approved feature lists only",
+      "reason": "Coordinates, metadata, and post-event variables completely excluded."
+    },
+    {
+      "gate_id": "M9-04_MODEL_LOCK",
+      "status": "PASS",
+      "observed_value": "ExtraTreesClassifier locked to M6 specifications across all 275 runs",
+      "expected_value": "Exact M6 ExtraTrees hyperparameters",
+      "reason": "Zero hyperparameter modification or tuning."
+    },
+    {
+      "gate_id": "M9-05_CV_REUSE",
+      "status": "PASS",
+      "observed_value": "All 11 configurations exactly reused M8 canonical supported validation assignments",
+      "expected_value": "Exact canonical fold reuse from results/m8/m8_cv_manifest.csv",
+      "reason": "Exact CV fold alignment verified across all 11 configurations."
+    },
+    {
+      "gate_id": "M9-06_SPATIAL_INTEGRITY",
+      "status": "PASS",
+      "observed_value": "Total spatial overlap = 0 across all 275 runs",
+      "expected_value": "0 spatial group overlap",
+      "reason": "Zero spatial leakage across all 275 train/validation folds."
+    },
+    {
+      "gate_id": "M9-07_EVALUATION_COMPLETENESS",
+      "status": "PASS",
+      "observed_value": "275/275 evaluations completed",
+      "expected_value": "275 evaluations completed (11 configs x 5 seeds x 5 folds)",
+      "reason": "All 275 fold-seed evaluations completed successfully."
+    },
+    {
+      "gate_id": "M9-08_OOF_COMPLETENESS",
+      "status": "PASS",
+      "observed_value": "95,260 OOF records across 11 configurations",
+      "expected_value": "95,260 OOF records exactly matching configuration designs",
+      "reason": "100% complete OOF prediction coverage across all observations and seeds."
+    },
+    {
+      "gate_id": "M9-09_NO_PREPROCESSING",
+      "status": "PASS",
+      "observed_value": "Zero imputation, interpolation, resampling, scaling, or feature engineering",
+      "expected_value": "Raw predictor values preserved",
+      "reason": "Raw M5 predictor values passed directly to models."
+    },
+    {
+      "gate_id": "M9-10_METRIC_COMPLETENESS",
+      "status": "PASS",
+      "observed_value": "100% metrics computed for all 275 runs with 0 missing values",
+      "expected_value": "Complete metrics for all 275 evaluations",
+      "reason": "All primary evaluation metrics populated for all runs."
+    },
+    {
+      "gate_id": "M9-11_REPRODUCTION",
+      "status": "PASS",
+      "observed_value": "|M9-D ROC (0.9988) - M8-A ROC (0.9986)| = 0.0002 (< 0.005)",
+      "expected_value": "|M9-D ROC-AUC - M8-A ROC-AUC| < 0.005",
+      "reason": "M9-D successfully reproduced M8-A within tolerance."
+    },
+    {
+      "gate_id": "M9-12_ARTIFACT_INTEGRITY",
+      "status": "PASS",
+      "observed_value": "All 16 required M9 deliverables generated and verified",
+      "expected_value": "16 deliverables present and hashed",
+      "reason": "Complete milestone deliverable suite generated."
+    }
+  ]
+}

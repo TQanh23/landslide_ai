@@ -1,0 +1,56 @@
+data_sources:
+  remote_sensing:
+    sentinel2:
+      type: "optical_multispectral"
+      bands: ["B2", "B3", "B4", "B8"]
+      indices: ["NDVI"]
+      resolution_m: 10
+      source_dir: "data/external/sentinel"
+      provenance: "HISTORICAL_REMOTE_SENSING"
+    srtm_dem:
+      type: "digital_elevation_model"
+      derived: ["elevation", "slope", "aspect", "roughness"]
+      resolution_m: 30
+      source_dir: "data/external/dem"
+      provenance: "HISTORICAL_REMOTE_SENSING"
+    era5_land:
+      type: "climate_reanalysis"
+      variables: ["temperature_2m", "dewpoint_2m", "surface_pressure", "soil_temperature", "soil_moisture"]
+      source_dir: "data/external/era5"
+      provenance: "HISTORICAL_REMOTE_SENSING"
+    gpm_imerg:
+      type: "satellite_precipitation"
+      variables: ["precipitation_cal", "precipitation_uncal"]
+      source_dir: "data/external/gpm"
+      provenance: "HISTORICAL_REMOTE_SENSING"
+
+  landslide_inventory:
+    nasa_coolr:
+      type: "catalog"
+      source_dir: "data/external/inventory"
+      provenance: "HISTORICAL_EVENT"
+    field_inventory_sapa:
+      type: "field_survey"
+      source_dir: "data/raw/historical"
+      provenance: "HISTORICAL_EVENT"
+
+  iot:
+    physical_prototype:
+      node_count: 1
+      hardware: "ESP32 + LoRaWAN (925 MHz) + MPU6050 + 801S + DHT22 + Capacitive Moisture (20/40/60cm)"
+      source_dir: "data/raw/iot_physical"
+      provenance: "PHYSICAL_SENSOR"
+    simulated_cluster:
+      sampling_rate: "10T"
+      source_dir: "data/raw/iot_simulated"
+      provenance: "SIMULATED_SENSOR"
+
+  auxiliary:
+    imagery:
+      type: "field_uav_rgb"
+      source_dir: "data/raw/imagery"
+      status: "AUXILIARY"
+    video:
+      type: "landslide_clips"
+      source_dir: "data/raw/video"
+      status: "AUXILIARY"

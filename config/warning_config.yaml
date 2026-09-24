@@ -1,0 +1,49 @@
+warning_engine:
+  levels:
+    - code: "NORMAL"
+      level: 0
+      name: "Bình thường"
+      action: "Routine 10-minute monitoring"
+      color: "#2ECC71"
+    - code: "ADVISORY"
+      level: 1
+      name: "Chú ý"
+      action: "Increased sampling rate; notify local observers"
+      color: "#F1C40F"
+    - code: "WATCH"
+      level: 2
+      name: "Cảnh giác"
+      action: "Prepare evacuation readiness; continuous sensor check"
+      color: "#E67E22"
+    - code: "WARNING"
+      level: 3
+      name: "Nguy cơ cao"
+      action: "Trigger sirens; activate emergency response teams"
+      color: "#E74C3C"
+    - code: "DANGER"
+      level: 4
+      name: "Cực kỳ nguy hiểm"
+      action: "Immediate evacuation ordered"
+      color: "#8E44AD"
+
+  fusion_rules:
+    description: "2D Decision Matrix combining Spatial Susceptibility (LSA v1.0) and Temporal Trigger Risk"
+    matrix:
+      # LSA Susceptibility vs Temporal Trigger -> Warning Level
+      Low_Low: "NORMAL"
+      Low_Medium: "ADVISORY"
+      Low_High: "WATCH"
+      Medium_Low: "ADVISORY"
+      Medium_Medium: "WATCH"
+      Medium_High: "WARNING"
+      High_Low: "WATCH"
+      High_Medium: "WARNING"
+      High_High: "DANGER"
+      VeryHigh_Low: "WATCH"
+      VeryHigh_Medium: "WARNING"
+      VeryHigh_High: "DANGER"
+
+  physical_anomaly_overrides:
+    tilt_rate_threshold_deg_per_hr: 2.0
+    displacement_rate_threshold_mm_per_hr: 5.0
+    override_warning_level: "WARNING"

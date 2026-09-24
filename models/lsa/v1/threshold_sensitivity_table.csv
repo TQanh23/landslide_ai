@@ -1,0 +1,10 @@
+threshold,is_frozen_operating_point,test_recall,test_fa_count,test_fa_rate_pct,val_fa_count,aug03_detected,aug04_detected,aug05_detected
+0.005,False,1.0,107,29.64,145,True,True,True
+0.01,False,1.0,74,20.5,83,True,True,True
+0.015,False,0.3333333333333333,62,17.17,67,True,False,False
+0.02,False,0.0,42,11.63,45,False,False,False
+0.03,False,0.0,19,5.26,21,False,False,False
+0.04,False,0.0,14,3.88,16,False,False,False
+0.0555,True,0.0,9,2.49,7,False,False,False
+0.075,False,0.0,2,0.55,1,False,False,False
+0.1,False,0.0,0,0.0,1,False,False,False

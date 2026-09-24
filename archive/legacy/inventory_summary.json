@@ -1,0 +1,1095 @@
+{
+  "HN_data": {
+    "total_files": 26,
+    "total_dirs": 1,
+    "subdirs": [
+      "HN_data\\__pycache__"
+    ],
+    "sample_files": [
+      [
+        "HN_data\\dataset_gen.ipynb",
+        7893
+      ],
+      [
+        "HN_data\\HaNoi_ews_features.csv",
+        7414504
+      ],
+      [
+        "HN_data\\hanoi_openmeteo_2020_2025.csv",
+        8596774
+      ],
+      [
+        "HN_data\\HaNoi_raw_weather_data.csv",
+        2230262
+      ],
+      [
+        "HN_data\\HaNoi_silver_standard_dataset.csv",
+        9409448
+      ],
+      [
+        "HN_data\\hanoi_weather_2023_2026.csv",
+        1174012
+      ],
+      [
+        "HN_data\\hanoi_weather_forecasting.ipynb",
+        99010
+      ],
+      [
+        "HN_data\\hanoi__weather_data_2020_2025.csv",
+        3343900
+      ],
+      [
+        "HN_data\\labeled_weather_timeseries.csv",
+        2335491
+      ],
+      [
+        "HN_data\\labeled_weather_timeseries_v2.csv",
+        2912530
+      ],
+      [
+        "HN_data\\landslide_features.pkl",
+        178
+      ],
+      [
+        "HN_data\\landslide_model.pkl",
+        1299710
+      ],
+      [
+        "HN_data\\local_dem.tif",
+        1378
+      ],
+      [
+        "HN_data\\LSTM_model.ipynb",
+        15178
+      ],
+      [
+        "HN_data\\openmeteo_data.ipynb",
+        13082
+      ]
+    ]
+  },
+  "LSA_ensemble": {
+    "total_files": 60,
+    "total_dirs": 7,
+    "subdirs": [
+      "LSA_ensemble\\outputs",
+      "LSA_ensemble\\__pycache__",
+      "LSA_ensemble\\outputs\\audit_advanced",
+      "LSA_ensemble\\outputs\\feature_selection",
+      "LSA_ensemble\\outputs\\metrics",
+      "LSA_ensemble\\outputs\\models",
+      "LSA_ensemble\\outputs\\audit_advanced\\figures"
+    ],
+    "sample_files": [
+      [
+        "LSA_ensemble\\01_data_audit.ipynb",
+        684568
+      ],
+      [
+        "LSA_ensemble\\02_spatial_feature_audit.ipynb",
+        650915
+      ],
+      [
+        "LSA_ensemble\\03_feature_selection.ipynb",
+        340603
+      ],
+      [
+        "LSA_ensemble\\04_spatial_susceptibility_models.ipynb",
+        290566
+      ],
+      [
+        "LSA_ensemble\\04_spatial_susceptibility_models_v2.ipynb",
+        139465
+      ],
+      [
+        "LSA_ensemble\\audit_notebook.ipynb",
+        239389
+      ],
+      [
+        "LSA_ensemble\\audit_notebook_rigorous.ipynb",
+        5247539
+      ],
+      [
+        "LSA_ensemble\\audit_notebook_rigorous_rewritten.ipynb",
+        173291
+      ],
+      [
+        "LSA_ensemble\\landslide_2017_vs_2023_analysis.ipynb",
+        330566
+      ],
+      [
+        "LSA_ensemble\\LANDSLIDE_AUDIT_REPORT.md",
+        21433
+      ],
+      [
+        "LSA_ensemble\\landslide_data_preparation.ipynb",
+        8126
+      ],
+      [
+        "LSA_ensemble\\landslide_model_training.ipynb",
+        10250
+      ],
+      [
+        "LSA_ensemble\\landslide_shap_analysis.ipynb",
+        5670
+      ],
+      [
+        "LSA_ensemble\\notebook_summary.txt",
+        10353
+      ],
+      [
+        "LSA_ensemble\\outputs\\audit_advanced\\01_temporal_leakage_ablation.csv",
+        697
+      ]
+    ]
+  },
+  "config": {
+    "total_files": 1,
+    "total_dirs": 0,
+    "subdirs": [],
+    "sample_files": [
+      [
+        "config\\temporal_validity_contract.yaml",
+        659
+      ]
+    ]
+  },
+  "data": {
+    "total_files": 427,
+    "total_dirs": 13,
+    "subdirs": [
+      "data\\m3_6",
+      "data\\m3_6_corrected",
+      "data\\m3_6\\raw",
+      "data\\m3_6\\raw\\era5_soil_moisture",
+      "data\\m3_6\\raw\\era5_temperature",
+      "data\\m3_6\\raw\\rainfall",
+      "data\\m3_6\\raw\\sentinel2",
+      "data\\m3_6_corrected\\raw",
+      "data\\m3_6_corrected\\raw\\era5_precipitation",
+      "data\\m3_6_corrected\\raw\\era5_soil_moisture",
+      "data\\m3_6_corrected\\raw\\era5_temperature",
+      "data\\m3_6_corrected\\raw\\rainfall",
+      "data\\m3_6_corrected\\raw\\sentinel2"
+    ],
+    "sample_files": [
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_0_year_2017.csv",
+        3111962
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_0_year_2018.csv",
+        84
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_0_year_2019.csv",
+        84
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_0_year_2020.csv",
+        84
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_0_year_2021.csv",
+        84
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_0_year_2022.csv",
+        84
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_0_year_2023.csv",
+        84
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_1_year_2017.csv",
+        3134810
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_1_year_2018.csv",
+        84
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_1_year_2019.csv",
+        84
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_1_year_2020.csv",
+        84
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_1_year_2021.csv",
+        84
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_1_year_2022.csv",
+        84
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_1_year_2023.csv",
+        84
+      ],
+      [
+        "data\\m3_6\\raw\\era5_soil_moisture\\era5_sm_chunk_2_year_2017.csv",
+        5209013
+      ]
+    ]
+  },
+  "image_data": {
+    "total_files": 8607,
+    "total_dirs": 3,
+    "subdirs": [
+      "image_data\\Dataset landslide",
+      "image_data\\Label",
+      "image_data\\Masks"
+    ],
+    "sample_files": [
+      [
+        "image_data\\densenet-121.ipynb",
+        10786
+      ],
+      [
+        "image_data\\json_to_mask.ipynb",
+        75512
+      ],
+      [
+        "image_data\\Dataset landslide\\1.jpg",
+        46117
+      ],
+      [
+        "image_data\\Dataset landslide\\10.jpg",
+        195236
+      ],
+      [
+        "image_data\\Dataset landslide\\100.jpg",
+        147591
+      ],
+      [
+        "image_data\\Dataset landslide\\1000.jpg",
+        76385
+      ],
+      [
+        "image_data\\Dataset landslide\\1001.jpg",
+        124833
+      ],
+      [
+        "image_data\\Dataset landslide\\1002.jpg",
+        63078
+      ],
+      [
+        "image_data\\Dataset landslide\\1003.jpg",
+        59507
+      ],
+      [
+        "image_data\\Dataset landslide\\1004.jpg",
+        37334
+      ],
+      [
+        "image_data\\Dataset landslide\\1005.jpg",
+        181829
+      ],
+      [
+        "image_data\\Dataset landslide\\1006.jpg",
+        45229
+      ],
+      [
+        "image_data\\Dataset landslide\\1007.jpg",
+        96348
+      ],
+      [
+        "image_data\\Dataset landslide\\1008.jpg",
+        304727
+      ],
+      [
+        "image_data\\Dataset landslide\\1009.jpg",
+        37096
+      ]
+    ]
+  },
+  "manifests": {
+    "total_files": 1,
+    "total_dirs": 0,
+    "subdirs": [],
+    "sample_files": [
+      [
+        "manifests\\temporal_feature_manifest.csv",
+        8962
+      ]
+    ]
+  },
+  "prepared_data": {
+    "total_files": 6,
+    "total_dirs": 0,
+    "subdirs": [],
+    "sample_files": [
+      [
+        "prepared_data\\config.json",
+        489
+      ],
+      [
+        "prepared_data\\feature_groups.json",
+        1716
+      ],
+      [
+        "prepared_data\\imbalance_summary.json",
+        166
+      ],
+      [
+        "prepared_data\\test.csv",
+        338533
+      ],
+      [
+        "prepared_data\\train.csv",
+        1687609
+      ],
+      [
+        "prepared_data\\val.csv",
+        339396
+      ]
+    ]
+  },
+  "reports": {
+    "total_files": 19,
+    "total_dirs": 4,
+    "subdirs": [
+      "reports\\m3_7_1",
+      "reports\\m3_7_1_corrective",
+      "reports\\m4",
+      "reports\\m4_reconstruction_qa"
+    ],
+    "sample_files": [
+      [
+        "reports\\input_audit.md",
+        14478
+      ],
+      [
+        "reports\\m2_5_decision_freeze.md",
+        4260
+      ],
+      [
+        "reports\\m3_5_source_recovery_audit.md",
+        1542
+      ],
+      [
+        "reports\\m3_6_corrected_report.md",
+        1682
+      ],
+      [
+        "reports\\m3_6_extraction_report.md",
+        750
+      ],
+      [
+        "reports\\m3_6_smoke_test.md",
+        304
+      ],
+      [
+        "reports\\m3_6_source_extraction_report.md",
+        3103
+      ],
+      [
+        "reports\\m3_7_reconstruction_audit.md",
+        1055
+      ],
+      [
+        "reports\\m3_reconstruction_report.md",
+        2582
+      ],
+      [
+        "reports\\m3_spot_checks.md",
+        732
+      ],
+      [
+        "reports\\m5_report.md",
+        11771
+      ],
+      [
+        "reports\\m6_report.md",
+        9899
+      ],
+      [
+        "reports\\m7_report.md",
+        24139
+      ],
+      [
+        "reports\\m8_report.md",
+        22048
+      ],
+      [
+        "reports\\m9_report.md",
+        32257
+      ]
+    ]
+  },
+  "results": {
+    "total_files": 420,
+    "total_dirs": 33,
+    "subdirs": [
+      "results\\m10",
+      "results\\m10_1",
+      "results\\m10_2",
+      "results\\m10_3",
+      "results\\m10_4",
+      "results\\m10_5",
+      "results\\m10_5_1",
+      "results\\m10_5_2",
+      "results\\m10_6",
+      "results\\m11",
+      "results\\m11_1",
+      "results\\m11_2",
+      "results\\m11_3",
+      "results\\m11_4",
+      "results\\m11_5"
+    ],
+    "sample_files": [
+      [
+        "results\\m10\\m10_artifact_manifest.csv",
+        3358
+      ],
+      [
+        "results\\m10\\m10_comparison.csv",
+        1803
+      ],
+      [
+        "results\\m10\\m10_control_manifest.csv",
+        2673
+      ],
+      [
+        "results\\m10\\m10_cv_manifest.csv",
+        1004481
+      ],
+      [
+        "results\\m10\\m10_dataset_manifest.csv",
+        673
+      ],
+      [
+        "results\\m10\\m10_environment.json",
+        1077
+      ],
+      [
+        "results\\m10\\m10_error_audit.csv",
+        191
+      ],
+      [
+        "results\\m10\\m10_event_aligned_dataset.csv",
+        1354312
+      ],
+      [
+        "results\\m10\\m10_event_aligned_dataset.parquet",
+        468262
+      ],
+      [
+        "results\\m10\\m10_experiment_config.json",
+        1982
+      ],
+      [
+        "results\\m10\\m10_feature_definitions.csv",
+        4312
+      ],
+      [
+        "results\\m10\\m10_fold_results.csv",
+        19143
+      ],
+      [
+        "results\\m10\\m10_gate_result.json",
+        2182
+      ],
+      [
+        "results\\m10\\m10_lead_time.csv",
+        1416
+      ],
+      [
+        "results\\m10\\m10_oof_predictions.parquet",
+        119913
+      ]
+    ]
+  },
+  "sapa_data": {
+    "total_files": 3,
+    "total_dirs": 0,
+    "subdirs": [],
+    "sample_files": [
+      [
+        "sapa_data\\Sapa_2023.csv",
+        166303
+      ],
+      [
+        "sapa_data\\sapa_ews_features.csv",
+        6176024
+      ],
+      [
+        "sapa_data\\sapa_silver_standard_dataset.csv",
+        8182177
+      ]
+    ]
+  },
+  "satelite_data": {
+    "total_files": 146,
+    "total_dirs": 15,
+    "subdirs": [
+      "satelite_data\\data",
+      "satelite_data\\__pycache__",
+      "satelite_data\\data\\era5_land_csv",
+      "satelite_data\\data\\geotechnical_csv",
+      "satelite_data\\data\\gpm_imerg_csv",
+      "satelite_data\\data\\landslide_inventory",
+      "satelite_data\\data\\master_dataset",
+      "satelite_data\\data\\sentinel2_csv",
+      "satelite_data\\data\\sentinel2_geotiff",
+      "satelite_data\\data\\srtm_terrain_csv",
+      "satelite_data\\data\\landslide_inventory\\coordinate_check",
+      "satelite_data\\data\\master_dataset\\crawl_optimized",
+      "satelite_data\\data\\master_dataset\\crawl_optimized\\checkpoints",
+      "satelite_data\\data\\master_dataset\\crawl_optimized\\failed_batches",
+      "satelite_data\\data\\master_dataset\\crawl_optimized\\logs"
+    ],
+    "sample_files": [
+      [
+        "satelite_data\\clean_sentinel_data.ipynb",
+        4622
+      ],
+      [
+        "satelite_data\\coolr_label.ipynb",
+        4397
+      ],
+      [
+        "satelite_data\\crawl_remaining_batches.ipynb",
+        17221
+      ],
+      [
+        "satelite_data\\crawl_remaining_batches_optimized.ipynb",
+        45156
+      ],
+      [
+        "satelite_data\\crawl_skipped_batches.ipynb",
+        16982
+      ],
+      [
+        "satelite_data\\data_distribution.py",
+        7241
+      ],
+      [
+        "satelite_data\\era5_land_data_crawl.ipynb",
+        15093
+      ],
+      [
+        "satelite_data\\extract_data.py",
+        7151
+      ],
+      [
+        "satelite_data\\generate_lsa_spatial_dataset (2).ipynb",
+        29497
+      ],
+      [
+        "satelite_data\\GPM_IMERG_data_crawl.ipynb",
+        10558
+      ],
+      [
+        "satelite_data\\landslide_events_distribution_check.ipynb",
+        5980
+      ],
+      [
+        "satelite_data\\landslide_inventory_data_crawl.ipynb",
+        25367
+      ],
+      [
+        "satelite_data\\lsa_batch_export_optimized.ipynb",
+        22970
+      ],
+      [
+        "satelite_data\\merge_data.ipynb",
+        34837
+      ],
+      [
+        "satelite_data\\merge_data.py",
+        10851
+      ]
+    ]
+  },
+  "scratch": {
+    "total_files": 3,
+    "total_dirs": 0,
+    "subdirs": [],
+    "sample_files": [
+      [
+        "scratch\\audit_inventory.py",
+        1655
+      ],
+      [
+        "scratch\\update_m9_comparison.py",
+        11587
+      ],
+      [
+        "scratch\\verify_m9_integrity.py",
+        2792
+      ]
+    ]
+  },
+  "shap_outputs": {
+    "total_files": 27,
+    "total_dirs": 0,
+    "subdirs": [],
+    "sample_files": [
+      [
+        "shap_outputs\\beeswarm.png",
+        203943
+      ],
+      [
+        "shap_outputs\\beeswarm_full.png",
+        205803
+      ],
+      [
+        "shap_outputs\\beeswarm_test.png",
+        203848
+      ],
+      [
+        "shap_outputs\\dependence_top6.png",
+        271080
+      ],
+      [
+        "shap_outputs\\environmental_comparison_2017_vs_2023.csv",
+        7599
+      ],
+      [
+        "shap_outputs\\environmental_comparison_plots.png",
+        152093
+      ],
+      [
+        "shap_outputs\\event_specific_shap_2017_2023.csv",
+        2833
+      ],
+      [
+        "shap_outputs\\false_negative_2023_investigation.csv",
+        5351
+      ],
+      [
+        "shap_outputs\\false_negative_investigation_plots.png",
+        97012
+      ],
+      [
+        "shap_outputs\\feature_group_importance.csv",
+        571
+      ],
+      [
+        "shap_outputs\\feature_group_importance.png",
+        64855
+      ],
+      [
+        "shap_outputs\\global_importance.csv",
+        2039
+      ],
+      [
+        "shap_outputs\\global_importance_bar.png",
+        134096
+      ],
+      [
+        "shap_outputs\\global_importance_full.csv",
+        2039
+      ],
+      [
+        "shap_outputs\\global_importance_test.csv",
+        2029
+      ]
+    ]
+  },
+  "trained_models": {
+    "total_files": 13,
+    "total_dirs": 0,
+    "subdirs": [],
+    "sample_files": [
+      [
+        "trained_models\\event_level_predictions.csv",
+        597
+      ],
+      [
+        "trained_models\\event_ranking_diagnostic.csv",
+        6560
+      ],
+      [
+        "trained_models\\extra_trees.joblib",
+        473209
+      ],
+      [
+        "trained_models\\frozen_config.json",
+        3813
+      ],
+      [
+        "trained_models\\lightgbm.joblib",
+        76068
+      ],
+      [
+        "trained_models\\logreg.joblib",
+        1263
+      ],
+      [
+        "trained_models\\logreg_scaler.joblib",
+        3175
+      ],
+      [
+        "trained_models\\random_forest.joblib",
+        277049
+      ],
+      [
+        "trained_models\\test_predictions.csv",
+        138408
+      ],
+      [
+        "trained_models\\test_results.csv",
+        3501
+      ],
+      [
+        "trained_models\\threshold_sensitivity_diagnostic.csv",
+        965
+      ],
+      [
+        "trained_models\\threshold_sensitivity_table.csv",
+        552
+      ],
+      [
+        "trained_models\\xgboost.joblib",
+        126034
+      ]
+    ]
+  },
+  "video_data": {
+    "total_files": 78,
+    "total_dirs": 1,
+    "subdirs": [
+      "video_data\\Landslide"
+    ],
+    "sample_files": [
+      [
+        "video_data\\18 ng\u01b0\u1eddi b\u1ecb v\u00f9i l\u1ea5p sau tr\u1eadn s\u1ea1t l\u1edf \u0111\u1ea5t l\u00fac n\u1eeda \u0111\u00eam.mp4",
+        39854193
+      ],
+      [
+        "video_data\\Chuy\u1ec3n 20 t\u1ea5n h\u00e0ng c\u1ee9u tr\u1ee3 d\u00e2n b\u1ecb l\u0169 c\u00f4 l\u1eadp.mp4",
+        32113403
+      ],
+      [
+        "video_data\\Ch\u00f3 nghi\u1ec7p v\u1ee5 t\u00ecm ng\u01b0\u1eddi m\u1ea5t t\u00edch \u1edf L\u0169ng C\u00fa.mp4",
+        10824895
+      ],
+      [
+        "video_data\\Clip Hi\u1ec7n tr\u01b0\u1eddng v\u1ee5 s\u1ea1t l\u1edf \u1edf L\u00e0o Cai.mp4",
+        8726784
+      ],
+      [
+        "video_data\\C\u00e1ch ph\u00e2n lo\u1ea1i s\u1ea1t l\u1edf \u0111\u1ea5t \u0111\u00e1.mp4",
+        29211217
+      ],
+      [
+        "video_data\\C\u1eadn c\u1ea3nh tr\u1eadn s\u1ea1t l\u1edf \u0111\u1ea5t kinh ho\u00e0ng \u1edf Lai Ch\u00e2u.mp4",
+        27308734
+      ],
+      [
+        "video_data\\Hai v\u1ebft n\u1ee9t k\u00e9o d\u00e0i g\u1ea7n hi\u1ec7n tr\u01b0\u1eddng t\u00ecm ki\u1ebfm n\u1ea1n nh\u00e2n.mp4",
+        10712572
+      ],
+      [
+        "video_data\\Hi\u00ean tr\u01b0\u01a1ng lan trai cua hang chuc c\u00f4ng nh\u00e2n bi vui l\u00e2p sau sat l\u01a1.mp4",
+        26141298
+      ],
+      [
+        "video_data\\Hi\u1ec7n tr\u01b0\u1eddng c\u1ee9u h\u1ed9 xe 16 ch\u1ed7 b\u1ecb \u0111\u1ea5t \u0111\u00e1 v\u00f9i l\u1ea5p.mp4",
+        34589505
+      ],
+      [
+        "video_data\\H\u00e0ng lo\u1ea1t \u00f4t\u00f4 b\u1ecb nh\u1ea5n ch\u00ecm b\u1edd k\u00eanh v\u00ec s\u1ea1t l\u1edf.mp4",
+        6688213
+      ],
+      [
+        "video_data\\Kho\u1ea3nh kh\u1eafc h\u00e0ng ch\u1ee5c ng\u00f4i nh\u00e0 \u1edf mi\u1ec1n T\u00e2y \u0111\u1ed5 s\u1ee5p xu\u1ed1ng s\u00f4ng.mp4",
+        4166142
+      ],
+      [
+        "video_data\\Kho\u1ea3nh kh\u1eafc qu\u1ea3 \u0111\u1ed3i s\u1ea1t l\u1edf, \u0111\u1ea5t \u0111\u00e1 ch\u1ea3y cu\u1ed3n cu\u1ed9n.mp4",
+        22942353
+      ],
+      [
+        "video_data\\L\u00e1i xe v\u00f9ng n\u00fai ng\u00e0y b\u00e3o- c\u00e1ch nh\u1eadn bi\u1ebft v\u00e0 \u1ee9ng ph\u00f3 khi s\u1ea1t l\u1edf \u0111\u1ea5t.mp4",
+        11051419
+      ],
+      [
+        "video_data\\L\u0169 qu\u00e9t, s\u1ea1t l\u1edf sau b\u00e3o Bualoi.mp4",
+        26018681
+      ],
+      [
+        "video_data\\L\u1edf \u0111\u1ea5t \u0111\u1ea9y bi\u1ec7t th\u1ef1 16 tri\u1ec7u USD ra s\u00e1t v\u00e1ch \u0111\u00e1.mp4",
+        10575587
+      ]
+    ]
+  },
+  "wsn_data": {
+    "total_files": 20,
+    "total_dirs": 0,
+    "subdirs": [],
+    "sample_files": [
+      [
+        "wsn_data\\Anomaly_Detection_Plot.png",
+        2398
+      ],
+      [
+        "wsn_data\\isolation_forest_raw_sensor_data.ipynb",
+        66255
+      ],
+      [
+        "wsn_data\\movement_detect_model.pkl",
+        1857209
+      ],
+      [
+        "wsn_data\\movement_features.pkl",
+        193
+      ],
+      [
+        "wsn_data\\Node1_Detected_Anomalies.csv",
+        18561
+      ],
+      [
+        "wsn_data\\preprocess_raw_sensor_data.ipynb",
+        2611
+      ],
+      [
+        "wsn_data\\Processed_Node1.csv",
+        1420140
+      ],
+      [
+        "wsn_data\\Processed_Node2.csv",
+        1914672
+      ],
+      [
+        "wsn_data\\Raw_Sensor_Data_Landslide_Monitoring.xlsx",
+        14278743
+      ],
+      [
+        "wsn_data\\ReadMe_Dataset_Description.txt",
+        3273
+      ],
+      [
+        "wsn_data\\RF_wsn_data.ipynb",
+        229924
+      ],
+      [
+        "wsn_data\\validate_wsn_data.ipynb",
+        9380
+      ],
+      [
+        "wsn_data\\wsn.ipynb",
+        87742
+      ],
+      [
+        "wsn_data\\wsn_landslide_data.csv",
+        3238171
+      ],
+      [
+        "wsn_data\\wsn_landslide_data_cleaned.csv",
+        3248929
+      ]
+    ]
+  },
+  "root_files": [
+    [
+      ".cache.sqlite",
+      2400256
+    ],
+    [
+      ".gitignore",
+      222
+    ],
+    [
+      "README.md",
+      16200
+    ],
+    [
+      "clean_leaks.py",
+      1436
+    ],
+    [
+      "create_era5_audit.py",
+      755
+    ],
+    [
+      "debug_s2.py",
+      1136
+    ],
+    [
+      "generate_m2.py",
+      14763
+    ],
+    [
+      "generate_m3_5_audit.py",
+      6361
+    ],
+    [
+      "generate_m9_report_and_manifest.py",
+      33163
+    ],
+    [
+      "requirements.txt",
+      804
+    ],
+    [
+      "run_m10_2_audit.py",
+      18884
+    ],
+    [
+      "run_m10_3_diagnosis.py",
+      17115
+    ],
+    [
+      "run_m10_4.py",
+      10858
+    ],
+    [
+      "run_m10_5_1_audit.py",
+      14499
+    ],
+    [
+      "run_m10_5_2_audit.py",
+      13525
+    ],
+    [
+      "run_m10_5_data_expansion.py",
+      14057
+    ],
+    [
+      "run_m10_6_closure.py",
+      19670
+    ],
+    [
+      "run_m10_temporal_validation.py",
+      80816
+    ],
+    [
+      "run_m11_1_audit.py",
+      24996
+    ],
+    [
+      "run_m11_2_correction.py",
+      19136
+    ],
+    [
+      "run_m11_3_audit.py",
+      17102
+    ],
+    [
+      "run_m11_4_correction.py",
+      24576
+    ],
+    [
+      "run_m11_5_1_audit.py",
+      13486
+    ],
+    [
+      "run_m11_5_2_audit.py",
+      14635
+    ],
+    [
+      "run_m11_5_audit.py",
+      17038
+    ],
+    [
+      "run_m11_6_closure.py",
+      13555
+    ],
+    [
+      "run_m11_simulation.py",
+      17458
+    ],
+    [
+      "run_m2.py",
+      13298
+    ],
+    [
+      "run_m3.py",
+      12498
+    ],
+    [
+      "run_m3_6_batch_extraction.py",
+      10455
+    ],
+    [
+      "run_m3_6_manifests_report.py",
+      6929
+    ],
+    [
+      "run_m3_6_merge_and_audit.py",
+      6328
+    ],
+    [
+      "run_m3_6_recovery_ee.py",
+      5808
+    ],
+    [
+      "run_m3_6_recovery_mock.py",
+      5131
+    ],
+    [
+      "run_m3_6_s2_only.py",
+      4429
+    ],
+    [
+      "run_m3_6_s2_parallel.py",
+      4124
+    ],
+    [
+      "run_m3_6_s2_parallel_2.py",
+      4067
+    ],
+    [
+      "run_m3_6_smoke_test.py",
+      5421
+    ],
+    [
+      "run_m3_6_validation.py",
+      3688
+    ],
+    [
+      "run_m3_7_1_audit.py",
+      22994
+    ],
+    [
+      "run_m3_7_1_boundary_audit.py",
+      16074
+    ],
+    [
+      "run_m3_7_1_closure_integrity.py",
+      13918
+    ],
+    [
+      "run_m3_7_1_corrective_audit.py",
+      26617
+    ],
+    [
+      "run_m3_7_aggregation.py",
+      29196
+    ],
+    [
+      "run_m3_7_preflight_audit.py",
+      3236
+    ],
+    [
+      "run_m3_7_preflight_audit_2.py",
+      3327
+    ],
+    [
+      "run_m5_dataset_construction.py",
+      38888
+    ],
+    [
+      "run_m6_model_evaluation.py",
+      43115
+    ],
+    [
+      "run_m7_performance_audit.py",
+      60146
+    ],
+    [
+      "run_m8_robustness_experiment.py",
+      67143
+    ],
+    [
+      "run_m9_attribution_experiment.py",
+      84519
+    ]
+  ]
+}

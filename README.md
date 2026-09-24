@@ -1,260 +1,278 @@
-# ⛰️ LandslideAI: IoT Multi-Sensor & Multi-Modal Early Warning System
+# ⛰️ LandslideAI: IoT-enabled Spatio-Temporal Landslide Early Warning System (LEWS)
 
-An end-to-end, multi-modal Artificial Intelligence framework for landslide risk monitoring, physical slope-stability simulation, meteorological forecasting, and deep-learning visual segmentation.
-
----
-
-## 📌 Executive Summary
-
-**LandslideAI** integrates Internet of Things (IoT) field sensing, physics-based geotechnical modeling, time-series weather forecasting, and satellite/computer vision analysis into a unified early warning system (EWS).
-
-By combining real-time in-situ sensors (soil moisture at multiple depths, 3-axis accelerometer, gyroscope, vibration, temperature, humidity, rainfall) via **LoRaWAN** with **Landlab** physical slope stability simulations and **Deep Learning (U-Net DenseNet-121)** optical segmentation, LandslideAI achieves high-accuracy risk detection even in data-scarce mountainous regions.
+An end-to-end, multi-modal research architecture for landslide risk monitoring, physical slope-stability simulation, meteorological forecasting, and deep-learning visual segmentation.
 
 ---
 
-## 🏗️ System Architecture
+## 1. 📌 Project Purpose
 
-```mermaid
-flowchart TD
-    subgraph Data Sources & Hardware
-        A1[IoT Transmission Nodes Tx<br>ESP32 + MPU6050 + Soil Sensors + DHT22] -->|LoRaWAN 925 MHz| A2[Gateway Rx & Logger]
-        A3[OpenWeather API & Open-Meteo] --> A4[Weather Logger / Crawlers]
-        A5[Satellite Imagery Sentinel-2 / SRTM DEM] --> A6[GIS & Vegetation Processing NDVI]
-        A7[Camera / UAV RGB Images & Field Videos] --> A8[Image Annotations & Masks]
-    end
+**LandslideAI** is a modular research platform designed for an **IoT-enabled Spatio-Temporal Landslide Early Warning System (LEWS)**. The system addresses two decoupled research questions essential for effective early hazard notification in data-scarce mountainous regions:
 
-    subgraph Data Processing & Physics Simulation
-        A2 --> B1[WSN Signal Processing<br>Peak/RMS Dynamic Acceleration & Rotation]
-        A4 --> B2[Hydrological Infiltration & 14-Day Cumulative Rain]
-        B2 --> B3[Landlab Slope Stability<br>Monte Carlo Factor of Safety Simulation]
-        B3 --> B4[Silver Standard Labeled Datasets]
-    end
+1. **WHERE is the landscape susceptible?** — Resolved via **Landslide Susceptibility Assessment (LSA v1.0)** using static GIS, topographic, soil, and historical remote-sensing features.
+2. **WHEN is risk increasing?** — Investigated via dynamic meteorological time series, hydrological antecedent moisture retention, and in-situ IoT telemetry.
 
-    subgraph Machine Learning & Modeling Core
-        B1 --> C1[Anomaly Detection<br>Isolation Forest]
-        B1 --> C2[Ground Movement & Tilt Predictor<br>XGBoost Regressor & RF]
-        B4 --> C3[Time-Series Disaster Forecasting<br>XGBoost & LSTM]
-        A8 --> C4[Computer Vision Segmentation<br>U-Net + DenseNet-121 Backbone]
-    end
+The overall goal is to combine spatial susceptibility with dynamic temporal triggers into a coherent, multi-level warning matrix for community safety.
 
-    subgraph Early Warning System EWS Output
-        C1 --> D1[Alert Status: BÌNH THƯỜNG / CÓ RUNG / NGUY HIỂM]
-        C2 --> D2[Ground Inclinometer & Soil Moisture Trend Forecast]
-        C3 --> D3[Hydrological Landslide Trigger Warnings]
-        C4 --> D4[Spatial Landslide Segmentation Maps]
-    end
+---
+
+## 2. 🔬 Current Scientific Status
+
+> [!IMPORTANT]
+> **Scientific Freeze Notice:**
+> - **LSA v1.0 is officially FROZEN** following the Milestone M9 controlled robustness and dynamic-predictor sensitivity audit.
+> - The spatial susceptibility model weights, dataset partitions (M5), and feature definitions are immutable research artifacts preserved under `models/lsa/v1/` and `results/lsa/`.
+> - **Field Validation Status**: The full Spatio-Temporal LEWS is an **experimental research prototype**. It is **NOT** field-validated at operational scale.
+> - **Hardware Prototype**: Currently, **one physical IoT transmission node** (`Node1`) is deployed for communication and telemetry verification. Multi-node network scaling is evaluated using physical geotechnical stream simulation (`src/iot/simulator/`).
+
+### Provenance Framework
+All data in this repository adhere to four strict provenance categories:
+- `PHYSICAL_SENSOR`: Direct readings from field-deployed IoT hardware prototype (Node 1).
+- `SIMULATED_SENSOR`: Geotechnically bounded synthetic telemetry from the stream simulator.
+- `HISTORICAL_REMOTE_SENSING`: Multi-spectral satellite (Sentinel-2), digital elevation (SRTM DEM), and reanalysis climate data (ERA5-Land, GPM IMERG).
+- `HISTORICAL_EVENT`: Catalogs of historical landslide incidents (NASA COOLR, Sa Pa survey).
+
+---
+
+## 3. 🏗️ System Architecture
+
+```text
+Historical / Remote Sensing Data               In-Situ IoT / Weather Crawlers
+            ↓                                                ↓
+      ┌───────────┐                                    ┌───────────┐
+      │  LSA v1.0 │ (Frozen M9)                        │  Temporal │ (Active M10-M14)
+      │  Ensemble │                                    │  Trigger  │
+      └─────┬─────┘                                    └─────┬─────┘
+            │                                                │
+   Spatial Susceptibility                            Dynamic Trigger Risk
+   (Low / Med / High / VeryHigh)                     (Low / Med / High)
+            │                                                │
+            └───────────────────────┬────────────────────────┘
+                                    │
+                                    ▼
+                      ┌───────────────────────────┐
+                      │   Spatio-Temporal Fusion  │ (M15)
+                      │      Decision Matrix      │
+                      └─────────────┬─────────────┘
+                                    │
+                                    ▼
+                      ┌───────────────────────────┐
+                      │       Warning Engine      │ (M15)
+                      │ NORMAL / ADVISORY / WATCH │
+                      │      WARNING / DANGER     │
+                      └─────────────┬─────────────┘
+                                    │
+                                    ▼
+                      ┌───────────────────────────┐
+                      │    Dashboard / Alerts     │ (M16)
+                      │ Web UI & Emergency API    │
+                      └───────────────────────────┘
 ```
 
 ---
 
-## 🌟 Key System Components
+## 4. 📂 Repository Structure
 
-### 1. 📡 IoT-Based Wireless Sensor Network (WSN)
-- **Communication Protocol**: LoRaWAN (925 MHz) between field Transmission Nodes (Tx) and Receiver Gateway (Rx).
-- **In-Situ Sensors**:
-  - **Soil Moisture**: Capacitive sensors at 20 cm, 40 cm, and 60 cm depths.
-  - **IMU**: MPU6050 (3-axis gyroscope & 3-axis accelerometer for ground inclination/rotation).
-  - **Ground Vibration**: 801S vibration sensor for shock and seismic displacement.
-  - **Environment**: DHT22 (temperature & humidity) + Raindrop digital/analog detection module.
-- **Signal Processing & Feature Extraction**:
-  - Resampling to 5-minute aggregation windows.
-  - Dynamic acceleration dynamic magnitude ($\text{acc\_mag} = \sqrt{X^2+Y^2+Z^2}$) and rotation dynamic magnitude ($\text{rot\_mag}$).
-  - Quantile-based Peak and Root-Mean-Square ($\text{RMS}$) threshold detection (`wsn.ipynb`).
-  - Anomaly detection via Isolation Forest (`isolation_forest_raw_sensor_data.ipynb`).
-
-### 2. 🧮 Physics-Based Geotechnical Simulation (Landlab)
-- Integrates `landlab.components.LandslideProbability` (`dataset_gen.ipynb`) to simulate slope safety factors using Monte Carlo iterations.
-- Incorporates physical properties: soil mode/min/max cohesion, internal friction angle ($31^\circ$), saturated hydraulic conductivity, soil transmissivity, topographic slope ($35^\circ$), and 14-day antecedent rainfall retention mechanics.
-- Generates high-confidence **Silver Standard Datasets** (`labeled_weather_timeseries_v2.csv`, `HaNoi_silver_standard_dataset.csv`, `sapa_silver_standard_dataset.csv`) to resolve ground-truth labeling scarcity.
-
-### 3. 🌤️ Weather Ingestion & Time-Series Disaster Forecasting
-- **Automated Weather Logging**: `openweather_logger.py` continuously fetches local weather metrics (temperature, pressure, humidity, rain) and updates `openweather_data.csv`.
-- **Historical Climate Crawling**: Downloads multi-year climate datasets from Open-Meteo, ERA5-Land, and GPM IMERG rainfall (`HN_data/`, `sapa_data/`, `ndvi_data/`).
-- **Predictive ML Pipelines**:
-  - **XGBoost Classifier & LSTM**: Evaluated on rolling memory features (3-day, 7-day, 14-day rainfall sums), moisture rate of change ($\Delta \text{moisture}_{1d}$), and 1-day target shifting.
-  - Cost-sensitive learning (`scale_pos_weight`) to handle extreme class imbalance in disaster events.
-
-### 4. 🛰️ Computer Vision & GIS Remote Sensing
-- **Deep Learning Segmentation**: Implements U-Net with a **DenseNet-121** encoder pretrained on ImageNet (`densenet-121.ipynb`).
-  - Optimizes with **Dice Loss** (binary mode) for sparse landslide mask prediction on $512 \times 512$ optical RGB images.
-- **Labeling & Preprocessing**: `json_to_mask.ipynb` converts polygon annotations created in LabelMe into indexed binary PNG masks.
-- **Remote Sensing & Satellite Pipeline**: Crawls Sentinel-2 bands for Normalized Difference Vegetation Index (NDVI) mapping and SRTM Digital Elevation Models (DEM) for topographic slope calculation (`local_dem.tif`).
-- **Field Video Database**: `video_data/` stores 25+ real-world landslide incident video clips for visual inspection and multi-modal feature cross-validation.
-
----
-
-## 📂 Repository Structure
-
-```
+```text
 landslide_ai/
 │
-├── 📡 wsn_data/                                   # Module IoT & Mạng Cảm Biến Hiện Trường
-│   ├── Raw_Sensor_Data_Landslide_Monitoring.xlsx  # Dữ liệu đo thô từ trạm (Node1, Node2)
-│   ├── ReadMe_Dataset_Description.txt              # Mô tả thông số và từ điển biến cảm biến
-│   ├── Processed_Node1.csv / Processed_Node2.csv  # Chuỗi thời gian cảm biến đã tiền xử lý
-│   ├── wsn_landslide_data.csv / *_cleaned.csv      # Log giám sát tổng hợp mạng WSN
-│   ├── preprocess_raw_sensor_data.ipynb            # Pipeline tách và tiền xử lý dữ liệu thô
-│   ├── isolation_forest_raw_sensor_data.ipynb      # Phát hiện bất thường cảm biến (Unsupervised)
-│   ├── xgboost_raw_sensor_data.ipynb               # Hồi quy XGBoost dự đoán góc nghiêng & rung chấn
-│   ├── wsn.ipynb / RF_wsn_data.ipynb               # Kỹ thuật đặc trưng Peak/RMS & cảnh báo mức rủi ro
-│   ├── validate_wsn_data.ipynb                     # Kiểm định dữ liệu mạng WSN
-│   ├── movement_detect_model.pkl / *_features.pkl  # Mô hình phát hiện chuyển động mặt đất
-│   └── *.png (XGB_Predictions, Anomaly_Plot,...)   # Biểu đồ đánh giá phát hiện bất thường & dự báo
+├── README.md                                  # Comprehensive architecture and user guide
+├── requirements.txt                           # Frozen project dependencies
+├── pyproject.toml                             # Standard Python build configuration
+├── .gitignore                                 # Git exclusion rules
+├── .env.example                               # Environment variable templates
 │
-├── 🌦️ HN_data/                                    # Khí Tượng, Thủy Văn & Mô Phỏng Vật Lý
-│   ├── openweather_data.csv / openweather_logger.* # Thu thập dữ liệu thời tiết trực tiếp từ API
-│   ├── openmeteo_data.ipynb                        # Trích xuất dữ liệu lịch sử từ Open-Meteo
-│   ├── hanoi_openmeteo_*.csv / hanoi_weather_*.csv # Tập dữ liệu khí tượng Hà Nội
-│   ├── hanoi_weather_forecasting.ipynb             # Dự báo chuỗi thời gian khí tượng (nhiệt, ẩm, mưa)
-│   ├── rain.ipynb                                  # Huấn luyện mô hình kích hoạt sạt lở do mưa lũ
-│   ├── dataset_gen.ipynb                           # Mô phỏng cân bằng mái dốc Monte Carlo (Landlab)
-│   ├── local_dem.tif / slope_evelation.ipynb       # Raster DEM & phân tích độ dốc cao trình
-│   ├── LSTM_model.ipynb / XGBoost.ipynb            # Mô hình chuỗi thời gian khí tượng sâu
-│   └── *_models.pkl / *_features.pkl               # Mô hình dự báo mưa & ước lượng thời tiết
+├── config/                                    # System and layer configurations
+│   ├── project.yaml                           # Overall project metadata and layer status
+│   ├── data_sources.yaml                      # Provenance and crawler configurations
+│   ├── temporal_contract.yaml                 # Temporal integrity and zero-lookahead rules
+│   ├── sensor_schema.yaml                     # M11 IoT sensor contract definition
+│   ├── warning_config.yaml                    # Fusion matrix and warning thresholds
+│   └── model_config.yaml                      # Model checkpoint specifications
 │
-├── 🏔️ sapa_data/                                  # Dữ Liệu & Đặc Trưng Sạt Lở Khu Vực Sa Pa
-│   ├── Sapa_2023.csv                               # Dữ liệu đo đạc Sa Pa năm 2023
-│   ├── sapa_ews_features.csv                       # Đặc trưng cảnh báo sớm khu vực Sa Pa
-│   └── sapa_silver_standard_dataset.csv            # Tập dữ liệu chuẩn bạc Silver Standard
+├── data/                                      # Tiered data storage
+│   ├── raw/                                   # Immutable raw inputs
+│   │   ├── historical/                        # Sa Pa historical survey data
+│   │   ├── remote_sensing/                    # Sentinel-2 GeoTIFFs and spectral bands
+│   │   ├── weather/                           # Raw OpenWeather and Open-Meteo logs
+│   │   ├── landslide_inventory/               # NASA COOLR catalog points
+│   │   ├── iot_physical/                      # Node 1 LoRaWAN telemetry logs
+│   │   ├── iot_simulated/                     # Simulated sensor data streams
+│   │   ├── imagery/                           # Auxiliary RGB photos and polygon labels
+│   │   └── video/                             # Auxiliary landslide field clips (27 videos)
+│   ├── interim/                               # Milestone intermediate outputs (m2, m3, m4)
+│   ├── processed/                             # Model-ready datasets
+│   │   ├── lsa/                               # Frozen M5 dataset partitions (train, val, test)
+│   │   ├── temporal/                          # Event-aligned time windows
+│   │   ├── iot/                               # Cleaned 10-minute sensor streams
+│   │   └── fusion/                            # Spatio-temporal evaluation matrices
+│   └── external/                              # External data providers (Sentinel, ERA5, GPM, DEM)
 │
-├── 🛰️ satelite_data/                              # Viễn Thám Vệ Tinh, GIS & Cào Dữ Liệu
-│   ├── data/                                       # Kho dữ liệu Master GIS (Sentinel-2, ERA5, GPM, SRTM, COOLR)
-│   ├── Sentinel-2_data_crawl.ipynb                 # Trích xuất băng phổ Sentinel-2 (B2, B3, B4, B8)
-│   ├── era5_land_data_crawl.ipynb                  # Cào dữ liệu tái phân tích ERA5-Land
-│   ├── GPM_IMERG_data_crawl.ipynb                  # Cào lượng mưa vệ tinh GPM IMERG
-│   ├── srtm_data_crawl.ipynb / OpenLandMap_*.ipynb # Trích xuất độ cao số SRTM & thổ nhưỡng
-│   ├── landslide_inventory_data_crawl.ipynb        # Dữ liệu vị trí sạt lở lịch sử NASA COOLR
-│   ├── clean_sentinel_data.ipynb / merge_data.*    # Làm sạch & ghép nối dữ liệu viễn thám
-│   ├── lsa_batch_export_optimized.ipynb            # Xuất batch dữ liệu lớn trên Earth Engine
-│   └── verify_sentinel2_causal_filling.*           # Kiểm định tính bất biến nhân quả (Zero Lookahead Leakage)
+├── src/                                       # Reusable, modular Python packages
+│   ├── common/                                # Shared utilities (io, validation, provenance, spatial, temporal)
+│   ├── lsa/                                   # Frozen spatial susceptibility inference and features
+│   ├── temporal/                              # Temporal audit, lag features, controls, and triggers
+│   ├── iot/                                   # Ingestion, physical parser, 10-min simulator, and QC checks
+│   ├── fusion/                                # 2D fusion matrix, composite risk scoring, and warning states
+│   └── dashboard/                             # Real-time API service and dashboard stubs
 │
-├── 🔍 LSA_ensemble/                               # Ensemble Nhạy Cảm Sạt Lở & Kiểm Định Không Gian
-│   ├── landslide_data_preparation.ipynb            # Pipeline chuẩn bị dữ liệu không gian LSA
-│   ├── landslide_model_training.ipynb              # Huấn luyện ensemble mô hình (XGBoost, RF, ExtraTrees,...)
-│   ├── landslide_shap_analysis.ipynb               # Phân tích giải thích mô hình SHAP (XAI)
-│   ├── landslide_2017_vs_2023_analysis.ipynb       # Phân tích so sánh thời gian 2017 vs 2023
-│   ├── 01_data_audit.ipynb                         # Kiểm định chất lượng dữ liệu không gian
-│   ├── 02_spatial_feature_audit.ipynb              # Kiểm định rò rỉ đặc trưng không gian
-│   ├── 03_feature_selection.ipynb                  # Lựa chọn đặc trưng dựa trên VIF & vật lý
-│   ├── 04_spatial_susceptibility_models*.ipynb     # Mô hình nhạy cảm sạt lở không gian
-│   ├── LANDSLIDE_AUDIT_REPORT.md                   # Báo cáo kiểm định toàn diện (Audit Report)
-│   ├── run_advanced_audits.py / audit_*.py         # Pipeline tự động kiểm định AOA & Conformal
-│   └── outputs/                                    # Kết quả kiểm định, metric và model checkpoints
+├── experiments/                               # Milestone-by-milestone research execution scripts
+│   ├── lsa/                                   # M1–M9 Spatial Susceptibility experiments
+│   │   ├── m2/ ... m9/                        # Controlled milestone execution pipelines
+│   ├── temporal/m10/                          # M10 Temporal validation and leakage audit
+│   ├── iot/m11/                               # M11 IoT simulation, QC correction, and closure
+│   ├── temporal_ews/                          # Planned M13–M14 dynamic trigger experiments
+│   ├── fusion/m15/                            # Planned M15 spatio-temporal fusion experiments
+│   ├── system/m16/                            # Planned M16 end-to-end integration testbed
+│   └── auxiliary/computer_vision/             # U-Net DenseNet-121 segmentation experiments
 │
-├── 📂 prepared_data/                              # Tập dữ liệu chia tách (train.csv, val.csv, test.csv)
-├── 🤖 trained_models/                             # Trọng số mô hình ML (.joblib) & kết quả dự đoán
-├── 📊 shap_outputs/                               # Giá trị SHAP (.npz) & biểu đồ giải thích mô hình
+├── models/                                    # Frozen and versioned model artifacts
+│   ├── lsa/v1/                                # Frozen LSA v1.0 ensemble checkpoints (.joblib) & manifest
+│   ├── temporal/v1/                           # Checkpoints for temporal trigger models
+│   └── fusion/                                # Checkpoints for fusion weighting models
 │
-├── 👁️ image_data/                                 # Thị Giác Máy Tính (Computer Vision)
-│   ├── json_to_mask.ipynb                          # Chuyển đổi nhãn đa giác LabelMe sang PNG Mask
-│   ├── densenet-121.ipynb                          # Phân đoạn sạt lở quang học U-Net DenseNet-121
-│   ├── Dataset landslide/                          # Ảnh quang học RGB hiện trường sạt lở
-│   ├── Label/                                      # File JSON tọa độ đa giác gán nhãn LabelMe
-│   └── Masks/                                      # Ảnh mặt nạ nhị phân 1-kênh phục vụ huấn luyện
+├── results/                                   # Generated research outputs and experimental metrics
+│   ├── lsa/                                   # M5–M9 evaluation results, OOF predictions, and metrics
+│   │   └── explainability/                    # Precomputed SHAP feature attributions (.npz)
+│   ├── temporal/m10/                          # M10 temporal validation metrics
+│   └── iot/m11/                               # M11 simulation and reproducibility logs
 │
-├── 🎥 video_data/                                 # Kho Video Hiện Trường Sạt Lở Thực Tế (27 clips)
+├── reports/                                   # Peer-reviewable scientific and technical markdown reports
+│   ├── lsa/                                   # M2–M9 scientific audit and gate reports
+│   ├── temporal/                              # M10 temporal audit reports
+│   ├── iot/                                   # M11 sensor integrity and closure reports
+│   └── repository_reorganization_report.md    # Formal reorganization verification report
 │
-├── ⚙️ Cấu hình dự án
-│   ├── requirements.txt                            # Danh sách thư viện đồng bộ cho toàn bộ dự án
-│   ├── .gitignore                                  # Danh sách loại trừ Git (đã dọn dẹp cache & pkl)
-│   └── README.md                                   # Tài liệu dự án
+├── artifacts/                                 # Provenance, contracts, gates, and integrity hashes
+│   ├── manifests/                             # Feature and artifact manifests
+│   ├── schemas/                               # Data schemas (sensor, feature groups)
+│   ├── contracts/                             # Temporal contracts and sensor contracts
+│   ├── gates/                                 # Milestone gate decision files (M8, M9, M11)
+│   └── hashes/                                # Cryptographic verification (`migration_manifest.json`)
+│
+├── notebooks/                                 # Exploratory and analytical Jupyter notebooks
+│   ├── exploration/                           # Data crawling and weather explorations
+│   ├── lsa/                                   # Susceptibility modeling and SHAP audits
+│   ├── iot/                                   # WSN signal processing and anomaly detection
+│   └── visualization/                         # Risk mapping and result plotting
+│
+├── firmware/                                  # In-situ hardware specifications and firmware
+│   └── physical_node/                         # ESP32 + LoRaWAN Node 1 pinouts and protocol
+│
+├── dashboard/                                 # Early Warning Web Application
+│   ├── backend/                               # FastAPI monitoring service
+│   └── frontend/                              # Interactive GIS map and alert interface
+│
+└── archive/                                   # Historical scripts and deprecated prototypes
+    ├── legacy/                                # One-off scratch scripts and legacy crawlers
+    └── deprecated/                            # Superseded scripts
 ```
 
 ---
 
-## ⚡ Quickstart Guide
+## 5. ❄️ LSA v1.0 Freeze
 
-### 1. Prerequisites & Environment Setup
-Clone the repository and create a Python 3.10+ virtual environment:
+The **Landslide Susceptibility Assessment (LSA v1.0)** model was trained and evaluated across Milestones M5–M9 and is **frozen**:
+- **Frozen Models Directory**: [`models/lsa/v1/`](file:///d:/landslide_ai/models/lsa/v1)
+- **Primary Model**: `ExtraTrees_alone` (Threshold: `0.0555`)
+- **Supported Ensembles**: ExtraTrees, XGBoost, LightGBM, Random Forest, Logistic Regression.
+- **Training Dataset**: `results/lsa/m5/temporally_valid_dataset.parquet`
+- **Dataset SHA256**: `9051c8dff78f8ee182b3572c4b7032a2f11ed6dc314ceeaea94d4234e9cfd711`
+- **Frozen Manifest**: [`models/lsa/v1/lsa_v1_manifest.json`](file:///d:/landslide_ai/models/lsa/v1/lsa_v1_manifest.json)
+- **Evaluation Protocol**: Spatial & Temporal Stratified / LOGO Cross-Validation with Out-of-Fold (OOF) calibration, M8 robustness perturbation stress testing, and M9 feature attribution ablation. Controlled gate passed at M9.
 
+---
+
+## 6. 🗺️ Roadmap: Milestones M10–M16
+
+The development of the dynamic Spatio-Temporal LEWS is structured across sequential milestones:
+
+| Milestone | Layer | Primary Objective | Status |
+|---|---|---|---|
+| **M1–M9** | LSA v1.0 | Spatial susceptibility modeling, VIF selection, M8 robustness, M9 attribution audit | **FROZEN** |
+| **M10** | Temporal EWS | Temporal validity contract, lag generation, zero-lookahead audit, negative controls | **VALIDATED** |
+| **M11** | IoT Layer | 10-minute node simulation, sensor QC, NaN-aware determinism audit, interface closure | **CLOSED** |
+| **M12** | IoT Layer | Multi-node synthetic cluster scaling and field prototype telemetry ingestion | **PLANNED** |
+| **M13** | Temporal EWS | Dynamic hydrological modeling (14-day antecedent moisture & Landlab slope stability) | **PLANNED** |
+| **M14** | Temporal EWS | Temporal trigger classification (XGBoost / LSTM sequence forecasting) | **PLANNED** |
+| **M15** | Fusion | 2D Spatial Susceptibility × Temporal Trigger Fusion Matrix & Risk Scorer | **PLANNED** |
+| **M16** | System | End-to-end system testbed, dashboard integration, and simulation stress testing | **PLANNED** |
+
+---
+
+## 7. ⚡ Reproducibility & Running Pipelines
+
+### Prerequisites
+Clone the repository and activate Python 3.10+ virtual environment:
 ```bash
 git clone https://github.com/TQanh23/landslide_ai.git
 cd landslide_ai
 
-# Create and activate virtual environment
-python -m venv .venv
+# Activate existing virtual environment (.venv)
 # On Windows PowerShell:
 .venv\Scripts\Activate.ps1
 # On Linux/macOS:
 source .venv/bin/activate
-```
 
-Install the required dependencies using the unified requirements file:
-
-```bash
+# Install requirements
 pip install -r requirements.txt
 ```
 
----
-
-### 2. Running Automated Weather Logging
-To start collecting live weather metrics using OpenWeather API:
-
+### Reproducing Frozen LSA v1.0 Results
+To verify the integrity and inspect predictions of the frozen LSA model:
 ```bash
-# Set your OpenWeather API key environment variable (or use default)
-$env:OPENWEATHER_API_KEY="YOUR_API_KEY_HERE"
+# Verify frozen dataset and model checksums
+python scratch/verify_frozen_integrity.py
 
-# Run logger
-python HN_data/openweather_logger.py
+# Run LSA inference stub using modular package
+python -c "
+from src.lsa.model.frozen_loader import load_lsa_manifest, load_frozen_lsa
+manifest = load_lsa_manifest()
+print('Loaded LSA manifest:', manifest['model_name'], 'Version:', manifest['model_version'])
+model = load_frozen_lsa('extra_trees')
+print('Model instance:', type(model))
+"
+```
+
+### Running IoT Stream Simulation
+```bash
+python -c "
+from src.iot.simulator.node_simulator import generate_simulated_node_stream
+stream = generate_simulated_node_stream('Node1', '2026-09-24T00:00:00Z', periods=12)
+print(stream[['timestamp', 'temperature', 'soil_moisture_20cm', 'tilt', 'displacement']])
+"
+```
+
+### Running Spatio-Temporal Fusion Check
+```bash
+python -c "
+from src.fusion.spatial_temporal.matrix_fusion import fuse_spatial_temporal
+from src.fusion.risk.risk_scorer import calculate_composite_risk
+from src.fusion.warning.trigger_logic import determine_warning_level
+
+spatial_class = 'High'
+temporal_trigger = 'High'
+alert = fuse_spatial_temporal(spatial_class, temporal_trigger)
+risk = calculate_composite_risk(0.85, 0.90)
+warning = determine_warning_level(risk)
+print(f'Fusion Alert: {alert}, Composite Risk: {risk:.2f}, Warning: {warning}')
+"
 ```
 
 ---
 
-### 3. Running Sensor Anomaly & Movement Warning Pipeline
-Open and execute `wsn_data/wsn.ipynb` or `wsn_data/isolation_forest_raw_sensor_data.ipynb` in Jupyter Notebook or VS Code to process WSN data and generate 5-minute movement alert levels:
+## 8. ⚠️ Scientific Limitations
 
-```python
-# Alert Rules (wsn_data/wsn.ipynb)
-# - NGUY HIỂM (DANGER): Peak acceleration or rotation > 1.5x of 95th percentile threshold
-# - CÓ RUNG (WARNING): Peak or RMS metrics cross 95th percentile threshold
-# - BÌNH THƯỜNG (NORMAL): Metrics within baseline range
-```
+1. **Spatial vs Temporal Boundary**: LSA v1.0 indicates static terrain susceptibility (*WHERE* landslides can occur based on geology and topography). It **cannot** predict the exact hour or day an event will happen.
+2. **Prototype Scale**: Only **one physical IoT hardware node** has been field-deployed. Multi-station correlation is evaluated via synthetic geotechnical simulation.
+3. **No Field Operational Claim**: The system is designed for controlled research simulation, methodology development, and benchmark auditing. It must not be deployed as an autonomous life-safety evacuation system without formal civil protection certification.
+4. **Zero-Lookahead Guarantee**: All temporal models must strictly enforce the Temporal Validity Contract (`config/temporal_contract.yaml`); test records must never include observations recorded on or after the event timestamp.
 
 ---
 
-### 4. Training Image Segmentation Model (DenseNet-121)
-To train the U-Net DenseNet-121 segmentation model on landslide optical photos:
-
-1. Ensure masks are generated via `image_data/json_to_mask.ipynb`.
-2. Run `image_data/densenet-121.ipynb`.
-
-```python
-import torch
-import segmentation_models_pytorch as smp
-
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-model = smp.Unet(
-    encoder_name="densenet121",
-    encoder_weights="imagenet",
-    in_channels=3,
-    classes=1
-).to(device)
-```
-
----
-
-## 📊 Variable Dictionary (Field Sensors)
-
-| Variable | Sensor Module | Unit | Description |
-|---|---|---|---|
-| `Date / Time` | Gateway Timestamp | YYYY-MM-DD HH:MM:SS | Data packet reception timestamp |
-| `Name / Station` | Node ID | Text | Identification of node (`Node1`, `Node2`) |
-| `Rotation X / Y / Z` | MPU6050 Gyroscope | Degrees ($^\circ$) | Ground inclination / tilt angle along 3 axes |
-| `Acceleration X / Y / Z` | MPU6050 Accelerometer | g-force ($g$) | Ground acceleration along 3 axes |
-| `Soil20cm` | Capacitive Sensor | Percentage (%) | Soil moisture content at 20 cm depth |
-| `Soil40cm` | Capacitive Sensor | Percentage (%) | Soil moisture content at 40 cm depth |
-| `Soil60cm` | Capacitive Sensor | Percentage (%) | Soil moisture content at 60 cm depth |
-| `Vibration` | 801S Vibration Sensor | Digital/Analog | Shock / ground displacement signal |
-| `Raindrop` | Rain Sensor Module | Digital/Analog | Precipitation presence flag |
-| `Temperature` | DHT22 | Celsius ($^\circ\text{C}$) | Ambient air temperature |
-| `Humidity` | DHT22 | Percentage (%) | Relative air humidity |
-
----
-
-## 📜 Citation & License
+## 📜 License & Citation
 
 ### Dataset License
-The dataset provided in `Raw_Sensor_Data_Landslide_Monitoring.xlsx` and related field logs are licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
+The in-situ sensor data and related field logs are licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
 
 ### Original Reference
 > Nisit Pukrongta, Boonyarit Kumkhet, Srikulnath Nilnoree, Taweephong Suksawat, Tanaporn Pechrkool, Virote Pirajnanchai.  

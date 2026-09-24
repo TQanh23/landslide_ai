@@ -1,0 +1,162 @@
+{
+  "model_name": "Landslide Susceptibility Assessment (LSA) Ensemble",
+  "model_version": "1.0.0",
+  "freeze_milestone": "M9",
+  "freeze_date": "2026-09-24",
+  "scientific_role": "WHERE is the landscape susceptible? (Spatial susceptibility only, not temporal trigger)",
+  "freeze_rationale": "LSA v1.0 is frozen after M9 controlled robustness and dynamic-predictor sensitivity audit.",
+  "primary_model": "ExtraTrees_alone",
+  "primary_threshold": 0.05550000000000001,
+  "ensemble_configs": {
+    "ExtraTrees_alone": {
+      "extra_trees": 1.0
+    },
+    "XGBoost_alone": {
+      "xgboost": 1.0
+    },
+    "LightGBM_alone": {
+      "lightgbm": 1.0
+    },
+    "ET_XGB_90_10": {
+      "extra_trees": 0.9,
+      "xgboost": 0.1
+    },
+    "ET_XGB_80_20": {
+      "extra_trees": 0.8,
+      "xgboost": 0.2
+    },
+    "ET_XGB_70_30": {
+      "extra_trees": 0.7,
+      "xgboost": 0.3
+    },
+    "ET_XGB_50_50": {
+      "extra_trees": 0.5,
+      "xgboost": 0.5
+    },
+    "ET_LGBM_90_10": {
+      "extra_trees": 0.9,
+      "lightgbm": 0.1
+    },
+    "ET_LGBM_80_20": {
+      "extra_trees": 0.8,
+      "lightgbm": 0.2
+    },
+    "ET_LGBM_70_30": {
+      "extra_trees": 0.7,
+      "lightgbm": 0.3
+    },
+    "ET_LGBM_50_50": {
+      "extra_trees": 0.5,
+      "lightgbm": 0.5
+    },
+    "ET_XGB_LGB_80_15_05": {
+      "extra_trees": 0.8,
+      "xgboost": 0.15,
+      "lightgbm": 0.05
+    },
+    "ET_XGB_LGB_70_20_10": {
+      "extra_trees": 0.7,
+      "xgboost": 0.2,
+      "lightgbm": 0.1
+    },
+    "ET_XGB_LGB_60_30_10": {
+      "extra_trees": 0.6,
+      "xgboost": 0.3,
+      "lightgbm": 0.1
+    },
+    "Equal_3Way_33_33_33": {
+      "extra_trees": 0.3333333333333333,
+      "xgboost": 0.3333333333333333,
+      "lightgbm": 0.3333333333333333
+    }
+  },
+  "training_dataset": "results/m5/temporally_valid_dataset.parquet (also preserved at results/lsa/m5/temporally_valid_dataset.parquet)",
+  "dataset_hash": "9051c8dff78f8ee182b3572c4b7032a2f11ed6dc314ceeaea94d4234e9cfd711",
+  "model_hashes": {
+    "extra_trees.joblib": "3b021a2c60987f686e8f463cdeb309aa2f1fce1e274130d69546f3b7bd8dad5f",
+    "xgboost.joblib": "da886a92e89d700909d18dc7aee8abb14cc6346264becb3a04ab90d838cd6916",
+    "lightgbm.joblib": "6de991584fb9189f9ccc3bfafca073c496d6f812b1661233dc43c944072031b1",
+    "random_forest.joblib": "74d4e5534a907964143260d003afc9a5e2c7b47781ee84ec187065b3e570cf5b",
+    "logreg.joblib": "4a3e95e111da986479097da38a59454f50b4668c3c7debd9524a52b024541861",
+    "logreg_scaler.joblib": "6818c75ae1fdc9aa0f5ee36684afc288342110a715001da01c3a86bfaf7bc4f0"
+  },
+  "feature_schema": {
+    "meteorological": [
+      "temperature_2m_mean_c",
+      "dewpoint_temperature_2m_mean_c",
+      "surface_pressure_mean_hpa",
+      "wind_speed_10m_mean"
+    ],
+    "soil_temperature": [
+      "soil_temperature_0_7cm_mean_c",
+      "soil_temperature_7_28cm_mean_c",
+      "soil_temperature_28_100cm_mean_c"
+    ],
+    "soil_moisture": [
+      "soil_moisture_0_7cm_mean",
+      "soil_moisture_7_28cm_mean",
+      "soil_moisture_28_100cm_mean",
+      "soil_moisture_0_7cm_mean_3d",
+      "soil_moisture_7_28cm_mean_3d",
+      "soil_moisture_0_7cm_mean_7d",
+      "soil_moisture_7_28cm_mean_7d",
+      "soil_moisture_0_7cm_mean_14d",
+      "soil_moisture_7_28cm_mean_14d"
+    ],
+    "water_balance": [
+      "precipitation_sum_mm",
+      "runoff_sum_mm",
+      "surface_runoff_sum_mm",
+      "sub_surface_runoff_sum_mm",
+      "evaporation_sum_mm"
+    ],
+    "rainfall_source1": [
+      "rainfall_1d_mm_source1",
+      "rainfall_3d_mm_source1",
+      "rainfall_7d_mm_source1",
+      "rainfall_14d_mm_source1",
+      "rainfall_30d_mm_source1"
+    ],
+    "rainfall_source2": [
+      "rainfall_1d_mm_source2",
+      "rainfall_3d_mm_source2",
+      "rainfall_7d_mm_source2",
+      "rainfall_14d_mm_source2",
+      "rainfall_30d_mm_source2"
+    ],
+    "rainfall_intensity": [
+      "max_rainfall_intensity_mm_hr",
+      "max_rainfall_intensity_3d_mm_hr",
+      "max_rainfall_intensity_7d_mm_hr",
+      "max_rainfall_intensity_14d_mm_hr"
+    ],
+    "terrain": [
+      "slope_deg_mean",
+      "elevation_mean",
+      "aspect_deg_mean",
+      "roughness_mean"
+    ],
+    "soil": [
+      "clay_percent",
+      "sand_percent",
+      "gamma_kN_m3"
+    ],
+    "vegetation_spectral": [
+      "B2",
+      "B3",
+      "B4",
+      "B8",
+      "ExG",
+      "GLI",
+      "NGRDI",
+      "VARI"
+    ]
+  },
+  "evaluation_protocol": "Spatial & Temporal Stratified / LOGO Cross-Validation with Out-of-Fold (OOF) calibration, M8 robustness perturbation stress testing, and M9 feature attribution ablation. Controlled gate passed at M9.",
+  "reproducibility": {
+    "m5_dataset_hash": "9051c8dff78f8ee182b3572c4b7032a2f11ed6dc314ceeaea94d4234e9cfd711",
+    "m8_gate": "PASSED (Robustness under dynamic predictor ablation verified)",
+    "m9_gate": "PASSED (Feature attribution & dynamic predictor sensitivity audit completed)"
+  },
+  "status": "FROZEN_RESEARCH_COMPONENT"
+}

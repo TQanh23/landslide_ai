@@ -1,0 +1,43 @@
+project_name: "landslide_ai"
+full_name: "IoT-enabled Spatio-Temporal Landslide Early Warning System (LEWS)"
+version: "1.0.0-rc1"
+description: >
+  An end-to-end, multi-modal research platform for IoT-enabled Spatio-Temporal
+  Landslide Early Warning, integrating frozen spatial susceptibility (LSA v1.0),
+  temporal event triggers, physics-based geotechnical simulation, and early warning engines.
+
+scientific_status:
+  lsa_version: "v1.0"
+  lsa_status: "FROZEN_RESEARCH_COMPONENT"
+  lsa_freeze_milestone: "M9"
+  spatial_layer: "WHERE is the landscape susceptible? (Resolved via LSA v1.0)"
+  temporal_layer: "WHEN is risk increasing? (Active research M10-M14)"
+  fusion_layer: "Spatio-Temporal Fusion (Planned M15)"
+  system_layer: "End-to-End System Testbed (Planned M16)"
+  field_validation: "EXPERIMENTAL_PROTOTYPE (Not field validated at scale)"
+
+architecture_layers:
+  - name: "lsa"
+    role: "Spatial Susceptibility Assessment"
+    status: "FROZEN"
+  - name: "temporal_ews"
+    role: "Dynamic Meteorological & Antecedent Triggering"
+    status: "IN_DEVELOPMENT"
+  - name: "iot"
+    role: "In-situ Sensor Monitoring (1 Physical Prototype Node + Simulated Nodes)"
+    status: "IN_DEVELOPMENT"
+  - name: "fusion"
+    role: "Spatio-Temporal Risk Aggregation"
+    status: "PLANNED"
+  - name: "warning"
+    role: "Multi-level Warning Engine"
+    status: "PLANNED"
+  - name: "dashboard"
+    role: "Real-time Monitoring & Alert Visualization"
+    status: "PROTOTYPE"
+
+provenance_categories:
+  - "PHYSICAL_SENSOR"
+  - "SIMULATED_SENSOR"
+  - "HISTORICAL_REMOTE_SENSING"
+  - "HISTORICAL_EVENT"

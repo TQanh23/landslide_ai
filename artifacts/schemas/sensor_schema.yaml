@@ -1,0 +1,71 @@
+# M11 Sensor Schema Contract
+sensor_contract:
+  sampling_rate_minutes: 10
+  timestamp_format: "ISO-8601 UTC"
+  required_fields:
+    - "node_id"
+    - "timestamp"
+    - "sensor"
+    - "value"
+    - "unit"
+    - "provenance"
+
+  provenance_allowed:
+    - "PHYSICAL_SENSOR"
+    - "SIMULATED_SENSOR"
+
+  sensor_definitions:
+    temperature:
+      sensor_name: "temperature"
+      unit: "celsius"
+      valid_min: -20.0
+      valid_max: 60.0
+      physical_module: "DHT22"
+    humidity:
+      sensor_name: "humidity"
+      unit: "percent"
+      valid_min: 0.0
+      valid_max: 100.0
+      physical_module: "DHT22"
+    soil_moisture_20cm:
+      sensor_name: "soil_moisture_20cm"
+      unit: "percent"
+      valid_min: 0.0
+      valid_max: 100.0
+      physical_module: "Capacitive_Moisture_20cm"
+    soil_moisture_40cm:
+      sensor_name: "soil_moisture_40cm"
+      unit: "percent"
+      valid_min: 0.0
+      valid_max: 100.0
+      physical_module: "Capacitive_Moisture_40cm"
+    soil_moisture_60cm:
+      sensor_name: "soil_moisture_60cm"
+      unit: "percent"
+      valid_min: 0.0
+      valid_max: 100.0
+      physical_module: "Capacitive_Moisture_60cm"
+    surface_pressure:
+      sensor_name: "pressure"
+      unit: "hPa"
+      valid_min: 700.0
+      valid_max: 1100.0
+      physical_module: "Barometer"
+    tilt_angle:
+      sensor_name: "tilt"
+      unit: "degrees"
+      valid_min: 0.0
+      valid_max: 90.0
+      physical_module: "MPU6050_Gyro_Accel"
+    ground_displacement:
+      sensor_name: "displacement"
+      unit: "mm"
+      valid_min: 0.0
+      valid_max: 1000.0
+      physical_module: "Extensometer_Simulated"
+    vibration:
+      sensor_name: "vibration"
+      unit: "intensity_score"
+      valid_min: 0.0
+      valid_max: 1023.0
+      physical_module: "801S"

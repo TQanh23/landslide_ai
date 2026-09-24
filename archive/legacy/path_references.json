@@ -1,0 +1,1404 @@
+[
+  {
+    "file": "./create_era5_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./debug_s2.py",
+    "pattern": "results/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "results/m2"
+    ]
+  },
+  {
+    "file": "./debug_s2.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./generate_m2.py",
+    "pattern": "results/m[0-9]+",
+    "count": 6,
+    "sample": [
+      "results/m2",
+      "results/m2",
+      "results/m2"
+    ]
+  },
+  {
+    "file": "./generate_m2.py",
+    "pattern": "satelite_data",
+    "count": 4,
+    "sample": [
+      "satelite_data",
+      "satelite_data",
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./generate_m3_5_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./generate_m3_5_audit.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "reports/m3"
+    ]
+  },
+  {
+    "file": "./generate_m3_5_audit.py",
+    "pattern": "satelite_data",
+    "count": 5,
+    "sample": [
+      "satelite_data",
+      "satelite_data",
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./generate_m9_report_and_manifest.py",
+    "pattern": "results/m[0-9]+",
+    "count": 52,
+    "sample": [
+      "results/m9",
+      "results/m9",
+      "results/m9"
+    ]
+  },
+  {
+    "file": "./generate_m9_report_and_manifest.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 3,
+    "sample": [
+      "reports/m9",
+      "reports/m9",
+      "reports/m9"
+    ]
+  },
+  {
+    "file": "./README.md",
+    "pattern": "LSA_ensemble",
+    "count": 1,
+    "sample": [
+      "LSA_ensemble"
+    ]
+  },
+  {
+    "file": "./README.md",
+    "pattern": "trained_models",
+    "count": 1,
+    "sample": [
+      "trained_models"
+    ]
+  },
+  {
+    "file": "./README.md",
+    "pattern": "shap_outputs",
+    "count": 1,
+    "sample": [
+      "shap_outputs"
+    ]
+  },
+  {
+    "file": "./README.md",
+    "pattern": "wsn_data",
+    "count": 6,
+    "sample": [
+      "wsn_data",
+      "wsn_data",
+      "wsn_data"
+    ]
+  },
+  {
+    "file": "./README.md",
+    "pattern": "HN_data",
+    "count": 3,
+    "sample": [
+      "HN_data",
+      "HN_data",
+      "HN_data"
+    ]
+  },
+  {
+    "file": "./README.md",
+    "pattern": "sapa_data",
+    "count": 2,
+    "sample": [
+      "sapa_data",
+      "sapa_data"
+    ]
+  },
+  {
+    "file": "./README.md",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./README.md",
+    "pattern": "image_data",
+    "count": 3,
+    "sample": [
+      "image_data",
+      "image_data",
+      "image_data"
+    ]
+  },
+  {
+    "file": "./README.md",
+    "pattern": "video_data",
+    "count": 2,
+    "sample": [
+      "video_data",
+      "video_data"
+    ]
+  },
+  {
+    "file": "./README.md",
+    "pattern": "prepared_data",
+    "count": 1,
+    "sample": [
+      "prepared_data"
+    ]
+  },
+  {
+    "file": "./run_m10_2_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 20,
+    "sample": [
+      "results/m10",
+      "results/m10",
+      "results/m10"
+    ]
+  },
+  {
+    "file": "./run_m10_3_diagnosis.py",
+    "pattern": "results/m[0-9]+",
+    "count": 18,
+    "sample": [
+      "results/m10",
+      "results/m10",
+      "results/m10"
+    ]
+  },
+  {
+    "file": "./run_m10_4.py",
+    "pattern": "results/m[0-9]+",
+    "count": 18,
+    "sample": [
+      "results/m10",
+      "results/m10",
+      "results/m10"
+    ]
+  },
+  {
+    "file": "./run_m10_5_1_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 3,
+    "sample": [
+      "results/m10",
+      "results/m10",
+      "results/m10"
+    ]
+  },
+  {
+    "file": "./run_m10_5_1_audit.py",
+    "pattern": "satelite_data",
+    "count": 2,
+    "sample": [
+      "satelite_data",
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m10_5_2_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 4,
+    "sample": [
+      "results/m10",
+      "results/m10",
+      "results/m10"
+    ]
+  },
+  {
+    "file": "./run_m10_5_2_audit.py",
+    "pattern": "satelite_data",
+    "count": 2,
+    "sample": [
+      "satelite_data",
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m10_5_data_expansion.py",
+    "pattern": "results/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "results/m10",
+      "results/m10"
+    ]
+  },
+  {
+    "file": "./run_m10_5_data_expansion.py",
+    "pattern": "satelite_data",
+    "count": 2,
+    "sample": [
+      "satelite_data",
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m10_6_closure.py",
+    "pattern": "results/m[0-9]+",
+    "count": 30,
+    "sample": [
+      "results/m10",
+      "results/m10",
+      "results/m10"
+    ]
+  },
+  {
+    "file": "./run_m10_temporal_validation.py",
+    "pattern": "results/m[0-9]+",
+    "count": 32,
+    "sample": [
+      "results/m5",
+      "results/m8",
+      "results/m9"
+    ]
+  },
+  {
+    "file": "./run_m11_1_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 5,
+    "sample": [
+      "results/m11",
+      "results/m11",
+      "results/m11"
+    ]
+  },
+  {
+    "file": "./run_m11_2_correction.py",
+    "pattern": "results/m[0-9]+",
+    "count": 6,
+    "sample": [
+      "results/m11",
+      "results/m11",
+      "results/m11"
+    ]
+  },
+  {
+    "file": "./run_m11_3_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "results/m11",
+      "results/m11"
+    ]
+  },
+  {
+    "file": "./run_m11_4_correction.py",
+    "pattern": "results/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "results/m11",
+      "results/m11"
+    ]
+  },
+  {
+    "file": "./run_m11_5_1_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 4,
+    "sample": [
+      "results/m11",
+      "results/m11",
+      "results/m11"
+    ]
+  },
+  {
+    "file": "./run_m11_5_2_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 5,
+    "sample": [
+      "results/m11",
+      "results/m11",
+      "results/m11"
+    ]
+  },
+  {
+    "file": "./run_m11_5_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 3,
+    "sample": [
+      "results/m11",
+      "results/m11",
+      "results/m11"
+    ]
+  },
+  {
+    "file": "./run_m11_6_closure.py",
+    "pattern": "results/m[0-9]+",
+    "count": 3,
+    "sample": [
+      "results/m11",
+      "results/m11",
+      "results/m11"
+    ]
+  },
+  {
+    "file": "./run_m11_simulation.py",
+    "pattern": "results/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "results/m11"
+    ]
+  },
+  {
+    "file": "./run_m2.py",
+    "pattern": "results/m[0-9]+",
+    "count": 5,
+    "sample": [
+      "results/m2",
+      "results/m2",
+      "results/m2"
+    ]
+  },
+  {
+    "file": "./run_m2.py",
+    "pattern": "satelite_data",
+    "count": 4,
+    "sample": [
+      "satelite_data",
+      "satelite_data",
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3.py",
+    "pattern": "results/m[0-9]+",
+    "count": 9,
+    "sample": [
+      "results/m3",
+      "results/m2",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./run_m3.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 3,
+    "sample": [
+      "reports/m3",
+      "reports/m3",
+      "reports/m3"
+    ]
+  },
+  {
+    "file": "./run_m3.py",
+    "pattern": "satelite_data",
+    "count": 2,
+    "sample": [
+      "satelite_data",
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3.py",
+    "pattern": "config/",
+    "count": 1,
+    "sample": [
+      "config/"
+    ]
+  },
+  {
+    "file": "./run_m3_6_batch_extraction.py",
+    "pattern": "results/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "results/m2",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_6_batch_extraction.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3_6_manifests_report.py",
+    "pattern": "results/m[0-9]+",
+    "count": 7,
+    "sample": [
+      "results/m3",
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_6_manifests_report.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "reports/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_6_manifests_report.py",
+    "pattern": "manifests",
+    "count": 1,
+    "sample": [
+      "manifests"
+    ]
+  },
+  {
+    "file": "./run_m3_6_manifests_report.py",
+    "pattern": "config/",
+    "count": 1,
+    "sample": [
+      "config/"
+    ]
+  },
+  {
+    "file": "./run_m3_6_merge_and_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_6_recovery_ee.py",
+    "pattern": "results/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "results/m2"
+    ]
+  },
+  {
+    "file": "./run_m3_6_recovery_ee.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3_6_recovery_mock.py",
+    "pattern": "results/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "results/m2"
+    ]
+  },
+  {
+    "file": "./run_m3_6_recovery_mock.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3_6_s2_only.py",
+    "pattern": "results/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "results/m2"
+    ]
+  },
+  {
+    "file": "./run_m3_6_s2_only.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3_6_s2_parallel.py",
+    "pattern": "results/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "results/m2"
+    ]
+  },
+  {
+    "file": "./run_m3_6_s2_parallel.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3_6_s2_parallel_2.py",
+    "pattern": "results/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "results/m2"
+    ]
+  },
+  {
+    "file": "./run_m3_6_s2_parallel_2.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3_6_smoke_test.py",
+    "pattern": "results/m[0-9]+",
+    "count": 4,
+    "sample": [
+      "results/m3",
+      "results/m2",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_6_smoke_test.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "reports/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_6_validation.py",
+    "pattern": "results/m[0-9]+",
+    "count": 3,
+    "sample": [
+      "results/m3",
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_6_validation.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "reports/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_6_validation.py",
+    "pattern": "config/",
+    "count": 1,
+    "sample": [
+      "config/"
+    ]
+  },
+  {
+    "file": "./run_m3_7_1_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 12,
+    "sample": [
+      "results/m3",
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_7_1_audit.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "reports/m3",
+      "reports/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_7_1_audit.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3_7_1_boundary_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 13,
+    "sample": [
+      "results/m3",
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_7_1_boundary_audit.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3_7_1_closure_integrity.py",
+    "pattern": "results/m[0-9]+",
+    "count": 3,
+    "sample": [
+      "results/m3",
+      "results/m3",
+      "results/m2"
+    ]
+  },
+  {
+    "file": "./run_m3_7_1_closure_integrity.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "reports/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_7_1_closure_integrity.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3_7_1_corrective_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 12,
+    "sample": [
+      "results/m3",
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_7_1_corrective_audit.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "reports/m3",
+      "reports/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_7_1_corrective_audit.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3_7_aggregation.py",
+    "pattern": "results/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "results/m3",
+      "results/m2"
+    ]
+  },
+  {
+    "file": "./run_m3_7_aggregation.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "reports/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_7_aggregation.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m3_7_aggregation.py",
+    "pattern": "config/",
+    "count": 1,
+    "sample": [
+      "config/"
+    ]
+  },
+  {
+    "file": "./run_m3_7_preflight_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 4,
+    "sample": [
+      "results/m3",
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_7_preflight_audit_2.py",
+    "pattern": "results/m[0-9]+",
+    "count": 4,
+    "sample": [
+      "results/m3",
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./run_m3_7_preflight_audit_2.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m5_dataset_construction.py",
+    "pattern": "results/m[0-9]+",
+    "count": 56,
+    "sample": [
+      "results/m2",
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./run_m5_dataset_construction.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "reports/m5",
+      "reports/m5"
+    ]
+  },
+  {
+    "file": "./run_m5_dataset_construction.py",
+    "pattern": "satelite_data",
+    "count": 6,
+    "sample": [
+      "satelite_data",
+      "satelite_data",
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./run_m5_dataset_construction.py",
+    "pattern": "config/",
+    "count": 3,
+    "sample": [
+      "config/",
+      "config/",
+      "config/"
+    ]
+  },
+  {
+    "file": "./run_m6_model_evaluation.py",
+    "pattern": "results/m[0-9]+",
+    "count": 37,
+    "sample": [
+      "results/m6",
+      "results/m5",
+      "results/m6"
+    ]
+  },
+  {
+    "file": "./run_m6_model_evaluation.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "reports/m6",
+      "reports/m6"
+    ]
+  },
+  {
+    "file": "./run_m6_model_evaluation.py",
+    "pattern": "manifests",
+    "count": 2,
+    "sample": [
+      "manifests",
+      "manifests"
+    ]
+  },
+  {
+    "file": "./run_m7_performance_audit.py",
+    "pattern": "results/m[0-9]+",
+    "count": 81,
+    "sample": [
+      "results/m7",
+      "results/m7",
+      "results/m5"
+    ]
+  },
+  {
+    "file": "./run_m7_performance_audit.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 3,
+    "sample": [
+      "reports/m7",
+      "reports/m7",
+      "reports/m7"
+    ]
+  },
+  {
+    "file": "./run_m7_performance_audit.py",
+    "pattern": "manifests",
+    "count": 1,
+    "sample": [
+      "manifests"
+    ]
+  },
+  {
+    "file": "./run_m8_robustness_experiment.py",
+    "pattern": "results/m[0-9]+",
+    "count": 61,
+    "sample": [
+      "results/m8",
+      "results/m5",
+      "results/m6"
+    ]
+  },
+  {
+    "file": "./run_m8_robustness_experiment.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 3,
+    "sample": [
+      "reports/m8",
+      "reports/m8",
+      "reports/m8"
+    ]
+  },
+  {
+    "file": "./run_m8_robustness_experiment.py",
+    "pattern": "manifests",
+    "count": 1,
+    "sample": [
+      "manifests"
+    ]
+  },
+  {
+    "file": "./run_m9_attribution_experiment.py",
+    "pattern": "results/m[0-9]+",
+    "count": 76,
+    "sample": [
+      "results/m8",
+      "results/m9",
+      "results/m5"
+    ]
+  },
+  {
+    "file": "./run_m9_attribution_experiment.py",
+    "pattern": "reports/m[0-9]+",
+    "count": 3,
+    "sample": [
+      "reports/m9",
+      "reports/m9",
+      "reports/m9"
+    ]
+  },
+  {
+    "file": "./.agent/skills/infographics/scripts/generate_infographic_ai.py",
+    "pattern": "image_data",
+    "count": 11,
+    "sample": [
+      "image_data",
+      "image_data",
+      "image_data"
+    ]
+  },
+  {
+    "file": "./.agent/skills/literature-review/scripts/generate_schematic_ai.py",
+    "pattern": "image_data",
+    "count": 11,
+    "sample": [
+      "image_data",
+      "image_data",
+      "image_data"
+    ]
+  },
+  {
+    "file": "./.agent/skills/markdown-mermaid-writing/references/mermaid_style_guide.md",
+    "pattern": "config/",
+    "count": 1,
+    "sample": [
+      "config/"
+    ]
+  },
+  {
+    "file": "./.agent/skills/markdown-mermaid-writing/templates/how_to_guide.md",
+    "pattern": "config/",
+    "count": 1,
+    "sample": [
+      "config/"
+    ]
+  },
+  {
+    "file": "./.agent/skills/markdown-mermaid-writing/templates/project_documentation.md",
+    "pattern": "config/",
+    "count": 3,
+    "sample": [
+      "config/",
+      "config/",
+      "config/"
+    ]
+  },
+  {
+    "file": "./.agent/skills/matlab/scripts/validate_project_manifest.py",
+    "pattern": "manifests",
+    "count": 1,
+    "sample": [
+      "manifests"
+    ]
+  },
+  {
+    "file": "./.agent/skills/pymatgen/references/materials_project_api.md",
+    "pattern": "manifests",
+    "count": 1,
+    "sample": [
+      "manifests"
+    ]
+  },
+  {
+    "file": "./.agents/skills/infographics/scripts/generate_infographic_ai.py",
+    "pattern": "image_data",
+    "count": 11,
+    "sample": [
+      "image_data",
+      "image_data",
+      "image_data"
+    ]
+  },
+  {
+    "file": "./.agents/skills/literature-review/scripts/generate_schematic_ai.py",
+    "pattern": "image_data",
+    "count": 11,
+    "sample": [
+      "image_data",
+      "image_data",
+      "image_data"
+    ]
+  },
+  {
+    "file": "./.agents/skills/markdown-mermaid-writing/references/mermaid_style_guide.md",
+    "pattern": "config/",
+    "count": 1,
+    "sample": [
+      "config/"
+    ]
+  },
+  {
+    "file": "./.agents/skills/markdown-mermaid-writing/templates/how_to_guide.md",
+    "pattern": "config/",
+    "count": 1,
+    "sample": [
+      "config/"
+    ]
+  },
+  {
+    "file": "./.agents/skills/markdown-mermaid-writing/templates/project_documentation.md",
+    "pattern": "config/",
+    "count": 3,
+    "sample": [
+      "config/",
+      "config/",
+      "config/"
+    ]
+  },
+  {
+    "file": "./.agents/skills/matlab/scripts/validate_project_manifest.py",
+    "pattern": "manifests",
+    "count": 1,
+    "sample": [
+      "manifests"
+    ]
+  },
+  {
+    "file": "./.agents/skills/pymatgen/references/materials_project_api.md",
+    "pattern": "manifests",
+    "count": 1,
+    "sample": [
+      "manifests"
+    ]
+  },
+  {
+    "file": "./LSA_ensemble/LANDSLIDE_AUDIT_REPORT.md",
+    "pattern": "LSA_ensemble",
+    "count": 1,
+    "sample": [
+      "LSA_ensemble"
+    ]
+  },
+  {
+    "file": "./reports/input_audit.md",
+    "pattern": "LSA_ensemble",
+    "count": 12,
+    "sample": [
+      "LSA_ensemble",
+      "LSA_ensemble",
+      "LSA_ensemble"
+    ]
+  },
+  {
+    "file": "./reports/input_audit.md",
+    "pattern": "trained_models",
+    "count": 1,
+    "sample": [
+      "trained_models"
+    ]
+  },
+  {
+    "file": "./reports/input_audit.md",
+    "pattern": "satelite_data",
+    "count": 8,
+    "sample": [
+      "satelite_data",
+      "satelite_data",
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./reports/input_audit.md",
+    "pattern": "manifests",
+    "count": 3,
+    "sample": [
+      "manifests",
+      "manifests",
+      "manifests"
+    ]
+  },
+  {
+    "file": "./reports/m2_5_decision_freeze.md",
+    "pattern": "results/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "results/m2",
+      "results/m2"
+    ]
+  },
+  {
+    "file": "./reports/m2_5_decision_freeze.md",
+    "pattern": "config/",
+    "count": 2,
+    "sample": [
+      "config/",
+      "config/"
+    ]
+  },
+  {
+    "file": "./reports/m3_5_source_recovery_audit.md",
+    "pattern": "satelite_data",
+    "count": 5,
+    "sample": [
+      "satelite_data",
+      "satelite_data",
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./reports/m3_6_source_extraction_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./reports/m3_6_source_extraction_report.md",
+    "pattern": "manifests",
+    "count": 1,
+    "sample": [
+      "manifests"
+    ]
+  },
+  {
+    "file": "./reports/m3_reconstruction_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./reports/m3_reconstruction_report.md",
+    "pattern": "reports/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "reports/m3"
+    ]
+  },
+  {
+    "file": "./reports/m5_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 20,
+    "sample": [
+      "results/m2",
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./reports/m5_report.md",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./reports/m5_report.md",
+    "pattern": "config/",
+    "count": 1,
+    "sample": [
+      "config/"
+    ]
+  },
+  {
+    "file": "./reports/m6_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 15,
+    "sample": [
+      "results/m5",
+      "results/m5",
+      "results/m6"
+    ]
+  },
+  {
+    "file": "./reports/m6_report.md",
+    "pattern": "manifests",
+    "count": 1,
+    "sample": [
+      "manifests"
+    ]
+  },
+  {
+    "file": "./reports/m7_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 18,
+    "sample": [
+      "results/m6",
+      "results/m5",
+      "results/m5"
+    ]
+  },
+  {
+    "file": "./reports/m7_report.md",
+    "pattern": "manifests",
+    "count": 1,
+    "sample": [
+      "manifests"
+    ]
+  },
+  {
+    "file": "./reports/m8_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 17,
+    "sample": [
+      "results/m5",
+      "results/m6",
+      "results/m8"
+    ]
+  },
+  {
+    "file": "./reports/m8_report.md",
+    "pattern": "reports/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "reports/m8"
+    ]
+  },
+  {
+    "file": "./reports/m9_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 23,
+    "sample": [
+      "results/m8",
+      "results/m9",
+      "results/m9"
+    ]
+  },
+  {
+    "file": "./reports/m9_report.md",
+    "pattern": "reports/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "reports/m9"
+    ]
+  },
+  {
+    "file": "./reports/m4/m4_qa_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "results/m4"
+    ]
+  },
+  {
+    "file": "./reports/m4_reconstruction_qa/m4_reconstruction_qa_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 2,
+    "sample": [
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./results/m5/m5_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 20,
+    "sample": [
+      "results/m2",
+      "results/m3",
+      "results/m3"
+    ]
+  },
+  {
+    "file": "./results/m5/m5_report.md",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./results/m5/m5_report.md",
+    "pattern": "config/",
+    "count": 1,
+    "sample": [
+      "config/"
+    ]
+  },
+  {
+    "file": "./results/m6/m6_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 15,
+    "sample": [
+      "results/m5",
+      "results/m5",
+      "results/m6"
+    ]
+  },
+  {
+    "file": "./results/m6/m6_report.md",
+    "pattern": "manifests",
+    "count": 1,
+    "sample": [
+      "manifests"
+    ]
+  },
+  {
+    "file": "./results/m7/m7_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 18,
+    "sample": [
+      "results/m6",
+      "results/m5",
+      "results/m5"
+    ]
+  },
+  {
+    "file": "./results/m7/m7_report.md",
+    "pattern": "manifests",
+    "count": 1,
+    "sample": [
+      "manifests"
+    ]
+  },
+  {
+    "file": "./results/m8/m8_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 17,
+    "sample": [
+      "results/m5",
+      "results/m6",
+      "results/m8"
+    ]
+  },
+  {
+    "file": "./results/m8/m8_report.md",
+    "pattern": "reports/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "reports/m8"
+    ]
+  },
+  {
+    "file": "./results/m9/m9_report.md",
+    "pattern": "results/m[0-9]+",
+    "count": 23,
+    "sample": [
+      "results/m8",
+      "results/m9",
+      "results/m9"
+    ]
+  },
+  {
+    "file": "./results/m9/m9_report.md",
+    "pattern": "reports/m[0-9]+",
+    "count": 1,
+    "sample": [
+      "reports/m9"
+    ]
+  },
+  {
+    "file": "./satelite_data/extract_data.py",
+    "pattern": "satelite_data",
+    "count": 2,
+    "sample": [
+      "satelite_data",
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./satelite_data/merge_data.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./satelite_data/modify_notebook.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./satelite_data/update_notebook.py",
+    "pattern": "satelite_data",
+    "count": 1,
+    "sample": [
+      "satelite_data"
+    ]
+  },
+  {
+    "file": "./satelite_data/verify_sentinel2_causal_filling.ipynb_generator.py",
+    "pattern": "satelite_data",
+    "count": 3,
+    "sample": [
+      "satelite_data",
+      "satelite_data",
+      "satelite_data"
+    ]
+  }
+]

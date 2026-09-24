@@ -1,0 +1,94 @@
+{
+  "stage": "M8",
+  "overall_status": "PASS",
+  "timestamp": "2026-09-18T08:29:48.358227+00:00",
+  "total_gates": 12,
+  "passed_gates": 12,
+  "failed_gates": 0,
+  "gates": [
+    {
+      "gate_id": "M8-01_UPSTREAM_FREEZE",
+      "status": "PASS",
+      "observed_value": "M5 and M6 artifacts matched byte-exact",
+      "expected_value": "Byte-identical frozen upstream artifacts",
+      "reason": "All frozen upstream inputs verified uncorrupted before experiment."
+    },
+    {
+      "gate_id": "M8-02_POPULATION_INTEGRITY",
+      "status": "PASS",
+      "observed_value": "Full=2450, Supported=1732 (534 pos, 1198 neg), Unsupported=718",
+      "expected_value": "Full=2450, Supported=1732 (534 pos, 1198 neg), Unsupported=718",
+      "reason": "Exact row and class counts verified for all populations."
+    },
+    {
+      "gate_id": "M8-03_FEATURE_SCHEMA",
+      "status": "PASS",
+      "observed_value": "M8-A: 14 approved features; M8-B: 7 static; M8-C: 7 static",
+      "expected_value": "Configuration-specific approved feature lists only",
+      "reason": "Exact feature subsets used with complete exclusion of metadata and coordinates."
+    },
+    {
+      "gate_id": "M8-04_MODEL_LOCK",
+      "status": "PASS",
+      "observed_value": "ExtraTreesClassifier locked to M6 parameters across all 75 runs",
+      "expected_value": "Exact M6 hyperparameters",
+      "reason": "Zero hyperparameter modification or tuning."
+    },
+    {
+      "gate_id": "M8-05_SEED_COMPLETENESS",
+      "status": "PASS",
+      "observed_value": "Seeds: [17, 29, 41, 53, 67]",
+      "expected_value": "Seeds: [17, 29, 41, 53, 67]",
+      "reason": "Predetermined seed sequence fully executed."
+    },
+    {
+      "gate_id": "M8-06_FOLD_COMPLETENESS",
+      "status": "PASS",
+      "observed_value": "75/75 evaluations completed",
+      "expected_value": "75 evaluations completed (3 configs x 5 seeds x 5 folds)",
+      "reason": "All 75 fold-seed evaluations completed successfully."
+    },
+    {
+      "gate_id": "M8-07_SPATIAL_GROUP_INTEGRITY",
+      "status": "PASS",
+      "observed_value": "Total spatial overlap = 0 across all 75 runs",
+      "expected_value": "0 spatial group overlap",
+      "reason": "Zero spatial leakage across all 75 train/validation folds."
+    },
+    {
+      "gate_id": "M8-08_OOF_COVERAGE",
+      "status": "PASS",
+      "observed_value": "29,570 OOF records (M8-A: 8660, M8-B: 12250, M8-C: 8660)",
+      "expected_value": "29,570 OOF records exactly matching configuration designs",
+      "reason": "100% complete OOF prediction coverage across all observations and seeds."
+    },
+    {
+      "gate_id": "M8-09_NO_TRANSFORMATION",
+      "status": "PASS",
+      "observed_value": "Zero imputation, interpolation, resampling, scaling, or feature engineering",
+      "expected_value": "Raw predictor values preserved",
+      "reason": "Data passed directly to models without preprocessing."
+    },
+    {
+      "gate_id": "M8-10_METRIC_COMPLETENESS",
+      "status": "PASS",
+      "observed_value": "100% metrics computed for all 75 runs with 0 missing values",
+      "expected_value": "Complete metrics for all 75 evaluations",
+      "reason": "All primary evaluation metrics populated for all runs."
+    },
+    {
+      "gate_id": "M8-11_PAIRED_COMPARISON_INTEGRITY",
+      "status": "PASS",
+      "observed_value": "M8-B reuses M6 folds (True); M8-A and M8-C share identical folds (True)",
+      "expected_value": "Exact paired fold reuse across corresponding configurations",
+      "reason": "Paired experimental design rigorously enforced."
+    },
+    {
+      "gate_id": "M8-12_ARTIFACT_INTEGRITY",
+      "status": "PASS",
+      "observed_value": "All 13 required M8 deliverables present and hashed",
+      "expected_value": "13 deliverables present and hashed",
+      "reason": "Complete milestone deliverable suite generated."
+    }
+  ]
+}
