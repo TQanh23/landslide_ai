@@ -136,7 +136,7 @@
   "negative_buffer_interpretation": "EXCLUSION_ZONE",
   "overall_status": "CLOSED",
   "closure": {
-    "timestamp_utc": "2026-09-28T09:54:45.798444+00:00",
+    "timestamp_utc": "2026-09-28T10:04:24.412239+00:00",
     "E5a_baseline": "PASS",
     "G1_nan_shortcut_primary": {
       "hypothesis": "The 2017 all-NaN rows (NaN shortcut) are the primary cause of the M6 AUC",

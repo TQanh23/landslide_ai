@@ -381,6 +381,8 @@ New LSA work goes to the lsa2_x branch.
 - `models/lsa/v1/lsa_v1_manifest.json` names `results/m5/temporally_valid_dataset.parquet` as `training_dataset`, but
   the frozen `extra_trees.joblib` has 50 features from a single-location daily series (`prepared_data/`, split by
   year). The M6 evaluation (AUC {a('E5a'):.4f}) is therefore not a property of the frozen joblib. Details in the errata.
+- Provenance of `models/lsa/v1/` (copied from `trained_models/`, a daily single-location model; no fitted M6–M9 LSA
+  model exists) and the GPM duplicate-day finding are recorded in `{ERRATA_PATH}`, sections E4–E5.
 
 ## 7. Constraints for lsa2_2
 - Positives: Planet-mapped points of the August 2017 event.
