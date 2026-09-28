@@ -3,7 +3,7 @@ full_name: "IoT-enabled Spatio-Temporal Landslide Early Warning System (LEWS)"
 version: "1.0.0-rc1"
 description: >
   An end-to-end, multi-modal research platform for IoT-enabled Spatio-Temporal
-  Landslide Early Warning, integrating frozen spatial susceptibility (LSA v1.0),
+  Landslide Early Warning, integrating spatial susceptibility (LSA v1.0 SUPERSEDED; being rebuilt in lsa2_x, errata E4),
   temporal event triggers, physics-based geotechnical simulation, and early warning engines.
 
 scientific_status:

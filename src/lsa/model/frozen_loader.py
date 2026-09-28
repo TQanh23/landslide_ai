@@ -1,4 +1,4 @@
-"""Loader for frozen LSA v1.0 models."""
+"""Loader for the legacy daily single-point models stored in models/lsa/v1/ (NOT an LSA model; see artifacts/errata/lsa_v1_errata.md E4)."""
 import os
 import joblib
 import json

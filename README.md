@@ -1,6 +1,6 @@
 # LandslideAI: Spatio-Temporal Landslide Early Warning System (research prototype)
 
-A milestone-driven research codebase for landslide early warning in northern Vietnam. It pairs a **frozen spatial susceptibility model (LSA v1.0)** with **temporal-trigger** and **IoT sensor** research layers. The fusion, warning-engine and dashboard layers exist only as interfaces and placeholders.
+A milestone-driven research codebase for landslide early warning in northern Vietnam. It pairs a spatial susceptibility layer (LSA v1.0 is **SUPERSEDED**; the WHERE layer is being rebuilt in the lsa2_x branch, see [the lsa2_1 decision record](artifacts/gates/lsa2_1_decision_record.md)) with **temporal-trigger** and **IoT sensor** research layers. The fusion, warning-engine and dashboard layers exist only as interfaces and placeholders.
 
 > **Scope:** This is an experimental research prototype. It has **not** been field-validated and must not be used as an operational or life-safety warning system.
 
@@ -12,7 +12,7 @@ The project separates two questions:
 
 | Question | Layer | Where it lives |
 |---|---|---|
-| **WHERE** is the terrain susceptible? | LSA v1.0: a tree-ensemble classifier trained on static terrain/soil features, Sentinel-2, ERA5-Land and GPM IMERG features over landslide inventory points (Yen Bai dataset) | `experiments/lsa/`, `models/lsa/v1/` |
+| **WHERE** is the terrain susceptible? | LSA v1.0 (M2–M9) is SUPERSEDED; being rebuilt in the lsa2_x branch ([decision record](artifacts/gates/lsa2_1_decision_record.md)). `models/lsa/v1/` holds a legacy daily model, not LSA ([errata E4](artifacts/errata/lsa_v1_errata.md)) | `experiments/lsa/`, `experiments/lsa/v2/` |
 | **WHEN** is risk rising? | Temporal EWS: event-aligned, zero-lookahead temporal validation | `experiments/temporal/m10/` |
 | What do in-situ sensors say? | IoT: 10-minute sensor simulation, QC, sensor health and causal temporal features | `experiments/iot/m11/`, `src/iot/` |
 | Combined risk and warning state | Fusion + warning engine | `src/fusion/` (placeholder functions only) |
@@ -54,7 +54,7 @@ M5  temporally valid dataset  ──► results/m5/temporally_valid_dataset.parq
 M6–M9  locked ExtraTrees spatial CV, audits, robustness, attribution
         │
         ▼
-LSA v1.0 frozen models ──► models/lsa/v1/*.joblib                            [FROZEN]
+LSA v1.0 SUPERSEDED (lsa2_1; WHERE rebuilt in lsa2_x) · models/lsa/v1/*.joblib = legacy daily model, not LSA (errata E4)  [FROZEN]
         │
         ├──► M10  temporal validation on event-aligned data (2017, 2023 horizons)
         │
@@ -89,7 +89,7 @@ landslide_ai/
 │   ├── iot/m11/
 │   ├── auxiliary/computer_vision/   # DenseNet-121 segmentation notebooks
 │   └── iot/m12, temporal_ews/m13–m14, fusion/m15, system/m16   # empty placeholders
-├── models/lsa/v1/             # FROZEN LSA v1.0 checkpoints + manifest
+├── models/lsa/v1/             # FROZEN legacy daily single-point models + manifest (not LSA; errata E4)
 ├── artifacts/                 # contracts, schemas, gate files, migration hash manifest
 ├── notebooks/                 # exploration/crawling, lsa, iot notebooks
 ├── data/                      # raw/, external/, interim/, processed/, m3_6*/  (gitignored)
@@ -159,7 +159,7 @@ Copy-Item .env.example .env   # then fill in values
 
 ```powershell
 python scratch/verify_frozen_integrity.py   # SHA256 check against scratch/baseline_hashes.json
-python scratch/test_src_imports.py          # smoke test: LSA manifest, IoT simulator, fusion logic
+python scratch/test_src_imports.py          # smoke test: models/lsa/v1 manifest integrity (legacy daily model, not LSA), IoT simulator, fusion logic
 ```
 
 Expected final lines: `ALL FROZEN ARTIFACT CHECKS PASSED PERFECTLY!` and `ALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!`.
@@ -354,7 +354,7 @@ These come from the project's own claim-scope and handoff artifacts:
 - The system is **not** operationally validated or deployment-ready.
 - There is one physical prototype node; multi-node behavior exists only in simulation.
 - The IoT simulator provides engineering test data, not historical validation.
-- LSA v1.0 estimates *where* susceptibility is high, not *when* a landslide will occur.
+- There is currently no valid spatial susceptibility (WHERE) model: LSA v1.0 is SUPERSEDED and the layer is being rebuilt in lsa2_x ([decision record](artifacts/gates/lsa2_1_decision_record.md)).
 
 ---
 

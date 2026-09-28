@@ -50,11 +50,11 @@ def test_imports():
     from src.dashboard.app import get_system_status
     print("  src.dashboard: PASS")
     
-    # Functional check: test frozen LSA manifest loading
+    # Functional check: models/lsa/v1 manifest integrity (legacy daily model, not LSA)
     manifest = load_lsa_manifest()
     assert manifest.get("model_version") == "1.0.0", "Manifest version mismatch!"
     assert manifest.get("freeze_milestone") == "M9", "Manifest milestone mismatch!"
-    print(f"  LSA v1.0 Manifest verification: PASS (Version {manifest['model_version']}, Milestone {manifest['freeze_milestone']})")
+    print(f"  models/lsa/v1 manifest integrity (legacy daily model, not LSA): PASS (Version {manifest['model_version']}, Milestone {manifest['freeze_milestone']})")
     
     # Functional check: test simulated IoT generator
     stream = generate_simulated_node_stream("Node_Sim_01", "2026-09-24T00:00:00Z", periods=6)
