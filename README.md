@@ -1,279 +1,392 @@
-# ⛰️ LandslideAI: IoT-enabled Spatio-Temporal Landslide Early Warning System (LEWS)
+# LandslideAI: Spatio-Temporal Landslide Early Warning System (research prototype)
 
-An end-to-end, multi-modal research architecture for landslide risk monitoring, physical slope-stability simulation, meteorological forecasting, and deep-learning visual segmentation.
+A milestone-driven research codebase for landslide early warning in northern Vietnam. It pairs a **frozen spatial susceptibility model (LSA v1.0)** with **temporal-trigger** and **IoT sensor** research layers. The fusion, warning-engine and dashboard layers exist only as interfaces and placeholders.
 
----
-
-## 1. 📌 Project Purpose
-
-**LandslideAI** is a modular research platform designed for an **IoT-enabled Spatio-Temporal Landslide Early Warning System (LEWS)**. The system addresses two decoupled research questions essential for effective early hazard notification in data-scarce mountainous regions:
-
-1. **WHERE is the landscape susceptible?** — Resolved via **Landslide Susceptibility Assessment (LSA v1.0)** using static GIS, topographic, soil, and historical remote-sensing features.
-2. **WHEN is risk increasing?** — Investigated via dynamic meteorological time series, hydrological antecedent moisture retention, and in-situ IoT telemetry.
-
-The overall goal is to combine spatial susceptibility with dynamic temporal triggers into a coherent, multi-level warning matrix for community safety.
+> **Scope:** This is an experimental research prototype. It has **not** been field-validated and must not be used as an operational or life-safety warning system.
 
 ---
 
-## 2. 🔬 Current Scientific Status
+## Overview
 
-> [!IMPORTANT]
-> **Scientific Freeze Notice:**
-> - **LSA v1.0 is officially FROZEN** following the Milestone M9 controlled robustness and dynamic-predictor sensitivity audit.
-> - The spatial susceptibility model weights, dataset partitions (M5), and feature definitions are immutable research artifacts preserved under `models/lsa/v1/` and `results/lsa/`.
-> - **Field Validation Status**: The full Spatio-Temporal LEWS is an **experimental research prototype**. It is **NOT** field-validated at operational scale.
-> - **Hardware Prototype**: Currently, **one physical IoT transmission node** (`Node1`) is deployed for communication and telemetry verification. Multi-node network scaling is evaluated using physical geotechnical stream simulation (`src/iot/simulator/`).
+The project separates two questions:
 
-### Provenance Framework
-All data in this repository adhere to four strict provenance categories:
-- `PHYSICAL_SENSOR`: Direct readings from field-deployed IoT hardware prototype (Node 1).
-- `SIMULATED_SENSOR`: Geotechnically bounded synthetic telemetry from the stream simulator.
-- `HISTORICAL_REMOTE_SENSING`: Multi-spectral satellite (Sentinel-2), digital elevation (SRTM DEM), and reanalysis climate data (ERA5-Land, GPM IMERG).
-- `HISTORICAL_EVENT`: Catalogs of historical landslide incidents (NASA COOLR, Sa Pa survey).
+| Question | Layer | Where it lives |
+|---|---|---|
+| **WHERE** is the terrain susceptible? | LSA v1.0: a tree-ensemble classifier trained on static terrain/soil features, Sentinel-2, ERA5-Land and GPM IMERG features over landslide inventory points (Yen Bai dataset) | `experiments/lsa/`, `models/lsa/v1/` |
+| **WHEN** is risk rising? | Temporal EWS: event-aligned, zero-lookahead temporal validation | `experiments/temporal/m10/` |
+| What do in-situ sensors say? | IoT: 10-minute sensor simulation, QC, sensor health and causal temporal features | `experiments/iot/m11/`, `src/iot/` |
+| Combined risk and warning state | Fusion + warning engine | `src/fusion/` (placeholder functions only) |
+
+Most of the working logic is in **standalone milestone scripts** under `experiments/`. The `src/` package is a small set of reusable helpers and interface stubs.
 
 ---
 
-## 3. 🏗️ System Architecture
+## Current Status
+
+| Component | Status | Evidence |
+|---|---|---|
+| LSA v1.0 (M1–M9) | **FROZEN** after M9 | `models/lsa/v1/lsa_v1_manifest.json`, `results/m9/m9_gate_result.json` (12/12 PASS) |
+| Temporal validation (M10–M10.6) | **CLOSED**, with limited scope (2017 and 2023 event horizons only) | `results/m10_6/m10_6_claim_scope.csv` |
+| IoT simulation + QC contract (M11–M11.6) | **CLOSED**; interface frozen and handed off to M12 | `results/m11_6/m11_6_gate_result.json`, `results/m11_6/m11_6_m12_handoff_contract.md` |
+| M12 physical-node ingestion | **PLANNED**; `experiments/iot/m12/` is empty | — |
+| M13–M14 temporal trigger models | **PLANNED**; `experiments/temporal_ews/m13`, `m14` are empty | `config/model_config.yaml` (`temporal_ews_v1: UNDER_DEVELOPMENT`) |
+| M15 fusion | **PLANNED**; `src/fusion/` has placeholder functions | `config/model_config.yaml` (`fusion_v1: PLANNED`) |
+| M16 system / dashboard | **DOCUMENTATION ONLY**; `dashboard/` holds READMEs, and `src/dashboard/app.py` is one plain function with no web server | — |
+| Firmware | **DOCUMENTATION ONLY**; `firmware/physical_node/README.md` | — |
+
+The authoritative machine-readable status is [config/project.yaml](config/project.yaml).
+
+---
+
+## Architecture
+
+Only the M2–M11 part of this flow is implemented, as milestone scripts:
 
 ```text
-Historical / Remote Sensing Data               In-Situ IoT / Weather Crawlers
-            ↓                                                ↓
-      ┌───────────┐                                    ┌───────────┐
-      │  LSA v1.0 │ (Frozen M9)                        │  Temporal │ (Active M10-M14)
-      │  Ensemble │                                    │  Trigger  │
-      └─────┬─────┘                                    └─────┬─────┘
-            │                                                │
-   Spatial Susceptibility                            Dynamic Trigger Risk
-   (Low / Med / High / VeryHigh)                     (Low / Med / High)
-            │                                                │
-            └───────────────────────┬────────────────────────┘
-                                    │
-                                    ▼
-                      ┌───────────────────────────┐
-                      │   Spatio-Temporal Fusion  │ (M15)
-                      │      Decision Matrix      │
-                      └─────────────┬─────────────┘
-                                    │
-                                    ▼
-                      ┌───────────────────────────┐
-                      │       Warning Engine      │ (M15)
-                      │ NORMAL / ADVISORY / WATCH │
-                      │      WARNING / DANGER     │
-                      └─────────────┬─────────────┘
-                                    │
-                                    ▼
-                      ┌───────────────────────────┐
-                      │    Dashboard / Alerts     │ (M16)
-                      │ Web UI & Emergency API    │
-                      └───────────────────────────┘
+Remote sensing + landslide inventory (satelite_data/data/, data/)
+        │
+        ▼
+M2  temporal admissibility / event-sample crosswalk
+M3  source extraction (Google Earth Engine) + feature reconstruction   ← needs GEE for some steps
+M4  reconstruction QA                        (outputs only; no script in repo)
+M5  temporally valid dataset  ──► results/m5/temporally_valid_dataset.parquet  [FROZEN]
+M6–M9  locked ExtraTrees spatial CV, audits, robustness, attribution
+        │
+        ▼
+LSA v1.0 frozen models ──► models/lsa/v1/*.joblib                            [FROZEN]
+        │
+        ├──► M10  temporal validation on event-aligned data (2017, 2023 horizons)
+        │
+M11 IoT: synthetic scenarios → per-sensor QC → sensor health → causal temporal features
+        │
+        ▼
+─────────────────────────── not implemented beyond stubs ───────────────────────────
+M12 physical-node ingestion → M13/M14 temporal trigger → M15 fusion → warning → M16 dashboard
 ```
 
 ---
 
-## 4. 📂 Repository Structure
+## Repository Structure
 
 ```text
 landslide_ai/
-│
-├── README.md                                  # Comprehensive architecture and user guide
-├── requirements.txt                           # Frozen project dependencies
-├── pyproject.toml                             # Standard Python build configuration
-├── .gitignore                                 # Git exclusion rules
-├── .env.example                               # Environment variable templates
-│
-├── config/                                    # System and layer configurations
-│   ├── project.yaml                           # Overall project metadata and layer status
-│   ├── data_sources.yaml                      # Provenance and crawler configurations
-│   ├── temporal_contract.yaml                 # Temporal integrity and zero-lookahead rules
-│   ├── sensor_schema.yaml                     # M11 IoT sensor contract definition
-│   ├── warning_config.yaml                    # Fusion matrix and warning thresholds
-│   └── model_config.yaml                      # Model checkpoint specifications
-│
-├── data/                                      # Tiered data storage
-│   ├── raw/                                   # Immutable raw inputs
-│   │   ├── historical/                        # Sa Pa historical survey data
-│   │   ├── remote_sensing/                    # Sentinel-2 GeoTIFFs and spectral bands
-│   │   ├── weather/                           # Raw OpenWeather and Open-Meteo logs
-│   │   ├── landslide_inventory/               # NASA COOLR catalog points
-│   │   ├── iot_physical/                      # Node 1 LoRaWAN telemetry logs
-│   │   ├── iot_simulated/                     # Simulated sensor data streams
-│   │   ├── imagery/                           # Auxiliary RGB photos and polygon labels
-│   │   └── video/                             # Auxiliary landslide field clips (27 videos)
-│   ├── interim/                               # Milestone intermediate outputs (m2, m3, m4)
-│   ├── processed/                             # Model-ready datasets
-│   │   ├── lsa/                               # Frozen M5 dataset partitions (train, val, test)
-│   │   ├── temporal/                          # Event-aligned time windows
-│   │   ├── iot/                               # Cleaned 10-minute sensor streams
-│   │   └── fusion/                            # Spatio-temporal evaluation matrices
-│   └── external/                              # External data providers (Sentinel, ERA5, GPM, DEM)
-│
-├── src/                                       # Reusable, modular Python packages
-│   ├── common/                                # Shared utilities (io, validation, provenance, spatial, temporal)
-│   ├── lsa/                                   # Frozen spatial susceptibility inference and features
-│   ├── temporal/                              # Temporal audit, lag features, controls, and triggers
-│   ├── iot/                                   # Ingestion, physical parser, 10-min simulator, and QC checks
-│   ├── fusion/                                # 2D fusion matrix, composite risk scoring, and warning states
-│   └── dashboard/                             # Real-time API service and dashboard stubs
-│
-├── experiments/                               # Milestone-by-milestone research execution scripts
-│   ├── lsa/                                   # M1–M9 Spatial Susceptibility experiments
-│   │   ├── m2/ ... m9/                        # Controlled milestone execution pipelines
-│   ├── temporal/m10/                          # M10 Temporal validation and leakage audit
-│   ├── iot/m11/                               # M11 IoT simulation, QC correction, and closure
-│   ├── temporal_ews/                          # Planned M13–M14 dynamic trigger experiments
-│   ├── fusion/m15/                            # Planned M15 spatio-temporal fusion experiments
-│   ├── system/m16/                            # Planned M16 end-to-end integration testbed
-│   └── auxiliary/computer_vision/             # U-Net DenseNet-121 segmentation experiments
-│
-├── models/                                    # Frozen and versioned model artifacts
-│   ├── lsa/v1/                                # Frozen LSA v1.0 ensemble checkpoints (.joblib) & manifest
-│   ├── temporal/v1/                           # Checkpoints for temporal trigger models
-│   └── fusion/                                # Checkpoints for fusion weighting models
-│
-├── results/                                   # Generated research outputs and experimental metrics
-│   ├── lsa/                                   # M5–M9 evaluation results, OOF predictions, and metrics
-│   │   └── explainability/                    # Precomputed SHAP feature attributions (.npz)
-│   ├── temporal/m10/                          # M10 temporal validation metrics
-│   └── iot/m11/                               # M11 simulation and reproducibility logs
-│
-├── reports/                                   # Peer-reviewable scientific and technical markdown reports
-│   ├── lsa/                                   # M2–M9 scientific audit and gate reports
-│   ├── temporal/                              # M10 temporal audit reports
-│   ├── iot/                                   # M11 sensor integrity and closure reports
-│   └── repository_reorganization_report.md    # Formal reorganization verification report
-│
-├── artifacts/                                 # Provenance, contracts, gates, and integrity hashes
-│   ├── manifests/                             # Feature and artifact manifests
-│   ├── schemas/                               # Data schemas (sensor, feature groups)
-│   ├── contracts/                             # Temporal contracts and sensor contracts
-│   ├── gates/                                 # Milestone gate decision files (M8, M9, M11)
-│   └── hashes/                                # Cryptographic verification (`migration_manifest.json`)
-│
-├── notebooks/                                 # Exploratory and analytical Jupyter notebooks
-│   ├── exploration/                           # Data crawling and weather explorations
-│   ├── lsa/                                   # Susceptibility modeling and SHAP audits
-│   ├── iot/                                   # WSN signal processing and anomaly detection
-│   └── visualization/                         # Risk mapping and result plotting
-│
-├── firmware/                                  # In-situ hardware specifications and firmware
-│   └── physical_node/                         # ESP32 + LoRaWAN Node 1 pinouts and protocol
-│
-├── dashboard/                                 # Early Warning Web Application
-│   ├── backend/                               # FastAPI monitoring service
-│   └── frontend/                              # Interactive GIS map and alert interface
-│
-└── archive/                                   # Historical scripts and deprecated prototypes
-    ├── legacy/                                # One-off scratch scripts and legacy crawlers
-    └── deprecated/                            # Superseded scripts
+├── README.md, CLAUDE.md
+├── requirements.txt           # full research dependency set
+├── pyproject.toml             # installable `src` package + optional extras (dev, cv, physics)
+├── .env.example               # API key / service placeholders
+├── config/                    # project status, data sources, contracts, sensor schema, warning config
+├── src/                       # small reusable package (mostly interface stubs)
+│   ├── common/                #   io (SHA256-verified loading), validation, provenance, spatial, temporal
+│   ├── lsa/                   #   frozen model loader, prediction/feature stubs
+│   ├── temporal/              #   audit/windows/features/controls/model stubs
+│   ├── iot/                   #   simulator, LoRa parser, QC, health, cleaning
+│   ├── fusion/                #   fusion matrix, composite risk, warning thresholds
+│   └── dashboard/             #   status stub
+├── experiments/               # milestone scripts (the real pipeline)
+│   ├── lsa/m2 … m9/
+│   ├── temporal/m10/
+│   ├── iot/m11/
+│   ├── auxiliary/computer_vision/   # DenseNet-121 segmentation notebooks
+│   └── iot/m12, temporal_ews/m13–m14, fusion/m15, system/m16   # empty placeholders
+├── models/lsa/v1/             # FROZEN LSA v1.0 checkpoints + manifest
+├── artifacts/                 # contracts, schemas, gate files, migration hash manifest
+├── notebooks/                 # exploration/crawling, lsa, iot notebooks
+├── data/                      # raw/, external/, interim/, processed/, m3_6*/  (gitignored)
+├── results/                   # per-milestone outputs (gitignored)
+├── reports/                   # milestone markdown reports (gitignored)
+├── scratch/                   # verification helpers (integrity check, src smoke test)
+├── archive/legacy/            # superseded one-off scripts
+├── dashboard/, firmware/      # documentation only
+└── HN_data/, LSA_ensemble/, satelite_data/, sapa_data/, wsn_data/, image_data/,
+    video_data/, trained_models/, shap_outputs/, prepared_data/, manifests/
+                               # pre-reorganization directories (see note below)
 ```
 
----
+| Directory | Purpose |
+|---|---|
+| `experiments/` | One script per milestone step. Each script is standalone: it reads earlier results and writes `results/<milestone>/`. |
+| `config/` | Contracts and settings (see [Configuration](#configuration)). |
+| `models/lsa/v1/` | Frozen `.joblib` models (ExtraTrees, XGBoost, LightGBM, RF, LogReg plus scaler), `lsa_v1_manifest.json`, `frozen_config.json`, test predictions. |
+| `artifacts/` | Mirrored contracts (`contracts/`), schemas, M8/M9 gate files, `hashes/migration_manifest.json`. |
+| `results/` | Milestone outputs in a **flat** layout (`results/m5/`, `results/m11_6/`, …). The layered `results/lsa/`, `results/temporal/` and `results/iot/` folders are copies made during the 2026-09-24 reorganization; scripts do not read them. `results/lsa/explainability/` holds the SHAP outputs. |
+| `reports/` | Markdown reports for M2–M9 (flat, with copies in `reports/lsa/`) plus `repository_reorganization_report.md`. M10/M11 reports sit inside `results/m10*/`. |
 
-## 5. ❄️ LSA v1.0 Freeze
-
-The **Landslide Susceptibility Assessment (LSA v1.0)** model was trained and evaluated across Milestones M5–M9 and is **frozen**:
-- **Frozen Models Directory**: [`models/lsa/v1/`](file:///d:/landslide_ai/models/lsa/v1)
-- **Primary Model**: `ExtraTrees_alone` (Threshold: `0.0555`)
-- **Supported Ensembles**: ExtraTrees, XGBoost, LightGBM, Random Forest, Logistic Regression.
-- **Training Dataset**: `results/lsa/m5/temporally_valid_dataset.parquet`
-- **Dataset SHA256**: `9051c8dff78f8ee182b3572c4b7032a2f11ed6dc314ceeaea94d4234e9cfd711`
-- **Frozen Manifest**: [`models/lsa/v1/lsa_v1_manifest.json`](file:///d:/landslide_ai/models/lsa/v1/lsa_v1_manifest.json)
-- **Evaluation Protocol**: Spatial & Temporal Stratified / LOGO Cross-Validation with Out-of-Fold (OOF) calibration, M8 robustness perturbation stress testing, and M9 feature attribution ablation. Controlled gate passed at M9.
-
----
-
-## 6. 🗺️ Roadmap: Milestones M10–M16
-
-The development of the dynamic Spatio-Temporal LEWS is structured across sequential milestones:
-
-| Milestone | Layer | Primary Objective | Status |
-|---|---|---|---|
-| **M1–M9** | LSA v1.0 | Spatial susceptibility modeling, VIF selection, M8 robustness, M9 attribution audit | **FROZEN** |
-| **M10** | Temporal EWS | Temporal validity contract, lag generation, zero-lookahead audit, negative controls | **VALIDATED** |
-| **M11** | IoT Layer | 10-minute node simulation, sensor QC, NaN-aware determinism audit, interface closure | **CLOSED** |
-| **M12** | IoT Layer | Multi-node synthetic cluster scaling and field prototype telemetry ingestion | **PLANNED** |
-| **M13** | Temporal EWS | Dynamic hydrological modeling (14-day antecedent moisture & Landlab slope stability) | **PLANNED** |
-| **M14** | Temporal EWS | Temporal trigger classification (XGBoost / LSTM sequence forecasting) | **PLANNED** |
-| **M15** | Fusion | 2D Spatial Susceptibility × Temporal Trigger Fusion Matrix & Risk Scorer | **PLANNED** |
-| **M16** | System | End-to-end system testbed, dashboard integration, and simulation stress testing | **PLANNED** |
+**Notes on duplicates and legacy paths:**
+- The `run_m*.py` / `generate_m*.py` / `create_era5_audit.py` / `debug_s2.py` files at the repo root are **byte-identical copies** of the ones in `experiments/`.
+- `satelite_data/data/` is still a **live input**. The M2, M3, M5 and M10.5 scripts read `satelite_data/data/master_dataset/YenBai_LSA_spatial_dataset.csv` and `satelite_data/data/landslide_inventory/...` from there. Do not delete it.
 
 ---
 
-## 7. ⚡ Reproducibility & Running Pipelines
+## Requirements
 
-### Prerequisites
-Clone the repository and activate Python 3.10+ virtual environment:
-```bash
+| Requirement | Detail |
+|---|---|
+| OS | Developed on Windows (PowerShell). Scripts are plain Python and use forward-slash relative paths. |
+| Python | `>=3.10` (pyproject); the existing `.venv` uses Python 3.12 |
+| Core libraries | numpy, pandas, pyarrow, scipy, scikit-learn, xgboost, lightgbm, joblib, shap, pyyaml, geopandas |
+| Remote-sensing extraction (M3 only) | `earthengine-api`, `geemap`, plus an authenticated Google Earth Engine account |
+| Notebooks / auxiliary | torch, torchvision, segmentation-models-pytorch, opencv, labelme (CV notebooks); openmeteo-requests, requests-cache (weather notebooks); landlab (planned physics work) |
+| Not used | No database, Docker, Node.js or web framework. FastAPI is mentioned in `dashboard/` READMEs but is not installed or used. |
+
+---
+
+## Quickstart
+
+There is **no single end-to-end command**. The shortest path to seeing the project work is to verify the frozen artifacts, load the frozen model, and run the `src` smoke test.
+
+**1. Clone and create the environment (PowerShell)**
+
+```powershell
 git clone https://github.com/TQanh23/landslide_ai.git
 cd landslide_ai
-
-# Activate existing virtual environment (.venv)
-# On Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# On Linux/macOS:
-source .venv/bin/activate
-
-# Install requirements
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### Reproducing Frozen LSA v1.0 Results
-To verify the integrity and inspect predictions of the frozen LSA model:
-```bash
-# Verify frozen dataset and model checksums
-python scratch/verify_frozen_integrity.py
+On Linux/macOS, activate with `source .venv/bin/activate` instead.
 
-# Run LSA inference stub using modular package
-python -c "
-from src.lsa.model.frozen_loader import load_lsa_manifest, load_frozen_lsa
-manifest = load_lsa_manifest()
-print('Loaded LSA manifest:', manifest['model_name'], 'Version:', manifest['model_version'])
-model = load_frozen_lsa('extra_trees')
-print('Model instance:', type(model))
-"
+**2. (Optional) Configure environment variables.** You only need these for data crawling or extraction:
+
+```powershell
+Copy-Item .env.example .env   # then fill in values
 ```
 
-### Running IoT Stream Simulation
-```bash
-python -c "
-from src.iot.simulator.node_simulator import generate_simulated_node_stream
-stream = generate_simulated_node_stream('Node1', '2026-09-24T00:00:00Z', periods=12)
-print(stream[['timestamp', 'temperature', 'soil_moisture_20cm', 'tilt', 'displacement']])
-"
+**3. Get the data.** `data/`, `results/`, `reports/`, `*.joblib` and `image_data/` are **gitignored**, so a fresh clone does not contain the datasets, the milestone results or the frozen model files. Obtain them from the project maintainers. The commands below assume a populated working copy.
+
+**4. Verify the installation and frozen artifacts** (run from the repo root):
+
+```powershell
+python scratch/verify_frozen_integrity.py   # SHA256 check against scratch/baseline_hashes.json
+python scratch/test_src_imports.py          # smoke test: LSA manifest, IoT simulator, fusion logic
 ```
 
-### Running Spatio-Temporal Fusion Check
-```bash
-python -c "
-from src.fusion.spatial_temporal.matrix_fusion import fuse_spatial_temporal
-from src.fusion.risk.risk_scorer import calculate_composite_risk
-from src.fusion.warning.trigger_logic import determine_warning_level
+Expected final lines: `ALL FROZEN ARTIFACT CHECKS PASSED PERFECTLY!` and `ALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!`.
 
-spatial_class = 'High'
-temporal_trigger = 'High'
-alert = fuse_spatial_temporal(spatial_class, temporal_trigger)
-risk = calculate_composite_risk(0.85, 0.90)
-warning = determine_warning_level(risk)
-print(f'Fusion Alert: {alert}, Composite Risk: {risk:.2f}, Warning: {warning}')
-"
+**5. Minimal example: load the frozen LSA model and the frozen dataset**
+
+```powershell
+python -c "from src.lsa.model.frozen_loader import load_lsa_manifest, load_frozen_lsa; m = load_lsa_manifest(); print(m['primary_model'], m['primary_threshold']); print(type(load_frozen_lsa('extra_trees')))"
+python -c "import pandas as pd; print(pd.read_parquet('results/m5/temporally_valid_dataset.parquet').shape)"
 ```
+
+**6. Find outputs.** Browse `results/m9/` (the final LSA gate and report), `results/m10_6/` (temporal claim scope) and `results/m11_6/` (the IoT contracts handed off to M12).
 
 ---
 
-## 8. ⚠️ Scientific Limitations
+## Configuration
 
-1. **Spatial vs Temporal Boundary**: LSA v1.0 indicates static terrain susceptibility (*WHERE* landslides can occur based on geology and topography). It **cannot** predict the exact hour or day an event will happen.
-2. **Prototype Scale**: Only **one physical IoT hardware node** has been field-deployed. Multi-station correlation is evaluated via synthetic geotechnical simulation.
-3. **No Field Operational Claim**: The system is designed for controlled research simulation, methodology development, and benchmark auditing. It must not be deployed as an autonomous life-safety evacuation system without formal civil protection certification.
-4. **Zero-Lookahead Guarantee**: All temporal models must strictly enforce the Temporal Validity Contract (`config/temporal_contract.yaml`); test records must never include observations recorded on or after the event timestamp.
+| File | Contents | Safe to change? |
+|---|---|---|
+| [config/project.yaml](config/project.yaml) | Project metadata, layer status, provenance categories | Update the status fields when milestones close |
+| [config/temporal_validity_contract.yaml](config/temporal_validity_contract.yaml) | M5–M9 contract **read by the milestone scripts** (cutoff rule, negative policy, seeds) | **No: frozen** |
+| [config/temporal_contract.yaml](config/temporal_contract.yaml) | The same rules plus lag windows and leakage controls for forward work | Lag/leakage sections only; the core rules are inherited from the frozen contract |
+| [config/sensor_schema.yaml](config/sensor_schema.yaml) | M11 sensor contract: 10-min sampling, ISO-8601 UTC, fields, valid ranges | Extend only in a new milestone |
+| [config/data_sources.yaml](config/data_sources.yaml) | Data source catalog, directories, provenance labels | Yes, when adding sources |
+| [config/model_config.yaml](config/model_config.yaml) | LSA v1 (frozen) and temporal/fusion (planned) model settings | `lsa_v1` section: no |
+| [config/warning_config.yaml](config/warning_config.yaml) | Warning levels, fusion matrix, anomaly override thresholds | Yes (planned M15 work) |
+| `.env` (from [.env.example](.env.example)) | `OPENWEATHER_API_KEY`, `EARTH_ENGINE_SERVICE_ACCOUNT`, `EARTH_ENGINE_PRIVATE_KEY_PATH`, `LORAWAN_SERVER_*`, `ALERT_WEBHOOK_URL` | Local only; never commit |
+
+- **Seeds.** The LSA/temporal evaluation uses the fixed seeds `[17, 29, 41, 53, 67]`. The M11 simulator scenarios use seed `2026`.
+- **Command-line arguments.** Milestone scripts take none; paths and parameters are hard-coded constants at the top of each script.
 
 ---
 
-## 📜 License & Citation
+## Main Workflows
 
-### Dataset License
-The in-situ sensor data and related field logs are licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
+All scripts must be run **from the repository root**, because they use relative paths like `results/m5/...`.
 
-### Original Reference
-> Nisit Pukrongta, Boonyarit Kumkhet, Srikulnath Nilnoree, Taweephong Suksawat, Tanaporn Pechrkool, Virote Pirajnanchai.  
+> ⚠️ Re-running a milestone script **overwrites** its `results/<milestone>/` folder. For closed milestones (M2–M11.6), those folders are the recorded evidence. Only re-run into a copy, or deliberately as a reproduction.
+
+| Workflow | Command | Output |
+|---|---|---|
+| Verify frozen artifacts | `python scratch/verify_frozen_integrity.py` | Console PASS/FAIL |
+| `src` smoke test | `python scratch/test_src_imports.py` | Console PASS/FAIL |
+| Generate a synthetic node stream (in memory) | `python -c "from src.iot.simulator.node_simulator import generate_simulated_node_stream as g; print(g('Node1','2026-09-24T00:00:00Z',periods=6))"` | DataFrame tagged `SIMULATED_SENSOR` |
+| Fusion/warning placeholder logic | `python -c "from src.fusion.spatial_temporal.matrix_fusion import fuse_spatial_temporal as f; print(f('High','Medium'))"` | `WARNING` |
+| M11 IoT simulation (5 scenarios, QC, health, features) | `python experiments/iot/m11/run_m11_simulation.py` | `results/m11/` |
+| M11 closure / contracts | `python experiments/iot/m11/run_m11_6_closure.py` | `results/m11_6/` |
+| M10 temporal validation | `python experiments/temporal/m10/run_m10_temporal_validation.py` | `results/m10/` |
+| M6 LSA spatial CV (locked) | `python experiments/lsa/m6/run_m6_model_evaluation.py` | `results/m6/` |
+| M9 attribution experiment | `python experiments/lsa/m9/run_m9_attribution_experiment.py` | `results/m9/` |
+
+The fusion example returns `WARNING`. Note that `fuse_spatial_temporal` (matrix) and `calculate_composite_risk` + `determine_warning_level` (weighted score) are independent placeholder functions that are not wired together. The same inputs can yield different levels from each.
+
+M3 extraction scripts (`run_m3_6_batch_extraction.py`, `run_m3_6_s2_*.py`, `run_m3_6_recovery_ee.py`, `run_m3_6_smoke_test.py`, `generate_m3_5_audit.py`, `debug_s2.py`) call `ee.Initialize()` and need an authenticated Google Earth Engine account.
+
+---
+
+## Project / Milestone Map
+
+Scripts are listed in execution order within each milestone. Paths are relative to `experiments/`.
+
+| Milestone | Purpose | Scripts | Main input | Main output | Status |
+|---|---|---|---|---|---|
+| M1 | — | none in repo (`lsa/m1/` empty) | — | — | — |
+| M2 / M2.5 | Temporal admissibility, event↔sample crosswalk, methodology decision | `lsa/m2/run_m2.py` (`generate_m2.py` identical) | `satelite_data/data/{master_dataset,era5_land_csv,sentinel2_csv,landslide_inventory}` | `results/m2/event_sample_crosswalk.csv`, `results/m2_5/` | Closed |
+| M3 | Source recovery, GEE extraction, merging, feature reconstruction and audits | `lsa/m3/run_m3.py`, `generate_m3_5_audit.py`, `run_m3_6_*`, `create_era5_audit.py`, `run_m3_7_preflight_audit*.py`, `run_m3_7_aggregation.py`, `run_m3_7_1_*` | `results/m2/`, GEE | `data/m3_6*/raw/`, `results/m3*/` (`results/m3_7/dynamic_features.parquet`) | Closed |
+| M4 | Reconstruction QA | none in repo (`lsa/m4/` empty) | — | `results/m4_reconstruction_qa/` | Closed (outputs only) |
+| M5 | Temporally valid dataset construction | `lsa/m5/run_m5_dataset_construction.py` | `results/m2`, `results/m3_7`, contract | `results/m5/temporally_valid_dataset.parquet` | **FROZEN** |
+| M6 | Locked ExtraTrees, 5-fold spatial CV × 5 seeds | `lsa/m6/run_m6_model_evaluation.py` | M5 dataset | `results/m6/` (OOF predictions, fold results) | Closed |
+| M7 | Performance plausibility and leakage audit | `lsa/m7/run_m7_performance_audit.py` | `results/m5`, `results/m6` | `results/m7/` | Closed |
+| M8 | Controlled robustness experiment | `lsa/m8/run_m8_robustness_experiment.py` | M5, M6 | `results/m8/`, `artifacts/gates/m8_gate_result.json` | Closed |
+| M9 | Dynamic-predictor attribution; LSA freeze | `lsa/m9/run_m9_attribution_experiment.py`, then `generate_m9_report_and_manifest.py` | M5, M8 | `results/m9/`, `artifacts/gates/m9_gate_result.json` | **FROZEN** |
+| M10 | Temporal validation (event-aligned, zero-lookahead) | `temporal/m10/run_m10_temporal_validation.py` | M5, M8 CV manifest, `data/m3_6_corrected/raw/` | `results/m10/` | Closed |
+| M10.1 | Event-holdout dataset | none in repo | — | `results/m10_1/` (read by M10.2–M10.4) | Closed (outputs only) |
+| M10.2–M10.6 | Audit, diagnosis, event horizons, data expansion, closure | `run_m10_2_audit.py`, `run_m10_3_diagnosis.py`, `run_m10_4.py`, `run_m10_5_data_expansion.py`, `run_m10_5_1_audit.py`, `run_m10_5_2_audit.py`, `run_m10_6_closure.py` | `results/m10*/` | `results/m10_2/` … `results/m10_6/` | Closed |
+| M11 | IoT simulation, QC, health, temporal features | `iot/m11/run_m11_simulation.py` | none (synthetic) | `results/m11/` | Closed |
+| M11.1–M11.6 | Audit/correction cycles, NaN-aware reproducibility, interface freeze | `run_m11_1_audit.py`, `run_m11_2_correction.py`, `run_m11_3_audit.py`, `run_m11_4_correction.py`, `run_m11_5_audit.py`, `run_m11_5_1_audit.py`, `run_m11_5_2_audit.py`, `run_m11_6_closure.py` | preceding `results/m11*/` | `results/m11_1/` … `results/m11_6/` | Closed |
+| M12–M16 | Physical ingestion, temporal trigger, fusion, system | none | — | — | Planned |
+
+---
+
+## Data
+
+| Category | Location | Format | Provenance tag |
+|---|---|---|---|
+| LSA spatial dataset + remote sensing (used by scripts) | `satelite_data/data/` (`master_dataset/`, `era5_land_csv/`, `gpm_imerg_csv/`, `sentinel2_csv/`, `srtm_terrain_csv/`, `landslide_inventory/`) | CSV | `HISTORICAL_REMOTE_SENSING` / `HISTORICAL_EVENT` |
+| External sources (reorganized copies) | `data/external/{dem,era5,gpm,sentinel,inventory}/` | CSV, GeoTIFF | `HISTORICAL_REMOTE_SENSING` / `HISTORICAL_EVENT` |
+| GEE extraction chunks (M3.6) | `data/m3_6/raw/`, `data/m3_6_corrected/raw/` | CSV | `HISTORICAL_REMOTE_SENSING` |
+| Frozen dataset | `results/m5/temporally_valid_dataset.parquet` (SHA256 `9051c8df…d711`) | Parquet | — |
+| Frozen train/val/test partitions | `data/processed/lsa/` (`train.csv`, `val.csv`, `test.csv`, `feature_groups.json`) | CSV/JSON | — |
+| Historical survey (Sa Pa) | `data/raw/historical/` | CSV | `HISTORICAL_EVENT` |
+| Physical IoT telemetry | `data/raw/iot_physical/`: the published LoRaWAN dataset by Pukrongta et al. (see `ReadMe_Dataset_Description.txt`), Node1/Node2 files | XLSX/CSV | `PHYSICAL_SENSOR` |
+| Simulated IoT | Generated into `results/m11*/`; `data/raw/iot_simulated/` is empty | CSV | `SIMULATED_SENSOR` |
+| Weather (Hanoi, exploratory) | `data/raw/weather/` | CSV | — |
+| Auxiliary imagery / video | `data/raw/imagery/`, `data/raw/video/` | JPG/PNG/JSON, video | Auxiliary (CV notebooks only) |
+
+`data/processed/{temporal,iot,fusion}/` are empty placeholders.
+
+---
+
+## Results and Artifacts
+
+Each milestone folder follows the same pattern: `<mN_x>_gate_result.json` (PASS/FAIL gates), `_artifact_manifest.csv` (file hashes), `_environment.json` (package versions), CSV/Parquet evidence tables, and usually `_report.md`.
+
+| Artifact | Purpose |
+|---|---|
+| `results/m5/temporally_valid_dataset.parquet` | Frozen modelling dataset |
+| `results/m6/m6_oof_predictions.parquet`, `m6_fold_results.csv` | Locked-model out-of-fold performance |
+| `results/m9/m9_gate_result.json`, `m9_report.md` | Final LSA gate (freeze decision) |
+| `models/lsa/v1/lsa_v1_manifest.json` | Frozen model manifest (primary `ExtraTrees_alone`, threshold 0.0555, ensemble configs) |
+| `results/lsa/explainability/` | SHAP values (`.npz`), importance tables and plots |
+| `results/m10/m10_report.md`, `results/m10_6/m10_6_claim_scope.csv` | Temporal findings and which claims are / are not established |
+| `results/m11_6/*_contract.json`, `m11_6_sensor_interface_schema.json` | Frozen QC, sensor-health, temporal-feature and provenance contracts |
+| `results/m11_6/m11_6_m12_handoff_contract.md` | Input/processing/prohibitions for M12 |
+| `artifacts/gates/`, `artifacts/contracts/`, `artifacts/hashes/migration_manifest.json` | Tracked copies of gates, contracts and migration hashes |
+
+---
+
+## IoT Pipeline
+
+Implemented as a simulation only (M11). Physical ingestion is M12 (planned).
+
+```text
+Sensor stream (SIMULATED_SENSOR in M11; PHYSICAL_SENSOR planned for M12)
+  → schema validation (node_id, timestamp, sensor, value, unit; 10-min UTC)
+  → per-sensor QC (range, stuck, missing → flagged MISSING, not imputed)
+  → sensor health state
+  → causal temporal aggregation (no future data)
+  → temporal feature vector
+```
+
+- **Scenarios S0–S4** (normal, rainfall response, wet antecedent, progressive deformation, coupled stress; seed 2026) are **engineering test cases**. They are not historical landslide events and do not validate the retrospective model.
+- **Physical hardware** (ESP32, SX1276 LoRa on AS923, MPU6050, capacitive moisture at 20/40/60 cm, 801S, DHT22) is described in [firmware/physical_node/README.md](firmware/physical_node/README.md). No firmware source is in the repo.
+- **`src/iot/`** provides a simple stream generator, a LoRa JSON packet parser and a stuck-sensor check. These are lighter than the M11 script implementation.
+
+---
+
+## Testing
+
+There is **no automated test suite** (no `tests/` directory, and pytest is not installed in `.venv`). Verification is done by:
+
+| Check | Command |
+|---|---|
+| `src` package smoke test | `python scratch/test_src_imports.py` |
+| Frozen artifact hashes | `python scratch/verify_frozen_integrity.py` |
+| Milestone gates | Inspect `results/<milestone>/*_gate_result.json` after a run |
+
+`pyproject.toml` declares a `dev` extra (`pytest`, `pytest-cov`, `black`, `flake8`), but no tests or lint configuration exist yet.
+
+---
+
+## Development Guide
+
+- **New milestone code** goes in `experiments/<layer>/mN/run_mN_<step>.py`, following the existing standalone-script style, and is run from the repo root.
+- **Reusable logic** goes in `src/<layer>/`. Imports are absolute (`from src.iot...`), so run from the repo root or `pip install -e .`.
+- **Outputs** go in `results/mN_x/` with `mN_x_`-prefixed filenames. Include a `_gate_result.json`, an `_artifact_manifest.csv` with SHA256 hashes, an `_environment.json` and a `_report.md`. Mirror gates and contracts into `artifacts/` if they need to be tracked in git (`results/` is gitignored).
+- **Workflow convention:** audit → correction → independent re-audit (for example M11.1 → M11.2 → M11.3 …), closed by a `*_closure.py` that records the evidence chain.
+- **Configuration** goes in `config/`. New contracts belong to a new milestone; don't edit frozen ones.
+- **Tests:** none exist yet. Put new ones in a top-level `tests/` directory.
+
+---
+
+## Frozen Components
+
+Do not modify, overwrite or retrain the following. Changes require a new version or milestone.
+
+- `models/lsa/v1/` (all checkpoints and `lsa_v1_manifest.json`)
+- `results/m5/temporally_valid_dataset.parquet` and `data/processed/lsa/` partitions
+- `config/temporal_validity_contract.yaml` (seeds, cutoff rules, locked ExtraTrees / REDUCED-PHYSICAL feature set)
+- M9 results and gates; M10 temporal claims (`results/m10_6/`)
+- M11.6 interface contracts (`results/m11_6/`)
+
+### Do not
+
+- retrain or retune LSA v1.0, or change its feature definitions or threshold
+- overwrite historical `results/<milestone>/` folders
+- use observations on or after the event date (`observation_date < event_date`)
+- impute missing temporal values using post-event data; keep missing values explicit
+- mix `SIMULATED_SENSOR` and `PHYSICAL_SENSOR` streams, or treat simulated scenarios as historical events
+- add historical events to the frozen spatial framework
+- commit `.env` or credentials
+
+---
+
+## Limitations
+
+These come from the project's own claim-scope and handoff artifacts:
+
+- Temporal evidence covers only the **2017 and 2023 event horizons**. Broad temporal generalization is **not established** (`results/m10_6/m10_6_claim_scope.csv`).
+- The system is **not** operationally validated or deployment-ready.
+- There is one physical prototype node; multi-node behavior exists only in simulation.
+- The IoT simulator provides engineering test data, not historical validation.
+- LSA v1.0 estimates *where* susceptibility is high, not *when* a landslide will occur.
+
+---
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| `FileNotFoundError` for `results/...` or `satelite_data/...` | The script was run from outside the repo root, or the gitignored data/results were not supplied. `cd` to the repo root. |
+| `ModuleNotFoundError: No module named 'src'` | Run from the repo root, or `pip install -e .`. |
+| `.\.venv\Scripts\Activate.ps1` is blocked | PowerShell execution policy. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or call `.venv\Scripts\python.exe` directly. |
+| `ee.EEException` / not authenticated (M3 scripts) | Run `earthengine authenticate` or configure the service account from `.env.example`. |
+| `FileNotFoundError: Frozen model not found` | `*.joblib` files are gitignored; obtain `models/lsa/v1/` from the maintainers. |
+
+---
+
+## Further Documentation
+
+- [CLAUDE.md](CLAUDE.md): condensed conventions and invariants
+- [config/](config/): contracts and schemas
+- [reports/repository_reorganization_report.md](reports/repository_reorganization_report.md): 2026-09-24 reorganization and migration
+- LSA milestone reports: [reports/m5_report.md](reports/m5_report.md) … [reports/m9_report.md](reports/m9_report.md)
+- Temporal: [results/m10/m10_report.md](results/m10/m10_report.md), [results/m10_6/m10_6_claim_scope.csv](results/m10_6/m10_6_claim_scope.csv)
+- IoT: [results/m11_6/m11_6_m12_handoff_contract.md](results/m11_6/m11_6_m12_handoff_contract.md)
+- Hardware: [firmware/physical_node/README.md](firmware/physical_node/README.md)
+- Earlier LSA audit: [LSA_ensemble/LANDSLIDE_AUDIT_REPORT.md](LSA_ensemble/LANDSLIDE_AUDIT_REPORT.md)
+
+`reports/` and `results/` are gitignored, so links into them only resolve in a populated local working copy.
+
+---
+
+## License & Citation
+
+The in-situ sensor data in `data/raw/iot_physical/` is licensed under **CC BY 4.0**. Source:
+
+> Nisit Pukrongta, Boonyarit Kumkhet, Srikulnath Nilnoree, Taweephong Suksawat, Tanaporn Pechrkool, Virote Pirajnanchai.
 > *Data for: An IoT-Based Multi-Sensor Monitoring System with LoRaWAN for Landslide Early Detection in Risk-Prone Areas.*
+
+Project license (per `pyproject.toml`): `CC-BY-4.0 / MIT`.

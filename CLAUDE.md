@@ -4,7 +4,7 @@ This file guides Claude Code when working in this repository.
 
 ## What this is
 
-LandslideAI is a research codebase for an IoT-enabled spatio-temporal Landslide Early Warning System (LEWS) for the Sa Pa region of northern Vietnam. It has two separate questions:
+LandslideAI is a research codebase for an IoT-enabled spatio-temporal Landslide Early Warning System (LEWS) in northern Vietnam. The LSA dataset is `YenBai_LSA_spatial_dataset.csv`; Sa Pa survey data and Hanoi weather data are used in exploratory work. It has two separate questions:
 
 - **WHERE** is the terrain susceptible? This is answered by **LSA v1.0** (Landslide Susceptibility Assessment), a tree ensemble trained on static GIS, soil, Sentinel-2, ERA5 and GPM features. **It is FROZEN as of milestone M9.**
 - **WHEN** is risk rising? This is the temporal EWS plus IoT telemetry work: M10 is validated, M11 is closed, and M12–M16 are planned (fusion, warning engine, dashboard).
@@ -32,7 +32,7 @@ LandslideAI is a research codebase for an IoT-enabled spatio-temporal Landslide 
 
   Imports are absolute (`from src.lsa...`), which assumes the repo root is the working directory.
 - **`notebooks/`** holds exploration and data-crawling notebooks (Sentinel-2, ERA5, GPM, SRTM, COOLR), LSA modeling and SHAP, and IoT/WSN analysis.
-- **Legacy root directories** (`HN_data/`, `LSA_ensemble/`, `satelite_data/`, `sapa_data/`, `wsn_data/`, `image_data/`, `video_data/`, `trained_models/`, `shap_outputs/`, `prepared_data/`, `manifests/`) are pre-reorganization originals. Most of their contents are duplicated into `notebooks/`, `data/raw/` or `models/`. `archive/legacy/` and `scratch/` hold one-off migration and audit helpers.
+- **Legacy root directories** (`HN_data/`, `LSA_ensemble/`, `satelite_data/`, `sapa_data/`, `wsn_data/`, `image_data/`, `video_data/`, `trained_models/`, `shap_outputs/`, `prepared_data/`, `manifests/`) are pre-reorganization originals. Most of their contents are duplicated into `notebooks/`, `data/raw/` or `models/`. **Exception: `satelite_data/data/` is still a live input.** The M2, M3, M5 and M10.5 scripts read `satelite_data/data/master_dataset/YenBai_LSA_spatial_dataset.csv` and `satelite_data/data/landslide_inventory/...` directly, so do not delete or move it. `archive/legacy/` and `scratch/` hold one-off migration and audit helpers.
 - **`firmware/`** and **`dashboard/`** contain only placeholder READMEs.
 
 ## Output conventions for milestone work
