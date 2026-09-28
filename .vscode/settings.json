@@ -4,3 +4,26 @@
         "file:/**/*.csv": "jupyter-data-wrangler"
     }
 }
+{
+    "files.watcherExclude": {
+        "**/.git/**": true,
+        "**/.venv/**": true,
+        "**/venv/**": true,
+        "**/__pycache__/**": true,
+        "**/data/**": true,
+        "**/datasets/**": true,
+        "**/results/**": true,
+        "**/models/**": true
+    },
+
+    "search.exclude": {
+        "**/.git/**": true,
+        "**/.venv/**": true,
+        "**/venv/**": true,
+        "**/__pycache__/**": true,
+        "**/data/**": true,
+        "**/datasets/**": true,
+        "**/results/**": true,
+        "**/models/**": true
+    }
+}
