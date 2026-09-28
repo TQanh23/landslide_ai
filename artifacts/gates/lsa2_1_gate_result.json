@@ -1,0 +1,214 @@
+{
+  "milestone": "LSA2.1",
+  "timestamp_utc": "2026-09-28T09:50:18.300353+00:00",
+  "input_checks": {
+    "sha256_match": true,
+    "n_rows": [
+      2450,
+      2450
+    ],
+    "n_cols": [
+      22,
+      22
+    ],
+    "n_pos": [
+      1252,
+      1252
+    ],
+    "n_neg": [
+      1198,
+      1198
+    ],
+    "n_dynamic_all_nan": [
+      718,
+      718
+    ],
+    "n_dynamic_partial_nan": [
+      0,
+      0
+    ],
+    "n_spatial_blocks": [
+      296,
+      296
+    ],
+    "n_2017_positives": [
+      718,
+      718
+    ],
+    "n_blocks_with_2017_positives": 5,
+    "n_blocks_with_2023_positives": 10
+  },
+  "baseline_reproduction": {
+    "m6_roc_auc_mean": 0.999789263514327,
+    "e5a_roc_auc_mean": 0.999789263514327,
+    "abs_delta_roc_auc": 0.0,
+    "tolerance": 0.002,
+    "m6_pr_auc_mean": 0.9997623324959044,
+    "e5a_pr_auc_mean": 0.9997623324959044,
+    "abs_delta_pr_auc": 0.0,
+    "fold_manifest": {
+      "m6_validation_assignments": 12250,
+      "e5a_validation_assignments": 12250,
+      "only_in_m6": 0,
+      "only_in_e5a": 0,
+      "identical": true
+    },
+    "status": "PASS"
+  },
+  "e10d_recompute_check": {
+    "neg_cutoff": "2023-08-05",
+    "eligible_years_neg": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "check_ids": [
+      575,
+      603,
+      1146,
+      1294,
+      1686
+    ],
+    "check_max_abs_diff": 0.0,
+    "all_2023_pos_max_abs_diff": 1.4551915228366852e-11,
+    "check_status": "PASS",
+    "n_pos": 534,
+    "n_neg": 111,
+    "neg_nan_counts_recomputed": {
+      "temperature_mean": 0,
+      "soil_moisture_mean": 0,
+      "rainfall_mean_annual": 0,
+      "rainfall_max_3d": 0,
+      "B4_mean": 0,
+      "B8_mean": 0,
+      "NDVI_mean": 0
+    },
+    "era5_pixels": {
+      "n_rows_fingerprinted": 645,
+      "n_rows_without_fingerprint": 0,
+      "n_pixels_total": 14,
+      "n_pixels_with_pos": 4,
+      "n_pixels_with_neg": 14,
+      "n_pixels_shared_pos_neg": 4,
+      "n_pixels_pos_only": 0,
+      "n_pixels_neg_only": 10
+    }
+  },
+  "e10f": {
+    "status": "run",
+    "reason": "",
+    "elapsed_s": 5.6,
+    "n_folds": 14,
+    "n_single_class_folds": 10,
+    "model_random_state": 17,
+    "largest_pos_pixel": "px_08",
+    "largest_pos_pixel_n_pos": 459,
+    "largest_pos_pixel_share": 0.8595505617977528
+  },
+  "experiments_run": [
+    "E5a",
+    "E1_artifacts_only",
+    "E2_static_only",
+    "E3_no2017_all_features",
+    "E4_static_2017_only",
+    "E2b_static_steep_neg",
+    "E6_location_only",
+    "E7_elevation_only",
+    "E8_dynamic_only_no2017",
+    "E9_E2_10km",
+    "E9_E2_20km",
+    "E9_E2_30km",
+    "E9_E3_10km",
+    "E9_E3_20km",
+    "E9_E3_30km",
+    "E10_local_neg_20km",
+    "E10b_2017_local_neg_static",
+    "E10c_2023_local_neg_static_dynamic",
+    "E10c_static",
+    "E10d_window_matched",
+    "E10e_pixel_id_only",
+    "E10f_leave_pixel_out",
+    "E10f_static"
+  ],
+  "negative_buffer_interpretation": "EXCLUSION_ZONE",
+  "overall_status": "CLOSED",
+  "closure": {
+    "timestamp_utc": "2026-09-28T09:54:45.798444+00:00",
+    "E5a_baseline": "PASS",
+    "G1_nan_shortcut_primary": {
+      "hypothesis": "The 2017 all-NaN rows (NaN shortcut) are the primary cause of the M6 AUC",
+      "criterion": "primary if E5a - E3_no2017_all_features > 0.05",
+      "e5a_roc_auc": 0.999789263514327,
+      "e3_roc_auc": 0.998643851143754,
+      "e5a_minus_e3": 0.0011454123705729735,
+      "e1_artifacts_only_roc_auc": 0.7405654430319708,
+      "e1_theoretical_ceiling": 0.786741214057508,
+      "status": "FAIL",
+      "interpretation": "hypothesis rejected"
+    },
+    "G_mechanisms_identified": {
+      "mechanisms": [
+        {
+          "mechanism": "negative-sample geography",
+          "e6_location_only": 0.9995315868925724,
+          "e2_static_only": 0.9089134851768312,
+          "e10_local_neg_20km": 0.6903019392720036,
+          "criterion": "E6 >= 0.95 and E2 - E10_local_neg_20km > 0.1",
+          "pass": true
+        },
+        {
+          "mechanism": "climate-pixel fingerprint",
+          "e10e_pixel_id_only": 0.9309868295246336,
+          "e10c_static": 0.7510424485457908,
+          "criterion": "E10e >= 0.9 and E10e - E10c_static > 0.1",
+          "pass": true
+        },
+        {
+          "mechanism": "temporal-window mismatch",
+          "e10c": 0.9976142152464416,
+          "e10d": 0.9651598305560648,
+          "rainfall_mean_annual_auc_e10c": 0.8072848129027904,
+          "rainfall_mean_annual_auc_e10d": 0.5096163579309647,
+          "rainfall_mean_annual_separation_drop": 0.2976684549718257,
+          "criterion": "E10c - E10d > 0.02 and rainfall_mean_annual separation drop > 0.2",
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    "rainfall_unit_check": {
+      "verdict": "UNIT_BUG_CONFIRMED",
+      "ratio_min": 23.999999999999993,
+      "ratio_max": 24.000000000000004,
+      "row_ids": [
+        1800,
+        1828,
+        856,
+        1443,
+        2442
+      ],
+      "reproduces_m5": true,
+      "raw_duplicates": {
+        "n_duplicate_row_days": 5,
+        "rows_with_duplicates": [
+          856,
+          1443,
+          1800,
+          1828,
+          2442
+        ],
+        "duplicate_values_identical": true
+      },
+      "corrected_range_mm_per_year": [
+        1663.5264686924913,
+        2188.224951110111
+      ]
+    },
+    "lsa_v1_status": "SUPERSEDED",
+    "decision_record": "results/lsa2_1/lsa2_1_decision_record.md",
+    "errata": "artifacts/errata/lsa_v1_errata.md"
+  }
+}

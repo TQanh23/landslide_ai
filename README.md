@@ -25,7 +25,8 @@ Most of the working logic is in **standalone milestone scripts** under `experime
 
 | Component | Status | Evidence |
 |---|---|---|
-| LSA v1.0 (M1–M9) | **FROZEN** after M9 | `models/lsa/v1/lsa_v1_manifest.json`, `results/m9/m9_gate_result.json` (12/12 PASS) |
+| LSA v1.0 (M1–M9) | **FROZEN** after M9, **SUPERSEDED** by lsa2_1 (do not modify or retrain; new LSA work goes to lsa2_x) | `models/lsa/v1/lsa_v1_manifest.json`, `artifacts/gates/lsa2_1_decision_record.md`, `artifacts/errata/lsa_v1_errata.md` |
+| LSA v2 shortcut probe (lsa2_1) | **CLOSED** | `experiments/lsa/v2/`, `artifacts/gates/lsa2_1_gate_result.json` |
 | Temporal validation (M10–M10.6) | **CLOSED**, with limited scope (2017 and 2023 event horizons only) | `results/m10_6/m10_6_claim_scope.csv` |
 | IoT simulation + QC contract (M11–M11.6) | **CLOSED**; interface frozen and handed off to M12 | `results/m11_6/m11_6_gate_result.json`, `results/m11_6/m11_6_m12_handoff_contract.md` |
 | M12 physical-node ingestion | **PLANNED**; `experiments/iot/m12/` is empty | — |
