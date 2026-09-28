@@ -1,17 +1,21 @@
 models:
   lsa_v1:
-    status: "FROZEN"
+    status: "FROZEN"  # and SUPERSEDED by lsa2_1 (config/project.yaml)
     version: "1.0.0"
     model_dir: "models/lsa/v1"
-    primary_model: "ExtraTrees_alone"
-    primary_threshold: 0.0555
+    note: >-
+      models/lsa/v1 holds daily single-location models (50 features, copied from trained_models/),
+      not the M6-M9 LSA model; primary_model and primary_threshold below describe that daily model.
+      No fitted LSA model trained on M5 exists. See artifacts/errata/lsa_v1_errata.md (E3-E4).
+    primary_model: "ExtraTrees_alone"  # daily single-location model, not LSA (errata E4)
+    primary_threshold: 0.0555  # threshold of the daily model, not an LSA threshold (errata E4)
     supported_models:
       - "extra_trees"
       - "xgboost"
       - "lightgbm"
       - "random_forest"
       - "logreg"
-    feature_group_file: "data/processed/lsa/feature_groups.json"
+    feature_group_file: "data/processed/lsa/feature_groups.json"  # daily-model feature groups (= prepared_data/)
     predictions_file: "models/lsa/v1/test_predictions.csv"
 
   temporal_ews_v1:

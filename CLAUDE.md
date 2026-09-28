@@ -6,7 +6,7 @@ This file guides Claude Code when working in this repository.
 
 LandslideAI is a research codebase for an IoT-enabled spatio-temporal Landslide Early Warning System (LEWS) in northern Vietnam. The LSA dataset is `YenBai_LSA_spatial_dataset.csv`; Sa Pa survey data and Hanoi weather data are used in exploratory work. It has two separate questions:
 
-- **WHERE** is the terrain susceptible? This is answered by **LSA v1.0** (Landslide Susceptibility Assessment), a tree ensemble trained on static GIS, soil, Sentinel-2, ERA5 and GPM features. **It is FROZEN as of milestone M9 and SUPERSEDED by the lsa2_1 shortcut probe** (`artifacts/gates/lsa2_1_decision_record.md`, `artifacts/errata/lsa_v1_errata.md`). v1 must still not be modified or retrained; new LSA work goes to the lsa2_x branch.
+- **WHERE** is the terrain susceptible? This was addressed by **LSA v1.0** (Landslide Susceptibility Assessment; M2–M9 evaluated ExtraTrees on static GIS, soil, Sentinel-2, ERA5 and GPM features). **LSA v1.0 is SUPERSEDED** by the lsa2_1 shortcut probe (`artifacts/gates/lsa2_1_decision_record.md`); it stays frozen and must not be modified or retrained. The files in `models/lsa/v1/` are not an LSA model (errata E4). New LSA work goes to the lsa2_x branch (`experiments/lsa/v2/`).
 - **WHEN** is risk rising? This is the temporal EWS plus IoT telemetry work: M10 is validated, M11 is closed, and M12–M16 are planned (fusion, warning engine, dashboard).
 
 `README.md` holds the full architecture, roadmap table and provenance categories. `config/project.yaml` holds the status of each layer in machine-readable form.
@@ -15,7 +15,7 @@ LandslideAI is a research codebase for an IoT-enabled spatio-temporal Landslide 
 
 - Windows, Python 3.12 in `.venv/`. Run scripts with `.venv/Scripts/python.exe <script>` or activate `.venv\Scripts\Activate.ps1`.
 - The dependency lists do not match: `requirements.txt` is the full research set (GEE, rasterio, torch, landlab and more), while `pyproject.toml` is a minimal core with `dev`/`cv`/`physics` extras.
-- There is no test suite and no linter config in use. The smoke test for `src/` is `python scratch/test_src_imports.py`, which checks the frozen LSA manifest, the IoT simulator and the fusion/warning logic.
+- There is no test suite and no linter config in use. The smoke test for `src/` is `python scratch/test_src_imports.py`, which checks the `models/lsa/v1` manifest fields (not LSA validity), the IoT simulator and the fusion/warning logic.
 - The frozen-artifact integrity check is `python scratch/verify_frozen_integrity.py`.
 - API keys (OpenWeather, Earth Engine, LoRaWAN) go in `.env`; see `.env.example`.
 
@@ -25,7 +25,8 @@ LandslideAI is a research codebase for an IoT-enabled spatio-temporal Landslide 
 - **The root-level `run_m*.py`, `generate_m*.py`, `create_era5_audit.py` and `debug_s2.py` files are byte-identical copies** of the files under `experiments/`, left over from the 2026-09-24 reorganization. If you edit one, keep the other in sync, or ask the user whether the root copies can be removed.
 - **Scripts use CWD-relative paths.** Run them from the repo root. They read and write the *flat* layout: `results/m5/...`, `results/m11_6/...`, `data/m3_6_corrected/...`, `config/temporal_validity_contract.yaml`. They do **not** use the layered `results/lsa/`, `results/temporal/` or `results/iot/` dirs. Those layered dirs are copies made during the reorganization, and both layouts currently exist.
 - **`src/`** is an installable package with about 300 lines in total. Most modules are thin stubs or interfaces laid out for M12–M16 (`common`, `lsa`, `temporal`, `iot`, `fusion`, `dashboard`). The pieces that work are:
-  - `src/lsa/model/frozen_loader.py`: loads `models/lsa/v1/*.joblib` and the manifest.
+  - `src/lsa/model/frozen_loader.py`: loads `models/lsa/v1/*.joblib` and the manifest. These are the daily single-location models, not an LSA model (errata E4); the smoke test and `verify_frozen_integrity.py` only confirm the files exist and are unchanged.
+  - `src/lsa/evaluation/spatial_cv.py`: the shared 5 km spatial CV protocol used by the lsa2_x branch.
   - `src/iot/simulator/node_simulator.py`: generates a synthetic 10-minute node stream.
   - `src/fusion/spatial_temporal/matrix_fusion.py`: the spatial × temporal matrix mapping to NORMAL, ADVISORY, WATCH, WARNING or DANGER.
   - `src/fusion/warning/trigger_logic.py`: composite-risk thresholds.
@@ -48,12 +49,13 @@ Each milestone step writes a consistent set of artifacts, and new work should fo
 
 ## Scientific invariants: do not violate
 
-1. **Do not change LSA v1.0.** Do not retrain, overwrite or modify `models/lsa/v1/`, `results/m5/temporally_valid_dataset.parquet` (SHA256 `9051c8dff78f8ee182b3572c4b7032a2f11ed6dc314ceeaea94d4234e9cfd711`), the M5 partitions or the feature definitions. The primary model is `ExtraTrees_alone` with threshold `0.0555`. Anything new is a new version or a new milestone. v1.0 is SUPERSEDED (lsa2_1) but stays frozen: record known defects in `artifacts/errata/lsa_v1_errata.md` instead of editing v1, and put new LSA work in the lsa2_x branch.
+1. **Do not change LSA v1.0.** Do not retrain, overwrite or modify `models/lsa/v1/`, `results/m5/temporally_valid_dataset.parquet` (SHA256 `9051c8dff78f8ee182b3572c4b7032a2f11ed6dc314ceeaea94d4234e9cfd711`), the M5 partitions (`data/processed/lsa/`, which are byte-identical to `prepared_data/`, i.e. the daily-model splits) or the feature definitions. `models/lsa/v1/` holds 6 **daily single-location models** (50 features, copied from `trained_models/` on 2026-09-24), **not** the M6–M9 LSA model; the threshold `0.0555` (`ExtraTrees_alone`) belongs to that daily model, and no fitted LSA model artifact trained on M5 exists (see `artifacts/errata/lsa_v1_errata.md`, E3–E4). Anything new is a new version or a new milestone. v1.0 is SUPERSEDED (lsa2_1) but stays frozen: record known defects in the errata instead of editing v1, and put new LSA work in the lsa2_x branch.
 2. **Zero lookahead.** Every temporal feature must satisfy `observation_date < event_date` (`config/temporal_validity_contract.yaml`, `config/temporal_contract.yaml`). Negatives use a fixed global cutoff at the end of the study period. Annual features use complete calendar years only. Imputation is allowed only from pre-event data.
 3. **Locked evaluation protocol.** Use ExtraTrees with the REDUCED-PHYSICAL feature set, spatial CV, and the predetermined seeds `[17, 29, 41, 53, 67]` (5 seeds × 5 folds). Do not tune hyperparameters on frozen components.
 4. **Provenance tags.** Every record is labelled `PHYSICAL_SENSOR` (only one real node, `Node1`), `SIMULATED_SENSOR`, `HISTORICAL_REMOTE_SENSING` or `HISTORICAL_EVENT`. Never mix simulated and physical data without labelling it.
 5. **No operational claims.** This is an experimental prototype that has not been field-validated. Reports and docs must not describe it as a deployable life-safety system.
 6. **IoT sensor contract** (M11.6, `config/sensor_schema.yaml`): absolute UTC timestamps, 10-minute sampling, and missing values are kept and flagged as MISSING by QC. Compare floats in a NaN-aware way; the M11.5 "determinism mismatches" came from `NaN != NaN`.
+7. **Model artifacts must match their training data.** Every new model artifact must come with a check that the number and names of its input features match the dataset it was trained on (e.g. `feature_names_in_` vs the dataset's predictor columns), not only a hash check. A hash only proves a file is unchanged, not what it is.
 
 ## Other notes
 

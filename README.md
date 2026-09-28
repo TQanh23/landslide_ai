@@ -25,7 +25,7 @@ Most of the working logic is in **standalone milestone scripts** under `experime
 
 | Component | Status | Evidence |
 |---|---|---|
-| LSA v1.0 (M1–M9) | **FROZEN** after M9, **SUPERSEDED** by lsa2_1 (do not modify or retrain; new LSA work goes to lsa2_x) | `models/lsa/v1/lsa_v1_manifest.json`, `artifacts/gates/lsa2_1_decision_record.md`, `artifacts/errata/lsa_v1_errata.md` |
+| LSA v1.0 (M1–M9) | **FROZEN** after M9, **SUPERSEDED** by lsa2_1 (do not modify or retrain; new LSA work goes to lsa2_x). `models/lsa/v1/` holds daily single-location models, not the M6–M9 LSA model, and no fitted LSA model on M5 exists (errata E4) | `artifacts/gates/lsa2_1_decision_record.md`, `artifacts/errata/lsa_v1_errata.md` |
 | LSA v2 shortcut probe (lsa2_1) | **CLOSED** | `experiments/lsa/v2/`, `artifacts/gates/lsa2_1_gate_result.json` |
 | Temporal validation (M10–M10.6) | **CLOSED**, with limited scope (2017 and 2023 event horizons only) | `results/m10_6/m10_6_claim_scope.csv` |
 | IoT simulation + QC contract (M11–M11.6) | **CLOSED**; interface frozen and handed off to M12 | `results/m11_6/m11_6_gate_result.json`, `results/m11_6/m11_6_m12_handoff_contract.md` |
@@ -107,7 +107,7 @@ landslide_ai/
 |---|---|
 | `experiments/` | One script per milestone step. Each script is standalone: it reads earlier results and writes `results/<milestone>/`. |
 | `config/` | Contracts and settings (see [Configuration](#configuration)). |
-| `models/lsa/v1/` | Frozen `.joblib` models (ExtraTrees, XGBoost, LightGBM, RF, LogReg plus scaler), `lsa_v1_manifest.json`, `frozen_config.json`, test predictions. |
+| `models/lsa/v1/` | Frozen `.joblib` models (ExtraTrees, XGBoost, LightGBM, RF, LogReg plus scaler), `lsa_v1_manifest.json`, `frozen_config.json`, test predictions. These are daily single-location models (50 features) copied from `trained_models/`, not an LSA model ([errata E4](artifacts/errata/lsa_v1_errata.md)). |
 | `artifacts/` | Mirrored contracts (`contracts/`), schemas, M8/M9 gate files, `hashes/migration_manifest.json`. |
 | `results/` | Milestone outputs in a **flat** layout (`results/m5/`, `results/m11_6/`, …). The layered `results/lsa/`, `results/temporal/` and `results/iot/` folders are copies made during the 2026-09-24 reorganization; scripts do not read them. `results/lsa/explainability/` holds the SHAP outputs. |
 | `reports/` | Markdown reports for M2–M9 (flat, with copies in `reports/lsa/`) plus `repository_reorganization_report.md`. M10/M11 reports sit inside `results/m10*/`. |
@@ -164,7 +164,9 @@ python scratch/test_src_imports.py          # smoke test: LSA manifest, IoT simu
 
 Expected final lines: `ALL FROZEN ARTIFACT CHECKS PASSED PERFECTLY!` and `ALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!`.
 
-**5. Minimal example: load the frozen LSA model and the frozen dataset**
+**5. Minimal example: load the frozen `models/lsa/v1` model and the frozen dataset**
+
+The loaded model is the daily single-location model in `models/lsa/v1/` (50 features, threshold 0.0555), not an LSA susceptibility model; it cannot score M5 rows ([errata E4](artifacts/errata/lsa_v1_errata.md)).
 
 ```powershell
 python -c "from src.lsa.model.frozen_loader import load_lsa_manifest, load_frozen_lsa; m = load_lsa_manifest(); print(m['primary_model'], m['primary_threshold']); print(type(load_frozen_lsa('extra_trees')))"
@@ -249,7 +251,7 @@ Scripts are listed in execution order within each milestone. Paths are relative 
 | External sources (reorganized copies) | `data/external/{dem,era5,gpm,sentinel,inventory}/` | CSV, GeoTIFF | `HISTORICAL_REMOTE_SENSING` / `HISTORICAL_EVENT` |
 | GEE extraction chunks (M3.6) | `data/m3_6/raw/`, `data/m3_6_corrected/raw/` | CSV | `HISTORICAL_REMOTE_SENSING` |
 | Frozen dataset | `results/m5/temporally_valid_dataset.parquet` (SHA256 `9051c8df…d711`) | Parquet | — |
-| Frozen train/val/test partitions | `data/processed/lsa/` (`train.csv`, `val.csv`, `test.csv`, `feature_groups.json`) | CSV/JSON | — |
+| Frozen train/val/test partitions | `data/processed/lsa/` (`train.csv`, `val.csv`, `test.csv`, `feature_groups.json`); byte-identical to `prepared_data/`, i.e. the daily single-location model's year splits, not M5 ([errata E3](artifacts/errata/lsa_v1_errata.md)) | CSV/JSON | — |
 | Historical survey (Sa Pa) | `data/raw/historical/` | CSV | `HISTORICAL_EVENT` |
 | Physical IoT telemetry | `data/raw/iot_physical/`: the published LoRaWAN dataset by Pukrongta et al. (see `ReadMe_Dataset_Description.txt`), Node1/Node2 files | XLSX/CSV | `PHYSICAL_SENSOR` |
 | Simulated IoT | Generated into `results/m11*/`; `data/raw/iot_simulated/` is empty | CSV | `SIMULATED_SENSOR` |
@@ -269,7 +271,7 @@ Each milestone folder follows the same pattern: `<mN_x>_gate_result.json` (PASS/
 | `results/m5/temporally_valid_dataset.parquet` | Frozen modelling dataset |
 | `results/m6/m6_oof_predictions.parquet`, `m6_fold_results.csv` | Locked-model out-of-fold performance |
 | `results/m9/m9_gate_result.json`, `m9_report.md` | Final LSA gate (freeze decision) |
-| `models/lsa/v1/lsa_v1_manifest.json` | Frozen model manifest (primary `ExtraTrees_alone`, threshold 0.0555, ensemble configs) |
+| `models/lsa/v1/lsa_v1_manifest.json` | Frozen model manifest (primary `ExtraTrees_alone`, threshold 0.0555, ensemble configs). Its threshold, configs and feature schema describe the daily single-location model, and its `training_dataset` (M5) is wrong ([errata E3–E4](artifacts/errata/lsa_v1_errata.md)) |
 | `results/lsa/explainability/` | SHAP values (`.npz`), importance tables and plots |
 | `results/m10/m10_report.md`, `results/m10_6/m10_6_claim_scope.csv` | Temporal findings and which claims are / are not established |
 | `results/m11_6/*_contract.json`, `m11_6_sensor_interface_schema.json` | Frozen QC, sensor-health, temporal-feature and provenance contracts |
@@ -326,7 +328,7 @@ There is **no automated test suite** (no `tests/` directory, and pytest is not i
 
 Do not modify, overwrite or retrain the following. Changes require a new version or milestone.
 
-- `models/lsa/v1/` (all checkpoints and `lsa_v1_manifest.json`)
+- `models/lsa/v1/` (all checkpoints and `lsa_v1_manifest.json`). They are kept as-is although they are daily single-location models, not the M6–M9 LSA model; LSA v1.0 is SUPERSEDED ([errata E4](artifacts/errata/lsa_v1_errata.md)).
 - `results/m5/temporally_valid_dataset.parquet` and `data/processed/lsa/` partitions
 - `config/temporal_validity_contract.yaml` (seeds, cutoff rules, locked ExtraTrees / REDUCED-PHYSICAL feature set)
 - M9 results and gates; M10 temporal claims (`results/m10_6/`)

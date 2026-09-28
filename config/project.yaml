@@ -13,8 +13,12 @@ scientific_status:
   lsa_superseded_by: "lsa2_1"
   lsa_decision_record: "artifacts/gates/lsa2_1_decision_record.md"
   lsa_errata: "artifacts/errata/lsa_v1_errata.md"
+  lsa_v1_note: >-
+    models/lsa/v1 holds daily single-location models (50 features, copied from trained_models/),
+    not the M6-M9 LSA model; threshold 0.0555 belongs to that daily model; no fitted LSA model
+    trained on M5 exists (errata E4).
   lsa_active_branch: "lsa2_x (experiments/lsa/v2/, results/lsa2_N/)"
-  spatial_layer: "WHERE is the landscape susceptible? (Resolved via LSA v1.0)"
+  spatial_layer: "WHERE is the landscape susceptible? (Open: LSA v1.0 SUPERSEDED; work continues in lsa2_x)"
   temporal_layer: "WHEN is risk increasing? (Active research M10-M14)"
   fusion_layer: "Spatio-Temporal Fusion (Planned M15)"
   system_layer: "End-to-End System Testbed (Planned M16)"
