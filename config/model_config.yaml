@@ -1,6 +1,6 @@
 models:
   lsa_v1:
-    status: "FROZEN"  # and SUPERSEDED by lsa2_1 (config/project.yaml)
+    status: "SUPERSEDED"  # by lsa2_1; files frozen at M9 and kept immutable (artifacts/errata/lsa_v1_errata.md)
     version: "1.0.0"
     model_dir: "models/lsa/v1"
     note: >-

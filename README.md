@@ -233,7 +233,7 @@ Scripts are listed in execution order within each milestone. Paths are relative 
 | M6 | Locked ExtraTrees, 5-fold spatial CV × 5 seeds | `lsa/m6/run_m6_model_evaluation.py` | M5 dataset | `results/m6/` (OOF predictions, fold results) | Closed |
 | M7 | Performance plausibility and leakage audit | `lsa/m7/run_m7_performance_audit.py` | `results/m5`, `results/m6` | `results/m7/` | Closed |
 | M8 | Controlled robustness experiment | `lsa/m8/run_m8_robustness_experiment.py` | M5, M6 | `results/m8/`, `artifacts/gates/m8_gate_result.json` | Closed |
-| M9 | Dynamic-predictor attribution; LSA freeze | `lsa/m9/run_m9_attribution_experiment.py`, then `generate_m9_report_and_manifest.py` | M5, M8 | `results/m9/`, `artifacts/gates/m9_gate_result.json` | **FROZEN** |
+| M9 | Dynamic-predictor attribution; LSA freeze | `lsa/m9/run_m9_attribution_experiment.py`, then `generate_m9_report_and_manifest.py` | M5, M8 | `results/m9/`, `artifacts/gates/m9_gate_result.json` | **FROZEN**, **SUPERSEDED** by lsa2_1 ([errata](artifacts/errata/lsa_v1_errata.md)) |
 | M10 | Temporal validation (event-aligned, zero-lookahead) | `temporal/m10/run_m10_temporal_validation.py` | M5, M8 CV manifest, `data/m3_6_corrected/raw/` | `results/m10/` | Closed |
 | M10.1 | Event-holdout dataset | none in repo | — | `results/m10_1/` (read by M10.2–M10.4) | Closed (outputs only) |
 | M10.2–M10.6 | Audit, diagnosis, event horizons, data expansion, closure | `run_m10_2_audit.py`, `run_m10_3_diagnosis.py`, `run_m10_4.py`, `run_m10_5_data_expansion.py`, `run_m10_5_1_audit.py`, `run_m10_5_2_audit.py`, `run_m10_6_closure.py` | `results/m10*/` | `results/m10_2/` … `results/m10_6/` | Closed |
