@@ -1,5 +1,7 @@
 # LandslideAI: Kế hoạch tổng quan
 
+> Bản chuẩn nằm trong repo; mọi bản ngoài repo đã lỗi thời.
+
 Phiên bản: 2026-09-28
 Phạm vi: LSA v2 (3 tuần) → NCKH (khoảng 3 tháng) → Đồ án tốt nghiệp (khoảng 1 tháng sau NCKH)
 
@@ -56,6 +58,7 @@ Ba cơ chế thổi phồng, xếp theo mức ảnh hưởng:
 - Ngưỡng 0,0555 và các chỉ số test của v1 thuộc về mô hình theo ngày.
 - Lỗi đơn vị `rainfall_mean_annual`: dư hệ số ×24. Giá trị đúng khoảng 1.900 mm/năm.
 - Batch 2023 (534 điểm) đến từ một đợt tin tức duy nhất phủ 3 tỉnh, nên chất lượng nhãn thấp.
+- COOLR chỉ chứa một phần kiểm kê Amatya: thiếu 6.148/10.873 điểm ở Việt Nam (D3, D4; `artifacts/decisions/lsa2_2_closure_addendum.md`).
 - Dữ liệu IoT "vật lý" (Node1/Node2) là bộ dữ liệu công khai của Pukrongta và cộng sự. Chu kỳ lấy mẫu khoảng 73 giây, không có cảm biến áp suất hay đo chuyển vị thật.
 
 ### 2.3 Tài sản có thể dùng lại
@@ -71,8 +74,8 @@ Ba cơ chế thổi phồng, xếp theo mức ảnh hưởng:
 
 | RQ | Câu hỏi | Nơi trả lời |
 |---|---|---|
-| RQ1 | Những cơ chế nào làm AUC của LSM bị thổi phồng dù đã dùng spatial CV, và mỗi cơ chế đóng góp bao nhiêu? | lsa2_1 (đã xong), NCKH |
-| RQ2 | Khi thiết kế dữ liệu loại bỏ các cơ chế đó, mô hình LSA đạt hiệu năng thật là bao nhiêu? | lsa2_2 → lsa2_4 |
+| RQ1 | Những cơ chế nào làm AUC của LSM bị thổi phồng dù đã dùng spatial CV, và mỗi cơ chế đóng góp bao nhiêu? (dữ liệu Yên Bái, LSA v1) | lsa2_1 (đã xong), NCKH |
+| RQ2 | Khi thiết kế dữ liệu loại bỏ các cơ chế đó, mô hình LSA đạt hiệu năng thật là bao nhiêu? (sự kiện 23/6/2018, Sìn Hồ, Lai Châu) | lsa2_2 → lsa2_4 |
 | RQ3 | Pipeline QC/health có phát hiện được lỗi thật trên node lab không, và cảm biến ẩm đất giá rẻ chính xác đến đâu sau hiệu chỉnh? | M12 (IoT lab) |
 
 ---
@@ -94,22 +97,23 @@ Ba cơ chế thổi phồng, xếp theo mức ảnh hưởng:
 
 **Tuần 1 (29/9 – 4/10): lsa2_2, kiểm kê nhãn và vùng sự kiện** (đã đóng, `artifacts/decisions/lsa2_2_closure_record.md`)
 - Lọc bản ghi Amatya/Planet theo ngày sự kiện trên toàn Tây Bắc, không giới hạn trong Yên Bái. Đếm số điểm theo sự kiện.
-- **Kết quả:** 6 sự kiện trong vùng 6 tỉnh. Sự kiện được chọn là **23/6/2018** (583 điểm, N_eff 38,2, chủ yếu ở Sìn Hồ, Lai Châu), không phải 8/2017 (8/2017 chỉ có N_eff 2,5). G-label PASS, G-events FAIL.
-- Vùng khảo sát: (convex hull + 5 km) ∩ footprint ảnh đã lập bản đồ của Amatya et al. (2022), 2786 km² (deviation D1).
-- Ghi lại các sự kiện Planet khác ở Tây Bắc làm ứng viên cho tập kiểm định ngoài sự kiện. **Kết quả:** chỉ 2 sự kiện đạt (cần 3), G-events FAIL, kiểm định ngoài sự kiện chuyển sang hướng phát triển.
+- **Kết quả:** sự kiện được chọn là **23/6/2018** (Sìn Hồ, Tam Đường, Than Uyên, Lai Châu). Trên COOLR: 583 điểm, N_eff 38,2; trên Amatya (D4): 1149 điểm, N_eff 35,9. G-label PASS trên cả hai.
+- Vùng khảo sát: (convex hull điểm Amatya + 5 km) ∩ footprint của sự kiện ∩ vùng 6 tỉnh, 2794 km² (deviation D3).
+- Ghi lại các sự kiện Planet khác ở Tây Bắc làm ứng viên cho tập kiểm định ngoài sự kiện. **Kết quả:** G-events FAIL trên COOLR (2 sự kiện), PASS trên Amatya (4 sự kiện, D4), nên kiểm định ngoài sự kiện được đưa vào lsa2_4.
 - Kiểm tra nhanh tọa độ batch tin tức 2023 (trùng lặp, làm tròn, gán theo trọng tâm xã). Kết quả chỉ phục vụ phần thảo luận.
 - Viết script lấy mẫu âm trên Earth Engine.
 - **Đầu ra:** `lsa2_2_label_inventory.csv`, `lsa2_2_study_area.geojson`, script lấy mẫu đã chạy thử trên 20 điểm.
 
 **Tuần 2 (5/10 – 11/10): lsa2_3, dựng dataset v2**
-- **Mẫu dương:** các điểm Planet của sự kiện 23/6/2018 trong vùng khảo sát. Chạy thêm cùng pipeline cho sự kiện 10/10/2017 (N_eff 13,8), chỉ ở mức khám phá (lặp lại trong sự kiện, không phải kiểm định ngoài sự kiện).
+- **Mẫu dương:** 1149 điểm Amatya của sự kiện 23/6/2018 trong vùng khảo sát (D3). Chạy thêm cùng pipeline cho sự kiện 10/10/2017 (Amatya: 3456 điểm, N_eff 29,0) làm bản lặp lại trong sự kiện.
 - **Mẫu âm:** lấy ngẫu nhiên trong vùng khảo sát, tỷ lệ 1:1 (thêm bộ 1:3 để kiểm tra độ nhạy). Loại trừ bán kính khoảng 250 m quanh mọi điểm trượt trong COOLR.
-- **Đặc trưng:** 6 đặc trưng tĩnh cũ (elevation, slope, aspect, roughness, clay, gamma), trích bằng đúng nguồn và code gốc. Thêm lớp phủ trước sự kiện (Copernicus 100 m năm 2017; phương án 10 m: tổ hợp Dynamic World 6/2017–5/2018), khoảng cách tới sông/suối và khoảng cách tới đường (OSM, hạn chế: OSM hiện tại có thể có đường làm sau sự kiện). **Không dùng ESA WorldCover** (2020/2021 sau sự kiện, có thể chứa vết trượt, gây rò nhãn). Không dùng đặc trưng khí hậu hay Sentinel tổng hợp.
+- **Đặc trưng:** 6 đặc trưng tĩnh cũ (elevation, slope, aspect, roughness, clay, gamma), trích bằng đúng nguồn và code gốc. Thêm lớp phủ trước cửa sổ ảnh (Copernicus 100 m năm 2015), khoảng cách tới sông/suối (HydroRIVERS) và khoảng cách tới đường (OSM lịch sử qua ohsome tại 1/1/2016). **Không dùng ESA WorldCover** (2020/2021 sau sự kiện, có thể chứa vết trượt, gây rò nhãn). Không dùng đặc trưng khí hậu hay Sentinel tổng hợp.
 - **Đầu ra:** `lsa2_3_dataset.parquet` kèm SHA256, bảng mô tả đặc trưng, bảng kiểm tra NaN theo lớp.
 
 **Tuần 3 (12/10 – 18/10): lsa2_4, mô hình, đánh giá, đóng gói**
-- Chạy spatial CV với khối 2 km và 5 km, 5 seed × 5 fold. Mô hình gồm ExtraTrees (cấu hình khóa), RF và LogReg.
+- Chạy spatial CV, 5 seed × 5 fold. Kích thước khối chính = trung vị practical range của variogram các đặc trưng liên tục (lưới 500 m, chỉ dùng đặc trưng, không dùng nhãn), làm tròn lên 1 km; khối 5 km và 2 km chỉ báo cáo độ nhạy. Mô hình gồm ExtraTrees (cấu hình khóa), RF và LogReg.
 - Báo cáo ROC-AUC, PR-AUC, số cụm độc lập và số fold chỉ có một lớp. So sánh với các mốc E10b (0,815) và E10c_static (0,751).
+- Kiểm định ngoài sự kiện: huấn luyện trên 23/6/2018, kiểm tra trên 10/10/2017 và chiều ngược lại (1:1; ROC-AUC, PR-AUC, CI bootstrap theo khối 5 km, 1000 lần). Không ảnh hưởng Cổng A; không gian và sự kiện bị lẫn nhau.
 - Kiểm tra độ nhạy theo tỷ lệ lớp (1:1 và 1:3), dựa trên độ ổn định thứ hạng trên bản đồ.
 - Chọn ngưỡng theo tỷ lệ diện tích cảnh báo (10–20% diện tích), không tối ưu F1.
 - Fit mô hình cuối trên toàn bộ dữ liệu, lưu kèm manifest và bài kiểm tra khớp đặc trưng.
@@ -132,7 +136,7 @@ Ba cơ chế thổi phồng, xếp theo mức ảnh hưởng:
 | 23/11 – 6/12 | Thảo luận, hạn chế (5 cụm, một sự kiện, chất lượng nhãn, các khiếm khuyết của v1), tổng quan tài liệu |
 | 7/12 – 27/12 | Chỉnh sửa theo góp ý của giáo viên hướng dẫn. Nếu được đồng ý, chuyển thành bản thảo gửi JSTCE (HUCE) |
 
-Trục của bài: *Thiết kế tập dữ liệu có thể đẩy AUC của mô hình nhạy cảm trượt lở lên gần 1 dù đã dùng spatial CV. Nghiên cứu định lượng ba cơ chế thổi phồng trên dữ liệu Yên Bái, và hiệu năng thật sau khi thiết kế lại dữ liệu.*
+Trục của bài: *Thiết kế tập dữ liệu có thể đẩy AUC của mô hình nhạy cảm trượt lở lên gần 1 dù đã dùng spatial CV. Nghiên cứu định lượng ba cơ chế thổi phồng trên dữ liệu Yên Bái (RQ1, LSA v1), và hiệu năng thật sau khi thiết kế lại dữ liệu trên sự kiện 23/6/2018 ở Sìn Hồ, Lai Châu (RQ2).*
 
 **Nhánh IoT: M12 (song song, từ 29/9)**
 | Thời gian | Việc | Đầu ra |
@@ -185,7 +189,7 @@ Mô hình mái dốc thu nhỏ: tưới mưa nhân tạo đến khi trượt, ch
 | Cổng | Thời điểm | Điều kiện | Nếu không đạt |
 |---|---|---|---|
 | G-label | 4/10 | Sự kiện tốt nhất theo N_eff (khối 5 km) có ≥300 điểm và N_eff ≥15 (10–15: đạt kèm hạn chế) | Dùng E10b làm kết quả chính, ghi rõ giới hạn 5 cụm. **Kết quả 29/9: PASS** (23/6/2018, 583 điểm, N_eff 38,2) |
-| G-events | 4/10 | ≥3 sự kiện, mỗi sự kiện ≥50 điểm và N_eff ≥3 | Nếu đạt: thêm kiểm định ngoài sự kiện vào NCKH (không bắt buộc). Nếu không: bỏ, chỉ ghi ở hướng phát triển. **Kết quả 29/9: FAIL** (2 sự kiện đạt), đã bỏ khỏi NCKH |
+| G-events | 4/10 | ≥3 sự kiện, mỗi sự kiện ≥50 điểm và N_eff ≥3 | Nếu đạt: thêm kiểm định ngoài sự kiện vào NCKH (không bắt buộc). Nếu không: bỏ, chỉ ghi ở hướng phát triển. **Kết quả 29/9: FAIL trên COOLR, PASS trên Amatya (D4)**; kiểm định ngoài sự kiện đưa vào lsa2_4 |
 | A | 18/10 | ROC-AUC v2 trong khoảng 0,70–0,90 | Xem mục 5, giai đoạn A |
 | G-lab | 25/10 | Node đã gửi dữ liệu end-to-end | Chạy pipeline trên dữ liệu Pukrongta, rút gọn thí nghiệm lab về 1–2 cái |
 | G-lab-geo | 8/11 | Có quyền dùng lab địa kỹ thuật (cân, tủ sấy) | Hiệu chỉnh độ ẩm bằng cân gia dụng và lò sấy, ghi rõ độ chính xác |
