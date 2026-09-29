@@ -1,0 +1,90 @@
+{
+  "milestone": "lsa2_2",
+  "generated_utc": "2026-09-29T04:19:54+00:00",
+  "preregistration": {
+    "path": "artifacts/decisions/lsa2_2_gate_preregistration.md",
+    "commit": "cec4235",
+    "sha256": "ad43323174b990c3bf42547b5e9982dd378249abee0d3d4e61fb5ee8739312de"
+  },
+  "inputs": {
+    "coolr": {
+      "path": "satelite_data/data/landslide_inventory/landslide_events_vietnam_coolr.csv",
+      "sha256": "23e93306cb42997ef459aacb13003389ee35bc3ee484f9d82e4ae59245ce3fe7",
+      "n_records": 6030
+    },
+    "domain": {
+      "path": "data/lsa2_2/northwest_domain_gaul2015.geojson",
+      "sha256": "0a105df4320fd2538e6f1febce9a698199829e487eda874a4dce18f69b5dd864"
+    },
+    "v1_crosswalk_context_only": {
+      "path": "results/m2/event_sample_crosswalk.csv",
+      "sha256": "6bc42d2fb8f21a5d83190c57821201ba97efc0ab88f66627cd517c97cb03812d"
+    }
+  },
+  "open_items": {
+    "O1": {
+      "source_name": "Rainfall-induced landslide inventories for Lower Mekong",
+      "n_records": 4717,
+      "citations": [
+        "Amatya, P., Kirschbaum, D. & Stanley, T. (2022) Rainfall-induced landslide inventories for Lower Mekong based on Planet imagery and a semi-automatic mapping method. Geoscience Data Journal, 9, 315-327. Available from: https://doi.org/10.1002/gdj3.145"
+      ],
+      "resolved": true
+    },
+    "O2": {
+      "note": "GAUL 2015 used as specified; re-export SHA256 matched pre-registered hash"
+    },
+    "O3": {
+      "regex": "\\d{4}-\\d{2}-\\d{2}",
+      "n_non_matching": 0,
+      "resolved": true
+    }
+  },
+  "counts": {
+    "planet_total": 4717,
+    "planet_in_domain": 2824,
+    "n_events_exact_date": 6,
+    "n_clusters_7day_sensitivity": 6
+  },
+  "thresholds_quoted_from_record": {
+    "G_label": {
+      "PASS": "points >= 300 and N_eff >= 15",
+      "PASS_WITH_LIMITATION": "points >= 300 and 10 <= N_eff < 15",
+      "FAIL": "N_eff < 10 or points < 300",
+      "evaluated_on": "best event by N_eff (5 km blocks)"
+    },
+    "G_events": "PASS if >= 3 distinct events each have >= 50 in-domain points AND N_eff >= 3 (5 km)",
+    "reported_only": "2 km metrics and 7-day merge sensitivity cannot change any gate outcome"
+  },
+  "G_label": {
+    "outcome": "PASS",
+    "event_date": "2018-06-23",
+    "n_points": 583,
+    "n_eff_5km": 38.202652579521185,
+    "n_blocks_5km": 69,
+    "largest_block_share_5km": 0.05660377358490566,
+    "n_eff_2km_reported_only": 104.61341951369653,
+    "tied_on_max_n_eff": [
+      "2018-06-23"
+    ],
+    "context_other_events_meeting_label_conditions": [
+      "2017-10-10"
+    ]
+  },
+  "G_events": {
+    "outcome": "FAIL",
+    "n_qualifying": 2,
+    "qualifying_events": [
+      {
+        "event_date": "2018-06-23",
+        "n_points": 583,
+        "n_eff_5km": 38.202652579521185
+      },
+      {
+        "event_date": "2017-10-10",
+        "n_points": 1084,
+        "n_eff_5km": 13.832650562697179
+      }
+    ]
+  },
+  "n_deviations": 0
+}
