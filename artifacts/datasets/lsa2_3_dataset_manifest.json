@@ -1,6 +1,6 @@
 {
   "milestone": "lsa2_3",
-  "generated_utc": "2026-09-29T11:14:14+00:00",
+  "generated_utc": "2026-09-29T11:51:15+00:00",
   "preregistration": {
     "path": "artifacts/decisions/lsa2_3_preregistration.md",
     "commit": "16e0958"
@@ -10,7 +10,8 @@
     "D1 road source",
     "D2 range estimator",
     "D3 water mask on positives",
-    "D4 lines within bbox + 50 km"
+    "D4 lines within bbox + 50 km",
+    "D5 Vietnam + China 2016-01-01 roads (pyosmium, D5a)"
   ],
   "caveat_C1": "OSM completeness 2016 vs event: 0.878 (2018-06-23), 0.565 (2017-10-10)",
   "provenance": "HISTORICAL_EVENT (Amatya et al. 2022 positives; sampled negatives)",
@@ -19,7 +20,7 @@
     "2018-06-23": {
       "dataset": {
         "path": "results/lsa2_3/lsa2_3_dataset_2018-06-23.parquet",
-        "sha256": "acabedba98b6621871ed6b389503c4436101726a3c2a50fec4e6dc925c0ec5ec",
+        "sha256": "28a553ceb5b2169af109f5a00816094db214e50ee7f16990e16beda969429f68",
         "n_rows": 4596,
         "rows_sorted_by": "point_id",
         "counts_by_label_and_ratio_set": [
@@ -206,22 +207,42 @@
         "sha256": "7489d6019b4372c3e3211bd9be90761c19099eeaf38878306c0934bd77bdc0d6"
       },
       "roads": {
-        "source": "https://download.geofabrik.de/asia/vietnam-160101.osm.pbf",
-        "path": "data/lsa2_3/vietnam-160101.osm.pbf",
-        "sha256": "e1fcee6b353ec0ce13e7c4da155e0d1290a89318e5937c6a63a5324aa38dcc42",
-        "layer": "lines",
-        "filter": "highway IS NOT NULL",
+        "sources": [
+          {
+            "url": "https://download.geofabrik.de/asia/vietnam-160101.osm.pbf",
+            "path": "data/lsa2_3/vietnam-160101.osm.pbf",
+            "sha256": "e1fcee6b353ec0ce13e7c4da155e0d1290a89318e5937c6a63a5324aa38dcc42"
+          },
+          {
+            "url": "https://download.geofabrik.de/asia/china-160101.osm.pbf",
+            "path": "data/lsa2_3/china-160101.osm.pbf",
+            "sha256": "b337542d246e7a3f4608d234f4cc7768c23b0be0af4ec44038097d02e2f6a5d2"
+          }
+        ],
+        "n_ways_by_source": {
+          "vietnam-160101.osm.pbf": 999,
+          "china-160101.osm.pbf": 242
+        },
+        "n_invalid_ways_skipped": {
+          "vietnam-160101.osm.pbf": 1,
+          "china-160101.osm.pbf": 14
+        },
+        "parser": "pyosmium 4.3.1",
+        "filter": "ways with highway=*",
         "bbox_wgs84": [
           102.30916987155717,
           21.577006320819358,
           104.51093451140038,
           23.02615052501498
         ],
-        "n_ways": 996,
+        "n_ways": 1241,
         "length_in_study_area_m": 273634.50111350795,
         "ohsome_length_2016_01_01_m": 273629.97,
         "ratio_pbf_to_ohsome": 1.0000165592734889,
-        "deviation": "D1"
+        "deviations": [
+          "D1",
+          "D5"
+        ]
       },
       "osm_completeness_ohsome_length": {
         "request": {
@@ -250,7 +271,9 @@
         "dist_to_river_n_points_beyond_buffered_bbox": 0,
         "dist_to_road_n_points_beyond_buffered_bbox": 0,
         "dist_to_road_n_points_nearer_to_vn_border_than_to_a_road": 824,
-        "note": "the OSM extract covers Viet Nam only; roads beyond the land border are absent"
+        "dist_to_road_n_points_nearer_to_uncovered_border_than_to_a_road": 0,
+        "uncovered_border": "Viet Nam land border not adjacent to China (roads not loaded)",
+        "note": "roads from the Vietnam and China 2016-01-01 extracts (D5); other neighbours not included"
       },
       "block_size": {
         "primary_m": 13000,
@@ -289,7 +312,7 @@
         },
         "prereg_estimator_m": 70000,
         "prereg_estimator_use": "reported in lsa2_4 only; not used for Gate A",
-        "variogram_grid_sha256": "a879948cb6ad69a70be4d3c39aead1e71e9b4c7a1dfd5983bfae3820eb91deba"
+        "variogram_grid_sha256": "fc3e1855bac5fccf32621aceae66af279d2800ef3ac9fbcf1dcf0354cc950e48"
       },
       "n_eff_positives": {
         "primary_d2": {
@@ -500,11 +523,27 @@
         "sha256": "a275a335d24675e8517243c2bcc76200ebf127b824bc7cd2e6522fa4db7c2ac8"
       },
       "roads": {
-        "source": "https://download.geofabrik.de/asia/vietnam-160101.osm.pbf",
-        "path": "data/lsa2_3/vietnam-160101.osm.pbf",
-        "sha256": "e1fcee6b353ec0ce13e7c4da155e0d1290a89318e5937c6a63a5324aa38dcc42",
-        "layer": "lines",
-        "filter": "highway IS NOT NULL",
+        "sources": [
+          {
+            "url": "https://download.geofabrik.de/asia/vietnam-160101.osm.pbf",
+            "path": "data/lsa2_3/vietnam-160101.osm.pbf",
+            "sha256": "e1fcee6b353ec0ce13e7c4da155e0d1290a89318e5937c6a63a5324aa38dcc42"
+          },
+          {
+            "url": "https://download.geofabrik.de/asia/china-160101.osm.pbf",
+            "path": "data/lsa2_3/china-160101.osm.pbf",
+            "sha256": "b337542d246e7a3f4608d234f4cc7768c23b0be0af4ec44038097d02e2f6a5d2"
+          }
+        ],
+        "n_ways_by_source": {
+          "vietnam-160101.osm.pbf": 1609
+        },
+        "n_invalid_ways_skipped": {
+          "vietnam-160101.osm.pbf": 1,
+          "china-160101.osm.pbf": 14
+        },
+        "parser": "pyosmium 4.3.1",
+        "filter": "ways with highway=*",
         "bbox_wgs84": [
           103.8119872827445,
           20.16013889695216,
@@ -515,7 +554,10 @@
         "length_in_study_area_m": 251089.2004766971,
         "ohsome_length_2016_01_01_m": 251165.5,
         "ratio_pbf_to_ohsome": 0.9996962181378298,
-        "deviation": "D1"
+        "deviations": [
+          "D1",
+          "D5"
+        ]
       },
       "osm_completeness_ohsome_length": {
         "request": {
@@ -544,7 +586,9 @@
         "dist_to_river_n_points_beyond_buffered_bbox": 0,
         "dist_to_road_n_points_beyond_buffered_bbox": 0,
         "dist_to_road_n_points_nearer_to_vn_border_than_to_a_road": 0,
-        "note": "the OSM extract covers Viet Nam only; roads beyond the land border are absent"
+        "dist_to_road_n_points_nearer_to_uncovered_border_than_to_a_road": 0,
+        "uncovered_border": "Viet Nam land border not adjacent to China (roads not loaded)",
+        "note": "roads from the Vietnam and China 2016-01-01 extracts (D5); other neighbours not included"
       },
       "block_size": {
         "primary_m": 13000,

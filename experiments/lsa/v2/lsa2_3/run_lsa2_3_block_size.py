@@ -29,7 +29,6 @@ import ee
 import geopandas as gpd
 import numpy as np
 import pandas as pd
-import pyogrio
 import pyproj
 import shapely
 from scipy.optimize import curve_fit
@@ -176,8 +175,7 @@ def main():
     if fx.sha256(riv_path) != ext['rivers']['sha256']:
         sys.exit('STOP: river file hash mismatch')
     rivers = [shape(f['geometry']) for f in json.loads(riv_path.read_text(encoding='utf-8'))['features']]
-    roads = pyogrio.read_dataframe(fx.OSM_PBF, layer='lines', bbox=line_bbox, columns=['osm_id', 'highway'])
-    roads = list(roads[roads['highway'].notna()].geometry.values)
+    roads = list(fx.read_roads(line_bbox).geometry.values)
     grid['dist_to_river'], _ = fx.line_distance(gx, gy, rivers, line_bbox)
     grid['dist_to_road'], _ = fx.line_distance(gx, gy, roads, line_bbox)
     grid.insert(0, 'x', gx)

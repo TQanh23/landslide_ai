@@ -13,6 +13,7 @@ STOP condition triggers, in which case only the raw table and the report are wri
 """
 import argparse
 import hashlib
+import importlib.metadata
 import json
 import sys
 import time
@@ -23,7 +24,7 @@ import ee
 import geopandas as gpd
 import numpy as np
 import pandas as pd
-import pyogrio
+import osmium
 import pyproj
 import requests
 import shapely
@@ -43,6 +44,12 @@ OHSOME_LENGTH_URL = 'https://api.ohsome.org/v1/elements/length'
 OSM_PBF_URL = 'https://download.geofabrik.de/asia/vietnam-160101.osm.pbf'
 OSM_PBF = Path('data/lsa2_3/vietnam-160101.osm.pbf')
 OSM_PBF_SHA256 = 'e1fcee6b353ec0ce13e7c4da155e0d1290a89318e5937c6a63a5324aa38dcc42'
+# D5: cross-border roads from the China snapshot of the same date
+OSM_SOURCES = [
+    (OSM_PBF_URL, OSM_PBF, OSM_PBF_SHA256),
+    ('https://download.geofabrik.de/asia/china-160101.osm.pbf', Path('data/lsa2_3/china-160101.osm.pbf'),
+     'b337542d246e7a3f4608d234f4cc7768c23b0be0af4ec44038097d02e2f6a5d2'),
+]
 OHSOME_FILTER = 'type:way and highway=*'
 OSM_SNAPSHOT = '2016-01-01'
 TERRAIN_SCALE_M, LC_SCALE_M = 30, 100
@@ -152,20 +159,61 @@ def fetch_rivers(bbox, event):
 
 
 def vietnam_border(bbox):
-    """Land border of Viet Nam (GAUL 2015 level 0) inside bbox; the OSM extract has no roads beyond it."""
+    """Land border of Viet Nam (GAUL 2015 level 0) inside bbox, and the part of it NOT adjacent to a
+    country whose roads are loaded (China, D5). Roads beyond the uncovered part are absent."""
     rect = box(*bbox)
-    g = ee.FeatureCollection(GAUL0).filter(ee.Filter.eq('ADM0_NAME', 'Viet Nam')).geometry()
-    vn = shape(g.intersection(ee.Geometry.Rectangle(list(bbox), 'EPSG:4326', False), 10).getInfo())
-    return vn.boundary.difference(rect.exterior.buffer(1e-6))
+    ee_rect = ee.Geometry.Rectangle(list(bbox), 'EPSG:4326', False)
+    g0 = ee.FeatureCollection(GAUL0)
+    vn = shape(g0.filter(ee.Filter.eq('ADM0_NAME', 'Viet Nam')).geometry().intersection(ee_rect, 10).getInfo())
+    cn = shape(g0.filter(ee.Filter.eq('ADM0_NAME', 'China')).geometry().intersection(ee_rect, 10).getInfo())
+    border = vn.boundary.difference(rect.exterior.buffer(1e-6))
+    return border, border.difference(cn.buffer(0.005))
+
+
+class _HighwayWays(osmium.SimpleHandler):
+    """Ways with a highway tag whose geometry intersects bbox (D5a: pyosmium parser)."""
+
+    def __init__(self, bbox):
+        super().__init__()
+        self.bbox = box(*bbox)
+        shapely.prepare(self.bbox)
+        self.wkb = osmium.geom.WKBFactory()
+        self.ids, self.geoms, self.n_invalid = [], [], 0
+
+    def way(self, w):
+        if 'highway' not in w.tags:
+            return
+        try:
+            g = shapely.from_wkb(self.wkb.create_linestring(w))
+        except Exception:  # missing node locations at an extract edge or degenerate way
+            self.n_invalid += 1
+            return
+        if self.bbox.intersects(g):
+            self.ids.append(w.id)
+            self.geoms.append(g)
+
+
+def read_roads(bbox):
+    """OSM ways with highway=* at 2016-01-01 within bbox, from the Vietnam and China snapshots (D1, D5, D5a)."""
+    parts, invalid = [], {}
+    for _, path, digest in OSM_SOURCES:
+        if sha256(path) != digest:
+            sys.exit(f'STOP: SHA256 mismatch for {path}')
+        h = _HighwayWays(bbox)
+        h.apply_file(str(path), locations=True)
+        parts.append(gpd.GeoDataFrame({'osm_id': h.ids, 'source': path.name}, geometry=h.geoms, crs=4326))
+        invalid[path.name] = h.n_invalid
+    roads = pd.concat(parts, ignore_index=True).drop_duplicates(subset='osm_id')
+    roads = gpd.GeoDataFrame(roads, geometry='geometry', crs=4326)
+    roads.attrs['n_invalid_ways'] = invalid
+    return roads
 
 
 def fetch_roads(bbox, event, area_wgs):
     """OSM ways with highway=* at 2016-01-01 (deviation D1: ohsome geometry endpoint disabled,
-    Geofabrik dated snapshot used). Cross-checked against ohsome /elements/length at 2016-01-01."""
-    if sha256(OSM_PBF) != OSM_PBF_SHA256:
-        sys.exit(f'STOP: SHA256 mismatch for {OSM_PBF}')
-    roads = pyogrio.read_dataframe(OSM_PBF, layer='lines', bbox=bbox, columns=['osm_id', 'highway'])
-    roads = roads[roads['highway'].notna()]
+    Geofabrik dated snapshots used; D5: China snapshot added for cross-border roads).
+    Cross-checked against ohsome /elements/length at 2016-01-01."""
+    roads = read_roads(bbox)
     geoms = list(roads.geometry.values)
     # cross-check: highway length inside the study area vs ohsome at the same date
     area_utm = gpd.GeoSeries([area_wgs], crs=4326).to_crs(UTM_CRS).iloc[0]
@@ -175,10 +223,13 @@ def fetch_roads(bbox, event, area_wgs):
                                                'time': OSM_SNAPSHOT}, timeout=600)
     r.raise_for_status()
     length_ohsome = float(r.json()['result'][0]['value'])
-    return geoms, {'source': OSM_PBF_URL, 'path': OSM_PBF.as_posix(), 'sha256': OSM_PBF_SHA256,
-                   'layer': 'lines', 'filter': 'highway IS NOT NULL', 'bbox_wgs84': bbox, 'n_ways': len(geoms),
+    return geoms, {'sources': [{'url': u, 'path': p.as_posix(), 'sha256': h} for u, p, h in OSM_SOURCES],
+                   'n_ways_by_source': {k: int(v) for k, v in roads['source'].value_counts().items()},
+                   'n_invalid_ways_skipped': roads.attrs['n_invalid_ways'],
+                   'parser': 'pyosmium ' + importlib.metadata.version('osmium'),
+                   'filter': 'ways with highway=*', 'bbox_wgs84': bbox, 'n_ways': len(geoms),
                    'length_in_study_area_m': length_pbf, 'ohsome_length_2016_01_01_m': length_ohsome,
-                   'ratio_pbf_to_ohsome': length_pbf / length_ohsome, 'deviation': 'D1'}
+                   'ratio_pbf_to_ohsome': length_pbf / length_ohsome, 'deviations': ['D1', 'D5']}
 
 
 def line_distance(x, y, lines_wgs, bbox):
@@ -237,11 +288,13 @@ def main():
     pts = pd.concat([pts, feats], axis=1)
     pts['dist_to_river'], river_edge = line_distance(pts['x'], pts['y'], rivers, line_bbox)
     pts['dist_to_road'], road_edge = line_distance(pts['x'], pts['y'], roads, line_bbox)
-    border = vietnam_border(line_bbox)
+    border, uncovered = vietnam_border(line_bbox)
     to_utm = pyproj.Transformer.from_crs('EPSG:4326', UTM_CRS, always_xy=True).transform
-    d_border = shapely.distance(shapely.points(np.column_stack([pts['x'], pts['y']])),
-                                shp_transform(to_utm, border))
-    road_beyond_border = pts['dist_to_road'].to_numpy() > d_border
+    xy = shapely.points(np.column_stack([pts['x'], pts['y']]))
+    road_beyond_border = pts['dist_to_road'].to_numpy() > shapely.distance(xy, shp_transform(to_utm, border))
+    d_unc = (np.full(len(pts), np.inf) if uncovered.is_empty
+             else shapely.distance(xy, shp_transform(to_utm, uncovered)))
+    road_beyond_uncovered = pts['dist_to_road'].to_numpy() > d_unc
     pts['provenance'] = 'HISTORICAL_EVENT'
 
     # D3: permanent-water mask on positives (negatives already exclude class 80)
@@ -281,7 +334,10 @@ def main():
         'd4_edge_effect': {'dist_to_river_n_points_beyond_buffered_bbox': int(river_edge.sum()),
                            'dist_to_road_n_points_beyond_buffered_bbox': int(road_edge.sum()),
                            'dist_to_road_n_points_nearer_to_vn_border_than_to_a_road': int(road_beyond_border.sum()),
-                           'note': 'the OSM extract covers Viet Nam only; roads beyond the land border are absent'},
+                           'dist_to_road_n_points_nearer_to_uncovered_border_than_to_a_road':
+                               int(road_beyond_uncovered.sum()),
+                           'uncovered_border': 'Viet Nam land border not adjacent to China (roads not loaded)',
+                           'note': 'roads from the Vietnam and China 2016-01-01 extracts (D5); other neighbours not included'},
         'd3_water_mask': d3,
         'n_positives_extracted': n_pos + d3['removed_positives'], 'n_positives_after_d3': n_pos, 'n_negative_candidates_extracted': n_neg_cand,
         'ee_batches': len(log), 'ee_batches_failed': int(sum(r['failed'] > 0 for r in log)),
