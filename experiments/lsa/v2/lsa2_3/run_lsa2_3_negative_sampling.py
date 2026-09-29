@@ -2,7 +2,7 @@
 
 Run from the repo root:
 
-    .venv/Scripts/python.exe experiments/lsa/v2/lsa2_3/run_lsa2_3_negative_sampling.py --n 20
+    .venv/Scripts/python.exe experiments/lsa/v2/lsa2_3/run_lsa2_3_negative_sampling.py --event 2018-06-23 --n 3447
 
 --n is the target number of negatives (the full run uses 3 * N_pos = 3447). The script keeps
 ceil(1.2 * n) accepted points in draw order (20% oversample to absorb later feature-extraction
@@ -35,8 +35,11 @@ import shapely
 sys.path.insert(0, str(Path.cwd()))
 from src.lsa.evaluation.spatial_cv import UTM_CRS  # noqa: E402
 
-STUDY_AREA_PATH = Path('results/lsa2_2/lsa2_2_study_area_amatya.geojson')
-STUDY_AREA_SHA256 = 'd4bb138da01ea42f38e71a6c3dbdf5c76dea426d92a568e5d3b7b7e02958958b'
+# study area per event; 2017-10-10 hash comes from its event-setup report
+STUDY_AREA = {'2018-06-23': (Path('results/lsa2_2/lsa2_2_study_area_amatya.geojson'),
+                             'd4bb138da01ea42f38e71a6c3dbdf5c76dea426d92a568e5d3b7b7e02958958b'),
+              '2017-10-10': (Path('results/lsa2_3/lsa2_3_study_area_2017-10-10.geojson'), None)}
+EE_BATCH = 500
 AMATYA_ZIP = Path('data/lsa2_2/amatya2022_Landslides_LMR.zip')
 AMATYA_ZIP_SHA256 = 'e20b3dcbda1807af766791e3b39e1b65034a1654c45537209c6b2ce13c1c70f2'
 COOLR_PATH = Path('satelite_data/data/landslide_inventory/landslide_events_vietnam_coolr.csv')
@@ -68,22 +71,45 @@ def label_points_utm():
 
 
 def lc_class(points_utm):
-    """Land-cover class at each point (None where the lookup returns nothing)."""
+    """Land-cover class at each point (None where the lookup returns nothing).
+
+    Chunks of EE_BATCH points; a failed chunk is retried once, then the error propagates."""
     wgs = gpd.GeoSeries(points_utm, crs=UTM_CRS).to_crs(4326)
-    fc = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([p.x, p.y]), {'i': i}) for i, p in enumerate(wgs)])
     img = ee.Image(LC_ASSET).select(LC_BAND)
-    out = img.reduceRegions(collection=fc, reducer=ee.Reducer.first(), scale=LC_SCALE_M).getInfo()
-    vals = {f['properties']['i']: f['properties'].get('first') for f in out['features']}
+    vals = {}
+    for start in range(0, len(wgs), EE_BATCH):
+        chunk = wgs.iloc[start:start + EE_BATCH]
+        fc = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([p.x, p.y]), {'i': start + k})
+                                   for k, p in enumerate(chunk)])
+        for attempt in (1, 2):
+            try:
+                out = img.reduceRegions(collection=fc, reducer=ee.Reducer.first(), scale=LC_SCALE_M).getInfo()
+                break
+            except Exception:
+                if attempt == 2:
+                    raise
+        vals.update({f['properties']['i']: f['properties'].get('first') for f in out['features']})
     return [vals.get(i) for i in range(len(wgs))]
+
+
+def write_json(path, obj):
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(obj, f, indent=2)
+        f.write('\n')
 
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--event', default='2018-06-23', choices=sorted(STUDY_AREA))
     ap.add_argument('--n', type=int, required=True, help='target number of negatives')
     args = ap.parse_args()
-    n_target = args.n
+    event, n_target = args.event, args.n
     n_keep = math.ceil(OVERSAMPLE * n_target)
-    tag = f'test{n_target}' if n_target < 100 else f'n{n_target}'
+    tag = f'test{n_target}' if n_target < 100 else event
+    STUDY_AREA_PATH, STUDY_AREA_SHA256 = STUDY_AREA[event]
+    if STUDY_AREA_SHA256 is None:
+        setup = json.loads(Path(f'results/lsa2_3/lsa2_3_event_setup_{event}.json').read_text(encoding='utf-8'))
+        STUDY_AREA_SHA256 = setup['study_area']['sha256']
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
 
@@ -152,7 +178,9 @@ def main():
     gdf['provenance'] = 'HISTORICAL_EVENT_NEGATIVE_SAMPLE'
 
     # ---- independent verification
-    dist = np.array([shapely.distance(p, shapely.points(labels[tree.nearest(p)])) for p in gdf.geometry.values])
+    nn_idx, nn_dist = tree.query_nearest(gdf.geometry.values, return_distance=True, all_matches=False)
+    dist = np.full(len(gdf), np.nan)
+    dist[nn_idx[0]] = nn_dist
     gdf['dist_nearest_label_m'] = dist
     lc_check = lc_class(gdf.geometry.values)
     checks = {
@@ -167,9 +195,9 @@ def main():
 
     out = OUT_DIR / f'lsa2_3_negatives_{tag}.geojson'
     gdf.drop(columns=['x', 'y']).to_crs(4326).to_file(out, driver='GeoJSON')
-    pd.DataFrame(log).to_csv(OUT_DIR / f'lsa2_3_negatives_{tag}_batch_log.csv', index=False)
+    pd.DataFrame(log).to_csv(OUT_DIR / f'lsa2_3_negatives_{tag}_batch_log.csv', index=False, lineterminator='\n')
     run = {
-        'generated_utc': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+        'event': event, 'generated_utc': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'params': {'n_target': n_target, 'n_keep_oversampled': n_keep, 'seed': SEED, 'oversample': OVERSAMPLE,
                    'exclusion_m': EXCLUSION_M, 'lc_asset': LC_ASSET, 'water_class': WATER_CLASS,
                    'lc_scale_m': LC_SCALE_M},
@@ -180,7 +208,7 @@ def main():
         'checks': checks, 'runtime_s': round(runtime, 1),
         'output': {'path': out.as_posix(), 'sha256': sha256(out)},
     }
-    (OUT_DIR / f'lsa2_3_negatives_{tag}_run.json').write_text(json.dumps(run, indent=2), encoding='utf-8')
+    write_json(OUT_DIR / f'lsa2_3_negatives_{tag}_run.json', run)
     print(json.dumps(run, indent=2))
     print(pd.DataFrame(log).to_string())
     if shortfall:

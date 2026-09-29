@@ -1,0 +1,280 @@
+"""lsa2_3: feature extraction for one event (pre-registration section 3; specifications S1-S6).
+
+Run from the repo root (after run_lsa2_3_event_setup.py and run_lsa2_3_negative_sampling.py):
+
+    .venv/Scripts/python.exe experiments/lsa/v2/lsa2_3/run_lsa2_3_feature_extraction.py --event 2018-06-23
+
+Features: elevation, slope, aspect, roughness (USGS/SRTMGL1_003); clay, gamma (OpenLandMap b60);
+landcover_2015 (COPERNICUS LC100 2015, raw class code; one-hot happens at model time);
+dist_to_river (WWF/HydroSHEDS/v1/FreeFlowingRivers); dist_to_road (OSM at 2016-01-01; Geofabrik dated snapshot, deviation D1).
+Distances in EPSG:32648. No labels are used by any feature computation.
+Outputs: results/lsa2_3/lsa2_3_dataset_<event>.parquet (rows sorted by point_id) unless the S1
+STOP condition triggers, in which case only the raw table and the report are written.
+"""
+import argparse
+import hashlib
+import json
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import ee
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+import pyogrio
+import pyproj
+import requests
+import shapely
+from shapely.geometry import box, shape
+from shapely.ops import transform as shp_transform
+
+sys.path.insert(0, str(Path.cwd()))
+from src.lsa.evaluation.spatial_cv import UTM_CRS  # noqa: E402
+
+EE_PROJECT = 'annular-text-470908-b6'
+SRTM = 'USGS/SRTMGL1_003'
+CLAY = 'OpenLandMap/SOL/SOL_CLAY-WFRACTION_USDA-3A1A1A_M/v02'
+BULKDENS = 'OpenLandMap/SOL/SOL_BULKDENS-FINEEARTH_USDA-4A1H_M/v02'
+LC = 'COPERNICUS/Landcover/100m/Proba-V-C3/Global/2015'
+RIVERS = 'WWF/HydroSHEDS/v1/FreeFlowingRivers'
+OHSOME_LENGTH_URL = 'https://api.ohsome.org/v1/elements/length'
+OSM_PBF_URL = 'https://download.geofabrik.de/asia/vietnam-160101.osm.pbf'
+OSM_PBF = Path('data/lsa2_3/vietnam-160101.osm.pbf')
+OSM_PBF_SHA256 = 'e1fcee6b353ec0ce13e7c4da155e0d1290a89318e5937c6a63a5324aa38dcc42'
+OHSOME_FILTER = 'type:way and highway=*'
+OSM_SNAPSHOT = '2016-01-01'
+TERRAIN_SCALE_M, LC_SCALE_M = 30, 100
+EE_BATCH = 500
+FEATURES = ['elevation', 'slope', 'aspect', 'roughness', 'clay', 'gamma', 'landcover_2015',
+            'dist_to_river', 'dist_to_road']
+S1_MAX_RATE_DIFF_PP, S1_MAX_CLASS_NAN_PCT = 2.0, 5.0
+OUT_DIR = Path('results/lsa2_3')
+DATA_DIR = Path('data/lsa2_3')
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def write_json(path, obj):
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(obj, f, indent=2, default=str)
+        f.write('\n')
+
+
+def study_area_path(event):
+    setup = json.loads((OUT_DIR / f'lsa2_3_event_setup_{event}.json').read_text(encoding='utf-8'))
+    p = Path(setup['study_area']['path'])
+    if sha256(p) != setup['study_area']['sha256']:
+        sys.exit(f'STOP: study area hash mismatch for {p}')
+    return p
+
+
+def terrain_image():
+    dem = ee.Image(SRTM).select('elevation')
+    terr = ee.Terrain.products(dem)
+    rough = dem.focal_max(1).subtract(dem.focal_min(1)).rename('roughness')
+    clay = ee.Image(CLAY).select('b60').rename('clay')
+    gamma = ee.Image(BULKDENS).select('b60').multiply(10).multiply(9.81).divide(1000).rename('gamma')
+    return dem.addBands(terr.select(['slope', 'aspect'])).addBands(rough).addBands(clay).addBands(gamma)
+
+
+def ee_sample(lon, lat, log, label=''):
+    """Point values for the EE features; batches of EE_BATCH, one retry, every batch logged."""
+    img_t = terrain_image()
+    img_lc = ee.Image(LC).select('discrete_classification').rename('landcover_2015')
+    out = pd.DataFrame(index=range(len(lon)), columns=['elevation', 'slope', 'aspect', 'roughness', 'clay',
+                                                       'gamma', 'landcover_2015'], dtype=float)
+    for start in range(0, len(lon), EE_BATCH):
+        idx = range(start, min(start + EE_BATCH, len(lon)))
+        fc = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([float(lon[i]), float(lat[i])]), {'i': i})
+                                   for i in idx])
+        rec = {'set': label, 'batch_start': start, 'requested': len(idx), 'returned': 0, 'failed': len(idx),
+               'attempts': 0, 'reason': ''}
+        for attempt in (1, 2):
+            rec['attempts'] = attempt
+            try:
+                t = img_t.reduceRegions(collection=fc, reducer=ee.Reducer.first(), scale=TERRAIN_SCALE_M).getInfo()
+                c = img_lc.reduceRegions(collection=fc, reducer=ee.Reducer.first(), scale=LC_SCALE_M).getInfo()
+                for f in t['features']:
+                    p = f['properties']
+                    for k in ('elevation', 'slope', 'aspect', 'roughness', 'clay', 'gamma'):
+                        out.at[p['i'], k] = p.get(k)
+                for f in c['features']:
+                    out.at[f['properties']['i'], 'landcover_2015'] = f['properties'].get('first')
+                rec.update(returned=len(t['features']), failed=len(idx) - len(t['features']), reason='')
+                break
+            except Exception as exc:
+                rec['reason'] = f'{type(exc).__name__}: {exc}'[:200]
+        log.append(rec)
+    return out.astype(float)
+
+
+def bbox_of(area_wgs):
+    return tuple(float(v) for v in area_wgs.bounds)  # minlon, minlat, maxlon, maxlat
+
+
+def fetch_rivers(bbox, event):
+    fc = ee.FeatureCollection(RIVERS).filterBounds(ee.Geometry.Rectangle(list(bbox), 'EPSG:4326', False))
+    n = fc.size().getInfo()
+    if n >= 5000:
+        sys.exit(f'STOP: {n} river reaches exceed the getInfo limit')
+    gj = fc.select(['REACH_ID', 'UPLAND_SKM', 'DIS_AV_CMS']).getInfo()
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    path = DATA_DIR / f'lsa2_3_rivers_{event}.geojson'
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(gj, f, sort_keys=True, separators=(',', ':'))
+    return [shape(ft['geometry']) for ft in gj['features']], {'asset': RIVERS, 'n_reaches': n,
+                                                               'path': path.as_posix(), 'sha256': sha256(path)}
+
+
+def fetch_roads(bbox, event, area_wgs):
+    """OSM ways with highway=* at 2016-01-01 (deviation D1: ohsome geometry endpoint disabled,
+    Geofabrik dated snapshot used). Cross-checked against ohsome /elements/length at 2016-01-01."""
+    if sha256(OSM_PBF) != OSM_PBF_SHA256:
+        sys.exit(f'STOP: SHA256 mismatch for {OSM_PBF}')
+    roads = pyogrio.read_dataframe(OSM_PBF, layer='lines', bbox=bbox, columns=['osm_id', 'highway'])
+    roads = roads[roads['highway'].notna()]
+    geoms = list(roads.geometry.values)
+    # cross-check: highway length inside the study area vs ohsome at the same date
+    area_utm = gpd.GeoSeries([area_wgs], crs=4326).to_crs(UTM_CRS).iloc[0]
+    length_pbf = float(roads.to_crs(UTM_CRS).intersection(area_utm).length.sum())
+    sa = gpd.GeoDataFrame({'id': ['study_area']}, geometry=[area_wgs], crs=4326)
+    r = requests.post(OHSOME_LENGTH_URL, data={'bpolys': sa.to_json(), 'filter': OHSOME_FILTER,
+                                               'time': OSM_SNAPSHOT}, timeout=600)
+    r.raise_for_status()
+    length_ohsome = float(r.json()['result'][0]['value'])
+    return geoms, {'source': OSM_PBF_URL, 'path': OSM_PBF.as_posix(), 'sha256': OSM_PBF_SHA256,
+                   'layer': 'lines', 'filter': 'highway IS NOT NULL', 'bbox_wgs84': bbox, 'n_ways': len(geoms),
+                   'length_in_study_area_m': length_pbf, 'ohsome_length_2016_01_01_m': length_ohsome,
+                   'ratio_pbf_to_ohsome': length_pbf / length_ohsome, 'deviation': 'D1'}
+
+
+def line_distance(x, y, lines_wgs, bbox):
+    """Distance (m, EPSG:32648) to the nearest line, plus the S3 edge-effect flag."""
+    to_utm = pyproj.Transformer.from_crs('EPSG:4326', UTM_CRS, always_xy=True).transform
+    lines = [shp_transform(to_utm, g) for g in lines_wgs]
+    tree = shapely.STRtree(lines)
+    pts = shapely.points(np.column_stack([x, y]))
+    idx, d = tree.query_nearest(pts, return_distance=True, all_matches=False)
+    dist = np.full(len(pts), np.nan)
+    dist[idx[0]] = d
+    edge = shp_transform(to_utm, box(*bbox).segmentize(0.001)).exterior
+    d_edge = shapely.distance(pts, edge)
+    return dist, dist > d_edge
+
+
+def nan_table(df):
+    rows = []
+    for lab, g in df.groupby('label'):
+        for f in FEATURES:
+            rows.append({'label': int(lab), 'feature': f, 'n': len(g), 'n_nan': int(g[f].isna().sum()),
+                         'pct_nan': 100.0 * g[f].isna().mean()})
+        rows.append({'label': int(lab), 'feature': 'ANY', 'n': len(g), 'n_nan': int(g[FEATURES].isna().any(axis=1).sum()),
+                     'pct_nan': 100.0 * g[FEATURES].isna().any(axis=1).mean()})
+    return pd.DataFrame(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--event', required=True)
+    event = ap.parse_args().event
+    t0 = time.perf_counter()
+    ee.Initialize(project=EE_PROJECT)
+
+    area_path = study_area_path(event)
+    area_wgs = gpd.read_file(area_path).geometry.iloc[0]
+    bbox = bbox_of(area_wgs)
+    pos = pd.read_parquet(OUT_DIR / f'lsa2_3_positives_{event}.parquet')
+    neg_path = OUT_DIR / f'lsa2_3_negatives_{event}.geojson'
+    neg = gpd.read_file(neg_path)
+    neg_utm = neg.to_crs(UTM_CRS)
+    neg = pd.DataFrame({'point_id': [f'neg_{int(o):05d}' for o in neg['neg_order']],
+                        'neg_order': neg['neg_order'].astype(int).values,
+                        'lon': neg['lon'].values, 'lat': neg['lat'].values,
+                        'x': neg_utm.geometry.x.values, 'y': neg_utm.geometry.y.values})
+    pos = pos.assign(label=1, neg_order=pd.NA)
+    neg = neg.assign(label=0, district=None, amatya_id=pd.NA)
+    pts = pd.concat([pos, neg], ignore_index=True)
+    n_pos, n_neg_cand = int((pts['label'] == 1).sum()), int((pts['label'] == 0).sum())
+
+    log = []
+    feats = ee_sample(pts['lon'].to_numpy(), pts['lat'].to_numpy(), log, label='points')
+    rivers, river_meta = fetch_rivers(bbox, event)
+    roads, road_meta = fetch_roads(bbox, event, area_wgs)
+    pts = pd.concat([pts, feats], axis=1)
+    pts['dist_to_river'], river_edge = line_distance(pts['x'], pts['y'], rivers, bbox)
+    pts['dist_to_road'], road_edge = line_distance(pts['x'], pts['y'], roads, bbox)
+    pts['provenance'] = 'HISTORICAL_EVENT'
+    raw_path = OUT_DIR / f'lsa2_3_features_raw_{event}.parquet'
+    pts.sort_values('point_id').to_parquet(raw_path, index=False)
+
+    # S1 / S4: NaN rates on all positives and all extracted negative candidates
+    nt = nan_table(pts)
+    piv = nt.pivot(index='feature', columns='label', values='pct_nan')
+    rate_diff = (piv[1] - piv[0]).abs()
+    stop_reasons = [f'{f}: NaN rate differs by {v:.2f} pp' for f, v in rate_diff.drop('ANY').items()
+                    if v > S1_MAX_RATE_DIFF_PP]
+    stop_reasons += [f'label {lab}: {v:.2f}% rows with NaN' for lab, v in piv.loc['ANY'].items()
+                     if v > S1_MAX_CLASS_NAN_PCT]
+    nt.to_csv(OUT_DIR / f'lsa2_3_nan_table_{event}.csv', index=False, lineterminator='\n')
+    pd.DataFrame(log).to_csv(OUT_DIR / f'lsa2_3_feature_batch_log_{event}.csv', index=False, lineterminator='\n')
+
+    report = {
+        'event': event, 'generated_utc': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+        'inputs': {'study_area': {'path': area_path.as_posix(), 'sha256': sha256(area_path)},
+                   'positives': {'path': (OUT_DIR / f'lsa2_3_positives_{event}.parquet').as_posix(),
+                                 'sha256': sha256(OUT_DIR / f'lsa2_3_positives_{event}.parquet')},
+                   'negatives': {'path': neg_path.as_posix(), 'sha256': sha256(neg_path)}},
+        'ee_assets': {'srtm': SRTM, 'clay': CLAY, 'bulk_density': BULKDENS, 'landcover': LC, 'rivers': RIVERS},
+        'scales_m': {'terrain_soil': TERRAIN_SCALE_M, 'landcover': LC_SCALE_M},
+        'bbox_wgs84': bbox, 'rivers': river_meta, 'roads_osm': road_meta,
+        's3_edge_effect': {'dist_to_river_n_points_beyond_bbox_edge': int(river_edge.sum()),
+                           'dist_to_road_n_points_beyond_bbox_edge': int(road_edge.sum())},
+        'n_positives_extracted': n_pos, 'n_negative_candidates_extracted': n_neg_cand,
+        'ee_batches': len(log), 'ee_batches_failed': int(sum(r['failed'] > 0 for r in log)),
+        'nan_table': nt.to_dict('records'), 's1_stop': bool(stop_reasons), 's1_stop_reasons': stop_reasons,
+        'raw_table': {'path': raw_path.as_posix(), 'sha256': sha256(raw_path)},
+    }
+
+    if not stop_reasons:
+        clean = pts.dropna(subset=FEATURES)
+        n_pos_final = int((clean['label'] == 1).sum())
+        n_neg_target = 3 * n_pos_final
+        cneg = clean[clean['label'] == 0].sort_values('neg_order')
+        if len(cneg) < n_neg_target:
+            print(f'WARNING: negative shortfall {n_neg_target - len(cneg)}')
+        cneg = cneg.head(n_neg_target).copy()
+        cneg['ratio_set'] = np.where(np.arange(len(cneg)) < n_pos_final, '1:1', '1:3 only')
+        cpos = clean[clean['label'] == 1].copy()
+        cpos['ratio_set'] = '1:1'
+        ds = pd.concat([cpos, cneg]).sort_values('point_id').reset_index(drop=True)
+        ds = ds[['point_id', 'label', 'ratio_set', 'neg_order', 'lon', 'lat', 'x', 'y', 'district', 'amatya_id',
+                 'provenance'] + FEATURES]
+        ds['neg_order'] = ds['neg_order'].astype('Int64')
+        ds['amatya_id'] = ds['amatya_id'].astype('Int64')
+        ds_path = OUT_DIR / f'lsa2_3_dataset_{event}.parquet'
+        ds.to_parquet(ds_path, index=False)
+        report['dataset'] = {
+            'path': ds_path.as_posix(), 'sha256': sha256(ds_path), 'n_rows': int(len(ds)),
+            'n_pos_final': n_pos_final, 'n_neg': int(len(cneg)),
+            'n_neg_1to1': int((cneg['ratio_set'] == '1:1').sum()),
+            'n_neg_1to3_only': int((cneg['ratio_set'] == '1:3 only').sum()),
+            'dropped_nan_positives': n_pos - n_pos_final,
+            'dropped_nan_negative_candidates': n_neg_cand - int((clean['label'] == 0).sum()),
+            'negative_candidates_unused_after_truncation': int((clean['label'] == 0).sum()) - len(cneg),
+            'neg_shortfall': max(0, n_neg_target - len(cneg)),
+            'feature_columns': FEATURES,
+        }
+    report['runtime_s'] = round(time.perf_counter() - t0, 1)
+    write_json(OUT_DIR / f'lsa2_3_feature_extraction_{event}.json', report)
+    print(json.dumps({k: v for k, v in report.items() if k != 'nan_table'}, indent=2, default=str))
+    print(nt.pivot(index='feature', columns='label', values='n_nan').to_string())
+    if stop_reasons:
+        print('S1 STOP:', stop_reasons)
+
+
+if __name__ == '__main__':
+    main()
