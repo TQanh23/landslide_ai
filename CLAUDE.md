@@ -46,6 +46,7 @@ Each milestone step writes a consistent set of artifacts, and new work should fo
 - **LSA v2 conventions:** code goes in `experiments/lsa/v2/`, outputs in `results/lsa2_N/` with the `lsa2_N_` filename prefix (e.g. `run_lsa2_1_shortcut_probe.py`, `results/lsa2_1/lsa2_1_ablation.csv`). Each step gets at most one audit round, and decision records are at most 2 pages. Shared LSA evaluation code lives in `src/lsa/evaluation/spatial_cv.py`. Provenance tags follow invariant 4. The name **M12** stays reserved for the IoT branch, per `results/m11_6/m11_6_m12_handoff_contract.md`.
 - Gate files and contracts are mirrored under `artifacts/` (`gates/`, `contracts/`, `schemas/`, `hashes/migration_manifest.json`).
 - `data/`, `results/` and `reports/` are **gitignored**, along with `*.joblib`, `*.pkl` and `image_data/`. Most generated outputs therefore exist only on local disk and in `artifacts/`.
+- New scripts write text outputs with LF line endings (newline="\n"); datasets are saved as parquet.
 
 ## Scientific invariants: do not violate
 
