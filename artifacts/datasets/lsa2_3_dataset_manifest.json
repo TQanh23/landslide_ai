@@ -1,18 +1,25 @@
 {
   "milestone": "lsa2_3",
-  "generated_utc": "2026-09-29T10:52:13+00:00",
+  "generated_utc": "2026-09-29T11:14:14+00:00",
   "preregistration": {
     "path": "artifacts/decisions/lsa2_3_preregistration.md",
     "commit": "16e0958"
   },
   "specification_log": "artifacts/decisions/lsa2_3_deviations.md",
+  "deviations_applied": [
+    "D1 road source",
+    "D2 range estimator",
+    "D3 water mask on positives",
+    "D4 lines within bbox + 50 km"
+  ],
+  "caveat_C1": "OSM completeness 2016 vs event: 0.878 (2018-06-23), 0.565 (2017-10-10)",
   "provenance": "HISTORICAL_EVENT (Amatya et al. 2022 positives; sampled negatives)",
   "one_hot_rule": "S2: <1% of the event full sample -> \"other\"; training list applied to test event",
   "events": {
     "2018-06-23": {
       "dataset": {
         "path": "results/lsa2_3/lsa2_3_dataset_2018-06-23.parquet",
-        "sha256": "2e73d9bdc109a59b2808337447a111ff9140e912f504939eebdf42455100627e",
+        "sha256": "acabedba98b6621871ed6b389503c4436101726a3c2a50fec4e6dc925c0ec5ec",
         "n_rows": 4596,
         "rows_sorted_by": "point_id",
         "counts_by_label_and_ratio_set": [
@@ -34,6 +41,10 @@
         ],
         "n_pos": 1149,
         "n_neg": 3447,
+        "dropped_d3_water_positives": {
+          "removed_positives": 0,
+          "removed_positives_by_district": {}
+        },
         "dropped_nan": {
           "positives": 0,
           "negative_candidates": 0
@@ -183,9 +194,16 @@
       },
       "rivers": {
         "asset": "WWF/HydroSHEDS/v1/FreeFlowingRivers",
-        "n_reaches": 954,
+        "n_reaches": 4379,
+        "n_tiles": 15,
+        "bbox_wgs84": [
+          102.30916987155717,
+          21.577006320819358,
+          104.51093451140038,
+          23.02615052501498
+        ],
         "path": "data/lsa2_3/lsa2_3_rivers_2018-06-23.geojson",
-        "sha256": "eed5996a5138e0e3b9bee848872c49baa5b4893e8ef4fdbb4e48b8b34db5a7d5"
+        "sha256": "7489d6019b4372c3e3211bd9be90761c19099eeaf38878306c0934bd77bdc0d6"
       },
       "roads": {
         "source": "https://download.geofabrik.de/asia/vietnam-160101.osm.pbf",
@@ -194,15 +212,15 @@
         "layer": "lines",
         "filter": "highway IS NOT NULL",
         "bbox_wgs84": [
-          102.80575042785135,
-          22.045711087308124,
-          104.0246143684355,
-          22.566231677995983
+          102.30916987155717,
+          21.577006320819358,
+          104.51093451140038,
+          23.02615052501498
         ],
-        "n_ways": 574,
-        "length_in_study_area_m": 273634.501113508,
+        "n_ways": 996,
+        "length_in_study_area_m": 273634.50111350795,
         "ohsome_length_2016_01_01_m": 273629.97,
-        "ratio_pbf_to_ohsome": 1.000016559273489,
+        "ratio_pbf_to_ohsome": 1.0000165592734889,
         "deviation": "D1"
       },
       "osm_completeness_ohsome_length": {
@@ -221,48 +239,66 @@
         "ratio": 0.8776834453385151,
         "limitation_triggered": false
       },
-      "s3_edge_effect": {
-        "dist_to_river_n_points_beyond_bbox_edge": 51,
-        "dist_to_road_n_points_beyond_bbox_edge": 730
+      "line_bbox_wgs84": [
+        102.30916987155717,
+        21.577006320819358,
+        104.51093451140038,
+        23.02615052501498
+      ],
+      "line_buffer_m": 50000,
+      "d4_edge_effect": {
+        "dist_to_river_n_points_beyond_buffered_bbox": 0,
+        "dist_to_road_n_points_beyond_buffered_bbox": 0,
+        "dist_to_road_n_points_nearer_to_vn_border_than_to_a_road": 824,
+        "note": "the OSM extract covers Viet Nam only; roads beyond the land border are absent"
       },
       "block_size": {
-        "primary_m": 70000,
-        "median_range_m": 69018.7139674884,
-        "max_lag_m": 69018.7139674884,
+        "primary_m": 13000,
+        "estimator": "D2",
+        "median_range_m": 12559.17637098233,
+        "max_lag_m": 46012.475978325594,
         "feature_ranges": {
           "elevation": {
-            "status": "FAIL_RANGE_AT_BOUND",
-            "range_m": 69018.7139674884
+            "method": "fit",
+            "range_m": 12559.17637098233
           },
           "slope": {
-            "status": "FAIL_RANGE_AT_BOUND",
-            "range_m": 69018.7139674884
+            "method": "empirical",
+            "range_m": 35750.0
           },
           "roughness": {
-            "status": "FAIL_RANGE_AT_BOUND",
-            "range_m": 69018.7139674884
+            "method": "fit",
+            "range_m": 2302.2879950918805
           },
           "clay": {
-            "status": "FAIL_RANGE_AT_BOUND",
-            "range_m": 69018.7139674884
+            "method": "fit",
+            "range_m": 10164.566159151434
           },
           "gamma": {
-            "status": "FAIL_RANGE_AT_BOUND",
-            "range_m": 69018.7139674884
+            "method": "fit",
+            "range_m": 14347.58577200332
           },
           "dist_to_river": {
-            "status": "OK",
-            "range_m": 3513.151065211635
+            "method": "fit",
+            "range_m": 4043.7722315118076
           },
           "dist_to_road": {
-            "status": "OK",
-            "range_m": 28389.152180763023
+            "method": "empirical",
+            "range_m": 31250.0
           }
         },
-        "variogram_grid_sha256": "1f0232e2e9b213d49437c97a21f73f4a3dec2dcd24b57bd2265dcd1df356416c"
+        "prereg_estimator_m": 70000,
+        "prereg_estimator_use": "reported in lsa2_4 only; not used for Gate A",
+        "variogram_grid_sha256": "a879948cb6ad69a70be4d3c39aead1e71e9b4c7a1dfd5983bfae3820eb91deba"
       },
       "n_eff_positives": {
-        "primary": {
+        "primary_d2": {
+          "block_size_m": 13000,
+          "n_blocks": 27,
+          "n_eff": 10.998467113758487,
+          "largest_block_share": 0.18711923411662315
+        },
+        "prereg_estimator": {
           "block_size_m": 70000,
           "n_blocks": 5,
           "n_eff": 2.4000556291824147,
@@ -281,36 +317,42 @@
           "largest_block_share": 0.04525674499564839
         }
       },
-      "limitation_primary_n_eff_below_10": true,
+      "limitation_primary_n_eff_below_10": false,
       "threshold_method": "top 10% / top 20% of study-area pixels (pre-registration section 7); set at model time"
     },
     "2017-10-10": {
       "dataset": {
         "path": "results/lsa2_3/lsa2_3_dataset_2017-10-10.parquet",
-        "sha256": "dc6f1c007567f7e469a2a296a96882b6b42ed1929c11b0360726c8c44b4ec32b",
-        "n_rows": 13644,
+        "sha256": "314d3ca3c488a6fcfab0ec709833944cdb64cdf62199538143f10d8d04e42839",
+        "n_rows": 13640,
         "rows_sorted_by": "point_id",
         "counts_by_label_and_ratio_set": [
           {
             "label": 0,
             "ratio_set": "1:1",
-            "n": 3411
+            "n": 3410
           },
           {
             "label": 0,
             "ratio_set": "1:3 only",
-            "n": 6822
+            "n": 6820
           },
           {
             "label": 1,
             "ratio_set": "1:1",
-            "n": 3411
+            "n": 3410
           }
         ],
-        "n_pos": 3411,
-        "n_neg": 10233,
+        "n_pos": 3410,
+        "n_neg": 10230,
+        "dropped_d3_water_positives": {
+          "removed_positives": 2,
+          "removed_positives_by_district": {
+            "Da Bac": 2
+          }
+        },
         "dropped_nan": {
-          "positives": 45,
+          "positives": 44,
           "negative_candidates": 134
         },
         "columns": [
@@ -362,24 +404,22 @@
         "merged_into_other": [
           30,
           50,
-          80,
           90,
           114,
           121
         ],
         "shares": {
-          "30": 0.00021987686895338611,
-          "40": 0.064350630313691,
-          "50": 0.003004983875696277,
-          "80": 7.32922896511287e-05,
-          "90": 0.00021987686895338611,
-          "111": 0.029536792729404866,
-          "112": 0.648636763412489,
-          "114": 0.0003664614482556435,
-          "116": 0.052770448548812667,
-          "121": 0.0001465845793022574,
-          "122": 0.0380386983289358,
-          "126": 0.1626355907358546
+          "30": 0.00021994134897360704,
+          "40": 0.06436950146627567,
+          "50": 0.0030058651026392963,
+          "90": 0.00021994134897360704,
+          "111": 0.029545454545454545,
+          "112": 0.6486070381231671,
+          "114": 0.00036656891495601173,
+          "116": 0.05278592375366569,
+          "121": 0.0001466275659824047,
+          "122": 0.038049853372434016,
+          "126": 0.162683284457478
         }
       },
       "positives": {
@@ -448,9 +488,16 @@
       },
       "rivers": {
         "asset": "WWF/HydroSHEDS/v1/FreeFlowingRivers",
-        "n_reaches": 1028,
+        "n_reaches": 4217,
+        "n_tiles": 16,
+        "bbox_wgs84": [
+          103.8119872827445,
+          20.16013889695216,
+          105.61316131313217,
+          22.159666714939213
+        ],
         "path": "data/lsa2_3/lsa2_3_rivers_2017-10-10.geojson",
-        "sha256": "d4ac187b86b2e520943a6fa5c1902b8ae53f30451718787e77a9d7f2f495d34b"
+        "sha256": "a275a335d24675e8517243c2bcc76200ebf127b824bc7cd2e6522fa4db7c2ac8"
       },
       "roads": {
         "source": "https://download.geofabrik.de/asia/vietnam-160101.osm.pbf",
@@ -459,15 +506,15 @@
         "layer": "lines",
         "filter": "highway IS NOT NULL",
         "bbox_wgs84": [
-          104.29927060944911,
-          20.615854686409268,
-          105.12716483244488,
-          21.70685559170247
+          103.8119872827445,
+          20.16013889695216,
+          105.61316131313217,
+          22.159666714939213
         ],
-        "n_ways": 131,
-        "length_in_study_area_m": 251089.20047669706,
+        "n_ways": 1609,
+        "length_in_study_area_m": 251089.2004766971,
         "ohsome_length_2016_01_01_m": 251165.5,
-        "ratio_pbf_to_ohsome": 0.9996962181378297,
+        "ratio_pbf_to_ohsome": 0.9996962181378298,
         "deviation": "D1"
       },
       "osm_completeness_ohsome_length": {
@@ -486,64 +533,82 @@
         "ratio": 0.565145688672522,
         "limitation_triggered": false
       },
-      "s3_edge_effect": {
-        "dist_to_river_n_points_beyond_bbox_edge": 207,
-        "dist_to_road_n_points_beyond_bbox_edge": 2649
+      "line_bbox_wgs84": [
+        103.8119872827445,
+        20.16013889695216,
+        105.61316131313217,
+        22.159666714939213
+      ],
+      "line_buffer_m": 50000,
+      "d4_edge_effect": {
+        "dist_to_river_n_points_beyond_buffered_bbox": 0,
+        "dist_to_road_n_points_beyond_buffered_bbox": 0,
+        "dist_to_road_n_points_nearer_to_vn_border_than_to_a_road": 0,
+        "note": "the OSM extract covers Viet Nam only; roads beyond the land border are absent"
       },
       "block_size": {
-        "primary_m": 42000,
-        "median_range_m": 41288.38355758716,
-        "max_lag_m": 74088.88028453825,
+        "primary_m": 13000,
+        "estimator": "D2",
+        "median_range_m": 12459.003337612334,
+        "max_lag_m": 49392.58685635883,
         "feature_ranges": {
           "elevation": {
-            "status": "FAIL_RANGE_AT_BOUND",
-            "range_m": 74088.88028453825
+            "method": "fit",
+            "range_m": 19290.02353851154
           },
           "slope": {
-            "status": "OK",
-            "range_m": 9706.655899910113
+            "method": "fit",
+            "range_m": 6703.214468099826
           },
           "roughness": {
-            "status": "OK",
-            "range_m": 8298.157224266508
+            "method": "fit",
+            "range_m": 5643.528431492709
           },
           "clay": {
-            "status": "FAIL_RANGE_AT_BOUND",
-            "range_m": 74088.88028453825
+            "method": "fit",
+            "range_m": 12459.003337612334
           },
           "gamma": {
-            "status": "OK",
-            "range_m": 41288.38355758716
+            "method": "fit",
+            "range_m": 22495.948958598023
           },
           "dist_to_river": {
-            "status": "OK",
-            "range_m": 3880.143975206038
+            "method": "fit",
+            "range_m": 4577.398370435628
           },
           "dist_to_road": {
-            "status": "OK",
-            "range_m": 46418.67255532031
+            "method": "fit",
+            "range_m": 44063.329309417684
           }
         },
-        "variogram_grid_sha256": "5c159169b88657139c02da316694f5fc9ca4097438fb0b917aceca86beeae0d6"
+        "prereg_estimator_m": 42000,
+        "prereg_estimator_use": "reported in lsa2_4 only; not used for Gate A",
+        "variogram_grid_sha256": "523f6d5ce34e39d18dad1bb98e7d0f9df19d03f5395e74680c83c77cfc96b244"
       },
       "n_eff_positives": {
-        "primary": {
+        "primary_d2": {
+          "block_size_m": 13000,
+          "n_blocks": 28,
+          "n_eff": 9.166796741353187,
+          "largest_block_share": 0.2343108504398827
+        },
+        "prereg_estimator": {
           "block_size_m": 42000,
           "n_blocks": 8,
-          "n_eff": 2.6878600538314914,
-          "largest_block_share": 0.48255643506303136
+          "n_eff": 2.687829792584908,
+          "largest_block_share": 0.4826979472140763
         },
         "5km": {
           "block_size_m": 5000,
           "n_blocks": 82,
-          "n_eff": 28.762928573017792,
-          "largest_block_share": 0.09410729991204925
+          "n_eff": 28.76249134263382,
+          "largest_block_share": 0.09413489736070381
         },
         "2km": {
           "block_size_m": 2000,
           "n_blocks": 288,
-          "n_eff": 110.31184284129587,
-          "largest_block_share": 0.028144239226033423
+          "n_eff": 110.25239883187318,
+          "largest_block_share": 0.0281524926686217
         }
       },
       "limitation_primary_n_eff_below_10": true,
@@ -563,7 +628,6 @@
       "test_classes_mapped_to_other": [
         30,
         50,
-        80,
         90,
         114,
         121

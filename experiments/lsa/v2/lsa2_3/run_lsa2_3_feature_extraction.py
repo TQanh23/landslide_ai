@@ -50,6 +50,10 @@ EE_BATCH = 500
 FEATURES = ['elevation', 'slope', 'aspect', 'roughness', 'clay', 'gamma', 'landcover_2015',
             'dist_to_river', 'dist_to_road']
 S1_MAX_RATE_DIFF_PP, S1_MAX_CLASS_NAN_PCT = 2.0, 5.0
+WATER_CLASS = 80          # D3: permanent-water mask applied to positives too
+LINE_BUFFER_M = 50000     # D4: lines retrieved within the study-area bbox + 50 km
+RIVER_TILE_DEG = 0.5      # tiles keep each getInfo under the 5000-feature limit
+GAUL0 = 'FAO/GAUL/2015/level0'
 OUT_DIR = Path('results/lsa2_3')
 DATA_DIR = Path('data/lsa2_3')
 
@@ -116,18 +120,43 @@ def bbox_of(area_wgs):
     return tuple(float(v) for v in area_wgs.bounds)  # minlon, minlat, maxlon, maxlat
 
 
+def buffered_bbox(area_wgs, buffer_m=LINE_BUFFER_M):
+    """D4: study-area bbox expanded by buffer_m in EPSG:32648, returned as a WGS84 bbox."""
+    minx, miny, maxx, maxy = gpd.GeoSeries([area_wgs], crs=4326).to_crs(UTM_CRS).total_bounds
+    rect = box(minx - buffer_m, miny - buffer_m, maxx + buffer_m, maxy + buffer_m).segmentize(1000)
+    return tuple(float(v) for v in gpd.GeoSeries([rect], crs=UTM_CRS).to_crs(4326).total_bounds)
+
+
 def fetch_rivers(bbox, event):
-    fc = ee.FeatureCollection(RIVERS).filterBounds(ee.Geometry.Rectangle(list(bbox), 'EPSG:4326', False))
-    n = fc.size().getInfo()
-    if n >= 5000:
-        sys.exit(f'STOP: {n} river reaches exceed the getInfo limit')
-    gj = fc.select(['REACH_ID', 'UPLAND_SKM', 'DIS_AV_CMS']).getInfo()
+    """FreeFlowingRivers reaches intersecting bbox, fetched in tiles and de-duplicated by REACH_ID."""
+    feats, n_tiles = {}, 0
+    for x0 in np.arange(bbox[0], bbox[2], RIVER_TILE_DEG):
+        for y0 in np.arange(bbox[1], bbox[3], RIVER_TILE_DEG):
+            rect = [float(x0), float(y0), float(min(x0 + RIVER_TILE_DEG, bbox[2])),
+                    float(min(y0 + RIVER_TILE_DEG, bbox[3]))]
+            fc = ee.FeatureCollection(RIVERS).filterBounds(ee.Geometry.Rectangle(rect, 'EPSG:4326', False))
+            n = fc.size().getInfo()
+            if n >= 5000:
+                sys.exit(f'STOP: {n} river reaches in one tile exceed the getInfo limit')
+            for ft in fc.select(['REACH_ID', 'UPLAND_SKM', 'DIS_AV_CMS']).getInfo()['features']:
+                feats[ft['properties']['REACH_ID']] = ft
+            n_tiles += 1
+    gj = {'type': 'FeatureCollection', 'features': [feats[k] for k in sorted(feats)]}
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     path = DATA_DIR / f'lsa2_3_rivers_{event}.geojson'
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(gj, f, sort_keys=True, separators=(',', ':'))
-    return [shape(ft['geometry']) for ft in gj['features']], {'asset': RIVERS, 'n_reaches': n,
-                                                               'path': path.as_posix(), 'sha256': sha256(path)}
+    return [shape(ft['geometry']) for ft in gj['features']], {
+        'asset': RIVERS, 'n_reaches': len(feats), 'n_tiles': n_tiles, 'bbox_wgs84': bbox,
+        'path': path.as_posix(), 'sha256': sha256(path)}
+
+
+def vietnam_border(bbox):
+    """Land border of Viet Nam (GAUL 2015 level 0) inside bbox; the OSM extract has no roads beyond it."""
+    rect = box(*bbox)
+    g = ee.FeatureCollection(GAUL0).filter(ee.Filter.eq('ADM0_NAME', 'Viet Nam')).geometry()
+    vn = shape(g.intersection(ee.Geometry.Rectangle(list(bbox), 'EPSG:4326', False), 10).getInfo())
+    return vn.boundary.difference(rect.exterior.buffer(1e-6))
 
 
 def fetch_roads(bbox, event, area_wgs):
@@ -153,7 +182,7 @@ def fetch_roads(bbox, event, area_wgs):
 
 
 def line_distance(x, y, lines_wgs, bbox):
-    """Distance (m, EPSG:32648) to the nearest line, plus the S3 edge-effect flag."""
+    """Distance (m, EPSG:32648) to the nearest line, plus the bbox edge-effect flag (D4)."""
     to_utm = pyproj.Transformer.from_crs('EPSG:4326', UTM_CRS, always_xy=True).transform
     lines = [shp_transform(to_utm, g) for g in lines_wgs]
     tree = shapely.STRtree(lines)
@@ -187,6 +216,7 @@ def main():
     area_path = study_area_path(event)
     area_wgs = gpd.read_file(area_path).geometry.iloc[0]
     bbox = bbox_of(area_wgs)
+    line_bbox = buffered_bbox(area_wgs)
     pos = pd.read_parquet(OUT_DIR / f'lsa2_3_positives_{event}.parquet')
     neg_path = OUT_DIR / f'lsa2_3_negatives_{event}.geojson'
     neg = gpd.read_file(neg_path)
@@ -202,14 +232,30 @@ def main():
 
     log = []
     feats = ee_sample(pts['lon'].to_numpy(), pts['lat'].to_numpy(), log, label='points')
-    rivers, river_meta = fetch_rivers(bbox, event)
-    roads, road_meta = fetch_roads(bbox, event, area_wgs)
+    rivers, river_meta = fetch_rivers(line_bbox, event)
+    roads, road_meta = fetch_roads(line_bbox, event, area_wgs)
     pts = pd.concat([pts, feats], axis=1)
-    pts['dist_to_river'], river_edge = line_distance(pts['x'], pts['y'], rivers, bbox)
-    pts['dist_to_road'], road_edge = line_distance(pts['x'], pts['y'], roads, bbox)
+    pts['dist_to_river'], river_edge = line_distance(pts['x'], pts['y'], rivers, line_bbox)
+    pts['dist_to_road'], road_edge = line_distance(pts['x'], pts['y'], roads, line_bbox)
+    border = vietnam_border(line_bbox)
+    to_utm = pyproj.Transformer.from_crs('EPSG:4326', UTM_CRS, always_xy=True).transform
+    d_border = shapely.distance(shapely.points(np.column_stack([pts['x'], pts['y']])),
+                                shp_transform(to_utm, border))
+    road_beyond_border = pts['dist_to_road'].to_numpy() > d_border
     pts['provenance'] = 'HISTORICAL_EVENT'
+
+    # D3: permanent-water mask on positives (negatives already exclude class 80)
+    water = (pts['landcover_2015'] == WATER_CLASS).to_numpy()
+    if (water & (pts['label'] == 0).to_numpy()).any():
+        sys.exit('STOP: negative on class 80 despite the sampling exclusion')
+    d3 = {'removed_positives': int(water.sum()),
+          'removed_positives_by_district': {str(k): int(v) for k, v in
+                                            pts.loc[water, 'district'].value_counts().sort_index().items()}}
+    pts['d3_water_masked'] = water
     raw_path = OUT_DIR / f'lsa2_3_features_raw_{event}.parquet'
     pts.sort_values('point_id').to_parquet(raw_path, index=False)
+    pts = pts[~water].reset_index(drop=True)
+    n_pos = int((pts['label'] == 1).sum())
 
     # S1 / S4: NaN rates on all positives and all extracted negative candidates
     nt = nan_table(pts)
@@ -230,10 +276,14 @@ def main():
                    'negatives': {'path': neg_path.as_posix(), 'sha256': sha256(neg_path)}},
         'ee_assets': {'srtm': SRTM, 'clay': CLAY, 'bulk_density': BULKDENS, 'landcover': LC, 'rivers': RIVERS},
         'scales_m': {'terrain_soil': TERRAIN_SCALE_M, 'landcover': LC_SCALE_M},
-        'bbox_wgs84': bbox, 'rivers': river_meta, 'roads_osm': road_meta,
-        's3_edge_effect': {'dist_to_river_n_points_beyond_bbox_edge': int(river_edge.sum()),
-                           'dist_to_road_n_points_beyond_bbox_edge': int(road_edge.sum())},
-        'n_positives_extracted': n_pos, 'n_negative_candidates_extracted': n_neg_cand,
+        'bbox_wgs84': bbox, 'line_bbox_wgs84': line_bbox, 'line_buffer_m': LINE_BUFFER_M,
+        'rivers': river_meta, 'roads_osm': road_meta,
+        'd4_edge_effect': {'dist_to_river_n_points_beyond_buffered_bbox': int(river_edge.sum()),
+                           'dist_to_road_n_points_beyond_buffered_bbox': int(road_edge.sum()),
+                           'dist_to_road_n_points_nearer_to_vn_border_than_to_a_road': int(road_beyond_border.sum()),
+                           'note': 'the OSM extract covers Viet Nam only; roads beyond the land border are absent'},
+        'd3_water_mask': d3,
+        'n_positives_extracted': n_pos + d3['removed_positives'], 'n_positives_after_d3': n_pos, 'n_negative_candidates_extracted': n_neg_cand,
         'ee_batches': len(log), 'ee_batches_failed': int(sum(r['failed'] > 0 for r in log)),
         'nan_table': nt.to_dict('records'), 's1_stop': bool(stop_reasons), 's1_stop_reasons': stop_reasons,
         'raw_table': {'path': raw_path.as_posix(), 'sha256': sha256(raw_path)},
@@ -262,6 +312,7 @@ def main():
             'n_pos_final': n_pos_final, 'n_neg': int(len(cneg)),
             'n_neg_1to1': int((cneg['ratio_set'] == '1:1').sum()),
             'n_neg_1to3_only': int((cneg['ratio_set'] == '1:3 only').sum()),
+            'dropped_d3_water_positives': d3['removed_positives'],
             'dropped_nan_positives': n_pos - n_pos_final,
             'dropped_nan_negative_candidates': n_neg_cand - int((clean['label'] == 0).sum()),
             'negative_candidates_unused_after_truncation': int((clean['label'] == 0).sum()) - len(cneg),

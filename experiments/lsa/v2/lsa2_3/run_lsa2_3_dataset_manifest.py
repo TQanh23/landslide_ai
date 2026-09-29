@@ -4,7 +4,7 @@ Run from the repo root after event setup, negative sampling, feature extraction 
 
     .venv/Scripts/python.exe experiments/lsa/v2/lsa2_3/run_lsa2_3_dataset_manifest.py
 
-S2: land-cover categories with < 1% of an event's full sample (positives + all 3 x N_pos negatives)
+S2 (+ D3: class 80 never kept): land-cover categories with < 1% of an event's full sample (positives + all 3 x N_pos negatives)
 are merged into "other"; labels are not used. For out-of-event validation the training event's list
 is applied to the test event and unseen classes map to "other".
 """
@@ -18,6 +18,7 @@ import pandas as pd
 EVENTS = ['2018-06-23', '2017-10-10']
 OUT_DIR = Path('results/lsa2_3')
 MIN_CATEGORY_SHARE = 0.01
+WATER_CLASS = 80  # D3: never kept as a category
 
 
 def sha256(path):
@@ -30,8 +31,8 @@ def load(name):
 
 def category_list(lc):
     share = lc.astype(int).value_counts(normalize=True).sort_index()
-    kept = [int(c) for c, s in share.items() if s >= MIN_CATEGORY_SHARE]
-    merged = [int(c) for c, s in share.items() if s < MIN_CATEGORY_SHARE]
+    kept = [int(c) for c, s in share.items() if s >= MIN_CATEGORY_SHARE and int(c) != WATER_CLASS]
+    merged = [int(c) for c, s in share.items() if s < MIN_CATEGORY_SHARE or int(c) == WATER_CLASS]
     return {'categories': kept, 'merged_into_other': merged,
             'shares': {str(int(c)): float(s) for c, s in share.items()}}
 
@@ -40,6 +41,9 @@ def main():
     manifest = {'milestone': 'lsa2_3', 'generated_utc': datetime.now(timezone.utc).isoformat(timespec='seconds'),
                 'preregistration': {'path': 'artifacts/decisions/lsa2_3_preregistration.md', 'commit': '16e0958'},
                 'specification_log': 'artifacts/decisions/lsa2_3_deviations.md',
+                'deviations_applied': ['D1 road source', 'D2 range estimator', 'D3 water mask on positives',
+                                       'D4 lines within bbox + 50 km'],
+                'caveat_C1': 'OSM completeness 2016 vs event: 0.878 (2018-06-23), 0.565 (2017-10-10)',
                 'provenance': 'HISTORICAL_EVENT (Amatya et al. 2022 positives; sampled negatives)',
                 'one_hot_rule': 'S2: <1% of the event full sample -> "other"; training list applied to test event',
                 'events': {}}
@@ -60,6 +64,7 @@ def main():
                         'rows_sorted_by': 'point_id',
                         'counts_by_label_and_ratio_set': counts.to_dict('records'),
                         'n_pos': fx['dataset']['n_pos_final'], 'n_neg': fx['dataset']['n_neg'],
+                        'dropped_d3_water_positives': fx['d3_water_mask'],
                         'dropped_nan': {'positives': fx['dataset']['dropped_nan_positives'],
                                         'negative_candidates': fx['dataset']['dropped_nan_negative_candidates']},
                         'columns': list(ds.columns)},
@@ -76,11 +81,14 @@ def main():
             'rivers': fx['rivers'],
             'roads': fx['roads_osm'],
             'osm_completeness_ohsome_length': setup['osm_completeness'],
-            's3_edge_effect': fx['s3_edge_effect'],
-            'block_size': {'primary_m': bs['primary_block_size_m'], 'median_range_m': bs['median_range_m'],
-                           'max_lag_m': bs['max_lag_m'],
-                           'feature_ranges': {f: {'status': v['status'], 'range_m': v['range_m']}
-                                              for f, v in bs['fits'].items()},
+            'line_bbox_wgs84': fx['line_bbox_wgs84'], 'line_buffer_m': fx['line_buffer_m'],
+            'd4_edge_effect': fx['d4_edge_effect'],
+            'block_size': {'primary_m': bs['primary_block_size_m'], 'estimator': 'D2',
+                           'median_range_m': bs['d2']['median_range_m'], 'max_lag_m': bs['d2']['max_lag_m'],
+                           'feature_ranges': {f: {'method': v['method'], 'range_m': v['range_m']}
+                                              for f, v in bs['d2']['fits'].items()},
+                           'prereg_estimator_m': bs['prereg_estimator']['block_size_m'],
+                           'prereg_estimator_use': bs['prereg_estimator']['use'],
                            'variogram_grid_sha256': bs['grid']['sha256']},
             'n_eff_positives': bs['n_eff_positives'],
             'limitation_primary_n_eff_below_10': bs['limitation_n_eff_below_10'],
