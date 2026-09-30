@@ -1,0 +1,76 @@
+{
+  "purpose": "lsa2_4 closure: backup of all LSA v2 model files",
+  "backup_path": "D:\\lsa_v2_model_backup",
+  "copy_utc": "2026-09-30T11:19:58+00:00",
+  "n_files": 5,
+  "files": [
+    {
+      "source": "models/lsa/v2/lsa_v2_et_2017-10-10.joblib",
+      "backup": "D:\\lsa_v2_model_backup\\lsa_v2_et_2017-10-10.joblib",
+      "relative_path": "lsa_v2_et_2017-10-10.joblib",
+      "bytes": 50021753,
+      "sha256_source": "48b5b06be138656ba98fbe784b747f4d9d3bff03ab126424cffbedfc169b2eb6",
+      "sha256_copy": "48b5b06be138656ba98fbe784b747f4d9d3bff03ab126424cffbedfc169b2eb6",
+      "sha256_manifest": "48b5b06be138656ba98fbe784b747f4d9d3bff03ab126424cffbedfc169b2eb6",
+      "manifest": "models/lsa/v2/lsa_v2_manifest.json",
+      "manifest_entry": "2017-10-10",
+      "verified_against_manifest": true
+    },
+    {
+      "source": "models/lsa/v2/lsa_v2_et_2018-06-23.joblib",
+      "backup": "D:\\lsa_v2_model_backup\\lsa_v2_et_2018-06-23.joblib",
+      "relative_path": "lsa_v2_et_2018-06-23.joblib",
+      "bytes": 19005113,
+      "sha256_source": "140eedf5614d3e9eca2a3f18399eddd4a19979d173e8c652582317ad405a2c9d",
+      "sha256_copy": "140eedf5614d3e9eca2a3f18399eddd4a19979d173e8c652582317ad405a2c9d",
+      "sha256_manifest": "140eedf5614d3e9eca2a3f18399eddd4a19979d173e8c652582317ad405a2c9d",
+      "manifest": "models/lsa/v2/lsa_v2_manifest.json",
+      "manifest_entry": "2018-06-23",
+      "verified_against_manifest": true
+    },
+    {
+      "source": "models/lsa/v2/sensitivity/lsa_v2_sens_et_aspect_sincos_2017-10-10.joblib",
+      "backup": "D:\\lsa_v2_model_backup\\sensitivity\\lsa_v2_sens_et_aspect_sincos_2017-10-10.joblib",
+      "relative_path": "sensitivity/lsa_v2_sens_et_aspect_sincos_2017-10-10.joblib",
+      "bytes": 43333145,
+      "sha256_source": "7d759704616e753b0c8d602f9a94bcd6baa509c43d89c0aba92c8ddc61a2e3f3",
+      "sha256_copy": "7d759704616e753b0c8d602f9a94bcd6baa509c43d89c0aba92c8ddc61a2e3f3",
+      "sha256_manifest": "7d759704616e753b0c8d602f9a94bcd6baa509c43d89c0aba92c8ddc61a2e3f3",
+      "manifest": "models/lsa/v2/sensitivity/lsa_v2_sens_aspect_sincos_manifest.json",
+      "manifest_entry": "aspect_sincos_2017-10-10",
+      "verified_against_manifest": true
+    },
+    {
+      "source": "models/lsa/v2/sensitivity/lsa_v2_sens_et_aspect_sincos_2018-06-23.joblib",
+      "backup": "D:\\lsa_v2_model_backup\\sensitivity\\lsa_v2_sens_et_aspect_sincos_2018-06-23.joblib",
+      "relative_path": "sensitivity/lsa_v2_sens_et_aspect_sincos_2018-06-23.joblib",
+      "bytes": 16292825,
+      "sha256_source": "5286f10650433f7df3d42f2cc50caa2bec9c7e4d36c877fc38726d53186a5b90",
+      "sha256_copy": "5286f10650433f7df3d42f2cc50caa2bec9c7e4d36c877fc38726d53186a5b90",
+      "sha256_manifest": "5286f10650433f7df3d42f2cc50caa2bec9c7e4d36c877fc38726d53186a5b90",
+      "manifest": "models/lsa/v2/sensitivity/lsa_v2_sens_aspect_sincos_manifest.json",
+      "manifest_entry": "aspect_sincos_2018-06-23",
+      "verified_against_manifest": true
+    },
+    {
+      "source": "models/lsa/v2/sensitivity/lsa_v2_sens_et_noroad_2017-10-10.joblib",
+      "backup": "D:\\lsa_v2_model_backup\\sensitivity\\lsa_v2_sens_et_noroad_2017-10-10.joblib",
+      "relative_path": "sensitivity/lsa_v2_sens_et_noroad_2017-10-10.joblib",
+      "bytes": 54654377,
+      "sha256_source": "7f645fc8a69f72902051595fd0acba1b1fc6ff8d84da16e977d3109c7b7bcf08",
+      "sha256_copy": "7f645fc8a69f72902051595fd0acba1b1fc6ff8d84da16e977d3109c7b7bcf08",
+      "sha256_manifest": "7f645fc8a69f72902051595fd0acba1b1fc6ff8d84da16e977d3109c7b7bcf08",
+      "manifest": "models/lsa/v2/sensitivity/lsa_v2_sens_noroad_manifest.json",
+      "manifest_entry": "noroad_2017-10-10",
+      "verified_against_manifest": true
+    }
+  ],
+  "manifests": [
+    "models/lsa/v2/lsa_v2_manifest.json",
+    "models/lsa/v2/sensitivity/lsa_v2_sens_aspect_sincos_manifest.json",
+    "models/lsa/v2/sensitivity/lsa_v2_sens_noroad_manifest.json"
+  ],
+  "unlisted_joblib_files": [],
+  "verified_against_manifest": true,
+  "note": "Backup on the same physical disk as the repo (D:); protects against repo/git mistakes, not against a D: disk failure. Manifests were not edited."
+}
