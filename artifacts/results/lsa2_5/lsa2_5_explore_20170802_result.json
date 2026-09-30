@@ -1,0 +1,531 @@
+{
+  "milestone": "lsa2_5 2017-08-02 exploratory",
+  "status": "EXPLORATORY",
+  "generated_utc": "2026-09-30T11:26:39+00:00",
+  "plan": "artifacts/decisions/lsa2_5_explore_20170802_plan.md",
+  "plan_commit": "7fd94468fc46f4f9f17196159ceef2e7c095c28c",
+  "git_head": "7fd94468fc46f4f9f17196159ceef2e7c095c28c",
+  "temporal": {
+    "earliest_pre_image": "2016-02-09",
+    "branch": "final 2018 model as is",
+    "table2_rows": [
+      {
+        "District": "Mu Chang Chai",
+        "satellite": "RapidEye",
+        "pre_image": "2016-02-09",
+        "post_image": "2017-12-22",
+        "footprint_ids": "41,42",
+        "n_total": 1256,
+        "n_outside_own_footprint": 85,
+        "n_ambiguous": 3,
+        "n_assigned_in_domain": 1171
+      },
+      {
+        "District": "Muong La",
+        "satellite": "RapidEye",
+        "pre_image": "2016-02-09",
+        "post_image": "2017-12-22",
+        "footprint_ids": "43,44",
+        "n_total": 758,
+        "n_outside_own_footprint": 3,
+        "n_ambiguous": 7,
+        "n_assigned_in_domain": 751
+      }
+    ]
+  },
+  "raster_check": {
+    "pass": true,
+    "n_points_checked": 1922,
+    "n_excluded_nan_features": 0,
+    "n_excluded_water_class80": 0,
+    "table": [
+      {
+        "feature": "elevation",
+        "kind": "continuous",
+        "range": 2270.0,
+        "max_abs_diff": 0.0,
+        "max_abs_diff_pct_of_range": 0.0,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 0.0,
+        "mapgrid_p95_abs_diff": 20.0,
+        "mapgrid_max_abs_diff": 76.0,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "slope",
+        "kind": "continuous",
+        "range": 69.0,
+        "max_abs_diff": 0.0,
+        "max_abs_diff_pct_of_range": 0.0,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 0.0,
+        "mapgrid_p95_abs_diff": 9.0,
+        "mapgrid_max_abs_diff": 29.0,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "aspect",
+        "kind": "continuous",
+        "range": 349.0,
+        "max_abs_diff": 0.0,
+        "max_abs_diff_pct_of_range": 0.0,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 0.0,
+        "mapgrid_p95_abs_diff": 33.0,
+        "mapgrid_max_abs_diff": 346.0,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "roughness",
+        "kind": "continuous",
+        "range": 162.0,
+        "max_abs_diff": 0.0,
+        "max_abs_diff_pct_of_range": 0.0,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 0.0,
+        "mapgrid_p95_abs_diff": 12.0,
+        "mapgrid_max_abs_diff": 49.0,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "clay",
+        "kind": "continuous",
+        "range": 14.0,
+        "max_abs_diff": 0.0,
+        "max_abs_diff_pct_of_range": 0.0,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 0.0,
+        "mapgrid_p95_abs_diff": 1.0,
+        "mapgrid_max_abs_diff": 7.0,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "gamma",
+        "kind": "continuous",
+        "range": 5.003100000000002,
+        "max_abs_diff": 0.0,
+        "max_abs_diff_pct_of_range": 0.0,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 0.0,
+        "mapgrid_p95_abs_diff": 0.19619999999999918,
+        "mapgrid_max_abs_diff": 1.2752999999999997,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "dist_to_river",
+        "kind": "continuous",
+        "range": 3448.1025256185508,
+        "max_abs_diff": 21.196624467376125,
+        "max_abs_diff_pct_of_range": 0.6147330106889349,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 6.968812981469682,
+        "mapgrid_p95_abs_diff": 15.030165848943374,
+        "mapgrid_max_abs_diff": 21.196624467376125,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "dist_to_road",
+        "kind": "continuous",
+        "range": 24253.12523160771,
+        "max_abs_diff": 21.213017493771986,
+        "max_abs_diff_pct_of_range": 0.08746508868937959,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 6.746785311219583,
+        "mapgrid_p95_abs_diff": 15.718966769096934,
+        "mapgrid_max_abs_diff": 21.213017493771986,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "landcover_2015",
+        "kind": "categorical",
+        "range": NaN,
+        "max_abs_diff": NaN,
+        "max_abs_diff_pct_of_range": NaN,
+        "n_nan": NaN,
+        "fail": false,
+        "mapgrid_median_abs_diff": NaN,
+        "mapgrid_p95_abs_diff": NaN,
+        "mapgrid_max_abs_diff": NaN,
+        "share_points_differing": 0.0,
+        "mapgrid_share_points_differing": 0.019250780437044746
+      }
+    ],
+    "grids": {
+      "terrain_soil": {
+        "type": "Projection",
+        "crs": "EPSG:4326",
+        "transform": [
+          0.0002694945852358564,
+          0,
+          -180.0001388888889,
+          0,
+          -0.0002694945852358564,
+          60.00013888888889
+        ]
+      },
+      "landcover": {
+        "type": "Projection",
+        "crs": "EPSG:3857",
+        "transform": [
+          100,
+          0,
+          -20037550,
+          0,
+          -100,
+          15538800
+        ]
+      }
+    }
+  },
+  "study_area": {
+    "path": "results/lsa2_5/lsa2_5_explore_20170802_study_area.geojson",
+    "sha256": "269a3ea733871c6365f5fb8f717a82f9b5316fc3d7cd4eabbd2557bba8ce40e8",
+    "area_km2": 1782.109683200874,
+    "footprint_ids": "41,42,43,44"
+  },
+  "osm_completeness": {
+    "request": {
+      "url": "https://api.ohsome.org/v1/elements/length",
+      "filter": "type:way and highway=*",
+      "time": "2016-01-01,2017-08-01",
+      "bpolys": "study area polygon"
+    },
+    "response_sha256": "f00f35fe48731a675ef8ed36886213307c846485a7607f2e9ba5f477a9c01b53",
+    "api_version": "1.10.4",
+    "length_m": {
+      "2016-01-01": 97315.01,
+      "2017-08-01": 101217.21
+    },
+    "ratio": 0.9614472677126744,
+    "limitation_triggered": false
+  },
+  "osm_completeness_error": null,
+  "positives": {
+    "n_full": 1922,
+    "n_in_area": 1922,
+    "n_outside_area": 0,
+    "n_on_masked": 0,
+    "per_district_setup": [
+      {
+        "District": "Mu Chang Chai",
+        "n_total": 1256,
+        "n_outside_own_footprint": 85,
+        "n_ambiguous": 3,
+        "n_out_of_domain": 0,
+        "n_positives": 1171
+      },
+      {
+        "District": "Muong La",
+        "n_total": 758,
+        "n_outside_own_footprint": 3,
+        "n_ambiguous": 7,
+        "n_out_of_domain": 0,
+        "n_positives": 751
+      }
+    ],
+    "n_coolr_subset": 718
+  },
+  "coolr": {
+    "n_coolr": 718,
+    "n_exact_match": 0,
+    "amatya_native_crs": "EPSG:4326",
+    "rule_used": "lsa2_2: nearest Amatya point < 1.0 m (EPSG:32648)",
+    "n_matched_lt_1m": 718,
+    "max_match_distance_m": 0.0008187309450241156,
+    "n_unmatched": 0,
+    "n_matched": 718,
+    "n_matched_in_full_set": 718,
+    "n_matched_not_in_full_set": 0
+  },
+  "point_extraction": {
+    "ee_batches": 4,
+    "ee_batches_failed": 0,
+    "line_bbox_wgs84": [
+      103.41857080724135,
+      21.023072954016282,
+      104.79308636427594,
+      22.376354488377903
+    ],
+    "rivers": {
+      "asset": "WWF/HydroSHEDS/v1/FreeFlowingRivers",
+      "n_reaches": 2216,
+      "n_tiles": 9,
+      "bbox_wgs84": [
+        103.41857080724135,
+        21.023072954016282,
+        104.79308636427594,
+        22.376354488377903
+      ],
+      "path": "data/lsa2_5/lsa2_3_rivers_2017-08-02.geojson",
+      "sha256": "46f76340661d8fdf008ae8fd2c5afc89258307c4aa172e43492ae27fb4c33864"
+    },
+    "n_road_ways": 295,
+    "road_invalid_ways": {
+      "vietnam-160101.osm.pbf": 1,
+      "china-160101.osm.pbf": 14
+    }
+  },
+  "map": {
+    "n_pixels_in_study_area": 1980326,
+    "n_masked_water_class80": 10875,
+    "n_masked_nodata": 1989,
+    "n_valid_pixels": 1967462,
+    "grid": {
+      "crs": "EPSG:32648",
+      "pixel_m": 30,
+      "origin_x": 387150.0,
+      "origin_y_top": 2424510.0,
+      "width": 1379,
+      "height": 1634
+    }
+  },
+  "thresholds": [
+    {
+      "top_q": 0.05,
+      "threshold_score": 0.76,
+      "realised_area_share": 0.0531573163801893
+    },
+    {
+      "top_q": 0.1,
+      "threshold_score": 0.68,
+      "realised_area_share": 0.10570064377355191
+    },
+    {
+      "top_q": 0.2,
+      "threshold_score": 0.58,
+      "realised_area_share": 0.20055736781701503
+    },
+    {
+      "top_q": 0.5,
+      "threshold_score": 0.37,
+      "realised_area_share": 0.5030460562897784
+    }
+  ],
+  "capture": [
+    {
+      "set": "full set",
+      "top_q": 0.1,
+      "threshold": 0.68,
+      "area": 0.10570064377355191,
+      "n_positives": 1922,
+      "n_on_masked_or_outside": 0,
+      "capture": 0.18210197710718,
+      "ci95_lo": 0.15521455433318365,
+      "ci95_hi": 0.27135019661222015,
+      "lift": 1.7228085904311683,
+      "lift_ci95_lo": 1.4684352790292177,
+      "lift_ci95_hi": 2.5671574639937678,
+      "n_boot_valid": 2000,
+      "n_blocks_13km": 15,
+      "n_eff_13km": 3.502895939615771,
+      "n_blocks_5km": 59,
+      "n_eff_5km": 6.751649492449802
+    },
+    {
+      "set": "full set",
+      "top_q": 0.2,
+      "threshold": 0.58,
+      "area": 0.20055736781701503,
+      "n_positives": 1922,
+      "n_on_masked_or_outside": 0,
+      "capture": 0.3485952133194589,
+      "ci95_lo": 0.316152839595196,
+      "ci95_hi": 0.4707363284336968,
+      "lift": 1.738132171925546,
+      "lift_ci95_lo": 1.5763711053669605,
+      "lift_ci95_hi": 2.3471405391757445,
+      "n_boot_valid": 2000,
+      "n_blocks_13km": 15,
+      "n_eff_13km": 3.502895939615771,
+      "n_blocks_5km": 59,
+      "n_eff_5km": 6.751649492449802
+    },
+    {
+      "set": "COOLR subset",
+      "top_q": 0.1,
+      "threshold": 0.68,
+      "area": 0.10570064377355191,
+      "n_positives": 718,
+      "n_on_masked_or_outside": 0,
+      "capture": 0.13649025069637882,
+      "ci95_lo": 0.13544668587896252,
+      "ci95_hi": 0.16666666666666666,
+      "lift": 1.2912906281705259,
+      "lift_ci95_lo": 1.281417795043303,
+      "lift_ci95_hi": 1.57678005276605,
+      "n_boot_valid": 2000,
+      "n_blocks_13km": 2,
+      "n_eff_13km": 1.069081648735411,
+      "n_blocks_5km": 5,
+      "n_eff_5km": 2.5434864123463123
+    },
+    {
+      "set": "COOLR subset",
+      "top_q": 0.2,
+      "threshold": 0.58,
+      "area": 0.20055736781701503,
+      "n_positives": 718,
+      "n_on_masked_or_outside": 0,
+      "capture": 0.2743732590529248,
+      "ci95_lo": 0.2723342939481268,
+      "ci95_hi": 0.3333333333333333,
+      "lift": 1.368053749604742,
+      "lift_ci95_lo": 1.3578872564612026,
+      "lift_ci95_hi": 1.6620348430054224,
+      "n_boot_valid": 2000,
+      "n_blocks_13km": 2,
+      "n_eff_13km": 1.069081648735411,
+      "n_blocks_5km": 5,
+      "n_eff_5km": 2.5434864123463123
+    }
+  ],
+  "rule": "ABOVE_CHANCE",
+  "rule_definition": "ABOVE_CHANCE if lift lower CI > 1 at top 20% (full set)",
+  "aspect_sectors": [
+    {
+      "sector": "N",
+      "sector_centre_deg": 0.0,
+      "n_pos": 16,
+      "n_pix": 249378,
+      "share_pos": 0.008376963350785341,
+      "share_pix": 0.1290405706435263,
+      "ratio": 0.06491728383569106
+    },
+    {
+      "sector": "NE",
+      "sector_centre_deg": 45.0,
+      "n_pos": 48,
+      "n_pix": 222321,
+      "share_pos": 0.025130890052356022,
+      "share_pix": 0.11503993418039848,
+      "ratio": 0.2184536198790528
+    },
+    {
+      "sector": "E",
+      "sector_centre_deg": 90.0,
+      "n_pos": 165,
+      "n_pix": 183007,
+      "share_pos": 0.08638743455497382,
+      "share_pix": 0.09469691677597791,
+      "ratio": 0.9122518187085052
+    },
+    {
+      "sector": "SE",
+      "sector_centre_deg": 135.0,
+      "n_pos": 455,
+      "n_pix": 226873,
+      "share_pos": 0.23821989528795812,
+      "share_pix": 0.1173953652030602,
+      "ratio": 2.029210394089292
+    },
+    {
+      "sector": "S",
+      "sector_centre_deg": 180.0,
+      "n_pos": 726,
+      "n_pix": 297549,
+      "share_pos": 0.38010471204188484,
+      "share_pix": 0.15396664001800725,
+      "ratio": 2.4687472039230673
+    },
+    {
+      "sector": "SW",
+      "sector_centre_deg": 225.0,
+      "n_pos": 373,
+      "n_pix": 307252,
+      "share_pos": 0.19528795811518324,
+      "share_pix": 0.15898745443208603,
+      "ratio": 1.2283230699728167
+    },
+    {
+      "sector": "W",
+      "sector_centre_deg": 270.0,
+      "n_pos": 107,
+      "n_pix": 235830,
+      "share_pos": 0.05602094240837696,
+      "share_pix": 0.12203016214286269,
+      "ratio": 0.45907455521359003
+    },
+    {
+      "sector": "NW",
+      "sector_centre_deg": 315.0,
+      "n_pos": 20,
+      "n_pix": 210345,
+      "share_pos": 0.010471204188481676,
+      "share_pix": 0.10884295660408112,
+      "ratio": 0.09620470184920586
+    }
+  ],
+  "sun": {
+    "post_dates": [
+      "2017-12-22"
+    ],
+    "median_azimuth_deg": 152.28693901358167,
+    "median_elevation_deg": 39.547698018092504,
+    "n_positives_multi_footprint": 394,
+    "per_district": {
+      "Mu Chang Chai": {
+        "post_date": "2017-12-22",
+        "median_azimuth_deg": 152.36908959589812
+      },
+      "Muong La": {
+        "post_date": "2017-12-22",
+        "median_azimuth_deg": 152.28693901358167
+      }
+    }
+  },
+  "log": [
+    "Sun geometry: post-hoc 2 A2 method and assumptions (District post-image date from the lsa2_2 Table 2 transcription; nominal 10:30 UTC+7; NOAA algorithm, pvlib not installed; footprint centroid of the lowest-index own-District footprint).",
+    "394 positives lie in more than one own-District footprint; the lowest-index footprint is used.",
+    "Capture denominator: all positives of the set; positives on masked pixels count as not captured (part 2 capture()).",
+    "Raster check scope: positives with complete point features and not on class 80 (0 excluded for NaN, 0 for class 80).",
+    "Event setup (lsa2_3 code) wrote its files to results/lsa2_5/; the positives file is renamed to the lsa2_5 prefix."
+  ],
+  "model": {
+    "path": "models/lsa/v2/lsa_v2_et_2018-06-23.joblib",
+    "sha256": "140eedf5614d3e9eca2a3f18399eddd4a19979d173e8c652582317ad405a2c9d",
+    "match_check": "2018-06-23 model_sha256: OK\n2018-06-23 dataset_sha256: OK\n2018-06-23 n_features_in_: OK\n2018-06-23 feature_names_in_ == manifest: OK\n2018-06-23 feature_names_in_ == encoded dataset columns: OK\n2018-06-23 n_pos/n_neg: OK\n2018-06-23 training_prediction_sha256: OK\n2018-06-23 n_features_in_=15 rows=2298\n2017-10-10 model_sha256: OK\n2017-10-10 dataset_sha256: OK\n2017-10-10 n_features_in_: OK\n2017-10-10 feature_names_in_ == manifest: OK\n2017-10-10 feature_names_in_ == encoded dataset columns: OK\n2017-10-10 n_pos/n_neg: OK\n2017-10-10 training_prediction_sha256: OK\n2017-10-10 n_features_in_=15 rows=6820\nMODEL MATCH CHECK: PASS"
+  },
+  "disk": [
+    {
+      "stage": "start",
+      "utc": "2026-09-30T11:24:09+00:00",
+      "C_free_GB": 3.797,
+      "D_free_GB": 43.678
+    },
+    {
+      "stage": "after raster check",
+      "utc": "2026-09-30T11:26:39+00:00",
+      "C_free_GB": 3.796,
+      "D_free_GB": 43.664
+    },
+    {
+      "stage": "after map",
+      "utc": "2026-09-30T11:31:20+00:00",
+      "C_free_GB": 3.763,
+      "D_free_GB": 43.661
+    },
+    {
+      "stage": "end",
+      "utc": "2026-09-30T11:31:22+00:00",
+      "C_free_GB": 3.763,
+      "D_free_GB": 43.661
+    }
+  ],
+  "runtime_s": 433.8
+}
