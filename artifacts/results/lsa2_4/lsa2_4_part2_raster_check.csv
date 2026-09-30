@@ -1,0 +1,10 @@
+feature,kind,range,max_abs_diff,max_abs_diff_pct_of_range,n_nan,fail,mapgrid_median_abs_diff,mapgrid_p95_abs_diff,mapgrid_max_abs_diff,share_points_differing,mapgrid_share_points_differing
+elevation,continuous,2606.0,0.0,0.0,0.0,False,0.0,23.0,69.0,,
+slope,continuous,65.0,0.0,0.0,0.0,False,0.0,9.0,31.0,,
+aspect,continuous,359.0,0.0,0.0,0.0,False,0.0,36.0,359.0,,
+roughness,continuous,115.0,0.0,0.0,0.0,False,0.0,12.0,61.0,,
+clay,continuous,20.0,0.0,0.0,0.0,False,0.0,1.0,5.0,,
+gamma,continuous,6.5727,0.0,0.0,0.0,False,0.0,0.1961999999999975,2.158200000000001,,
+dist_to_river,continuous,2871.4527658251154,21.20574083241536,0.7385021646463289,0.0,False,7.014975433356483,15.230058745456189,21.20574083241536,,
+dist_to_road,continuous,19300.093390206057,21.17373533191494,0.10970794235980057,0.0,False,6.905700674340551,15.329246656021178,21.17373533191494,,
+landcover_2015,categorical,,,,,False,,,,0.0,0.031331592689295036

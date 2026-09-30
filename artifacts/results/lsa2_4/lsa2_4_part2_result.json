@@ -1,0 +1,390 @@
+{
+  "milestone": "lsa2_4 part 2",
+  "plan": "artifacts/decisions/lsa2_4_part2_plan.md (a68261f)",
+  "generated_utc": "2026-09-30T08:36:03+00:00",
+  "raster_check": {
+    "pass": true,
+    "table": [
+      {
+        "feature": "elevation",
+        "kind": "continuous",
+        "range": 2606.0,
+        "max_abs_diff": 0.0,
+        "max_abs_diff_pct_of_range": 0.0,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 0.0,
+        "mapgrid_p95_abs_diff": 23.0,
+        "mapgrid_max_abs_diff": 69.0,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "slope",
+        "kind": "continuous",
+        "range": 65.0,
+        "max_abs_diff": 0.0,
+        "max_abs_diff_pct_of_range": 0.0,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 0.0,
+        "mapgrid_p95_abs_diff": 9.0,
+        "mapgrid_max_abs_diff": 31.0,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "aspect",
+        "kind": "continuous",
+        "range": 359.0,
+        "max_abs_diff": 0.0,
+        "max_abs_diff_pct_of_range": 0.0,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 0.0,
+        "mapgrid_p95_abs_diff": 36.0,
+        "mapgrid_max_abs_diff": 359.0,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "roughness",
+        "kind": "continuous",
+        "range": 115.0,
+        "max_abs_diff": 0.0,
+        "max_abs_diff_pct_of_range": 0.0,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 0.0,
+        "mapgrid_p95_abs_diff": 12.0,
+        "mapgrid_max_abs_diff": 61.0,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "clay",
+        "kind": "continuous",
+        "range": 20.0,
+        "max_abs_diff": 0.0,
+        "max_abs_diff_pct_of_range": 0.0,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 0.0,
+        "mapgrid_p95_abs_diff": 1.0,
+        "mapgrid_max_abs_diff": 5.0,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "gamma",
+        "kind": "continuous",
+        "range": 6.5727,
+        "max_abs_diff": 0.0,
+        "max_abs_diff_pct_of_range": 0.0,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 0.0,
+        "mapgrid_p95_abs_diff": 0.1961999999999975,
+        "mapgrid_max_abs_diff": 2.158200000000001,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "dist_to_river",
+        "kind": "continuous",
+        "range": 2871.4527658251154,
+        "max_abs_diff": 21.20574083241536,
+        "max_abs_diff_pct_of_range": 0.7385021646463289,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 7.014975433356483,
+        "mapgrid_p95_abs_diff": 15.230058745456189,
+        "mapgrid_max_abs_diff": 21.20574083241536,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "dist_to_road",
+        "kind": "continuous",
+        "range": 19300.093390206057,
+        "max_abs_diff": 21.17373533191494,
+        "max_abs_diff_pct_of_range": 0.10970794235980057,
+        "n_nan": 0.0,
+        "fail": false,
+        "mapgrid_median_abs_diff": 6.905700674340551,
+        "mapgrid_p95_abs_diff": 15.329246656021178,
+        "mapgrid_max_abs_diff": 21.17373533191494,
+        "share_points_differing": NaN,
+        "mapgrid_share_points_differing": NaN
+      },
+      {
+        "feature": "landcover_2015",
+        "kind": "categorical",
+        "range": NaN,
+        "max_abs_diff": NaN,
+        "max_abs_diff_pct_of_range": NaN,
+        "n_nan": NaN,
+        "fail": false,
+        "mapgrid_median_abs_diff": NaN,
+        "mapgrid_p95_abs_diff": NaN,
+        "mapgrid_max_abs_diff": NaN,
+        "share_points_differing": 0.0,
+        "mapgrid_share_points_differing": 0.031331592689295036
+      }
+    ],
+    "grids": {
+      "terrain_soil": {
+        "type": "Projection",
+        "crs": "EPSG:4326",
+        "transform": [
+          0.0002694945852358564,
+          0,
+          -180.0001388888889,
+          0,
+          -0.0002694945852358564,
+          60.00013888888889
+        ]
+      },
+      "landcover": {
+        "type": "Projection",
+        "crs": "EPSG:3857",
+        "transform": [
+          100,
+          0,
+          -20037550,
+          0,
+          -100,
+          15538800
+        ]
+      }
+    }
+  },
+  "status": "COMPLETE",
+  "map": {
+    "grid": {
+      "crs": "EPSG:32648",
+      "pixel_m": 30,
+      "origin_x": 274170.0,
+      "origin_y_top": 2496510.0,
+      "width": 4174,
+      "height": 1939
+    },
+    "n_pixels_in_study_area": 3104869,
+    "n_masked_water_class80": 5050,
+    "n_masked_nodata": 199,
+    "n_valid_pixels": 3099620
+  },
+  "n_features_in": 15,
+  "thresholds": [
+    {
+      "model": "2018-06-23",
+      "map": "2018-06-23 study area",
+      "top_q": 0.05,
+      "threshold_score": 0.78,
+      "realised_area_share": 0.054402475142114194
+    },
+    {
+      "model": "2018-06-23",
+      "map": "2018-06-23 study area",
+      "top_q": 0.1,
+      "threshold_score": 0.7,
+      "realised_area_share": 0.10716668494847756
+    },
+    {
+      "model": "2018-06-23",
+      "map": "2018-06-23 study area",
+      "top_q": 0.2,
+      "threshold_score": 0.58,
+      "realised_area_share": 0.20925306973112834
+    },
+    {
+      "model": "2018-06-23",
+      "map": "2018-06-23 study area",
+      "top_q": 0.5,
+      "threshold_score": 0.33,
+      "realised_area_share": 0.5075796387944329
+    },
+    {
+      "model": "2017-10-10",
+      "map": "2018-06-23 study area",
+      "top_q": 0.05,
+      "threshold_score": 0.76,
+      "realised_area_share": 0.05523838405998155
+    },
+    {
+      "model": "2017-10-10",
+      "map": "2018-06-23 study area",
+      "top_q": 0.1,
+      "threshold_score": 0.69,
+      "realised_area_share": 0.10769384634245488
+    },
+    {
+      "model": "2017-10-10",
+      "map": "2018-06-23 study area",
+      "top_q": 0.2,
+      "threshold_score": 0.59,
+      "realised_area_share": 0.20651466954013717
+    },
+    {
+      "model": "2017-10-10",
+      "map": "2018-06-23 study area",
+      "top_q": 0.5,
+      "threshold_score": 0.34,
+      "realised_area_share": 0.5127467237919487
+    }
+  ],
+  "capture_rates": [
+    {
+      "variant": "(a) in-sample: 2018 model, 2018 positives",
+      "label": "INFLATED - not for claims",
+      "n_positives": 1149,
+      "n_on_masked_or_outside": 0,
+      "capture_top10": 0.8685813751087903,
+      "capture_top20": 0.9355961705831157,
+      "area_top10": 0.10716668494847756,
+      "area_top20": 0.20925306973112834
+    },
+    {
+      "variant": "(b) out-of-event: 2017 model on 2018 raster, 2018 positives",
+      "label": "used in text",
+      "n_positives": 1149,
+      "n_on_masked_or_outside": 0,
+      "capture_top10": 0.3907745865970409,
+      "capture_top20": 0.5822454308093995,
+      "area_top10": 0.10769384634245488,
+      "area_top20": 0.20651466954013717
+    }
+  ],
+  "shap": {
+    "mean_abs": [
+      {
+        "feature": "aspect",
+        "mean_abs_shap": 0.13558515565916082,
+        "event": "2018-06-23",
+        "rank": 1
+      },
+      {
+        "feature": "slope",
+        "mean_abs_shap": 0.060549805641877785,
+        "event": "2018-06-23",
+        "rank": 2
+      },
+      {
+        "feature": "elevation",
+        "mean_abs_shap": 0.05856828137439122,
+        "event": "2018-06-23",
+        "rank": 3
+      },
+      {
+        "feature": "gamma",
+        "mean_abs_shap": 0.055156807297465804,
+        "event": "2018-06-23",
+        "rank": 4
+      },
+      {
+        "feature": "roughness",
+        "mean_abs_shap": 0.0538003285137971,
+        "event": "2018-06-23",
+        "rank": 5
+      },
+      {
+        "feature": "landcover_2015",
+        "mean_abs_shap": 0.044981715470788525,
+        "event": "2018-06-23",
+        "rank": 6
+      },
+      {
+        "feature": "dist_to_road",
+        "mean_abs_shap": 0.04082297211517809,
+        "event": "2018-06-23",
+        "rank": 7
+      },
+      {
+        "feature": "clay",
+        "mean_abs_shap": 0.03871106414330589,
+        "event": "2018-06-23",
+        "rank": 8
+      },
+      {
+        "feature": "dist_to_river",
+        "mean_abs_shap": 0.0385788723833497,
+        "event": "2018-06-23",
+        "rank": 9
+      },
+      {
+        "feature": "aspect",
+        "mean_abs_shap": 0.1387541107689094,
+        "event": "2017-10-10",
+        "rank": 1
+      },
+      {
+        "feature": "dist_to_road",
+        "mean_abs_shap": 0.07101493317074536,
+        "event": "2017-10-10",
+        "rank": 2
+      },
+      {
+        "feature": "slope",
+        "mean_abs_shap": 0.06331614305706053,
+        "event": "2017-10-10",
+        "rank": 3
+      },
+      {
+        "feature": "roughness",
+        "mean_abs_shap": 0.05880048408722973,
+        "event": "2017-10-10",
+        "rank": 4
+      },
+      {
+        "feature": "elevation",
+        "mean_abs_shap": 0.051042055136475396,
+        "event": "2017-10-10",
+        "rank": 5
+      },
+      {
+        "feature": "landcover_2015",
+        "mean_abs_shap": 0.04858410749308499,
+        "event": "2017-10-10",
+        "rank": 6
+      },
+      {
+        "feature": "gamma",
+        "mean_abs_shap": 0.044052487642976056,
+        "event": "2017-10-10",
+        "rank": 7
+      },
+      {
+        "feature": "dist_to_river",
+        "mean_abs_shap": 0.03874564420199684,
+        "event": "2017-10-10",
+        "rank": 8
+      },
+      {
+        "feature": "clay",
+        "mean_abs_shap": 0.02673899454435794,
+        "event": "2017-10-10",
+        "rank": 9
+      }
+    ],
+    "spearman_rho": 0.65,
+    "spearman_p": 0.058073058017148654,
+    "n_features": 9
+  },
+  "conditional_all_minus_road": {
+    "rule": "if dist_to_road has the highest mean |SHAP| in either event, run all_minus_road (Gate A CV)",
+    "top_feature": {
+      "2018-06-23": "aspect",
+      "2017-10-10": "aspect"
+    },
+    "fired": false
+  },
+  "model_manifest": {
+    "path": "models/lsa/v2/lsa_v2_manifest.json",
+    "sha256": "7e3baef946662e7039353320ab9c5f1024f6ef5e7bb5aa0abde40ce19dbe2d82"
+  },
+  "model_match_check": {
+    "returncode": 0,
+    "output": "2018-06-23 model_sha256: OK\n2018-06-23 dataset_sha256: OK\n2018-06-23 n_features_in_: OK\n2018-06-23 feature_names_in_ == manifest: OK\n2018-06-23 feature_names_in_ == encoded dataset columns: OK\n2018-06-23 n_pos/n_neg: OK\n2018-06-23 training_prediction_sha256: OK\n2018-06-23 n_features_in_=15 rows=2298\n2017-10-10 model_sha256: OK\n2017-10-10 dataset_sha256: OK\n2017-10-10 n_features_in_: OK\n2017-10-10 feature_names_in_ == manifest: OK\n2017-10-10 feature_names_in_ == encoded dataset columns: OK\n2017-10-10 n_pos/n_neg: OK\n2017-10-10 training_prediction_sha256: OK\n2017-10-10 n_features_in_=15 rows=6820\nMODEL MATCH CHECK: PASS"
+  },
+  "runtime_s": 1613.0
+}

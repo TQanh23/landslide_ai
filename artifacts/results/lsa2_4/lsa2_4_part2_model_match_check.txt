@@ -1,0 +1,17 @@
+2018-06-23 model_sha256: OK
+2018-06-23 dataset_sha256: OK
+2018-06-23 n_features_in_: OK
+2018-06-23 feature_names_in_ == manifest: OK
+2018-06-23 feature_names_in_ == encoded dataset columns: OK
+2018-06-23 n_pos/n_neg: OK
+2018-06-23 training_prediction_sha256: OK
+2018-06-23 n_features_in_=15 rows=2298
+2017-10-10 model_sha256: OK
+2017-10-10 dataset_sha256: OK
+2017-10-10 n_features_in_: OK
+2017-10-10 feature_names_in_ == manifest: OK
+2017-10-10 feature_names_in_ == encoded dataset columns: OK
+2017-10-10 n_pos/n_neg: OK
+2017-10-10 training_prediction_sha256: OK
+2017-10-10 n_features_in_=15 rows=6820
+MODEL MATCH CHECK: PASS

@@ -1,0 +1,3 @@
+variant,label,n_positives,n_on_masked_or_outside,capture_top10,capture_top20,area_top10,area_top20
+"(a) in-sample: 2018 model, 2018 positives",INFLATED - not for claims,1149,0,0.8685813751087903,0.9355961705831157,0.10716668494847756,0.20925306973112834
+"(b) out-of-event: 2017 model on 2018 raster, 2018 positives",used in text,1149,0,0.3907745865970409,0.5822454308093995,0.10769384634245488,0.20651466954013717
