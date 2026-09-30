@@ -1,0 +1,37 @@
+{
+  "milestone": "lsa2_4",
+  "gate": "A",
+  "generated_utc": "2026-09-30T07:12:57+00:00",
+  "preregistration": "artifacts/decisions/lsa2_3_preregistration.md (16e0958) section 6",
+  "definition": {
+    "event": "2018-06-23",
+    "model": "ExtraTrees",
+    "ratio": "1:1",
+    "block": "primary_13km",
+    "block_size_m": 13000,
+    "metric": "mean ROC-AUC over valid runs"
+  },
+  "value": 0.7842931962820302,
+  "sd": 0.033762015332185334,
+  "min": 0.6876037368995116,
+  "max": 0.8323260771773359,
+  "pr_auc_mean": 0.736703929546923,
+  "n_valid_runs": 25,
+  "n_single_class_folds": 0,
+  "n_blocks_pos": 27,
+  "n_eff_pos_val_mean": 2.6733965854897845,
+  "n_eff_pos_val_min": 1.3094589083728616,
+  "band": "[0.70, 0.90)",
+  "outcome": "ACCEPT",
+  "action": "Accept",
+  "inputs": {
+    "2018-06-23": {
+      "path": "artifacts/datasets/lsa2_3_dataset_2018-06-23.parquet",
+      "sha256": "28a553ceb5b2169af109f5a00816094db214e50ee7f16990e16beda969429f68"
+    },
+    "2017-10-10": {
+      "path": "artifacts/datasets/lsa2_3_dataset_2017-10-10.parquet",
+      "sha256": "314d3ca3c488a6fcfab0ec709833944cdb64cdf62199538143f10d8d04e42839"
+    }
+  }
+}
