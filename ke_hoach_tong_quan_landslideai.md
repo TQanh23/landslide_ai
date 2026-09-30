@@ -110,7 +110,7 @@ Ba cơ chế thổi phồng, xếp theo mức ảnh hưởng:
 - **Đặc trưng:** 6 đặc trưng tĩnh cũ (elevation, slope, aspect, roughness, clay, gamma), trích bằng đúng nguồn và code gốc. Thêm lớp phủ trước cửa sổ ảnh (Copernicus 100 m năm 2015), khoảng cách tới sông/suối (HydroRIVERS) và khoảng cách tới đường (OSM lịch sử qua ohsome tại 1/1/2016). **Không dùng ESA WorldCover** (2020/2021 sau sự kiện, có thể chứa vết trượt, gây rò nhãn). Không dùng đặc trưng khí hậu hay Sentinel tổng hợp.
 - **Đầu ra:** `lsa2_3_dataset.parquet` kèm SHA256, bảng mô tả đặc trưng, bảng kiểm tra NaN theo lớp.
 
-**Tuần 3 (12/10 – 18/10): lsa2_4, mô hình, đánh giá, đóng gói**
+**Tuần 3 (12/10 – 18/10): lsa2_4, mô hình, đánh giá, đóng gói** (đã đóng, `artifacts/decisions/lsa2_4_closure_record.md`, commit b58a3e5)
 - Chạy spatial CV, 5 seed × 5 fold. Kích thước khối chính = trung vị practical range của variogram các đặc trưng liên tục (lưới 500 m, chỉ dùng đặc trưng, không dùng nhãn), làm tròn lên 1 km; khối 5 km và 2 km chỉ báo cáo độ nhạy. Mô hình gồm ExtraTrees (cấu hình khóa), RF và LogReg.
 - Báo cáo ROC-AUC, PR-AUC, số cụm độc lập và số fold chỉ có một lớp. So sánh với các mốc E10b (0,815) và E10c_static (0,751).
 - Kiểm định ngoài sự kiện: huấn luyện trên 23/6/2018, kiểm tra trên 10/10/2017 và chiều ngược lại (1:1; ROC-AUC, PR-AUC, CI bootstrap theo khối 5 km, 1000 lần). Không ảnh hưởng Cổng A; không gian và sự kiện bị lẫn nhau.
@@ -120,6 +120,7 @@ Ba cơ chế thổi phồng, xếp theo mức ảnh hưởng:
 - Dựng bản đồ nhạy cảm theo lớp phân vị, không trình bày dưới dạng xác suất tuyệt đối.
 - Chạy SHAP để xác nhận đặc trưng địa hình có đóng góp.
 - **Đầu ra:** mô hình, manifest, bản đồ, bảng kết quả, decision record lsa2_4.
+- **Thăm dò 2/8/2017 (lsa2_5, EXPLORATORY, N_eff ≈ 6,75):** quy tắc ABOVE_CHANCE; lift top 20% = 1,74 [1,58; 2,35] (mô hình 2018, huyện khác; commit 729b20e).
 
 **Cổng A:**
 - ROC-AUC trong khoảng 0,70–0,90: chấp nhận và chuyển sang giai đoạn B.
