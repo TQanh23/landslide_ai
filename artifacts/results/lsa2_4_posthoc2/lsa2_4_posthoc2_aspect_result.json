@@ -1,0 +1,335 @@
+{
+  "milestone": "lsa2_4 post-hoc 2, part A",
+  "status": "POST-HOC",
+  "generated_utc": "2026-09-30T10:52:44+00:00",
+  "plan": "artifacts/decisions/lsa2_4_posthoc2_plan.md",
+  "plan_commit": "e3b6fd0ebbbc5c98e6ac9bf81922e39449c0d37b",
+  "git_head": "59d2355aa8901abe5ac0ef8f3e05a90b20e24552",
+  "a1": {
+    "convention_check": {
+      "n_pixels_compared": 8463462,
+      "median_circular_abs_diff_deg": {
+        "clockwise_from_north": 2.5517617573522102,
+        "counterclockwise_from_north": 89.63164749973862,
+        "counterclockwise_from_east": 85.45372340907369
+      },
+      "ee_band_vs_dataset_aspect_max_abs_diff_2018_points": 0.0,
+      "tolerance_deg": 10.0,
+      "confirmed": true
+    },
+    "shap_checks": {
+      "2018-06-23": {
+        "columns_equal_feature_names_in_": true,
+        "rows_equal_1to1_subset": true,
+        "mean_abs_equals_part2_csv": true,
+        "additivity_row_alignment_sd": 8.803746286358244e-15,
+        "additivity_row_alignment_ok": true,
+        "mean_abs_max_abs_diff": 9.020562075079397e-17,
+        "recomputed": false
+      },
+      "2017-10-10": {
+        "columns_equal_feature_names_in_": true,
+        "rows_equal_1to1_subset": true,
+        "mean_abs_equals_part2_csv": true,
+        "additivity_row_alignment_sd": 8.884532723411862e-15,
+        "additivity_row_alignment_ok": true,
+        "mean_abs_max_abs_diff": 9.71445146547012e-17,
+        "recomputed": false
+      }
+    },
+    "scope": {
+      "2018-06-23": {
+        "n_points_scope": 2259,
+        "n_pos_scope": 1146,
+        "n_neg_scope": 1113,
+        "n_blocks": 32
+      },
+      "2017-10-10": {
+        "n_points_scope": 6684,
+        "n_pos_scope": 3401,
+        "n_neg_scope": 3283,
+        "n_blocks": 36
+      }
+    },
+    "bootstrap": {
+      "reps": 2000,
+      "seed": 17,
+      "block_m": 13000
+    }
+  },
+  "a2": {
+    "2018-06-23": {
+      "elevation_source": "data/lsa2_4/lsa2_4_terrain_2018-06-23.npz",
+      "median_azimuth_deg": 141.82907889769615,
+      "median_elevation_deg": 43.54429151473681,
+      "n_positives_multi_footprint": 59,
+      "second_date_sensitivity": null,
+      "spearman_hs_raster_vs_dataset_slope_aspect": 0.989999201850566,
+      "horn_vs_dataset_slope_median_abs_diff": 0.9502865844791479,
+      "horn_vs_dataset_aspect_median_circ_diff_slope_ge5": 2.1873661471373254
+    },
+    "2017-10-10": {
+      "elevation_source": "data/lsa2_4_posthoc2/lsa2_4_posthoc2_srtm_elevation_2017-10-10.npz",
+      "median_azimuth_deg": 152.99175207678297,
+      "median_elevation_deg": 40.50335283183858,
+      "n_positives_multi_footprint": 196,
+      "second_date_sensitivity": {
+        "max_abs_azimuth_diff_deg": 0.3825979929415553,
+        "max_abs_elevation_diff_deg": 0.18049984104780492
+      },
+      "spearman_hs_raster_vs_dataset_slope_aspect": 0.9879143130853841,
+      "horn_vs_dataset_slope_median_abs_diff": 0.9405271201551653,
+      "horn_vs_dataset_aspect_median_circ_diff_slope_ge5": 2.492662665812645
+    }
+  },
+  "a2_auc": [
+    {
+      "event": "2018-06-23",
+      "scope": "(i) all points",
+      "n_pos": 1149,
+      "n_neg": 1149,
+      "auc_hillshade": 0.7767105160502075
+    },
+    {
+      "event": "2018-06-23",
+      "scope": "(ii) slope >= 20",
+      "n_pos": 1048,
+      "n_neg": 837,
+      "auc_hillshade": 0.7742266090271507
+    },
+    {
+      "event": "2017-10-10",
+      "scope": "(i) all points",
+      "n_pos": 3410,
+      "n_neg": 3410,
+      "auc_hillshade": 0.7934536166699633
+    },
+    {
+      "event": "2017-10-10",
+      "scope": "(ii) slope >= 20",
+      "n_pos": 3048,
+      "n_neg": 2240,
+      "auc_hillshade": 0.7937308129452569
+    }
+  ],
+  "a3": {
+    "cv_summary": [
+      {
+        "event": "2018-06-23",
+        "n_valid_runs": 25,
+        "roc_auc_mean_sincos": 0.7955858542478189,
+        "roc_auc_sd_sincos": 0.029280207650603584,
+        "roc_auc_mean_part1": 0.7842931962820302,
+        "part1_baseline_reported": 0.784,
+        "paired_diff_mean": 0.011292657965788688,
+        "paired_diff_sd": 0.011306814644951636
+      },
+      {
+        "event": "2017-10-10",
+        "n_valid_runs": 25,
+        "roc_auc_mean_sincos": 0.8331713392067206,
+        "roc_auc_sd_sincos": 0.04224056364527063,
+        "roc_auc_mean_part1": 0.8190456845930971,
+        "part1_baseline_reported": 0.819,
+        "paired_diff_mean": 0.014125654613623419,
+        "paired_diff_sd": 0.008052305656473274
+      }
+    ],
+    "shap_mean_abs": [
+      {
+        "feature": "aspect",
+        "mean_abs_shap": 0.20515112748110212,
+        "event": "2018-06-23",
+        "rank": 1
+      },
+      {
+        "feature": "elevation",
+        "mean_abs_shap": 0.05274792000727553,
+        "event": "2018-06-23",
+        "rank": 2
+      },
+      {
+        "feature": "slope",
+        "mean_abs_shap": 0.05218132489643587,
+        "event": "2018-06-23",
+        "rank": 3
+      },
+      {
+        "feature": "gamma",
+        "mean_abs_shap": 0.04562260519518313,
+        "event": "2018-06-23",
+        "rank": 4
+      },
+      {
+        "feature": "roughness",
+        "mean_abs_shap": 0.04294522207147956,
+        "event": "2018-06-23",
+        "rank": 5
+      },
+      {
+        "feature": "landcover_2015",
+        "mean_abs_shap": 0.03566434039578431,
+        "event": "2018-06-23",
+        "rank": 6
+      },
+      {
+        "feature": "dist_to_road",
+        "mean_abs_shap": 0.03477486563409552,
+        "event": "2018-06-23",
+        "rank": 7
+      },
+      {
+        "feature": "dist_to_river",
+        "mean_abs_shap": 0.03092935024526082,
+        "event": "2018-06-23",
+        "rank": 8
+      },
+      {
+        "feature": "clay",
+        "mean_abs_shap": 0.03044677291120762,
+        "event": "2018-06-23",
+        "rank": 9
+      },
+      {
+        "feature": "aspect",
+        "mean_abs_shap": 0.19848935574432283,
+        "event": "2017-10-10",
+        "rank": 1
+      },
+      {
+        "feature": "slope",
+        "mean_abs_shap": 0.06543328314673738,
+        "event": "2017-10-10",
+        "rank": 2
+      },
+      {
+        "feature": "dist_to_road",
+        "mean_abs_shap": 0.05751895489061654,
+        "event": "2017-10-10",
+        "rank": 3
+      },
+      {
+        "feature": "roughness",
+        "mean_abs_shap": 0.049030723654304595,
+        "event": "2017-10-10",
+        "rank": 4
+      },
+      {
+        "feature": "elevation",
+        "mean_abs_shap": 0.046160541550671536,
+        "event": "2017-10-10",
+        "rank": 5
+      },
+      {
+        "feature": "landcover_2015",
+        "mean_abs_shap": 0.042161634177852035,
+        "event": "2017-10-10",
+        "rank": 6
+      },
+      {
+        "feature": "gamma",
+        "mean_abs_shap": 0.03427704644811846,
+        "event": "2017-10-10",
+        "rank": 7
+      },
+      {
+        "feature": "dist_to_river",
+        "mean_abs_shap": 0.030629921784267735,
+        "event": "2017-10-10",
+        "rank": 8
+      },
+      {
+        "feature": "clay",
+        "mean_abs_shap": 0.021034707870634304,
+        "event": "2017-10-10",
+        "rank": 9
+      }
+    ],
+    "manifest": "models/lsa/v2/sensitivity/lsa_v2_sens_aspect_sincos_manifest.json",
+    "match_check_returncode": 0
+  },
+  "assumptions": [
+    "A2: Amatya Footprint.shp has no dates; each footprint takes the Table 2 post-image date of its District (one District per footprint), from the lsa2_2 transcription.",
+    "A2: nominal 10:30 UTC+7 acquisition time (actual scene times not available); NOAA algorithm (pvlib not installed), elevation without refraction.",
+    "A2: \"part 2 30 m elevation raster\" = the SRTM elevation band on part 2's download grid (1 arc-second, EPSG:4326); 2017-10-10 downloaded on the same grid.",
+    "A2: negatives take the median sun azimuth/elevation of their event's positives.",
+    "A2: Phu Yen lists post-image dates 2017-12-19/2017-12-22 (Table 2); the first (2017-12-19) is used.",
+    "A2: Tram Tau lists post-image dates 2017-12-19/2017-12-22 (Table 2); the first (2017-12-19) is used.",
+    "A2: Huong Hua lists post-image dates 2020-12-28/29 (Table 2); the first (2020-12-28) is used.",
+    "A2: 59 positives of 2018-06-23 lie in more than one own-District footprint; the lowest-index footprint is used.",
+    "A2: 196 positives of 2017-10-10 lie in more than one own-District footprint; the lowest-index footprint is used.",
+    "A2 (2017-10-10): using the second listed date changes the sun azimuth by at most 0.38\u00b0 and elevation by 0.18\u00b0."
+  ],
+  "rules": {
+    "per_event": {
+      "2018-06-23": {
+        "favoured_sectors": [
+          "SE",
+          "S",
+          "SW"
+        ],
+        "median_illumination_azimuth": 141.82907889769615,
+        "favoured_all_within_45_of_azimuth": false,
+        "hillshade_auc_ii": 0.7742266090271507,
+        "ILLUMINATION_CONSISTENT": false,
+        "a3_aspect_rank": 1,
+        "ENCODING_ARTIFACT_CONTRIBUTES": false
+      },
+      "2017-10-10": {
+        "favoured_sectors": [
+          "SE",
+          "S",
+          "SW"
+        ],
+        "median_illumination_azimuth": 152.99175207678297,
+        "favoured_all_within_45_of_azimuth": false,
+        "hillshade_auc_ii": 0.7937308129452569,
+        "ILLUMINATION_CONSISTENT": false,
+        "a3_aspect_rank": 1,
+        "ENCODING_ARTIFACT_CONTRIBUTES": false
+      }
+    },
+    "overall": {
+      "ILLUMINATION_CONSISTENT": false,
+      "EVENT_SPECIFIC": false,
+      "ENCODING_ARTIFACT_CONTRIBUTES": false,
+      "UNRESOLVED": true,
+      "fired": [
+        "UNRESOLVED"
+      ]
+    }
+  },
+  "disk": [
+    {
+      "stage": "start",
+      "utc": "2026-09-30T10:32:25+00:00",
+      "C_free_GB": 3.852,
+      "D_free_GB": 43.928
+    },
+    {
+      "stage": "after A1",
+      "utc": "2026-09-30T10:32:32+00:00",
+      "C_free_GB": 3.852,
+      "D_free_GB": 43.928
+    },
+    {
+      "stage": "after A2",
+      "utc": "2026-09-30T10:34:35+00:00",
+      "C_free_GB": 3.832,
+      "D_free_GB": 43.911
+    },
+    {
+      "stage": "after A3",
+      "utc": "2026-09-30T10:52:44+00:00",
+      "C_free_GB": 3.813,
+      "D_free_GB": 43.855
+    },
+    {
+      "stage": "end",
+      "utc": "2026-09-30T10:52:44+00:00",
+      "C_free_GB": 3.813,
+      "D_free_GB": 43.855
+    }
+  ],
+  "runtime_s": 1219.5
+}

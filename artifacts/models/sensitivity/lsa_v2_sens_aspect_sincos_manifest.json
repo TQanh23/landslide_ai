@@ -1,0 +1,184 @@
+{
+  "milestone": "lsa2_4 post-hoc 2",
+  "generated_utc": "2026-09-30T10:52:40+00:00",
+  "git_head": "59d2355aa8901abe5ac0ef8f3e05a90b20e24552",
+  "plan": "artifacts/decisions/lsa2_4_posthoc2_plan.md (e3b6fd0ebbbc5c98e6ac9bf81922e39449c0d37b)",
+  "provenance": "HISTORICAL_EVENT",
+  "note": "Sensitivity/diagnostic models. Experimental prototype; not field-validated; no operational use.",
+  "models": {
+    "aspect_sincos_2018-06-23": {
+      "role": "diagnostic only (post-hoc 2 A3); never replaces the primary model",
+      "path": "models/lsa/v2/sensitivity/lsa_v2_sens_et_aspect_sincos_2018-06-23.joblib",
+      "sha256": "5286f10650433f7df3d42f2cc50caa2bec9c7e4d36c877fc38726d53186a5b90",
+      "training_dataset": {
+        "path": "artifacts/datasets/lsa2_3_dataset_2018-06-23.parquet",
+        "sha256": "28a553ceb5b2169af109f5a00816094db214e50ee7f16990e16beda969429f68",
+        "rows": "ratio_set == \"1:1\""
+      },
+      "n_pos": 1149,
+      "n_neg": 1149,
+      "feature_names_in_": [
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "roughness",
+        "clay",
+        "gamma",
+        "dist_to_river",
+        "dist_to_road",
+        "landcover_2015_40",
+        "landcover_2015_111",
+        "landcover_2015_112",
+        "landcover_2015_116",
+        "landcover_2015_122",
+        "landcover_2015_126",
+        "landcover_2015_other"
+      ],
+      "n_features_in_": 16,
+      "n_features_in_expected": 16,
+      "encoding": {
+        "numeric_ordered": [
+          "elevation",
+          "slope",
+          "aspect_sin",
+          "aspect_cos",
+          "roughness",
+          "clay",
+          "gamma",
+          "dist_to_river",
+          "dist_to_road"
+        ],
+        "derived": {
+          "aspect_sin": "sin(radians(aspect))",
+          "aspect_cos": "cos(radians(aspect))"
+        }
+      },
+      "one_hot": {
+        "feature": "landcover_2015",
+        "categories": [
+          40,
+          111,
+          112,
+          116,
+          122,
+          126
+        ],
+        "other_column": "landcover_2015_other",
+        "rule": "S2; classes not in the list -> other"
+      },
+      "estimator": "sklearn.ensemble.ExtraTreesClassifier",
+      "params": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 17,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "threshold_method": "none (no map or threshold is produced from this model)",
+      "training_prediction_sha256": "50176f2dec894c3b9097bbee1e81b933d1e382d88dffa6cd9872054e734811d8",
+      "training_prediction_hash_method": "sha256 of predict_proba(X_train)[:, 1] as little-endian float64, n_jobs=1"
+    },
+    "aspect_sincos_2017-10-10": {
+      "role": "diagnostic only (post-hoc 2 A3); never replaces the primary model",
+      "path": "models/lsa/v2/sensitivity/lsa_v2_sens_et_aspect_sincos_2017-10-10.joblib",
+      "sha256": "7d759704616e753b0c8d602f9a94bcd6baa509c43d89c0aba92c8ddc61a2e3f3",
+      "training_dataset": {
+        "path": "artifacts/datasets/lsa2_3_dataset_2017-10-10.parquet",
+        "sha256": "314d3ca3c488a6fcfab0ec709833944cdb64cdf62199538143f10d8d04e42839",
+        "rows": "ratio_set == \"1:1\""
+      },
+      "n_pos": 3410,
+      "n_neg": 3410,
+      "feature_names_in_": [
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "roughness",
+        "clay",
+        "gamma",
+        "dist_to_river",
+        "dist_to_road",
+        "landcover_2015_40",
+        "landcover_2015_111",
+        "landcover_2015_112",
+        "landcover_2015_116",
+        "landcover_2015_122",
+        "landcover_2015_126",
+        "landcover_2015_other"
+      ],
+      "n_features_in_": 16,
+      "n_features_in_expected": 16,
+      "encoding": {
+        "numeric_ordered": [
+          "elevation",
+          "slope",
+          "aspect_sin",
+          "aspect_cos",
+          "roughness",
+          "clay",
+          "gamma",
+          "dist_to_river",
+          "dist_to_road"
+        ],
+        "derived": {
+          "aspect_sin": "sin(radians(aspect))",
+          "aspect_cos": "cos(radians(aspect))"
+        }
+      },
+      "one_hot": {
+        "feature": "landcover_2015",
+        "categories": [
+          40,
+          111,
+          112,
+          116,
+          122,
+          126
+        ],
+        "other_column": "landcover_2015_other",
+        "rule": "S2; classes not in the list -> other"
+      },
+      "estimator": "sklearn.ensemble.ExtraTreesClassifier",
+      "params": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 17,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "threshold_method": "none (no map or threshold is produced from this model)",
+      "training_prediction_sha256": "311e4463cb33ceb009e09e631b411a1c0c4ee11233edca327a40c57ce7a37af7",
+      "training_prediction_hash_method": "sha256 of predict_proba(X_train)[:, 1] as little-endian float64, n_jobs=1"
+    }
+  }
+}

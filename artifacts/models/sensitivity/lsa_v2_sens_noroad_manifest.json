@@ -1,0 +1,124 @@
+{
+  "milestone": "lsa2_4 post-hoc 2",
+  "generated_utc": "2026-09-30T10:31:47+00:00",
+  "git_head": "59d2355aa8901abe5ac0ef8f3e05a90b20e24552",
+  "plan": "artifacts/decisions/lsa2_4_posthoc2_plan.md (e3b6fd0ebbbc5c98e6ac9bf81922e39449c0d37b)",
+  "provenance": "HISTORICAL_EVENT",
+  "note": "Sensitivity model. Experimental prototype; not field-validated; no operational use.",
+  "models": {
+    "noroad_2017-10-10": {
+      "role": "sensitivity only (post-hoc 2 C); never replaces the primary or part 2 models",
+      "path": "models/lsa/v2/sensitivity/lsa_v2_sens_et_noroad_2017-10-10.joblib",
+      "sha256": "7f645fc8a69f72902051595fd0acba1b1fc6ff8d84da16e977d3109c7b7bcf08",
+      "training_dataset": {
+        "path": "artifacts/datasets/lsa2_3_dataset_2017-10-10.parquet",
+        "sha256": "314d3ca3c488a6fcfab0ec709833944cdb64cdf62199538143f10d8d04e42839",
+        "rows": "ratio_set == \"1:1\""
+      },
+      "n_pos": 3410,
+      "n_neg": 3410,
+      "feature_names_in_": [
+        "elevation",
+        "slope",
+        "aspect",
+        "roughness",
+        "clay",
+        "gamma",
+        "dist_to_river",
+        "landcover_2015_40",
+        "landcover_2015_111",
+        "landcover_2015_112",
+        "landcover_2015_116",
+        "landcover_2015_122",
+        "landcover_2015_126",
+        "landcover_2015_other"
+      ],
+      "n_features_in_": 14,
+      "n_features_in_expected": 14,
+      "raw_features_ordered": [
+        "elevation",
+        "slope",
+        "aspect",
+        "roughness",
+        "clay",
+        "gamma",
+        "landcover_2015",
+        "dist_to_river"
+      ],
+      "encoding": {
+        "numeric_ordered": [
+          "elevation",
+          "slope",
+          "aspect",
+          "roughness",
+          "clay",
+          "gamma",
+          "dist_to_river"
+        ],
+        "derived": {}
+      },
+      "one_hot": {
+        "feature": "landcover_2015",
+        "categories": [
+          40,
+          111,
+          112,
+          116,
+          122,
+          126
+        ],
+        "other_column": "landcover_2015_other",
+        "rule": "S2; classes not in the list -> other"
+      },
+      "estimator": "sklearn.ensemble.ExtraTreesClassifier",
+      "params": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 17,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "threshold_method": "np.quantile(2018-06-23 study-area pixel scores of this model, 1 - q, method=\"higher\"); top q if score >= t_q (part 2 thresholds())",
+      "thresholds_on_2018_study_area": {
+        "top_5pct": 0.82,
+        "top_10pct": 0.76,
+        "top_20pct": 0.65,
+        "top_50pct": 0.38
+      },
+      "realised_area_share": {
+        "top_5pct": 0.056289158025822524,
+        "top_10pct": 0.10198766300385209,
+        "top_20pct": 0.20449313141610906,
+        "top_50pct": 0.5086555771352618
+      },
+      "map_rasters": {
+        "score_tif": {
+          "path": "results/lsa2_4_posthoc2/lsa2_4_posthoc2_score_noroad_2017model_on_2018-06-23.tif",
+          "sha256": "1f2e9d369f03ee31b1b815bd6b751446aa135aadbc3e1819af44aa9fd8562a9d",
+          "bytes": 4640818
+        },
+        "class_tif": {
+          "path": "results/lsa2_4_posthoc2/lsa2_4_posthoc2_classes_noroad_2017model_on_2018-06-23.tif",
+          "sha256": "dc84d424e8686e7dc4859daa3cfe0f21e3ba83e09525237de48a08cd1197c5c2",
+          "bytes": 645042
+        }
+      },
+      "training_prediction_sha256": "311e4463cb33ceb009e09e631b411a1c0c4ee11233edca327a40c57ce7a37af7",
+      "training_prediction_hash_method": "sha256 of predict_proba(X_train)[:, 1] as little-endian float64, n_jobs=1"
+    }
+  }
+}

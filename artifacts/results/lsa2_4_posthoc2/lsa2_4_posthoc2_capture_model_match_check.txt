@@ -1,0 +1,10 @@
+plan_commit: e3b6fd0ebbbc5c98e6ac9bf81922e39449c0d37b
+noroad_2017-10-10 model_sha256: OK
+noroad_2017-10-10 dataset_sha256: OK
+noroad_2017-10-10 n_features_in_: OK
+noroad_2017-10-10 feature_names_in_ == manifest: OK
+noroad_2017-10-10 feature_names_in_ == encoded dataset columns: OK
+noroad_2017-10-10 n_pos/n_neg: OK
+noroad_2017-10-10 training_prediction_sha256: OK
+noroad_2017-10-10 n_features_in_=14 rows=6820
+MODEL MATCH CHECK: PASS

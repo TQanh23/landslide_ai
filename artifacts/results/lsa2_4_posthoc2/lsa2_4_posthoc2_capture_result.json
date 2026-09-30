@@ -1,0 +1,212 @@
+{
+  "milestone": "lsa2_4 post-hoc 2, parts B and C",
+  "status": "POST-HOC",
+  "generated_utc": "2026-09-30T10:31:51+00:00",
+  "plan": "artifacts/decisions/lsa2_4_posthoc2_plan.md",
+  "plan_commit": "e3b6fd0ebbbc5c98e6ac9bf81922e39449c0d37b",
+  "git_head": "59d2355aa8901abe5ac0ef8f3e05a90b20e24552",
+  "b": {
+    "n_positives": 1149,
+    "n_blocks": 27,
+    "reproduces_part2": true,
+    "bootstrap": {
+      "reps": 2000,
+      "seed": 17,
+      "block_m": 13000
+    },
+    "table": [
+      {
+        "variant": "(b) out-of-event: 2017 model on 2018 raster \u2014 used in text",
+        "model": "2017-10-10",
+        "top_q": 0.1,
+        "threshold": 0.69,
+        "capture": 0.3907745865970409,
+        "ci95_lo": 0.3019979233226837,
+        "ci95_hi": 0.4879667190334586,
+        "area": 0.1076938463424548,
+        "lift": 3.628569318198738,
+        "lift_ci95_lo": 2.804226365565614,
+        "lift_ci95_hi": 4.531054796592343,
+        "n_blocks": 27,
+        "n_positives": 1149,
+        "n_boot_valid": 2000
+      },
+      {
+        "variant": "(b) out-of-event: 2017 model on 2018 raster \u2014 used in text",
+        "model": "2017-10-10",
+        "top_q": 0.2,
+        "threshold": 0.59,
+        "capture": 0.5822454308093995,
+        "ci95_lo": 0.5086619203508883,
+        "ci95_hi": 0.6573076515386247,
+        "area": 0.2065146695401371,
+        "lift": 2.819390177491664,
+        "lift_ci95_lo": 2.463078877077192,
+        "lift_ci95_hi": 3.182861793800434,
+        "n_blocks": 27,
+        "n_positives": 1149,
+        "n_boot_valid": 2000
+      },
+      {
+        "variant": "(a) in-sample: 2018 model \u2014 INFLATED, comparison only",
+        "model": "2018-06-23",
+        "top_q": 0.1,
+        "threshold": 0.7,
+        "capture": 0.8685813751087903,
+        "ci95_lo": 0.8359786863463333,
+        "ci95_hi": 0.8935673162951726,
+        "area": 0.1071666849484775,
+        "lift": 8.104957016505436,
+        "lift_ci95_lo": 7.800732911988894,
+        "lift_ci95_hi": 8.338107283292123,
+        "n_blocks": 27,
+        "n_positives": 1149,
+        "n_boot_valid": 2000
+      },
+      {
+        "variant": "(a) in-sample: 2018 model \u2014 INFLATED, comparison only",
+        "model": "2018-06-23",
+        "top_q": 0.2,
+        "threshold": 0.58,
+        "capture": 0.9355961705831157,
+        "ci95_lo": 0.9133733204959933,
+        "ci95_hi": 0.9524747232674258,
+        "area": 0.2092530697311283,
+        "lift": 4.471122797793476,
+        "lift_ci95_lo": 4.364921965874132,
+        "lift_ci95_hi": 4.551783753955302,
+        "n_blocks": 27,
+        "n_positives": 1149,
+        "n_boot_valid": 2000
+      }
+    ]
+  },
+  "c": {
+    "map_gate_pass": true,
+    "map_stats": {
+      "n_pixels_in_study_area": 3104869,
+      "n_masked_water_class80": 5050,
+      "n_masked_nodata": 199,
+      "n_valid_pixels": 3099620
+    },
+    "map_stats_equal_part2": true,
+    "thresholds_noroad": [
+      {
+        "model": "noroad 2017-10-10",
+        "map": "2018-06-23 study area",
+        "top_q": 0.05,
+        "threshold_score": 0.82,
+        "realised_area_share": 0.056289158025822524
+      },
+      {
+        "model": "noroad 2017-10-10",
+        "map": "2018-06-23 study area",
+        "top_q": 0.1,
+        "threshold_score": 0.76,
+        "realised_area_share": 0.10198766300385209
+      },
+      {
+        "model": "noroad 2017-10-10",
+        "map": "2018-06-23 study area",
+        "top_q": 0.2,
+        "threshold_score": 0.65,
+        "realised_area_share": 0.20449313141610906
+      },
+      {
+        "model": "noroad 2017-10-10",
+        "map": "2018-06-23 study area",
+        "top_q": 0.5,
+        "threshold_score": 0.38,
+        "realised_area_share": 0.5086555771352618
+      }
+    ],
+    "rules": {
+      "top10": "ROBUST_TO_ROAD",
+      "top20": "ROBUST_TO_ROAD"
+    },
+    "match_check_output": "noroad_2017-10-10 model_sha256: OK\nnoroad_2017-10-10 dataset_sha256: OK\nnoroad_2017-10-10 n_features_in_: OK\nnoroad_2017-10-10 feature_names_in_ == manifest: OK\nnoroad_2017-10-10 feature_names_in_ == encoded dataset columns: OK\nnoroad_2017-10-10 n_pos/n_neg: OK\nnoroad_2017-10-10 training_prediction_sha256: OK\nnoroad_2017-10-10 n_features_in_=14 rows=6820\nMODEL MATCH CHECK: PASS",
+    "match_check_returncode": 0,
+    "manifest": "models/lsa/v2/sensitivity/lsa_v2_sens_noroad_manifest.json",
+    "rasters": {
+      "score_tif": {
+        "path": "results/lsa2_4_posthoc2/lsa2_4_posthoc2_score_noroad_2017model_on_2018-06-23.tif",
+        "sha256": "1f2e9d369f03ee31b1b815bd6b751446aa135aadbc3e1819af44aa9fd8562a9d",
+        "bytes": 4640818
+      },
+      "class_tif": {
+        "path": "results/lsa2_4_posthoc2/lsa2_4_posthoc2_classes_noroad_2017model_on_2018-06-23.tif",
+        "sha256": "dc84d424e8686e7dc4859daa3cfe0f21e3ba83e09525237de48a08cd1197c5c2",
+        "bytes": 645042
+      }
+    },
+    "table": [
+      {
+        "top_q": 0.1,
+        "threshold_noroad": 0.76,
+        "area_noroad": 0.10198766300385209,
+        "capture_noroad": 0.34464751958224543,
+        "ci95_lo_noroad": 0.2872714483640627,
+        "ci95_hi_noroad": 0.3995730169646951,
+        "lift_noroad": 3.3793059810501593,
+        "lift_ci95_lo_noroad": 2.816727434505607,
+        "lift_ci95_hi_noroad": 3.917856387684883,
+        "capture_full": 0.3907745865970409,
+        "area_full": 0.1076938463424548,
+        "drop": 0.046127067014795464,
+        "drop_ci95_lo": -0.004951317390875304,
+        "drop_ci95_hi": 0.1166267042127861,
+        "n_boot_valid": 2000,
+        "n_blocks": 27,
+        "n_noroad_on_masked": 0,
+        "rule": "ROBUST_TO_ROAD"
+      },
+      {
+        "top_q": 0.2,
+        "threshold_noroad": 0.65,
+        "area_noroad": 0.20449313141610906,
+        "capture_noroad": 0.5813751087902524,
+        "ci95_lo_noroad": 0.5079871708329443,
+        "ci95_hi_noroad": 0.6496635974080908,
+        "lift_noroad": 2.843005556050937,
+        "lift_ci95_lo_noroad": 2.4841282800803515,
+        "lift_ci95_hi_noroad": 3.1769458118675624,
+        "capture_full": 0.5822454308093995,
+        "area_full": 0.2065146695401371,
+        "drop": 0.0008703220191470518,
+        "drop_ci95_lo": -0.044556541188748404,
+        "drop_ci95_hi": 0.03890920099181582,
+        "n_boot_valid": 2000,
+        "n_blocks": 27,
+        "n_noroad_on_masked": 0,
+        "rule": "ROBUST_TO_ROAD"
+      }
+    ]
+  },
+  "disk": [
+    {
+      "stage": "start",
+      "utc": "2026-09-30T10:26:21+00:00",
+      "C_free_GB": 3.911,
+      "D_free_GB": 43.989
+    },
+    {
+      "stage": "after B",
+      "utc": "2026-09-30T10:26:22+00:00",
+      "C_free_GB": 3.911,
+      "D_free_GB": 43.989
+    },
+    {
+      "stage": "after C map",
+      "utc": "2026-09-30T10:31:44+00:00",
+      "C_free_GB": 3.856,
+      "D_free_GB": 43.938
+    },
+    {
+      "stage": "end",
+      "utc": "2026-09-30T10:31:52+00:00",
+      "C_free_GB": 3.856,
+      "D_free_GB": 43.933
+    }
+  ],
+  "runtime_s": 330.5
+}

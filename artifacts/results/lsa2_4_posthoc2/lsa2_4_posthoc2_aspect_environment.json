@@ -1,0 +1,21 @@
+{
+  "generated_utc": "2026-09-30T10:52:44+00:00",
+  "git_head": "59d2355aa8901abe5ac0ef8f3e05a90b20e24552",
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1",
+    "shap": "0.52.0",
+    "earthengine-api": "1.7.26",
+    "joblib": "1.5.3"
+  },
+  "temp_dirs": {
+    "TMP": "D:\\claude_tmp\\posthoc2",
+    "TEMP": "D:\\claude_tmp\\posthoc2",
+    "JOBLIB_TEMP_FOLDER": "D:\\claude_tmp\\posthoc2"
+  },
+  "plan_commit": "e3b6fd0ebbbc5c98e6ac9bf81922e39449c0d37b"
+}
