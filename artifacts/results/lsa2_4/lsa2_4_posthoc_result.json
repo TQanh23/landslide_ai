@@ -1,0 +1,29 @@
+{
+  "status": "POST-HOC",
+  "plan": "artifacts/decisions/lsa2_4_posthoc_plan.md (97cbbc4)",
+  "gate_a_unchanged": 0.7842931962820302,
+  "checks": {
+    "xy_max_abs_diff_m": {
+      "2018-06-23": 1.3969838619232178e-09,
+      "2017-10-10": 1.3969838619232178e-09
+    },
+    "full_reproduces_part1_max_abs_diff": 0.0
+  },
+  "rules": {
+    "2018-06-23": {
+      "rules_triggered": [
+        "R3: neither within 0.03 -> gaps reported as contribution beyond location / elevation"
+      ],
+      "gap_full_minus_lonlat": 0.21558119473169157,
+      "gap_full_minus_elevation": 0.2519880980078627
+    },
+    "2017-10-10": {
+      "rules_triggered": [
+        "R1: lonlat_only within 0.03 of full -> geography still dominates (main RQ2 caveat)"
+      ],
+      "gap_full_minus_lonlat": -0.012241319257676575,
+      "gap_full_minus_elevation": 0.30189677860623954
+    }
+  },
+  "tolerance": 0.03
+}

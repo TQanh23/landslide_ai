@@ -1,0 +1,121 @@
+{
+  "preregistration": "artifacts/decisions/lsa2_3_preregistration.md (16e0958)",
+  "deviations": "artifacts/decisions/lsa2_3_deviations.md: S1-S5, D2-D5 applied; N4 (no border sensitivity)",
+  "inputs": {
+    "2018-06-23": {
+      "path": "artifacts/datasets/lsa2_3_dataset_2018-06-23.parquet",
+      "sha256": "28a553ceb5b2169af109f5a00816094db214e50ee7f16990e16beda969429f68",
+      "features": [
+        "elevation",
+        "slope",
+        "aspect",
+        "roughness",
+        "clay",
+        "gamma",
+        "landcover_2015",
+        "dist_to_river",
+        "dist_to_road"
+      ],
+      "one_hot_categories": [
+        40,
+        111,
+        112,
+        116,
+        122,
+        126
+      ]
+    },
+    "2017-10-10": {
+      "path": "artifacts/datasets/lsa2_3_dataset_2017-10-10.parquet",
+      "sha256": "314d3ca3c488a6fcfab0ec709833944cdb64cdf62199538143f10d8d04e42839",
+      "features": [
+        "elevation",
+        "slope",
+        "aspect",
+        "roughness",
+        "clay",
+        "gamma",
+        "landcover_2015",
+        "dist_to_river",
+        "dist_to_road"
+      ],
+      "one_hot_categories": [
+        40,
+        111,
+        112,
+        116,
+        122,
+        126
+      ]
+    }
+  },
+  "dataset_manifest": {
+    "path": "artifacts/datasets/lsa2_3_dataset_manifest.json",
+    "sha256": "7885c7d133d5692c5586f20e75ce6fe0e2e4d9b6a327f5a1c1db44028faad97b"
+  },
+  "block_sizes_m": {
+    "2018-06-23": {
+      "primary_13km": 13000,
+      "5km": 5000,
+      "2km": 2000,
+      "prereg_70km": 70000
+    },
+    "2017-10-10": {
+      "primary_13km": 13000,
+      "5km": 5000,
+      "2km": 2000,
+      "prereg_42km": 42000
+    }
+  },
+  "ratios": [
+    "1:1",
+    "1:3"
+  ],
+  "models": {
+    "ExtraTrees": {
+      "n_estimators": 100,
+      "criterion": "gini",
+      "max_depth": null,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "bootstrap": false,
+      "class_weight": null,
+      "n_jobs": -1,
+      "random_state": "seed"
+    },
+    "RandomForest": "sklearn defaults, random_state=seed, n_jobs=-1",
+    "LogisticRegression": "StandardScaler + sklearn defaults, random_state=seed"
+  },
+  "cv": {
+    "splitter": "StratifiedGroupKFold(shuffle=True)",
+    "n_splits": 5,
+    "seeds": [
+      17,
+      29,
+      41,
+      53,
+      67
+    ],
+    "groups": "assign_spatial_blocks(block_size_m)"
+  },
+  "gate_a": {
+    "event": "2018-06-23",
+    "model": "ExtraTrees",
+    "ratio": "1:1",
+    "block": "primary_13km",
+    "metric": "mean ROC-AUC over valid runs"
+  },
+  "out_of_event": {
+    "fit": "all 1:1 rows of training event",
+    "test": "all 1:1 rows of test event",
+    "bootstrap": {
+      "reps": 1000,
+      "seed": 17,
+      "rng": "numpy default_rng",
+      "unit": "5 km blocks of test event",
+      "ci": "percentile 2.5/97.5"
+    }
+  },
+  "provenance": "HISTORICAL_EVENT"
+}
