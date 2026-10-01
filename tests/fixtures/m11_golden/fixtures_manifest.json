@@ -1,0 +1,65 @@
+{
+  "task": "m12_1",
+  "source_script": "experiments/iot/m11/run_m11_4_correction.py",
+  "scenarios": "all five (S0-S4), complete; no scenario truncated",
+  "total_fixture_bytes": 593651,
+  "files": [
+    {
+      "fixture": "m11_4_sensor_simulation.parquet",
+      "role": "input stream (wide, 5 scenarios x 1008 rows, after S0 noise)",
+      "source_path": "results/m11_4/m11_4_sensor_simulation.csv",
+      "source_sha256": "2e911e73212c2d0dbb4edfc5b971b7c31614421a64e0eab76e8a2e66e6816dc7",
+      "fixture_sha256": "d588cd9e88b368a3c1e5ecf6cd89b39fd1bfd2e1aff17d4f444e2b015323181c",
+      "rows": 5040,
+      "columns": [
+        "node_id",
+        "timestamp",
+        "latitude",
+        "longitude",
+        "soil_moisture",
+        "temperature",
+        "pressure",
+        "tilt",
+        "ground_displacement",
+        "rainfall_mm",
+        "data_source",
+        "sensor_status",
+        "quality_flag",
+        "scenario_id"
+      ],
+      "provenance": "SIMULATED_SENSOR"
+    },
+    {
+      "fixture": "m11_4_quality_control.parquet",
+      "role": "M11.4 QC output (long)",
+      "source_path": "results/m11_4/m11_4_quality_control.csv",
+      "source_sha256": "5834131cbd89db56fe66c71348f3d3b5d251a2130a95ac39c8716ce79deb915c",
+      "fixture_sha256": "aabc9c64b805db5dff09ee49a74b751591580aaf045551d7244e10d0e0f0e54d",
+      "rows": 25200,
+      "columns": [
+        "scenario_id",
+        "timestamp",
+        "sensor",
+        "raw_value",
+        "quality_flag",
+        "quality_reason"
+      ],
+      "provenance": "SIMULATED_SENSOR"
+    },
+    {
+      "fixture": "m11_4_sensor_health.parquet",
+      "role": "M11.4 health output (long)",
+      "source_path": "results/m11_4/m11_4_sensor_health.csv",
+      "source_sha256": "9e9deba02da562a1de9d37473a8dd62a4b95e7e4ff85f2bc3411843f0009695e",
+      "fixture_sha256": "e3b9a7a99f9884548dbf4b73feb2c7a0e64fc54a395b02f033e923065566109e",
+      "rows": 25200,
+      "columns": [
+        "scenario_id",
+        "timestamp",
+        "sensor",
+        "health_state"
+      ],
+      "provenance": "SIMULATED_SENSOR"
+    }
+  ]
+}

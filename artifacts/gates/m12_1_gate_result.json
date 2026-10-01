@@ -1,0 +1,42 @@
+{
+  "task": "m12_1",
+  "overall_status": "PASS",
+  "plan_commit": "61679c8",
+  "deviations_commit": "87a5e5f",
+  "gates": [
+    {
+      "gate_id": "G1_GOLDEN_EQUIVALENCE_10MIN",
+      "status": "PASS",
+      "observed": "0 mismatching rows; value array_equal(equal_nan=True)=True",
+      "expected": "0 mismatches over 25200 QC rows and 25200 health rows; no tolerance",
+      "evidence": "tests/fixtures/m11_golden/ (M11.4 outputs)"
+    },
+    {
+      "gate_id": "G2_PYTEST",
+      "status": "PASS",
+      "observed": "56 passed in 3.45s",
+      "expected": "all tests pass (exit code 0)",
+      "evidence": "m12_1_pytest_log.txt"
+    },
+    {
+      "gate_id": "G3_SRC_SMOKE_TEST",
+      "status": "PASS",
+      "observed": "exit code 0",
+      "expected": "exit code 0 and final PASS line",
+      "evidence": "scratch/test_src_imports.py"
+    },
+    {
+      "gate_id": "G4_M11_RESULTS_UNCHANGED",
+      "status": "PASS",
+      "observed": "151 files; changed 0, removed 0, added 0",
+      "expected": "151 files identical to artifacts/hashes/m12_1_g4_baseline_m11.sha256",
+      "evidence": "m12_1_g4_baseline_m11.sha256",
+      "details": {
+        "changed": [],
+        "removed": [],
+        "added": []
+      }
+    }
+  ],
+  "g1_mismatches": []
+}
