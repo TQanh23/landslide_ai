@@ -15,7 +15,7 @@ LandslideAI is a research codebase for an IoT-enabled spatio-temporal Landslide 
 
 - Windows, Python 3.12 in `.venv/`. Run scripts with `.venv/Scripts/python.exe <script>` or activate `.venv\Scripts\Activate.ps1`.
 - The dependency lists do not match: `requirements.txt` is the full research set (GEE, rasterio, torch, landlab and more), while `pyproject.toml` is a minimal core with `dev`/`cv`/`physics` extras.
-- There is no test suite and no linter config in use. The smoke test for `src/` is `python scratch/test_src_imports.py`, which checks the `models/lsa/v1` manifest fields (not LSA validity), the IoT simulator and the fusion/warning logic.
+- Run the pytest suite with `.venv/Scripts/python.exe -m pytest tests/` (currently `tests/iot/`: QC, health, M11 golden equivalence, NaN-aware comparison, provenance). There is no linter config in use. The smoke test for `src/` is `python scratch/test_src_imports.py`, which checks the `models/lsa/v1` manifest fields (not LSA validity), the IoT simulator and the fusion/warning logic.
 - The frozen-artifact integrity check is `python scratch/verify_frozen_integrity.py`.
 - API keys (OpenWeather, Earth Engine, LoRaWAN) go in `.env`; see `.env.example`.
 
@@ -30,6 +30,8 @@ LandslideAI is a research codebase for an IoT-enabled spatio-temporal Landslide 
   - `src/iot/simulator/node_simulator.py`: generates a synthetic 10-minute node stream.
   - `src/fusion/spatial_temporal/matrix_fusion.py`: the spatial × temporal matrix mapping to NORMAL, ADVISORY, WATCH, WARNING or DANGER.
   - `src/fusion/warning/trigger_logic.py`: composite-risk thresholds.
+  - `src/iot/quality/`: per-sensor QC (`apply_qc`), ported from M11.4 in m12_1.
+  - `src/iot/health/`: per-sensor health state (`evaluate_node_health`), ported from M11.4 in m12_1.
 
   Imports are absolute (`from src.lsa...`), which assumes the repo root is the working directory.
 - **`notebooks/`** holds exploration and data-crawling notebooks (Sentinel-2, ERA5, GPM, SRTM, COOLR), LSA modeling and SHAP, and IoT/WSN analysis.
@@ -55,7 +57,7 @@ Each milestone step writes a consistent set of artifacts, and new work should fo
 3. **Locked evaluation protocol** (historical contract for the v1/M5 reconstruction). Use ExtraTrees with the REDUCED-PHYSICAL feature set, spatial CV, and the predetermined seeds `[17, 29, 41, 53, 67]` (5 seeds × 5 folds). Do not tune hyperparameters on frozen components. lsa2_1 identified the fixed global negative cutoff as an inflation mechanism, and LSA v2 defines its own features, models, block sizes and negative sampling in its own decision records. The seeds `[17, 29, 41, 53, 67]` remain the project default.
 4. **Provenance tags.** Every record is labelled `PHYSICAL_SENSOR_LAB` (the project's own lab sensor nodes), `THIRD_PARTY_SENSOR` (the published Pukrongta et al. LoRaWAN dataset, currently `Node1`/`Node2`), `SIMULATED_SENSOR`, `HISTORICAL_REMOTE_SENSING` or `HISTORICAL_EVENT`. Never mix simulated, third-party and lab sensor data without labelling it.
 5. **No operational claims.** This is an experimental prototype that has not been field-validated. Reports and docs must not describe it as a deployable life-safety system.
-6. **IoT sensor contract** (M11.6, `config/sensor_schema.yaml`): absolute UTC timestamps, 10-minute sampling, and missing values are kept and flagged as MISSING by QC. Compare floats in a NaN-aware way; the M11.5 "determinism mismatches" came from `NaN != NaN`.
+6. **IoT sensor contract** (M11.6, `config/sensor_schema.yaml`): absolute UTC timestamps, 10-minute sampling, and missing values are kept and flagged as MISSING by QC. Compare floats in a NaN-aware way; the M11.5 "determinism mismatches" came from `NaN != NaN`. The reference QC/health implementation is `src/iot/quality/` and `src/iot/health/node_health.py` (ported from M11.4 in m12_1); the old QC stubs are no longer used. The thresholds in `src/iot/quality/thresholds.py` are `PLACEHOLDER_UNCALIBRATED` and may only be changed in a pre-registered calibration milestone.
 7. **Model artifacts must match their training data.** Every new model artifact must ship with a manifest (training dataset path and SHA256, ordered feature list, threshold selection method) and a check that the model's feature count and feature names match the training dataset (e.g. `feature_names_in_` vs the dataset's predictor columns). A hash check alone is not sufficient: it only proves a file is unchanged, not what it is.
 
 ## Other notes
