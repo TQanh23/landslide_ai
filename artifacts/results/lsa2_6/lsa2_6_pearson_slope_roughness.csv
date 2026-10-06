@@ -1,0 +1,6 @@
+dataset,sample,pair,pearson_r,n,source
+v1 YenBai_LSA_spatial_dataset.csv,all 2450 rows,slope-roughness,0.9273076533352468,2450,LSA_ensemble/outputs/feature_selection/high_correlation_pairs.csv (pearson_r)
+v2 lsa2_3 2018-06-23,main,slope-roughness,0.9414410542736692,2298,artifacts/datasets/lsa2_3_dataset_2018-06-23.parquet
+v2 lsa2_3 2018-06-23,positives,slope-roughness,0.9220687109465336,1149,artifacts/datasets/lsa2_3_dataset_2018-06-23.parquet
+v2 lsa2_3 2017-10-10,main,slope-roughness,0.9441453014388329,6820,artifacts/datasets/lsa2_3_dataset_2017-10-10.parquet
+v2 lsa2_3 2017-10-10,positives,slope-roughness,0.9250483083020322,3410,artifacts/datasets/lsa2_3_dataset_2017-10-10.parquet
