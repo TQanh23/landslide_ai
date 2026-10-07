@@ -1,0 +1,12 @@
+model_sha256: OK
+dataset_sha256 2018-06-23: OK
+dataset_sha256 2017-10-10: OK
+yenbai_polygon_sha256: OK
+mcc_positives_sha256: OK
+n_features_in_: OK
+feature_names_in_ == manifest: OK
+feature_names_in_ == encoded TRAIN columns: OK
+n_pos/n_neg: OK
+training_prediction_sha256: OK
+n_features_in_=15 rows=5924 n_pos=2908 n_neg=3016
+MODEL MATCH CHECK: PASS

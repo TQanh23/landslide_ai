@@ -1,0 +1,455 @@
+{
+  "milestone": "lsa2_8",
+  "generated_utc": "2026-10-07T09:29:39+00:00",
+  "plan": "artifacts/decisions/lsa2_8_plan.md",
+  "plan_commit": "2b2d911d636ae55d4dd6f3ebf18cfcc72530eb7e",
+  "git_head": "c3f79da8b16308f42334fa61ed06aa52fd25fccd",
+  "provenance": "HISTORICAL_EVENT",
+  "note": "Experimental prototype; relative ranking only; not a hazard map; not for warning.",
+  "yenbai": {
+    "path": "artifacts/decisions/lsa2_7_yenbai_gaul2015.geojson",
+    "sha256": "e8c926787dff5bf6fb5c3dbbed60fa745e40580314072569ad76a444228fd34e",
+    "properties": {
+      "source": "FAO/GAUL/2015/level1",
+      "crs": "EPSG:4326",
+      "ADM0_NAME": "Viet Nam",
+      "ADM1_NAME": "Yen Bai",
+      "ADM0_CODE": 264,
+      "ADM1_CODE": 3390
+    },
+    "area_km2": 6881.5803686365425,
+    "made_valid": false
+  },
+  "districts": {
+    "path": "artifacts/decisions/lsa2_8_yenbai_districts_gaul2015.geojson",
+    "sha256": "0de821b3463eb9177024a41b0c9fa76dd7086314ef834dd0d7cbf0613b405f66",
+    "n_districts": 9,
+    "names": [
+      "Luc Yen",
+      "Mu Cang Chai",
+      "Nghia Lo Township",
+      "Tram Tau",
+      "Tran Yen",
+      "Van Chan",
+      "Van Yen",
+      "Yen Bai City",
+      "Yen Binh"
+    ],
+    "union_area_km2": 6881.580368636527,
+    "province_area_km2": 6881.5803686365425
+  },
+  "notes": [],
+  "train": {
+    "n": 5924,
+    "n_pos": 2908,
+    "n_neg": 3016,
+    "by_event_label": {
+      "2017-10-10|0": 1867,
+      "2017-10-10|1": 1759,
+      "2018-06-23|0": 1149,
+      "2018-06-23|1": 1149
+    },
+    "buffer_km": 13,
+    "matches_lsa2_7_split_counts": true
+  },
+  "raster_check": {
+    "pass": true,
+    "n_points": {
+      "all": 3292,
+      "TT": 2122,
+      "MCC": 1170
+    },
+    "excluded": {
+      "TT": {
+        "n_excluded_nan_features": 0,
+        "n_excluded_water_class80": 0
+      },
+      "MCC": {
+        "n_excluded_nan_features": 0,
+        "n_excluded_water_class80": 0
+      }
+    }
+  },
+  "status": "COMPLETE",
+  "model": {
+    "path": "models/lsa/v2/lsa_v2_et_yenbai_lsa2_8.joblib",
+    "sha256": "f9b5212dc597c35509c51de9f4060aa3a1e2ec20523acf988c1dff1e2ec6bd4c",
+    "manifest": "models/lsa/v2/lsa_v2_yenbai_lsa2_8_manifest.json",
+    "manifest_sha256": "6c35c64fa74dd538e7d285a40926ccd71f3d4c2698af9a234cdf263f11f59464",
+    "n_features_in": 15,
+    "match_check": "PASS",
+    "match_check_output": "model_sha256: OK\ndataset_sha256 2018-06-23: OK\ndataset_sha256 2017-10-10: OK\nyenbai_polygon_sha256: OK\nmcc_positives_sha256: OK\nn_features_in_: OK\nfeature_names_in_ == manifest: OK\nfeature_names_in_ == encoded TRAIN columns: OK\nn_pos/n_neg: OK\ntraining_prediction_sha256: OK\nn_features_in_=15 rows=5924 n_pos=2908 n_neg=3016\nMODEL MATCH CHECK: PASS",
+    "tt_roc_auc_reproduced": 0.7982021543602426,
+    "lsa2_7_tt_roc_auc": 0.7982021543602426
+  },
+  "map": {
+    "grid": {
+      "crs": "EPSG:32648",
+      "pixel_m": 30,
+      "origin_x": 384990.0,
+      "origin_y_top": 2465130.0,
+      "width": 4180,
+      "height": 3565
+    },
+    "n_pixels_in_province": 7646156,
+    "n_masked_water_class80": 112656,
+    "n_masked_nodata": 192850,
+    "n_valid_pixels": 7340650,
+    "valid_area_km2": 6606.585,
+    "n_valid_without_score": 0,
+    "n_outside_domain": 1222076,
+    "share_outside_domain": 0.16648062501277136,
+    "n_valid_unassigned_to_district": 0
+  },
+  "thresholds": {
+    "0.1": {
+      "threshold": 0.6,
+      "area": 0.10397049307622622
+    },
+    "0.2": {
+      "threshold": 0.47,
+      "area": 0.20253696879704114
+    }
+  },
+  "outside_domain_by_feature": [
+    {
+      "feature": "elevation",
+      "train_min": 118.0,
+      "train_max": 2797.0,
+      "n_below_min": 1209608,
+      "n_above_max": 1251,
+      "share_below_min": 0.16478213782158255,
+      "share_above_max": 0.00017042087553554523,
+      "share_outside": 0.1649525586971181,
+      "train_classes": "",
+      "outside_classes": "",
+      "n_valid_pixels": 7340650
+    },
+    {
+      "feature": "slope",
+      "train_min": 0.0,
+      "train_max": 67.0,
+      "n_below_min": 0,
+      "n_above_max": 1454,
+      "share_below_min": 0.0,
+      "share_above_max": 0.00019807510234107334,
+      "share_outside": 0.00019807510234107334,
+      "train_classes": "",
+      "outside_classes": "",
+      "n_valid_pixels": 7340650
+    },
+    {
+      "feature": "aspect",
+      "train_min": 0.0,
+      "train_max": 359.0,
+      "n_below_min": 0,
+      "n_above_max": 0,
+      "share_below_min": 0.0,
+      "share_above_max": 0.0,
+      "share_outside": 0.0,
+      "train_classes": "",
+      "outside_classes": "",
+      "n_valid_pixels": 7340650
+    },
+    {
+      "feature": "roughness",
+      "train_min": 0.0,
+      "train_max": 124.0,
+      "n_below_min": 0,
+      "n_above_max": 1966,
+      "share_below_min": 0.0,
+      "share_above_max": 0.0002678236940870359,
+      "share_outside": 0.0002678236940870359,
+      "train_classes": "",
+      "outside_classes": "",
+      "n_valid_pixels": 7340650
+    },
+    {
+      "feature": "clay",
+      "train_min": 25.0,
+      "train_max": 45.0,
+      "n_below_min": 111,
+      "n_above_max": 182,
+      "share_below_min": 1.5121276726175476e-05,
+      "share_above_max": 2.4793444722197627e-05,
+      "share_outside": 3.99147214483731e-05,
+      "train_classes": "",
+      "outside_classes": "",
+      "n_valid_pixels": 7340650
+    },
+    {
+      "feature": "gamma",
+      "train_min": 7.9461,
+      "train_max": 15.7941,
+      "n_below_min": 2622,
+      "n_above_max": 0,
+      "share_below_min": 0.0003571890772615504,
+      "share_above_max": 0.0,
+      "share_outside": 0.0003571890772615504,
+      "train_classes": "",
+      "outside_classes": "",
+      "n_valid_pixels": 7340650
+    },
+    {
+      "feature": "dist_to_river",
+      "train_min": 0.20969159935472256,
+      "train_max": 3250.3721218683854,
+      "n_below_min": 833,
+      "n_above_max": 2988,
+      "share_below_min": 0.00011347768930544298,
+      "share_above_max": 0.00040704842214245334,
+      "share_outside": 0.0005205261114478963,
+      "train_classes": "",
+      "outside_classes": "",
+      "n_valid_pixels": 7340650
+    },
+    {
+      "feature": "dist_to_road",
+      "train_min": 0.998617016165996,
+      "train_max": 22152.553770590242,
+      "n_below_min": 1583,
+      "n_above_max": 464,
+      "share_below_min": 0.00021564847799581782,
+      "share_above_max": 6.320966126977856e-05,
+      "share_outside": 0.0002788581392655964,
+      "train_classes": "",
+      "outside_classes": "",
+      "n_valid_pixels": 7340650
+    },
+    {
+      "feature": "landcover_2015",
+      "train_min": NaN,
+      "train_max": NaN,
+      "n_below_min": 0,
+      "n_above_max": 0,
+      "share_below_min": NaN,
+      "share_above_max": NaN,
+      "share_outside": 0.0008696777533324705,
+      "train_classes": "30 40 50 60 90 111 112 114 115 116 121 122 126",
+      "outside_classes": "0:18 20:6336 124:30",
+      "n_valid_pixels": 7340650
+    }
+  ],
+  "district_summary": [
+    {
+      "district": "Luc Yen",
+      "n_pixels": 900123,
+      "n_masked_water_class80": 4738,
+      "n_masked_nodata": 42769,
+      "n_valid_pixels": 852616,
+      "valid_area_km2": 767.3543999999999,
+      "share_top10": 0.051676252850052076,
+      "share_top20": 0.11736584816611464,
+      "share_outside_domain": 0.25933245446953845
+    },
+    {
+      "district": "Mu Cang Chai",
+      "n_pixels": 1330490,
+      "n_masked_water_class80": 0,
+      "n_masked_nodata": 0,
+      "n_valid_pixels": 1330490,
+      "valid_area_km2": 1197.441,
+      "share_top10": 0.21448639223143354,
+      "share_top20": 0.3819344752685101,
+      "share_outside_domain": 0.0031529737164503304
+    },
+    {
+      "district": "Nghia Lo Township",
+      "n_pixels": 12300,
+      "n_masked_water_class80": 0,
+      "n_masked_nodata": 0,
+      "n_valid_pixels": 12300,
+      "valid_area_km2": 11.07,
+      "share_top10": 0.003983739837398374,
+      "share_top20": 0.0108130081300813,
+      "share_outside_domain": 0.000975609756097561
+    },
+    {
+      "district": "Tram Tau",
+      "n_pixels": 826930,
+      "n_masked_water_class80": 0,
+      "n_masked_nodata": 0,
+      "n_valid_pixels": 826930,
+      "valid_area_km2": 744.237,
+      "share_top10": 0.19358591416443954,
+      "share_top20": 0.340269430302444,
+      "share_outside_domain": 0.003526296058916716
+    },
+    {
+      "district": "Tran Yen",
+      "n_pixels": 765281,
+      "n_masked_water_class80": 892,
+      "n_masked_nodata": 14548,
+      "n_valid_pixels": 749841,
+      "valid_area_km2": 674.8569,
+      "share_top10": 0.03936834608937095,
+      "share_top20": 0.09263563875541615,
+      "share_outside_domain": 0.4204971453948237
+    },
+    {
+      "district": "Van Chan",
+      "n_pixels": 1361425,
+      "n_masked_water_class80": 0,
+      "n_masked_nodata": 0,
+      "n_valid_pixels": 1361425,
+      "valid_area_km2": 1225.2825,
+      "share_top10": 0.08520410599188351,
+      "share_top20": 0.17573792166296343,
+      "share_outside_domain": 0.011384395027269222
+    },
+    {
+      "district": "Van Yen",
+      "n_pixels": 1541632,
+      "n_masked_water_class80": 403,
+      "n_masked_nodata": 18069,
+      "n_valid_pixels": 1523160,
+      "valid_area_km2": 1370.844,
+      "share_top10": 0.07402242705953413,
+      "share_top20": 0.16512119540954331,
+      "share_outside_domain": 0.17662950707739175
+    },
+    {
+      "district": "Yen Bai City",
+      "n_pixels": 61331,
+      "n_masked_water_class80": 358,
+      "n_masked_nodata": 1718,
+      "n_valid_pixels": 59255,
+      "valid_area_km2": 53.329499999999996,
+      "share_top10": 0.0004894101763564256,
+      "share_top20": 0.004050291114673867,
+      "share_outside_domain": 0.9587714116952156
+    },
+    {
+      "district": "Yen Binh",
+      "n_pixels": 846644,
+      "n_masked_water_class80": 106265,
+      "n_masked_nodata": 115746,
+      "n_valid_pixels": 624633,
+      "valid_area_km2": 562.1697,
+      "share_top10": 0.024577631985501888,
+      "share_top20": 0.05851596057204791,
+      "share_outside_domain": 0.5398209828811478
+    },
+    {
+      "district": "Yen Bai (province)",
+      "n_pixels": 7646156,
+      "n_masked_water_class80": 112656,
+      "n_masked_nodata": 192850,
+      "n_valid_pixels": 7340650,
+      "valid_area_km2": 6606.585,
+      "share_top10": 0.10397049307622622,
+      "share_top20": 0.20253696879704114,
+      "share_outside_domain": 0.16648062501277136
+    }
+  ],
+  "capture": [
+    {
+      "set": "Tram Tau positives (2017-10-10)",
+      "top_q": 0.1,
+      "threshold": 0.6,
+      "area": 0.10397049307622622,
+      "n_positives": 1258,
+      "n_on_masked_or_outside": 0,
+      "capture": 0.5206677265500795,
+      "ci95_lo": 0.43376318874560377,
+      "ci95_hi": 0.5660625343753758,
+      "lift": 5.00784127443111,
+      "lift_ci95_lo": 4.171983568718764,
+      "lift_ci95_hi": 5.444453687070289,
+      "n_boot_valid": 2000,
+      "thresholds": "province-wide (not comparable with lsa2_7)",
+      "n_blocks_13km": 7,
+      "n_eff_13km": 1.9639564956242461,
+      "n_blocks_5km": 17,
+      "n_eff_5km": 6.342941883767535
+    },
+    {
+      "set": "Tram Tau positives (2017-10-10)",
+      "top_q": 0.2,
+      "threshold": 0.47,
+      "area": 0.20253696879704114,
+      "n_positives": 1258,
+      "n_on_masked_or_outside": 0,
+      "capture": 0.7241653418124007,
+      "ci95_lo": 0.6765053128689492,
+      "ci95_hi": 0.7978816722657708,
+      "lift": 3.575472399500925,
+      "lift_ci95_lo": 3.3401571914846997,
+      "lift_ci95_hi": 3.9394372148687307,
+      "n_boot_valid": 2000,
+      "thresholds": "province-wide (not comparable with lsa2_7)",
+      "n_blocks_13km": 7,
+      "n_eff_13km": 1.9639564956242461,
+      "n_blocks_5km": 17,
+      "n_eff_5km": 6.342941883767535
+    },
+    {
+      "set": "Mu Cang Chai positives (2017-08-02)",
+      "top_q": 0.1,
+      "threshold": 0.6,
+      "area": 0.10397049307622622,
+      "n_positives": 1170,
+      "n_on_masked_or_outside": 0,
+      "capture": 0.3316239316239316,
+      "ci95_lo": 0.3069452654039702,
+      "ci95_hi": 0.6233937115516062,
+      "lift": 3.189596603921083,
+      "lift_ci95_lo": 2.9522343919147573,
+      "lift_ci95_hi": 5.995871454553587,
+      "n_boot_valid": 2000,
+      "thresholds": "province-wide (not comparable with lsa2_7)",
+      "n_blocks_13km": 9,
+      "n_eff_13km": 1.6042987565483375,
+      "n_blocks_5km": 29,
+      "n_eff_5km": 2.9001504205419377
+    },
+    {
+      "set": "Mu Cang Chai positives (2017-08-02)",
+      "top_q": 0.2,
+      "threshold": 0.47,
+      "area": 0.20253696879704114,
+      "n_positives": 1170,
+      "n_on_masked_or_outside": 0,
+      "capture": 0.5957264957264957,
+      "ci95_lo": 0.5698941335846401,
+      "ci95_hi": 0.8616602736885755,
+      "lift": 2.9413222645958683,
+      "lift_ci95_lo": 2.813778328813252,
+      "lift_ci95_hi": 4.254335782777664,
+      "n_boot_valid": 2000,
+      "thresholds": "province-wide (not comparable with lsa2_7)",
+      "n_blocks_13km": 9,
+      "n_eff_13km": 1.6042987565483375,
+      "n_blocks_5km": 29,
+      "n_eff_5km": 2.9001504205419377
+    }
+  ],
+  "rasters": {
+    "score": {
+      "path": "results/lsa2_8/lsa2_8_score_yenbai.tif",
+      "sha256": "e8af66595516d4c0255424c1ea8c6f6567a90cb3b54a7d5c12cea81079c20689",
+      "bytes": 10306865
+    },
+    "classes": {
+      "path": "results/lsa2_8/lsa2_8_classes_yenbai.tif",
+      "sha256": "21384092e2af3497a28c6134f4c438b35ec33527436a9fdf696087d4d349829f",
+      "bytes": 777833
+    },
+    "outside_domain": {
+      "path": "results/lsa2_8/lsa2_8_outside_domain_yenbai.tif",
+      "sha256": "d9960fbd90109cde03dfd214a1982dcea9485a219bdffc034902bb8b5e004add",
+      "bytes": 149553
+    }
+  },
+  "rules": {
+    "map_statement": "Relative ranking within the province; not a hazard map, not a probability of landslide occurrence, not for warning.",
+    "mandatory_1": "M\u00f4 h\u00ecnh h\u1ecdc t\u1eeb c\u00e1c s\u1ef1 ki\u1ec7n ngo\u00e0i Y\u00ean B\u00e1i; hi\u1ec7u n\u0103ng chuy\u1ec3n giao \u0111\u00e3 b\u00e1o \u1edf lsa2_7 (Tr\u1ea1m T\u1ea5u ROC-AUC 0,798 [0,765; 0,831]; M\u00f9 Cang Ch\u1ea3i lift top 20% kho\u1ea3ng 1,5). V\u00f9ng ngo\u00e0i mi\u1ec1n hu\u1ea5n luy\u1ec7n \u0111\u01b0\u1ee3c \u0111\u00e1nh d\u1ea5u v\u00e0 k\u00e9m tin c\u1eady h\u01a1n.",
+    "mandatory_2": "B\u1ea3n \u0111\u1ed3 \u01b0u ti\u00ean s\u01b0\u1eddn h\u01b0\u1edbng nam; vai tr\u00f2 c\u1ee7a aspect ch\u01b0a gi\u1ea3i quy\u1ebft (UNRESOLVED).",
+    "mandatory_2_basis": "lsa2_4 post-hoc 2 sector result (favoured sectors SE, S, SW); not tested on this map",
+    "districts_not_ranked_as_risk": true,
+    "capture_not_comparable_with_lsa2_7": true,
+    "no_new_auc": true,
+    "no_further_analysis_in_this_step": true
+  },
+  "runtime_s": 1167.0
+}

@@ -1,0 +1,3 @@
+top_q,threshold_score,realised_area_share,nominal_minus_realised,n_pixels_in_class,n_valid_pixels,method
+0.1,0.6,0.10397049307622622,-0.003970493076226211,763211,7340650,"p2.thresholds: np.quantile(valid province pixel scores, 1 - q, method=""higher"")"
+0.2,0.47,0.20253696879704114,-0.002536968797041128,1486753,7340650,"p2.thresholds: np.quantile(valid province pixel scores, 1 - q, method=""higher"")"

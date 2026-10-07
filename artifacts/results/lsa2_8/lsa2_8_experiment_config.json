@@ -1,0 +1,242 @@
+{
+  "plan": "artifacts/decisions/lsa2_8_plan.md",
+  "plan_commit": "2b2d911d636ae55d4dd6f3ebf18cfcc72530eb7e",
+  "inputs": {
+    "2018-06-23": {
+      "path": "artifacts/datasets/lsa2_3_dataset_2018-06-23.parquet",
+      "sha256": "28a553ceb5b2169af109f5a00816094db214e50ee7f16990e16beda969429f68",
+      "rows": "ratio_set == \"1:1\""
+    },
+    "2017-10-10": {
+      "path": "artifacts/datasets/lsa2_3_dataset_2017-10-10.parquet",
+      "sha256": "314d3ca3c488a6fcfab0ec709833944cdb64cdf62199538143f10d8d04e42839",
+      "rows": "ratio_set == \"1:1\""
+    },
+    "mcc_positives": {
+      "path": "artifacts/results/lsa2_5/lsa2_5_explore_20170802_positives_features.parquet",
+      "sha256": "257ecabd6ca483b4f1009eefb8a08c5009c88ad77d42cab2b674e686cd3458af",
+      "use": "test points for the buffer only; never fitted"
+    },
+    "yenbai_polygon": {
+      "path": "artifacts/decisions/lsa2_7_yenbai_gaul2015.geojson",
+      "sha256": "e8c926787dff5bf6fb5c3dbbed60fa745e40580314072569ad76a444228fd34e",
+      "properties": {
+        "source": "FAO/GAUL/2015/level1",
+        "crs": "EPSG:4326",
+        "ADM0_NAME": "Viet Nam",
+        "ADM1_NAME": "Yen Bai",
+        "ADM0_CODE": 264,
+        "ADM1_CODE": 3390
+      },
+      "area_km2": 6881.5803686365425,
+      "made_valid": false
+    },
+    "districts": {
+      "path": "artifacts/decisions/lsa2_8_yenbai_districts_gaul2015.geojson",
+      "sha256": "0de821b3463eb9177024a41b0c9fa76dd7086314ef834dd0d7cbf0613b405f66",
+      "n_districts": 9,
+      "names": [
+        "Luc Yen",
+        "Mu Cang Chai",
+        "Nghia Lo Township",
+        "Tram Tau",
+        "Tran Yen",
+        "Van Chan",
+        "Van Yen",
+        "Yen Bai City",
+        "Yen Binh"
+      ],
+      "union_area_km2": 6881.580368636527,
+      "province_area_km2": 6881.5803686365425
+    },
+    "lsa2_7_split_counts": {
+      "path": "artifacts/results/lsa2_7/lsa2_7_split_counts.csv",
+      "sha256": "5c1a604de91776e590430afbe0ebc622a3e05e4559d28cf2d6c9e2e861de3abb"
+    },
+    "lsa2_7_tt_metrics": {
+      "path": "artifacts/results/lsa2_7/lsa2_7_tt_metrics.csv",
+      "sha256": "050f3aade602a8967d4ad78716bc0a9782f79141d942ec2bbeafb485399daddd"
+    }
+  },
+  "train_rule": {
+    "source": "experiments/lsa/v2/lsa2_7/run_lsa2_7_yenbai_transfer.py (8c8d498)",
+    "plan": "artifacts/decisions/lsa2_7_plan.md (2662f2b) rules 3, 4",
+    "text": "TRAIN = all 1:1 rows of 2018-06-23 + 1:1 rows of 2017-10-10 outside the Yen Bai polygon, minus rows closer than 13,000 m (EPSG:32648) to any test point (2017-10-10 1:1 rows inside Yen Bai; Mu Chang Chai rows of the lsa2_5 file inside Yen Bai)",
+    "event_all_rows": "2018-06-23",
+    "event_split_by_yenbai": "2017-10-10",
+    "mcc_district": "Mu Chang Chai",
+    "buffer_m": 13000.0,
+    "crs": "EPSG:32648"
+  },
+  "features": [
+    "elevation",
+    "slope",
+    "aspect",
+    "roughness",
+    "clay",
+    "gamma",
+    "landcover_2015",
+    "dist_to_river",
+    "dist_to_road"
+  ],
+  "one_hot_categories": [
+    40,
+    111,
+    112,
+    116,
+    122,
+    126
+  ],
+  "model": {
+    "estimator": "ExtraTrees",
+    "params": {
+      "n_estimators": 100,
+      "criterion": "gini",
+      "max_depth": null,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "bootstrap": false,
+      "class_weight": null,
+      "n_jobs": -1,
+      "random_state": 17
+    }
+  },
+  "rasters": {
+    "grids": {
+      "terrain_soil": {
+        "type": "Projection",
+        "crs": "EPSG:4326",
+        "transform": [
+          0.0002694945852358564,
+          0,
+          -180.0001388888889,
+          0,
+          -0.0002694945852358564,
+          60.00013888888889
+        ]
+      },
+      "landcover": {
+        "type": "Projection",
+        "crs": "EPSG:3857",
+        "transform": [
+          100,
+          0,
+          -20037550,
+          0,
+          -100,
+          15538800
+        ]
+      }
+    },
+    "terrain": {
+      "n_sub_windows": 9,
+      "shape": [
+        3588,
+        4508
+      ],
+      "n_overlap_pixels_checked_identical": 81060,
+      "mosaic": "float64 numpy memmap per band in data/lsa2_8 (deviation D1)",
+      "caches": [
+        {
+          "path": "data/lsa2_8/lsa2_8_terrain_r0c0.npz",
+          "sha256": "e880bee76b48655b7cc87d65c7f285adcd92dcf628a2cf61efa70a298308cc91"
+        },
+        {
+          "path": "data/lsa2_8/lsa2_8_terrain_r0c1.npz",
+          "sha256": "0a9251566f3c4bc8655c6e660844eae3652331d3001b5f1df1dd24969db1eb2f"
+        },
+        {
+          "path": "data/lsa2_8/lsa2_8_terrain_r0c2.npz",
+          "sha256": "038f25bdfa5972cc031daf9594eaaa0b195a88d39bc2b181844639ed973cd3cc"
+        },
+        {
+          "path": "data/lsa2_8/lsa2_8_terrain_r1c0.npz",
+          "sha256": "6bf53fce4faf6dae86cc90e37a31a479606873c755eb033dc780527d74a6ceae"
+        },
+        {
+          "path": "data/lsa2_8/lsa2_8_terrain_r1c1.npz",
+          "sha256": "9f4a0592a98aa6ebdf934d5e6104ca333166e43df97f28a72764b62925818ec1"
+        },
+        {
+          "path": "data/lsa2_8/lsa2_8_terrain_r1c2.npz",
+          "sha256": "11401384aedc1e679e5f9d3b63a7b05db9b74f758969811eb7beb76d14011f80"
+        },
+        {
+          "path": "data/lsa2_8/lsa2_8_terrain_r2c0.npz",
+          "sha256": "d750e5336a27c25e04d5ee326b72b3f8013db9ae3fb2c03d3b588d857843fe6e"
+        },
+        {
+          "path": "data/lsa2_8/lsa2_8_terrain_r2c1.npz",
+          "sha256": "72f789e9ad9b9f88c77b63ea36e051b0d4b0e55a9082b7e21ffe10dda2e35703"
+        },
+        {
+          "path": "data/lsa2_8/lsa2_8_terrain_r2c2.npz",
+          "sha256": "697b35bdd51d46058d3af52107cab617a5eb0ab6287c338ddaefe979d9e8ef8d"
+        }
+      ]
+    },
+    "landcover_cache": {
+      "path": "data/lsa2_8/lsa2_8_landcover.npz",
+      "sha256": "38e6daaa2b76f50b813f22de9090d002aace6a38a5f74e29d1dfc9cd6bc499df"
+    }
+  },
+  "lines": {
+    "line_bbox_wgs84": [
+      103.3933123549575,
+      20.866709904125784,
+      105.58804421392931,
+      22.743510323914716
+    ],
+    "line_buffer_m": 50000,
+    "rivers": {
+      "asset": "WWF/HydroSHEDS/v1/FreeFlowingRivers",
+      "n_reaches": 5219,
+      "n_tiles": 20,
+      "bbox_wgs84": [
+        103.3933123549575,
+        20.866709904125784,
+        105.58804421392931,
+        22.743510323914716
+      ],
+      "path": "data/lsa2_8/lsa2_3_rivers_yenbai.geojson",
+      "sha256": "e5f8b2d599d320123b0072966d59311d693c2e35096b3e6bd3fb0f0dacdebee7"
+    },
+    "n_road_ways": 1679,
+    "road_invalid_ways": {
+      "vietnam-160101.osm.pbf": 1,
+      "china-160101.osm.pbf": 14
+    },
+    "osm_snapshot": "2016-01-01"
+  },
+  "chunk_pixels": 250000,
+  "top_q": [
+    0.1,
+    0.2
+  ],
+  "domain": {
+    "numeric": "outside TRAIN [min, max]",
+    "landcover": "raw LC100 class absent from TRAIN",
+    "train_classes": [
+      30,
+      40,
+      50,
+      60,
+      90,
+      111,
+      112,
+      114,
+      115,
+      116,
+      121,
+      122,
+      126
+    ]
+  },
+  "capture_bootstrap": {
+    "reps": 2000,
+    "seed": 17,
+    "block_m": 13000
+  },
+  "provenance": "HISTORICAL_EVENT"
+}

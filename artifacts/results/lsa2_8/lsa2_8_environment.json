@@ -1,0 +1,24 @@
+{
+  "generated_utc": "2026-10-07T09:45:56+00:00",
+  "git_head": "c3f79da8b16308f42334fa61ed06aa52fd25fccd",
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1",
+    "shapely": "2.1.2",
+    "geopandas": "1.1.4",
+    "rasterio": "1.5.0",
+    "earthengine-api": "1.7.26",
+    "joblib": "1.5.3",
+    "matplotlib": "3.10.8"
+  },
+  "plan_commit": "2b2d911d636ae55d4dd6f3ebf18cfcc72530eb7e",
+  "temp_dirs": {
+    "TMP": "D:\\claude_tmp\\lsa2_8",
+    "TEMP": "D:\\claude_tmp\\lsa2_8",
+    "JOBLIB_TEMP_FOLDER": "D:\\claude_tmp\\lsa2_8"
+  }
+}

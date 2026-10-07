@@ -1,0 +1,123 @@
+{
+  "milestone": "lsa2_8",
+  "generated_utc": "2026-10-07T09:29:41+00:00",
+  "git_head": "c3f79da8b16308f42334fa61ed06aa52fd25fccd",
+  "plan": "artifacts/decisions/lsa2_8_plan.md (2b2d911)",
+  "provenance": "HISTORICAL_EVENT",
+  "note": "Experimental prototype; not field-validated; no operational use.",
+  "role": "Yen Bai province map (lsa2_8); the ExtraTrees evaluated in lsa2_7 (13 km buffer)",
+  "path": "models/lsa/v2/lsa_v2_et_yenbai_lsa2_8.joblib",
+  "sha256": "f9b5212dc597c35509c51de9f4060aa3a1e2ec20523acf988c1dff1e2ec6bd4c",
+  "training_datasets": {
+    "2018-06-23": {
+      "path": "artifacts/datasets/lsa2_3_dataset_2018-06-23.parquet",
+      "sha256": "28a553ceb5b2169af109f5a00816094db214e50ee7f16990e16beda969429f68",
+      "rows": "ratio_set == \"1:1\""
+    },
+    "2017-10-10": {
+      "path": "artifacts/datasets/lsa2_3_dataset_2017-10-10.parquet",
+      "sha256": "314d3ca3c488a6fcfab0ec709833944cdb64cdf62199538143f10d8d04e42839",
+      "rows": "ratio_set == \"1:1\""
+    }
+  },
+  "yenbai_polygon": {
+    "path": "artifacts/decisions/lsa2_7_yenbai_gaul2015.geojson",
+    "sha256": "e8c926787dff5bf6fb5c3dbbed60fa745e40580314072569ad76a444228fd34e"
+  },
+  "mcc_positives": {
+    "path": "artifacts/results/lsa2_5/lsa2_5_explore_20170802_positives_features.parquet",
+    "sha256": "257ecabd6ca483b4f1009eefb8a08c5009c88ad77d42cab2b674e686cd3458af",
+    "use": "test points for the buffer only; never fitted"
+  },
+  "train_rule": {
+    "source": "experiments/lsa/v2/lsa2_7/run_lsa2_7_yenbai_transfer.py (8c8d498)",
+    "plan": "artifacts/decisions/lsa2_7_plan.md (2662f2b) rules 3, 4",
+    "text": "TRAIN = all 1:1 rows of 2018-06-23 + 1:1 rows of 2017-10-10 outside the Yen Bai polygon, minus rows closer than 13,000 m (EPSG:32648) to any test point (2017-10-10 1:1 rows inside Yen Bai; Mu Chang Chai rows of the lsa2_5 file inside Yen Bai)",
+    "event_all_rows": "2018-06-23",
+    "event_split_by_yenbai": "2017-10-10",
+    "mcc_district": "Mu Chang Chai",
+    "buffer_m": 13000.0,
+    "crs": "EPSG:32648"
+  },
+  "n_pos": 2908,
+  "n_neg": 3016,
+  "n_by_event_label": {
+    "2017-10-10|0": 1867,
+    "2017-10-10|1": 1759,
+    "2018-06-23|0": 1149,
+    "2018-06-23|1": 1149
+  },
+  "feature_names_in_": [
+    "elevation",
+    "slope",
+    "aspect",
+    "roughness",
+    "clay",
+    "gamma",
+    "dist_to_river",
+    "dist_to_road",
+    "landcover_2015_40",
+    "landcover_2015_111",
+    "landcover_2015_112",
+    "landcover_2015_116",
+    "landcover_2015_122",
+    "landcover_2015_126",
+    "landcover_2015_other"
+  ],
+  "n_features_in_": 15,
+  "raw_features_ordered": [
+    "elevation",
+    "slope",
+    "aspect",
+    "roughness",
+    "clay",
+    "gamma",
+    "landcover_2015",
+    "dist_to_river",
+    "dist_to_road"
+  ],
+  "one_hot": {
+    "feature": "landcover_2015",
+    "categories": [
+      40,
+      111,
+      112,
+      116,
+      122,
+      126
+    ],
+    "other_column": "landcover_2015_other",
+    "rule": "S2; classes not in the list -> other"
+  },
+  "estimator": "sklearn.ensemble.ExtraTreesClassifier",
+  "params": {
+    "bootstrap": false,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 17,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "threshold_method": "kh\u00f4ng c\u00f3 ng\u01b0\u1ee1ng ph\u00e2n lo\u1ea1i; b\u1ea3n \u0111\u1ed3 ch\u1ec9 x\u1ebfp h\u1ea1ng (no classification threshold; the map only ranks). Map classes are province pixel percentiles, see lsa2_8_thresholds.csv.",
+  "lsa2_7_reproduction": {
+    "tt_roc_auc": 0.7982021543602426,
+    "lsa2_7_tt_roc_auc": 0.7982021543602426,
+    "source": "artifacts/results/lsa2_7/lsa2_7_tt_metrics.csv",
+    "note": "reproduction check, not a new metric"
+  },
+  "training_prediction_sha256": "fed79797aabf877d58ca866e957d34ca7b97e8f9e4c3d18b8f5b10b88c3007e8",
+  "training_prediction_hash_method": "sha256 of predict_proba(X_train)[:, 1] as little-endian float64, n_jobs=1"
+}
