@@ -1,0 +1,175 @@
+{
+  "plan": "artifacts/decisions/lsa2_7_plan.md",
+  "plan_commit": "2662f2b123a29891da27e0556678661893ff6aef",
+  "inputs": {
+    "2018-06-23": {
+      "path": "artifacts/datasets/lsa2_3_dataset_2018-06-23.parquet",
+      "sha256": "28a553ceb5b2169af109f5a00816094db214e50ee7f16990e16beda969429f68",
+      "rows": "ratio_set == \"1:1\""
+    },
+    "2017-10-10": {
+      "path": "artifacts/datasets/lsa2_3_dataset_2017-10-10.parquet",
+      "sha256": "314d3ca3c488a6fcfab0ec709833944cdb64cdf62199538143f10d8d04e42839",
+      "rows": "ratio_set == \"1:1\""
+    },
+    "2017-08-02": {
+      "path": "artifacts/results/lsa2_5/lsa2_5_explore_20170802_positives_features.parquet",
+      "sha256": "257ecabd6ca483b4f1009eefb8a08c5009c88ad77d42cab2b674e686cd3458af",
+      "rows": "district == \"Mu Chang Chai\""
+    },
+    "mcc_study_area": {
+      "path": "artifacts/results/lsa2_5/lsa2_5_explore_20170802_study_area.geojson",
+      "sha256": "269a3ea733871c6365f5fb8f717a82f9b5316fc3d7cd4eabbd2557bba8ce40e8"
+    },
+    "mcc_rasters": {
+      "rivers": {
+        "asset": "WWF/HydroSHEDS/v1/FreeFlowingRivers",
+        "n_reaches": 2216,
+        "n_tiles": 9,
+        "bbox_wgs84": [
+          103.41857080724135,
+          21.023072954016282,
+          104.79308636427594,
+          22.376354488377903
+        ],
+        "path": "data/lsa2_5/lsa2_3_rivers_2017-08-02.geojson",
+        "sha256": "46f76340661d8fdf008ae8fd2c5afc89258307c4aa172e43492ae27fb4c33864"
+      },
+      "n_road_ways": 295,
+      "raster_caches": [
+        {
+          "path": "data/lsa2_5/lsa2_5_explore_20170802_terrain.npz",
+          "sha256": "7cc492bb7069e9b9a269c8d3d3ec16763cd78f2cdf6f96bc4cd52f0f33b759dc"
+        },
+        {
+          "path": "data/lsa2_5/lsa2_5_explore_20170802_landcover.npz",
+          "sha256": "8408fb00461f63f506843e46f3410582c796ee88524f3fe9f44a87e630eaf2e8"
+        }
+      ]
+    }
+  },
+  "dataset_manifest": {
+    "path": "artifacts/datasets/lsa2_3_dataset_manifest.json",
+    "sha256": "7885c7d133d5692c5586f20e75ce6fe0e2e4d9b6a327f5a1c1db44028faad97b"
+  },
+  "yenbai": {
+    "path": "artifacts/decisions/lsa2_7_yenbai_gaul2015.geojson",
+    "sha256": "e8c926787dff5bf6fb5c3dbbed60fa745e40580314072569ad76a444228fd34e",
+    "properties": {
+      "source": "FAO/GAUL/2015/level1",
+      "crs": "EPSG:4326",
+      "ADM0_NAME": "Viet Nam",
+      "ADM1_NAME": "Yen Bai",
+      "ADM0_CODE": 264,
+      "ADM1_CODE": 3390
+    },
+    "area_km2": 6881.5803686365425,
+    "made_valid": false
+  },
+  "features": [
+    "elevation",
+    "slope",
+    "aspect",
+    "roughness",
+    "clay",
+    "gamma",
+    "landcover_2015",
+    "dist_to_river",
+    "dist_to_road"
+  ],
+  "one_hot_categories": [
+    40,
+    111,
+    112,
+    116,
+    122,
+    126
+  ],
+  "buffers_km": [
+    13,
+    0
+  ],
+  "models": {
+    "ExtraTrees": {
+      "n_estimators": 100,
+      "criterion": "gini",
+      "max_depth": null,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "bootstrap": false,
+      "class_weight": null,
+      "n_jobs": -1,
+      "random_state": "seed"
+    },
+    "RandomForest": "lsa2_4 make_pipeline: sklearn defaults, random_state=seed, n_jobs=-1",
+    "LogisticRegression": "lsa2_4 make_pipeline: StandardScaler + sklearn defaults, random_state=seed",
+    "XGBoost": {
+      "objective": "binary:logistic",
+      "colsample_bytree": 0.8,
+      "enable_categorical": false,
+      "eval_metric": "logloss",
+      "learning_rate": 0.1,
+      "max_depth": 6,
+      "missing": NaN,
+      "n_estimators": 300,
+      "random_state": 17,
+      "subsample": 0.8,
+      "tree_method": "hist"
+    },
+    "SVM": {
+      "scaler": "StandardScaler",
+      "C": 1.0,
+      "break_ties": false,
+      "cache_size": 200,
+      "class_weight": null,
+      "coef0": 0.0,
+      "decision_function_shape": "ovr",
+      "degree": 3,
+      "gamma": "scale",
+      "kernel": "rbf",
+      "max_iter": -1,
+      "probability": true,
+      "random_state": 17,
+      "shrinking": true,
+      "tol": 0.001,
+      "verbose": false
+    },
+    "FrequencyRatio": {
+      "n_bins": 10,
+      "edges": "TRAIN quantiles 0.1..0.9 (np.quantile), duplicates removed",
+      "empty_or_unseen_bin": 1.0,
+      "score": "sum of 9 FR values"
+    }
+  },
+  "seed_main": 17,
+  "seeds": [
+    17,
+    29,
+    41,
+    53,
+    67
+  ],
+  "deterministic_models": [
+    "FrequencyRatio",
+    "LogisticRegression"
+  ],
+  "bootstrap": {
+    "tt": {
+      "reps": 1000,
+      "seed": 17,
+      "block_m": 5000
+    },
+    "n_single_class": 0,
+    "mcc": {
+      "reps": 2000,
+      "seed": 17,
+      "block_m": 13000
+    }
+  },
+  "capture_top_q": [
+    0.1,
+    0.2
+  ],
+  "provenance": "HISTORICAL_EVENT"
+}
