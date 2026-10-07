@@ -1,0 +1,11 @@
+district,n_pixels,n_masked_water_class80,n_missing_any_layer,n_missing_terrain_any,n_missing_elevation,n_missing_slope,n_missing_aspect,n_missing_roughness,n_missing_clay,n_missing_gamma,n_missing_landcover_2015,n_missing_dist_to_river,n_missing_dist_to_road,n_missing_two_or_more_layers,counting_rule
+Luc Yen,900123,4738,42769,0,0,0,0,0,42769,42769,0,0,0,42769,missing in the layer and not masked as water (LC100 class 80)
+Mu Cang Chai,1330490,0,0,0,0,0,0,0,0,0,0,0,0,0,missing in the layer and not masked as water (LC100 class 80)
+Nghia Lo Township,12300,0,0,0,0,0,0,0,0,0,0,0,0,0,missing in the layer and not masked as water (LC100 class 80)
+Tram Tau,826930,0,0,0,0,0,0,0,0,0,0,0,0,0,missing in the layer and not masked as water (LC100 class 80)
+Tran Yen,765281,892,14548,0,0,0,0,0,14548,14548,0,0,0,14548,missing in the layer and not masked as water (LC100 class 80)
+Van Chan,1361425,0,0,0,0,0,0,0,0,0,0,0,0,0,missing in the layer and not masked as water (LC100 class 80)
+Van Yen,1541632,403,18069,0,0,0,0,0,18069,18069,0,0,0,18069,missing in the layer and not masked as water (LC100 class 80)
+Yen Bai City,61331,358,1718,0,0,0,0,0,1718,1718,0,0,0,1718,missing in the layer and not masked as water (LC100 class 80)
+Yen Binh,846644,106265,115746,0,0,0,0,0,115746,115746,0,0,0,115746,missing in the layer and not masked as water (LC100 class 80)
+Yen Bai (province),7646156,112656,192850,0,0,0,0,0,192850,192850,0,0,0,192850,missing in the layer and not masked as water (LC100 class 80)
