@@ -1,0 +1,60 @@
+# lsa2_8 plan: Yen Bai province susceptibility map (lsa2_7 ExtraTrees, 13 km TRAIN)
+
+Date: 2026-10-07. This plan is written, committed and pushed before any lsa2_8 analysis runs, and is not edited afterwards. Deviations go to `artifacts/decisions/lsa2_8_deviations.md` (D1, D2, …), committed before continuing; if the script is changed after a run, the affected part is rerun. Base: `aafbe9a`. Results of lsa2_2 to lsa2_7, the lsa2_3 datasets, the existing `models/lsa/v2/lsa_v2_*` files, figures F1–F10 and every LSA v1 file stay untouched. Experimental prototype; no operational claim. Labels: `HISTORICAL_EVENT`.
+
+## 1. Quy tắc (pre-registration, nguyên văn từ đề bài)
+
+1. **Mô hình.** Đúng mô hình đã được đánh giá ở lsa2_7: ExtraTrees `make_locked_extra_trees(17)`, pipeline mã hóa của lsa2_7, fit trên **TRAIN vùng đệm 13 km của lsa2_7** (5.924 dòng: 2.908 dương / 3.016 âm). Dựng lại TRAIN bằng chính code lsa2_7 và assert số dòng theo nhãn và sự kiện khớp `lsa2_7_split_counts.csv`. Không dùng điểm Trạm Tấu hay Mù Cang Chải để fit. Không fit mô hình nào khác.
+2. **Manifest và kiểm tra khớp (invariant 7).** Lưu `models/lsa/v2/lsa_v2_et_yenbai_lsa2_8.joblib` kèm `models/lsa/v2/lsa_v2_yenbai_lsa2_8_manifest.json`: đường dẫn và SHA256 hai dataset lsa2_3 và ranh Yên Bái, quy tắc dựng TRAIN (commit lsa2_7), danh sách đặc trưng theo thứ tự, danh mục one-hot, `n_features_in_`, `feature_names_in_`, n dương/âm, SHA256 của `predict_proba` trên TRAIN, và ghi rõ "không có ngưỡng phân loại; bản đồ chỉ xếp hạng". Viết `experiments/lsa/v2/lsa2_8/check_lsa2_8_model_match.py` (theo mẫu `check_lsa2_4_model_match.py`) và chạy trước khi chấm điểm; lệch thì dừng.
+3. **Vùng và lưới.** Ranh Yên Bái GAUL 2015 của lsa2_7 (`artifacts/decisions/lsa2_7_yenbai_gaul2015.geojson`, kiểm SHA256). Lưới 30 m, EPSG:32648, dùng code raster của lsa2_4 phần 2 (`ee_window`, `FeatureSource`, `map_grid`), chia ô nếu cần. Che nước (LC100 lớp 80) và pixel thiếu dữ liệu, như phần 2. Báo diện tích hợp lệ và số pixel bị che.
+4. **Raster check (gating).** Code và tiêu chí của phần 2, nguyên văn, lấy mẫu tại mọi điểm của tập test lsa2_7: Trạm Tấu (dương và âm) và Mù Cang Chải (dương). FAIL thì dừng và báo.
+5. **Mặt nạ ngoại suy.** Một pixel là "ngoài miền huấn luyện" nếu ít nhất một biến số nằm ngoài [min, max] của TRAIN, hoặc lớp `landcover_2015` không có trong TRAIN. Báo tỷ lệ diện tích ngoài miền, theo huyện và theo từng biến. Pixel ngoài miền vẫn được chấm điểm nhưng phải hiển thị bằng gạch chéo hoặc lớp phủ trên mọi hình bản đồ.
+6. **Phân lớp.** Ngưỡng top 10% và top 20% tính trên pixel hợp lệ của toàn tỉnh bằng `thresholds()` của phần 2. Không dùng ngưỡng xác suất cố định.
+7. **Số liệu báo cáo (mô tả).**
+   - Theo huyện (ranh `FAO/GAUL/2015/level2`, `ADM1_NAME == "Yen Bai"`, lưu GeoJSON kèm SHA256): diện tích hợp lệ, % diện tích thuộc top 10% và top 20%, % ngoài miền huấn luyện.
+   - Capture và lift ở top 10% và top 20% của điểm dương Trạm Tấu và Mù Cang Chải **theo ngưỡng toàn tỉnh**, CI 95% bằng block bootstrap khối 13 km (`default_rng(17)`, cách làm của lsa2_5). Ghi rõ: ngưỡng toàn tỉnh khác ngưỡng theo vùng nghiên cứu của lsa2_7, nên số không so trực tiếp với lsa2_7.
+   - Không tính AUC mới.
+8. **Quy tắc diễn giải (chốt từ bây giờ).**
+   - Bản đồ xếp hạng mức nhạy cảm tương đối trong tỉnh; không phải bản đồ hiểm họa, không phải xác suất xảy ra trượt lở, không dùng cho cảnh báo.
+   - Câu bắt buộc: "Mô hình học từ các sự kiện ngoài Yên Bái; hiệu năng chuyển giao đã báo ở lsa2_7 (Trạm Tấu ROC-AUC 0,798 [0,765; 0,831]; Mù Cang Chải lift top 20% khoảng 1,5). Vùng ngoài miền huấn luyện được đánh dấu và kém tin cậy hơn."
+   - Câu bắt buộc: "Bản đồ ưu tiên sườn hướng nam; vai trò của aspect chưa giải quyết (UNRESOLVED)."
+   - Không xếp hạng hay so sánh huyện như kết luận về rủi ro; bảng theo huyện chỉ mô tả bản đồ.
+   - Báo kết quả đúng như ra; không thêm phân tích nào trong cùng bước.
+
+## 2. Readings fixed before running (where the rules leave a choice)
+
+- **R1 (rule 1, TRAIN).** The lsa2_7 split lives inside `main()` of `run_lsa2_7_yenbai_transfer.py` (`8c8d498`) and that file is not modified. lsa2_8 imports that script as a module for its functions (`yenbai_polygon`, `make_model`, `capture_rows`, `blocks`, `n_eff`) and copies the split lines verbatim (source noted in the code): TT = 2017-10-10 1:1 rows inside Yen Bai; candidates = all 2018-06-23 1:1 rows + 2017-10-10 1:1 rows outside Yen Bai; MCC = `Mu Chang Chai` rows of the lsa2_5 file inside Yen Bai; TRAIN = candidates at ≥ 13,000 m (EPSG:32648, cKDTree) from the nearest TT or MCC point. Counts by event and label are asserted equal to the 13 km `TRAIN` rows of `lsa2_7_split_counts.csv`; mismatch stops the run.
+- **R2 (rule 1, saved object).** The lsa2_4 `make_pipeline` object holds a function from a script loaded by path and cannot be reloaded from a `.joblib` on its own. As in lsa2_4 part 2, the saved model is the bare `make_locked_extra_trees(17)` fitted on the 15 encoded columns (`p2.encode`, named columns → `feature_names_in_`). Before saving, three assertions tie it to lsa2_7: the encoded matrix equals the output of the lsa2_7 pipeline's `encode` step; `predict_proba` on TRAIN and on TT equals that of the lsa2_7 pipeline `make_model("ExtraTrees", 17, …)` fitted on the same TRAIN; and the TT ROC-AUC equals the value in `lsa2_7_tt_metrics.csv` (13 km, ExtraTrees) to 1e-12. The last one is a reproduction check of an existing number, not a new metric. No other model is fitted.
+- **R3 (rule 2).** The manifest also records the lsa2_5 positives file (path, SHA256), because the 13 km buffer depends on the MCC points. `check_lsa2_8_model_match.py` is standalone: it checks the hashes, rebuilds TRAIN from the manifest's rule with its own code, encodes it from the manifest's feature and category lists, and checks `n_features_in_`, `feature_names_in_` (against manifest and encoded columns), n_pos/n_neg and the training-prediction hash (float64, `n_jobs=1`). Exit code 1 on any failure; the run stops before any pixel is scored.
+- **R4 (rule 3, tiling).** Terrain/soil rasters are requested on the SRTM projection at 30 m and land cover on the LC100 EPSG:3857 100 m grid, as in part 2 and lsa2_5. The province bbox is split into 3 × 3 sub-windows; each is downloaded with `p2.ee_window` (512-pixel requests, 3 attempts) into its own cache `data/lsa2_8/lsa2_8_terrain_rRcC.npz`, so a failed request does not lose finished sub-windows. Sub-windows are on the same global pixel grid (they overlap by a few pixels) and are pasted into one array; overlapping pixels are asserted identical. Land cover is one window.
+- **R5 (rule 3, lines).** Rivers: `fx.fetch_rivers` on `fx.buffered_bbox(Yen Bai)` (bbox + 50 km), saved under `data/lsa2_8/`. Roads: `fx.read_roads` on the same bbox (OSM 2016-01-01 snapshots, hashes checked by that function). This bbox contains the line bboxes used for the TT and MCC points only approximately, so the raster check (rule 4) is the test that distances agree.
+- **R6 (rule 3, masks).** `p2.map_grid` on the Yen Bai polygon. A pixel is masked if its land cover is class 80 (water) or any of the 9 features is missing. "Valid" = inside the polygon and not masked. Map features are computed in chunks of 250,000 pixels (as lsa2_5).
+- **R7 (rule 4).** `p2.raster_check` is run unchanged on three point sets, each of which must pass: all test points together (TT positives and negatives from the 2017-10-10 dataset inside Yen Bai, MCC positives inside Yen Bai), TT alone, MCC alone. Points with a missing feature or on class 80 are excluded and counted (as lsa2_5). Any FAIL stops the run before the model is fitted.
+- **R8 (rule 5).** Numeric features: the 8 non-categorical features; outside if value < TRAIN min or > TRAIN max. Land cover: outside if the raw LC100 class code does not occur in TRAIN (raw code, before the S2 grouping). Reported: share of valid area outside the domain (province, per district), and per feature the share below min, above max and either; a pixel can be outside for several features. `lsa2_8_outside_domain_yenbai.tif`: 0 inside domain, 1 outside, 255 masked or outside the province.
+- **R9 (rule 6).** `p2.thresholds` on all valid province pixels; the 10% and 20% thresholds are used. Classes GeoTIFF: 1 = top 10%, 2 = top 20% but not top 10%, 3 = rest, 0 = masked or outside the province. Realised area shares are reported (ExtraTrees scores tie).
+- **R10 (rule 7, districts).** `FAO/GAUL/2015/level2` with `ADM0_NAME == "Viet Nam"` and `ADM1_NAME == "Yen Bai"`, saved as `artifacts/decisions/lsa2_8_yenbai_districts_gaul2015.geojson` with a `.sha256` file. A pixel belongs to the district whose polygon contains its centre (rasterised on the map grid in EPSG:32648); valid pixels inside the province polygon but in no district polygon are reported as `unassigned`.
+- **R11 (rule 7, capture).** Positives: the 1,258 Trạm Tấu positives of TT and the 1,170 MCC positives of lsa2_7. A positive's score is the value of the map pixel containing it; a positive on a masked pixel counts as not captured. `pc.block_draws` on 13 km blocks of the positives, 2,000 reps, seed 17, percentile CI (`capture_rows` of lsa2_7, which copies lsa2_5). Lift = capture / realised province area share.
+- **R12 (rule 8, aspect sentence).** The sentence "Bản đồ ưu tiên sườn hướng nam; …" is fixed by the task before the map exists and rule 8 allows no added analysis. The report gives it as written and states its basis: the lsa2_4 post-hoc 2 sector result (favoured sectors SE, S, SW in both training events), not a test on this map.
+- **R13 (report, quick-look PNG).** English, like the other lsa2_x reports; the two mandatory sentences are given in Vietnamese as written, each followed by an English rendering. The PNG shows the three classes, outside-domain pixels as a coloured overlay, district boundaries, Trạm Tấu and Mù Cang Chải positives, a scale bar and a north arrow.
+
+## 3. Implementation: what comes from where
+
+| Need | Source |
+|---|---|
+| Datasets + SHA256 stop, `subset`, `make_pipeline`, writers, `environment` | `lsa2_4/run_lsa2_4_evaluation.py` (as `ev`, via lsa2_7) |
+| `ee_window`, `FeatureSource`, `Lines`, `raster_check`, `map_grid`, `thresholds`, `encode`, `write_tif`, `pred_hash` | `lsa2_4/run_lsa2_4_part2.py` (as `p2`) |
+| `terrain_image`, `fetch_rivers`, `read_roads`, `buffered_bbox`, `FEATURES` | `lsa2_3/run_lsa2_3_feature_extraction.py` (as `fx`) |
+| Grid projections for the EE windows | copied from `lsa2_5/run_lsa2_5_explore_20170802.py` (`rasters`) |
+| `yenbai_polygon`, `make_model`, `capture_rows`, `blocks`, `n_eff`; split lines (copied) | `lsa2_7/run_lsa2_7_yenbai_transfer.py` (`8c8d498`) |
+| `block_draws`, `block_sums`, `ci`, `plan_commit`, `Watchdog` (stop if C: < 2 GB) | `lsa2_4/posthoc2_common.py` (as `pc`) |
+
+Temp files go to `D:\claude_tmp\lsa2_8`; all outputs are on D:.
+
+Checks before the result commit: model match check PASS; raster check PASS; no valid pixel without a score; realised top 10% and top 20% shares reported against 10% and 20%; `git diff --stat` shows only new lsa2_8 files and the new model manifest.
+
+## 4. Outputs
+
+- Code: `experiments/lsa/v2/lsa2_8/run_lsa2_8_yenbai_map.py`, `experiments/lsa/v2/lsa2_8/check_lsa2_8_model_match.py` (run from the repo root).
+- `results/lsa2_8/`: `lsa2_8_score_yenbai.tif`, `lsa2_8_classes_yenbai.tif`, `lsa2_8_outside_domain_yenbai.tif`, `lsa2_8_raster_check.csv`, `lsa2_8_thresholds.csv`, `lsa2_8_district_summary.csv`, `lsa2_8_outside_domain_by_feature.csv`, `lsa2_8_capture.csv`, `lsa2_8_model_match_check.txt`, `lsa2_8_environment.json`, `lsa2_8_experiment_config.json`, `lsa2_8_result.json`, `lsa2_8_report.md` (at most 2 pages), `lsa2_8_map_small.png`, `lsa2_8_artifact_manifest.csv`.
+- Model: `models/lsa/v2/lsa_v2_et_yenbai_lsa2_8.joblib` (gitignored; SHA256 in the manifest) and `models/lsa/v2/lsa_v2_yenbai_lsa2_8_manifest.json` (committed).
+- Mirrors: every result file to `artifacts/results/lsa2_8/` except GeoTIFFs over 50 MB (SHA256 only, in `lsa2_8_artifact_manifest.csv`); report to `reports/lsa2_8_report.md`.
