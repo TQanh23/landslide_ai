@@ -1,0 +1,14 @@
+2026-10-19T10:10:14+00:00 m12_3 start; plan commit 1a3896a
+2026-10-19T10:10:14+00:00 split: [{'node': 'Node1', 'bins': 3526, 'train_bins': 1763, 'test_bins': 1763, 'train_end_utc': Timestamp('2025-03-25 09:30:00+0000', tz='UTC'), 'test_start_utc': Timestamp('2025-03-25 09:40:00+0000', tz='UTC'), 'test_days': np.float64(12.243055555555555), 'test_rain_bins': 0}, {'node': 'Node2', 'bins': 4741, 'train_bins': 2370, 'test_bins': 2371, 'train_end_utc': Timestamp('2025-03-29 15:00:00+0000', tz='UTC'), 'test_start_utc': Timestamp('2025-03-29 15:10:00+0000', tz='UTC'), 'test_days': np.float64(16.46527777777778), 'test_rain_bins': 236}]
+2026-10-19T10:10:27+00:00 thresholds written (G4 checkpoint); evaluation on TEST starts
+2026-10-19T10:10:30+00:00 injection: 140 copies, 5002 events
+2026-10-19T10:10:41+00:00 Node1 seed 17 evaluated
+2026-10-19T10:10:52+00:00 Node1 seed 29 evaluated
+2026-10-19T10:11:03+00:00 Node1 seed 41 evaluated
+2026-10-19T10:11:15+00:00 Node1 seed 53 evaluated
+2026-10-19T10:11:27+00:00 Node1 seed 67 evaluated
+2026-10-19T10:11:46+00:00 Node2 seed 17 evaluated
+2026-10-19T10:12:03+00:00 Node2 seed 29 evaluated
+2026-10-19T10:12:21+00:00 Node2 seed 41 evaluated
+2026-10-19T10:12:38+00:00 Node2 seed 53 evaluated
+2026-10-19T10:12:54+00:00 Node2 seed 67 evaluated

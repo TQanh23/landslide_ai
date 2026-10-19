@@ -1,0 +1,31 @@
+{
+  "quantile": 0.995,
+  "split": "first 50% of grid bins = TRAIN",
+  "methods": [
+    "B1_QC",
+    "B2_IF",
+    "B3_Z",
+    "RACD",
+    "RACD_noRain",
+    "RACD_noCross",
+    "RACD_rulesOnly"
+  ],
+  "seeds": [
+    17,
+    29,
+    41,
+    53,
+    67
+  ],
+  "hgb": {
+    "max_iter": 300,
+    "learning_rate": 0.05,
+    "random_state": 17
+  },
+  "zscore_z": 4,
+  "if": {
+    "n_estimators": 100,
+    "contamination": 0.010051694428489374,
+    "random_state": 17
+  }
+}
