@@ -1,0 +1,113 @@
+{
+  "task": "m12_4",
+  "overall_status": "PASS",
+  "plan_commit": "8e9b0fe",
+  "deviations_commit": "ce226dd",
+  "gates": [
+    {
+      "gate_id": "G1_INPUT_SHA256",
+      "status": "PASS",
+      "observed": {
+        "Node1": "3745f1001e43964e5c647a549e5ad88600800c19d38734bc3829c07901a0091c",
+        "Node2": "db04ec1d0055d5898624c54d921b5f0fe6f518e546844fc7919f1b72d6ec4b43",
+        "P0": "e03f69517baa7fc715fe095f7e04be5b4f9e731386e8f87f286524ab226ae855"
+      }
+    },
+    {
+      "gate_id": "G2_ERROR_BOUND",
+      "status": "PASS",
+      "observed": "|x - x_hat| <= eps asserted on every valid TEST cell for 112 runs"
+    },
+    {
+      "gate_id": "G3_PYTEST_AND_SMOKE",
+      "status": "PASS",
+      "observed": "pytest exit 0; smoke exit 0"
+    },
+    {
+      "gate_id": "G4_NO_FIT_ON_TEST",
+      "status": "PASS",
+      "observed": {
+        "fit": [
+          {
+            "protocol": "within",
+            "fit_node": "Node1",
+            "eval_node": "Node1",
+            "n_pairs": 29206,
+            "n_bins_used": 859,
+            "max_bin_used": 879,
+            "train_last_bin": 1762
+          },
+          {
+            "protocol": "within",
+            "fit_node": "Node2",
+            "eval_node": "Node2",
+            "n_pairs": 73381,
+            "n_bins_used": 2196,
+            "max_bin_used": 2369,
+            "train_last_bin": 2369
+          },
+          {
+            "protocol": "cross",
+            "fit_node": "Node1",
+            "eval_node": "Node2",
+            "n_pairs": 36829,
+            "n_bins_used": 1217,
+            "max_bin_used": 3423,
+            "train_last_bin": -1
+          },
+          {
+            "protocol": "cross",
+            "fit_node": "Node2",
+            "eval_node": "Node1",
+            "n_pairs": 86852,
+            "n_bins_used": 2650,
+            "max_bin_used": 4740,
+            "train_last_bin": -1
+          }
+        ],
+        "fit_log_line": 6,
+        "first_simulation_log_line": 8
+      }
+    },
+    {
+      "gate_id": "G5_ONLY_NEW_M12_4_FILES",
+      "status": "PASS",
+      "observed": {
+        "unexpected": [],
+        "thresholds_py_changed": false
+      }
+    }
+  ],
+  "verdict": {
+    "P2": {
+      "per_node": {
+        "Node1": {
+          "eps_won": [],
+          "n_won": 0,
+          "ok": false
+        },
+        "Node2": {
+          "eps_won": [],
+          "n_won": 0,
+          "ok": false
+        }
+      },
+      "verdict": "NOT_BETTER"
+    },
+    "P3": {
+      "per_node": {
+        "Node1": {
+          "eps_won": [],
+          "n_won": 0,
+          "ok": false
+        },
+        "Node2": {
+          "eps_won": [],
+          "n_won": 0,
+          "ok": false
+        }
+      },
+      "verdict": "NOT_BETTER"
+    }
+  }
+}
