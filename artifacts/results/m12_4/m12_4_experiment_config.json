@@ -1,0 +1,85 @@
+{
+  "eps": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "heartbeat_bins": 36,
+  "since_rain_cap_bins": 1008,
+  "skill_k": [
+    6,
+    18,
+    36
+  ],
+  "fixed_periods_bins": {
+    "FIX10": 1,
+    "FIX30": 3,
+    "FIX60": 6
+  },
+  "split": "first 50% of grid bins = TRAIN",
+  "seeds": [
+    17,
+    29,
+    41,
+    53,
+    67
+  ],
+  "hgb": {
+    "max_iter": 300,
+    "learning_rate": 0.05,
+    "random_state": 17
+  },
+  "mlp": {
+    "hidden_layer_sizes": [
+      32,
+      32
+    ],
+    "max_iter": 500,
+    "early_stopping": true
+  },
+  "pair_prev_j": "uniform 1..36, np.random.default_rng(17) (D3)",
+  "payload_bytes": 12,
+  "lora": {
+    "bw_hz": 125000,
+    "cr": "4/5",
+    "preamble": 8,
+    "explicit_header": true,
+    "crc": true,
+    "de": 0
+  },
+  "airtime_ms": {
+    "7": 41.216,
+    "10": 288.76800000000003
+  },
+  "cause_priority": [
+    "after_gap",
+    "rain_change",
+    "eps",
+    "heartbeat"
+  ],
+  "mlp_convergence_warnings": {
+    "within|Node1|P3|17": 0,
+    "within|Node1|P3|29": 0,
+    "within|Node1|P3|41": 0,
+    "within|Node1|P3|53": 0,
+    "within|Node1|P3|67": 0,
+    "within|Node2|P3|17": 0,
+    "within|Node2|P3|29": 0,
+    "within|Node2|P3|41": 0,
+    "within|Node2|P3|53": 0,
+    "within|Node2|P3|67": 0,
+    "cross|Node2|P3|17": 0,
+    "cross|Node2|P3|29": 0,
+    "cross|Node2|P3|41": 0,
+    "cross|Node2|P3|53": 0,
+    "cross|Node2|P3|67": 0,
+    "cross|Node1|P3|17": 0,
+    "cross|Node1|P3|29": 0,
+    "cross|Node1|P3|41": 0,
+    "cross|Node1|P3|53": 0,
+    "cross|Node1|P3|67": 0
+  },
+  "provenance": "THIRD_PARTY_SENSOR",
+  "transmission": "SIMULATED"
+}
