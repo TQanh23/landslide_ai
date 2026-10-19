@@ -27,3 +27,7 @@ Plan ghi "fit trên node chọn (seed chọn)". Isolation Forest không có tham
 ## D6. Nơi chạy
 
 Chạy trong môi trường cloud của Claude, với bản sao các file Quynh tải lên ngày 2026-10-19 đặt vào `data/raw/iot_physical/` (SHA256 kiểm theo plan mục 1). Python 3, pandas 3.0.5, numpy 2.5.3, scikit-learn 1.9.1; ghi đầy đủ trong `m12_2_environment.json`. Quynh có thể chạy lại trên máy mình; kết quả phải trùng khi cùng phiên bản thư viện.
+
+## D7. Dừng m12_2 trước khi có kết quả
+
+2026-10-19, theo quyết định của Quynh: bài AI4CONS chuyển từ bài đánh giá sang đề xuất phương pháp (m12_3). Lần chạy thứ nhất dừng vì lỗi code ở bước chọn ngưỡng M1 (danh sách cấu hình khác độ dài giữa các sensor), trước khi ghi bất kỳ chỉ số nào. Lần chạy thứ hai bị dừng tay ở bước chọn ngưỡng. Không có kết quả m12_2 nào được xem hay ghi lại. Code m12_2 (đã sửa lỗi trên) được giữ làm bộ kiểm thử cho m12_3.
