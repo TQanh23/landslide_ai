@@ -1,0 +1,39 @@
+{
+  "task": "m12_3",
+  "overall_status": "PASS",
+  "plan_commit": "1a3896a",
+  "gates": [
+    {
+      "gate_id": "G1_INPUT_SHA256",
+      "status": "PASS",
+      "observed": {
+        "Node1": "3745f1001e43964e5c647a549e5ad88600800c19d38734bc3829c07901a0091c",
+        "Node2": "db04ec1d0055d5898624c54d921b5f0fe6f518e546844fc7919f1b72d6ec4b43",
+        "P0": "e03f69517baa7fc715fe095f7e04be5b4f9e731386e8f87f286524ab226ae855"
+      }
+    },
+    {
+      "gate_id": "G2_INJECTION_REPRODUCIBLE",
+      "status": "PASS",
+      "observed": "140 copies, 5002 events"
+    },
+    {
+      "gate_id": "G3_PYTEST_AND_SMOKE",
+      "status": "PASS",
+      "observed": "pytest exit 0; smoke exit 0"
+    },
+    {
+      "gate_id": "G4_NO_FIT_ON_TEST",
+      "status": "PASS",
+      "observed": "fit indices asserted within TRAIN; thresholds logged at line 2 before first evaluation at line 4"
+    },
+    {
+      "gate_id": "G5_ONLY_NEW_M12_3_FILES",
+      "status": "PASS",
+      "observed": {
+        "unexpected": [],
+        "thresholds_py_changed": false
+      }
+    }
+  ]
+}
