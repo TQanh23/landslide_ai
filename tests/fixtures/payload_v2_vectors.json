@@ -1,0 +1,72 @@
+{
+  "payload_version": 2,
+  "note": "null = missing (sentinel)",
+  "vectors": [
+    {
+      "name": "pukrongta_node1_first_row",
+      "node_code": 1,
+      "seq": 0,
+      "obs_age_s": null,
+      "values": {
+        "soil_moisture_20cm": 0.0,
+        "soil_moisture_40cm": 0.0,
+        "soil_moisture_60cm": 0.0,
+        "temperature": 33.0,
+        "humidity": 70.0,
+        "rotation_x": 26.11,
+        "rotation_y": -23.61,
+        "rotation_z": -41.72,
+        "acceleration_x": 0.64,
+        "acceleration_y": 0.21,
+        "acceleration_z": 0.36,
+        "rain_raw": 0.0,
+        "vibration_raw": 0.0
+      },
+      "payload_hex": "02010000ffff000000000000014a02bc0a33f6c7efb400400015002400000000"
+    },
+    {
+      "name": "all_missing",
+      "node_code": 2,
+      "seq": 65535,
+      "obs_age_s": 0,
+      "values": {
+        "soil_moisture_20cm": null,
+        "soil_moisture_40cm": null,
+        "soil_moisture_60cm": null,
+        "temperature": null,
+        "humidity": null,
+        "rotation_x": null,
+        "rotation_y": null,
+        "rotation_z": null,
+        "acceleration_x": null,
+        "acceleration_y": null,
+        "acceleration_z": null,
+        "rain_raw": null,
+        "vibration_raw": null
+      },
+      "payload_hex": "0202ffff0000ffffffffffff7fffffff7fff7fff7fff7fff7fff7fffffffffff"
+    },
+    {
+      "name": "extremes",
+      "node_code": 16,
+      "seq": 1234,
+      "obs_age_s": 600,
+      "values": {
+        "soil_moisture_20cm": 100.0,
+        "soil_moisture_40cm": 55.5,
+        "soil_moisture_60cm": 0.1,
+        "temperature": -9.5,
+        "humidity": 99.9,
+        "rotation_x": -179.99,
+        "rotation_y": 179.99,
+        "rotation_z": 0.0,
+        "acceleration_x": -16.0,
+        "acceleration_y": 15.99,
+        "acceleration_z": 0.01,
+        "rain_raw": 4095.0,
+        "vibration_raw": 1023.0
+      },
+      "payload_hex": "021004d2025803e8022b0001ffa103e7b9b1464f0000f9c0063f00010fff03ff"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "task": "m12_5",
+  "source_script": "experiments/iot/m11/run_m11_4_correction.py (C7, lines 405-424)",
+  "parse": "pandas.read_csv(float_precision='round_trip')",
+  "files": [
+    {
+      "fixture": "m11_4_sensor_simulation_roundtrip.parquet",
+      "role": "3h_change input (wide, 5 scenarios x 1008 rows, after S0 noise), round-trip parse",
+      "source_path": "results/m11_4/m11_4_sensor_simulation.csv",
+      "source_sha256": "2e911e73212c2d0dbb4edfc5b971b7c31614421a64e0eab76e8a2e66e6816dc7",
+      "fixture_sha256": "c029d79d6efcea0ba8f1e46fabc8dbcc8291f02c22fa1c6ccb2814a0709522dd",
+      "rows": 5040,
+      "columns": [
+        "timestamp",
+        "scenario_id",
+        "soil_moisture",
+        "pressure",
+        "ground_displacement",
+        "tilt"
+      ],
+      "provenance": "SIMULATED_SENSOR"
+    },
+    {
+      "fixture": "m11_4_temporal_features.parquet",
+      "role": "M11.4 C7 3h_change output, round-trip parse",
+      "source_path": "results/m11_4/m11_4_temporal_features.csv",
+      "source_sha256": "027a621c719728ed842fbf9592226da892ccf41e9ee159cc9fbedfe52620a191",
+      "fixture_sha256": "d30c928257b6ff2e5ff4a62ede8353b189e13e2b95ebcde6263eb02f08450424",
+      "rows": 5040,
+      "columns": [
+        "timestamp",
+        "scenario_id",
+        "soil_moisture_change_3h",
+        "pressure_change_3h",
+        "displacement_change_3h",
+        "tilt_change_3h"
+      ],
+      "provenance": "SIMULATED_SENSOR"
+    }
+  ]
+}
