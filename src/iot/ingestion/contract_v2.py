@@ -1,4 +1,4 @@
-"""Sensor contract v2 (m12_5): loading and validation of long-format streams.
+"""Sensor contract v2 (m12_6): loading and validation of long-format streams.
 
 Contract: config/sensor_contract_v2.yaml; node registry: config/iot_node_registry.yaml.
 Only the two load_* functions read files.

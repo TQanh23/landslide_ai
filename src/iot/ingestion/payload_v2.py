@@ -1,6 +1,6 @@
-"""Uplink payload v2 (m12_5): 32 bytes, big-endian, independent of the transport (LoRa P2P or LoRaWAN).
+"""Uplink payload v2 (m12_6): 32 bytes, big-endian, independent of the transport (LoRa P2P or LoRaWAN).
 
-Layout: config/sensor_contract_v2.yaml (payload); decision record artifacts/decisions/m12_5_plan.md section 2.
+Layout: config/sensor_contract_v2.yaml (payload); decision record artifacts/decisions/m12_6_plan.md section 2.
 Each sensor value is an integer scaled by a fixed factor. Decoding divides by the factor: IEEE-754 division is
 correctly rounded, so a value with at most log10(scale) decimals decodes to the float its decimal text parses to.
 Missing values use a sentinel (0xFFFF for uint16, 0x7FFF for int16). Pure functions: no file I/O.

@@ -1,4 +1,4 @@
-"""m12_5: a small simulated envelope stream through every pipeline stage (src/iot/pipeline.py)."""
+"""m12_6: a small simulated envelope stream through every pipeline stage (src/iot/pipeline.py)."""
 import numpy as np
 import pandas as pd
 

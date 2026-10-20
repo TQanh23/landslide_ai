@@ -1,12 +1,12 @@
-"""m12_5: ingestion pipeline under sensor contract v2, run on a simulated LoRa replay of the Pukrongta data.
+"""m12_6: ingestion pipeline under sensor contract v2, run on a simulated LoRa replay of the Pukrongta data.
 
-Plan: artifacts/decisions/m12_5_plan.md. Deviations: artifacts/decisions/m12_5_deviations.md.
+Plan: artifacts/decisions/m12_6_plan.md. Deviations: artifacts/decisions/m12_6_deviations.md.
 Each Pukrongta row (Node1, Node2) is encoded as a payload v2 envelope by a simulated gateway, then the envelopes
 run through src/iot/pipeline.py (ingest -> validate -> 10-min grid -> QC v2 -> health -> causal features).
 Data and labels of the m12_2 test bench are reused for the equivalence gates.
 
-Run from the repo root. Reads data/raw/iot_physical/, writes results/m12_5/ and mirrors small files to
-artifacts/results/m12_5/, artifacts/gates/, artifacts/contracts/ and reports/. Experimental prototype; no
+Run from the repo root. Reads data/raw/iot_physical/, writes results/m12_6/ and mirrors small files to
+artifacts/results/m12_6/, artifacts/gates/, artifacts/contracts/ and reports/. Experimental prototype; no
 operational claim. Data: THIRD_PARTY_SENSOR; transmission: SIMULATED_REPLAY.
 """
 import hashlib
@@ -33,10 +33,10 @@ from src.iot.ingestion.payload_v2 import PAYLOAD_LENGTH, encode_payload_v2  # no
 from src.iot.pipeline import run_pipeline  # noqa: E402
 from src.iot.quality.nan_aware import nan_aware_mismatch, numeric_equal  # noqa: E402
 
-OUT = "results/m12_5"
-P = "m12_5_"
-PLAN = "artifacts/decisions/m12_5_plan.md"
-DEV = "artifacts/decisions/m12_5_deviations.md"
+OUT = "results/m12_6"
+P = "m12_6_"
+PLAN = "artifacts/decisions/m12_6_plan.md"
+DEV = "artifacts/decisions/m12_6_deviations.md"
 BASE_COMMIT = "049a86b"
 NODES = ("Node1", "Node2")
 TAGS = {"provenance": "THIRD_PARTY_SENSOR", "transmission": "SIMULATED_REPLAY"}
@@ -53,13 +53,14 @@ ALLOWED_PREFIXES = ("src/iot/ingestion/payload_v2.py", "src/iot/ingestion/contra
                     "tests/iot/test_ingest_quarantine.py", "tests/iot/test_contract_v2.py", "tests/iot/test_regularize.py",
                     "tests/iot/test_feature_3h_change_golden.py", "tests/iot/test_feature_causality.py",
                     "tests/iot/test_pipeline_end_to_end.py", "tests/fixtures/payload_v2_vectors.json",
-                    "tests/fixtures/m11_golden/fixtures_manifest_m12_5.json",
+                    "tests/fixtures/m11_golden/fixtures_manifest_m12_6.json",
                     "tests/fixtures/m11_golden/m11_4_sensor_simulation_roundtrip.parquet",
                     "tests/fixtures/m11_golden/m11_4_temporal_features.parquet",
-                    "experiments/iot/m12/build_m12_5_golden_fixtures.py", "experiments/iot/m12/run_m12_5_ingestion_replay.py",
+                    "experiments/iot/m12/build_m12_6_golden_fixtures.py", "experiments/iot/m12/run_m12_6_ingestion_replay.py",
                     "config/sensor_contract_v2.yaml", "config/iot_node_registry.yaml",
-                    "artifacts/contracts/sensor_contract_v2.yaml", "artifacts/decisions/m12_5_",
-                    "artifacts/gates/m12_5_", "artifacts/results/m12_5/", "README.md", "CLAUDE.md")
+                    "artifacts/contracts/sensor_contract_v2.yaml", "artifacts/decisions/m12_6_",
+                    "artifacts/decisions/m12_5_plan.md",  # other m12_5 (sim-to-real) on main, D11
+                    "artifacts/gates/m12_6_", "artifacts/results/m12_6/", "README.md", "CLAUDE.md")
 MIRROR = ("quarantine.csv", "roundtrip.csv", "grid_equivalence.csv", "stage_counts.csv", "qc_summary.csv",
           "health_summary.csv", "feature_coverage.csv", "environment.json", "experiment_config.json", "run_log.txt")
 LOG = []
@@ -121,9 +122,10 @@ def transitions(states):
 def main():
     t_start = time.time()
     os.makedirs(OUT, exist_ok=True)
-    plan_commit = git("log", "-1", "--format=%h", "--", PLAN).strip()
+    # The plan was committed as m12_5_plan.md and renamed (D11): report the commit that first added it.
+    plan_commit = git("log", "--follow", "--diff-filter=A", "--format=%h", "--", PLAN).split()[-1]
     dev_commit = git("log", "-1", "--format=%h", "--", DEV).strip()
-    log(f"m12_5 start; plan {plan_commit}, deviations {dev_commit}, HEAD {git('rev-parse', '--short', 'HEAD').strip()}")
+    log(f"m12_6 start; plan {plan_commit}, deviations {dev_commit}, HEAD {git('rev-parse', '--short', 'HEAD').strip()}")
     gates = []
 
     # ---- G1 input hashes (plan m12_2 section 1)
@@ -296,7 +298,7 @@ def main():
     gates.sort(key=lambda g: g["gate_id"])
     overall = "PASS" if all(g["status"] == "PASS" for g in gates) else "FAIL"
     write_text(os.path.join(OUT, P + "gate_result.json"),
-               json.dumps({"task": "m12_5", "overall_status": overall, "plan_commit": plan_commit, "deviations_commit": dev_commit,
+               json.dumps({"task": "m12_6", "overall_status": overall, "plan_commit": plan_commit, "deviations_commit": dev_commit,
                            "base_commit": BASE_COMMIT, "gates": gates, **TAGS}, indent=2, default=str) + "\n")
     env = {"python": sys.version, "platform": platform.platform(),
            "packages": {p_: metadata.version(p_) for p_ in ("pandas", "numpy", "pyarrow", "PyYAML", "scikit-learn", "pytest")},
@@ -310,14 +312,14 @@ def main():
            "inputs": {n: tb.INPUTS[n] for n in NODES}, "airtime": airtime, "causal_violations": causal_viol,
            "feature_sensors": sorted({c.split("_change_3h")[0] for c in fcols if c.endswith("_change_3h")}), **TAGS}
     write_text(os.path.join(OUT, P + "experiment_config.json"), json.dumps(cfg, indent=2, default=str) + "\n")
-    log(f"m12_5 done: {overall} in {time.time() - t_start:.0f} s")
+    log(f"m12_6 done: {overall} in {time.time() - t_start:.0f} s")
     write_text(os.path.join(OUT, P + "run_log.txt"), "\n".join(LOG) + "\n")
 
     # ---- mirrors (the report is written after the run and copied separately)
-    os.makedirs("artifacts/results/m12_5", exist_ok=True)
+    os.makedirs("artifacts/results/m12_6", exist_ok=True)
     for name in MIRROR:
-        shutil.copyfile(os.path.join(OUT, P + name), os.path.join("artifacts/results/m12_5", P + name))
-    shutil.copyfile(os.path.join(OUT, P + "gate_result.json"), "artifacts/gates/m12_5_gate_result.json")
+        shutil.copyfile(os.path.join(OUT, P + name), os.path.join("artifacts/results/m12_6", P + name))
+    shutil.copyfile(os.path.join(OUT, P + "gate_result.json"), "artifacts/gates/m12_6_gate_result.json")
     shutil.copyfile(CONTRACT_PATH, "artifacts/contracts/sensor_contract_v2.yaml")
 
 

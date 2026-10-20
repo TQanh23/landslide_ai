@@ -1,7 +1,7 @@
-"""IoT pipeline under sensor contract v2 (m12_5): the M11.6 handoff chain
+"""IoT pipeline under sensor contract v2 (m12_6): the M11.6 handoff chain
 ingestion -> validation -> sensor QC -> health state -> causal temporal aggregation.
 
-Decision record: artifacts/decisions/m12_5_plan.md. Pure function of its inputs: no file I/O.
+Decision record: artifacts/decisions/m12_6_plan.md. Pure function of its inputs: no file I/O.
 """
 from typing import Iterable, Optional
 

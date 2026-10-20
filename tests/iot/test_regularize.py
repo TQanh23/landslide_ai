@@ -1,4 +1,4 @@
-"""m12_5: packets -> regular grid -> QC v2 (empty bins become MISSING)."""
+"""m12_6: packets -> regular grid -> QC v2 (empty bins become MISSING)."""
 import numpy as np
 import pandas as pd
 import pytest

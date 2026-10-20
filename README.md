@@ -29,7 +29,7 @@ Most of the working logic is in **standalone milestone scripts** under `experime
 | LSA v2 shortcut probe (lsa2_1) | **CLOSED** | `experiments/lsa/v2/`, `artifacts/gates/lsa2_1_gate_result.json` |
 | Temporal validation (M10–M10.6) | **CLOSED**, with limited scope (2017 and 2023 event horizons only) | `results/m10_6/m10_6_claim_scope.csv` |
 | IoT simulation + QC contract (M11–M11.6) | **CLOSED**; interface frozen and handed off to M12 | `results/m11_6/m11_6_gate_result.json`, `results/m11_6/m11_6_m12_handoff_contract.md` |
-| M12 physical-node ingestion | **IN PROGRESS**; m12_1 done (QC/health port + tests); m12_5 done (sensor contract v2, payload v2, ingestion pipeline, run on a simulated LoRa replay of the Pukrongta data); no lab hardware yet (G-lab not met) | `artifacts/gates/m12_1_gate_result.json`, `artifacts/gates/m12_5_gate_result.json` |
+| M12 physical-node ingestion | **IN PROGRESS**; m12_1 done (QC/health port + tests); m12_6 done (sensor contract v2, payload v2, ingestion pipeline, run on a simulated LoRa replay of the Pukrongta data); no lab hardware yet (G-lab not met) | `artifacts/gates/m12_1_gate_result.json`, `artifacts/gates/m12_6_gate_result.json` |
 | M13–M14 temporal trigger models | **PLANNED**; `experiments/temporal_ews/m13`, `m14` are empty | `config/model_config.yaml` (`temporal_ews_v1: UNDER_DEVELOPMENT`) |
 | M15 fusion | **PLANNED**; `src/fusion/` has placeholder functions | `config/model_config.yaml` (`fusion_v1: PLANNED`) |
 | M16 system / dashboard | **DOCUMENTATION ONLY**; `dashboard/` holds READMEs, and `src/dashboard/app.py` is one plain function with no web server | — |
@@ -282,7 +282,7 @@ Each milestone folder follows the same pattern: `<mN_x>_gate_result.json` (PASS/
 
 ## IoT Pipeline
 
-Simulated in M11. Since m12_5 the chain runs under sensor contract v2 (`config/sensor_contract_v2.yaml`) via `src/iot/pipeline.py`, tested on a simulated LoRa replay of the Pukrongta data (`THIRD_PARTY_SENSOR`, `transmission = SIMULATED_REPLAY`). No lab node has sent data yet.
+Simulated in M11. Since m12_6 the chain runs under sensor contract v2 (`config/sensor_contract_v2.yaml`) via `src/iot/pipeline.py`, tested on a simulated LoRa replay of the Pukrongta data (`THIRD_PARTY_SENSOR`, `transmission = SIMULATED_REPLAY`). No lab node has sent data yet.
 
 ```text
 Sensor stream (SIMULATED_SENSOR in M11; PHYSICAL_SENSOR planned for M12)
@@ -295,7 +295,7 @@ Sensor stream (SIMULATED_SENSOR in M11; PHYSICAL_SENSOR planned for M12)
 
 - **Scenarios S0–S4** (normal, rainfall response, wet antecedent, progressive deformation, coupled stress; seed 2026) are **engineering test cases**. They are not historical landslide events and do not validate the retrospective model.
 - **Physical hardware** (ESP32, SX1276 LoRa on AS923, MPU6050, capacitive moisture at 20/40/60 cm, 801S, DHT22) is described in [firmware/physical_node/README.md](firmware/physical_node/README.md). No firmware source is in the repo.
-- **`src/iot/`** provides a simple stream generator, the payload v2 codec, envelope parser and ingestion (`src/iot/ingestion/`, m12_5), causal features (`src/iot/features/`) and `src/iot/pipeline.py`. `src/iot/quality/` and `src/iot/health/` are a port of the M11.4 QC/health logic (the reference version frozen by the M11.6 contracts), verified by golden equivalence with 0 mismatches at a 10-minute sampling period (m12_1). Their thresholds are `PLACEHOLDER_UNCALIBRATED`: taken from the simulator, not yet calibrated against lab measurements.
+- **`src/iot/`** provides a simple stream generator, the payload v2 codec, envelope parser and ingestion (`src/iot/ingestion/`, m12_6), causal features (`src/iot/features/`) and `src/iot/pipeline.py`. `src/iot/quality/` and `src/iot/health/` are a port of the M11.4 QC/health logic (the reference version frozen by the M11.6 contracts), verified by golden equivalence with 0 mismatches at a 10-minute sampling period (m12_1). Their thresholds are `PLACEHOLDER_UNCALIBRATED`: taken from the simulator, not yet calibrated against lab measurements.
 
 ---
 

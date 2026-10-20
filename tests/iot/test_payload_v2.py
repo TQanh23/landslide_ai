@@ -1,4 +1,4 @@
-"""m12_5: payload v2 encode/decode (src/iot/ingestion/payload_v2.py)."""
+"""m12_6: payload v2 encode/decode (src/iot/ingestion/payload_v2.py)."""
 import json
 import math
 from pathlib import Path

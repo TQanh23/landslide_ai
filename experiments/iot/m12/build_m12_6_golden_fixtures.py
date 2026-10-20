@@ -1,8 +1,8 @@
-"""m12_5: test fixtures for the causal-feature golden test and the payload v2 test vectors.
+"""m12_6: test fixtures for the causal-feature golden test and the payload v2 test vectors.
 
 1. Copies the M11.4 3h_change input/output (results/m11_4/) to tests/fixtures/m11_golden/ as parquet. CSVs are
    parsed with float_precision="round_trip" (the default C parser can differ by 1 ulp; deviation D1). The m12_1
-   fixtures and their manifest are not touched; this script writes fixtures_manifest_m12_5.json.
+   fixtures and their manifest are not touched; this script writes fixtures_manifest_m12_6.json.
 2. Writes tests/fixtures/payload_v2_vectors.json (frozen encoder output, for the future node firmware).
 Read-only on results/m11_4/. Run from the repo root.
 """
@@ -51,9 +51,9 @@ def golden():
         entries.append({"fixture": os.path.basename(dst), "role": role, "source_path": src, "source_sha256": sha256(src),
                         "fixture_sha256": sha256(dst), "rows": int(df.shape[0]), "columns": list(df.columns),
                         "provenance": "SIMULATED_SENSOR"})
-    manifest = {"task": "m12_5", "source_script": "experiments/iot/m11/run_m11_4_correction.py (C7, lines 405-424)",
+    manifest = {"task": "m12_6", "source_script": "experiments/iot/m11/run_m11_4_correction.py (C7, lines 405-424)",
                 "parse": "pandas.read_csv(float_precision='round_trip')", "files": entries}
-    with open(f"{OUT_DIR}/fixtures_manifest_m12_5.json", "w", encoding="utf-8", newline="\n") as f:
+    with open(f"{OUT_DIR}/fixtures_manifest_m12_6.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=2)
         f.write("\n")
     return entries

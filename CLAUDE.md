@@ -32,8 +32,8 @@ LandslideAI is a research codebase for an IoT-enabled spatio-temporal Landslide 
   - `src/fusion/warning/trigger_logic.py`: composite-risk thresholds.
   - `src/iot/quality/`: per-sensor QC (`apply_qc`), ported from M11.4 in m12_1.
   - `src/iot/health/`: per-sensor health state (`evaluate_node_health`), ported from M11.4 in m12_1.
-  - `src/iot/ingestion/` (m12_5): payload v2 codec, gateway envelope parser (`parse_lora_packet`), contract v2 validation, ingest with quarantine, regularization to the sampling grid. Contract: `config/sensor_contract_v2.yaml`; node registry: `config/iot_node_registry.yaml`.
-  - `src/iot/quality/qc_v2.py`, `src/iot/features/causal_features.py` and `src/iot/pipeline.py` (m12_5): QC adapter for contract v2, causal 3h change / trailing features, and `run_pipeline` (ingest → validate → grid → QC → health → features).
+  - `src/iot/ingestion/` (m12_6): payload v2 codec, gateway envelope parser (`parse_lora_packet`), contract v2 validation, ingest with quarantine, regularization to the sampling grid. Contract: `config/sensor_contract_v2.yaml`; node registry: `config/iot_node_registry.yaml`.
+  - `src/iot/quality/qc_v2.py`, `src/iot/features/causal_features.py` and `src/iot/pipeline.py` (m12_6): QC adapter for contract v2, causal 3h change / trailing features, and `run_pipeline` (ingest → validate → grid → QC → health → features).
 
   Imports are absolute (`from src.lsa...`), which assumes the repo root is the working directory.
 - **`notebooks/`** holds exploration and data-crawling notebooks (Sentinel-2, ERA5, GPM, SRTM, COOLR), LSA modeling and SHAP, and IoT/WSN analysis.

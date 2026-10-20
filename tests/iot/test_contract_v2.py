@@ -1,4 +1,4 @@
-"""m12_5: long-format validation against sensor contract v2."""
+"""m12_6: long-format validation against sensor contract v2."""
 import numpy as np
 import pandas as pd
 import pytest

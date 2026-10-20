@@ -1,4 +1,4 @@
-"""Envelope stream -> decoded packets + quarantine (m12_5).
+"""Envelope stream -> decoded packets + quarantine (m12_6).
 
 Every envelope ends in exactly one of the two outputs (conservation): it is never dropped silently.
 Quarantine reasons: MALFORMED_ENVELOPE, BAD_HEX, BAD_LENGTH, BAD_VERSION, UNREGISTERED_NODE (from the parser),

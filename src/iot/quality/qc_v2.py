@@ -1,4 +1,4 @@
-"""QC adapter for sensor contract v2 (m12_5).
+"""QC adapter for sensor contract v2 (m12_6).
 
 Sensors with a qc_profile run the m12_1 port (apply_qc) with the PLACEHOLDER_UNCALIBRATED limits of that
 profile, copied verbatim under the v2 sensor name (thresholds.py is not changed). The value is multiplied by

@@ -1,4 +1,4 @@
-# IoT node registry (m12_5). node_code is byte 1 of payload v2.
+# IoT node registry (m12_6). node_code is byte 1 of payload v2.
 # Each ingestion call declares one provenance tag; a packet whose node is not registered with that tag is quarantined.
 # Lab nodes (PHYSICAL_SENSOR_LAB) are added here when the hardware exists.
 registry_version: "1.0"

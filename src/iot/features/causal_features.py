@@ -1,4 +1,4 @@
-"""Causal temporal features from QC-checked streams (m12_5).
+"""Causal temporal features from QC-checked streams (m12_6).
 
 Contract: results/m11_6/m11_6_temporal_feature_contract.json (1h/3h/24h trailing, 3h_change,
 source_timestamp <= prediction_timestamp, 3h reference in absolute time).

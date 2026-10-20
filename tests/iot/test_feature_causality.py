@@ -1,4 +1,4 @@
-"""m12_5: causal features use only VALID values at or before t (src/iot/features/causal_features.py)."""
+"""m12_6: causal features use only VALID values at or before t (src/iot/features/causal_features.py)."""
 import numpy as np
 import pandas as pd
 

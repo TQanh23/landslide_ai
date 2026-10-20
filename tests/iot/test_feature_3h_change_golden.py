@@ -1,4 +1,4 @@
-"""m12_5: change_over reproduces the M11.4 C7 3h_change output (golden), deviation D1.
+"""m12_6: change_over reproduces the M11.4 C7 3h_change output (golden), deviation D1.
 
 M11.4 wrote values only for S0. For S1-S4 its output is all NaN: it assigned columns of a merged frame with a
 fresh RangeIndex into a frame indexed by the original row labels, and only S0 (labels 0..1007) aligned. The port

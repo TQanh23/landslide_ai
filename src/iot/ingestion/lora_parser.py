@@ -1,4 +1,4 @@
-"""Gateway envelope -> one decoded packet record (m12_5; replaces the pre-M12 stub).
+"""Gateway envelope -> one decoded packet record (m12_6; replaces the pre-M12 stub).
 
 Envelope (one JSON object per line): gateway_id, received_at (ISO-8601 with UTC offset), rssi, snr, payload_hex.
 Payload: payload v2 (src/iot/ingestion/payload_v2.py). Provenance is declared by the caller and must match the

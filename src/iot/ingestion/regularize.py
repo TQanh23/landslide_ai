@@ -1,4 +1,4 @@
-"""Decoded packets -> regular sampling grid and long format (m12_5).
+"""Decoded packets -> regular sampling grid and long format (m12_6).
 
 Bin [t, t + sampling_period) is labelled t and holds the last packet observed in it (m12_2 R1). An empty bin
 becomes a row of NaN values, so a lost packet reaches QC as MISSING (m12_1 O4: M11 QC cannot see absent rows).
