@@ -1,0 +1,13 @@
+2026-10-20T09:11:38+00:00 m12_6 start; plan 814bd03, deviations 85ea35f, HEAD 85ea35f
+2026-10-20T09:11:38+00:00 G1 input SHA256 PASS
+2026-10-20T09:11:38+00:00 Node1: 17410 native rows -> 17410 envelopes
+2026-10-20T09:11:39+00:00 Node2: 23227 native rows -> 23227 envelopes
+2026-10-20T09:11:42+00:00 pipeline done in 2.8 s: 40637 packets, 0 quarantined, 8267 grid bins, 107471 QC rows, 8267 feature rows
+2026-10-20T09:11:42+00:00 G2 PASS
+2026-10-20T09:11:42+00:00 G3 PASS
+2026-10-20T09:11:42+00:00 G6 PASS
+2026-10-20T09:11:43+00:00 descriptive tables written; causal violations (obs > prediction timestamp): 0
+2026-10-20T09:11:43+00:00 parquet written
+2026-10-20T09:11:51+00:00 G4 pytest: 100 passed in 5.27s; smoke exit 0
+2026-10-20T09:11:51+00:00 G5 PASS
+2026-10-20T09:11:52+00:00 m12_6 done: PASS in 22 s

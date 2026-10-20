@@ -1,8 +1,8 @@
-# IoT sensor contract v2 (m12_5). Replaces the M11.6 sensor interface schema for new ingestion.
-# Decision record: artifacts/decisions/m12_5_plan.md. The M11 schema (config/sensor_schema.yaml) is kept unchanged as history.
+# IoT sensor contract v2 (m12_6). Replaces the M11.6 sensor interface schema for new ingestion.
+# Decision record: artifacts/decisions/m12_6_plan.md. The M11 schema (config/sensor_schema.yaml) is kept unchanged as history.
 # Experimental prototype; no operational claim.
 contract_version: "2.0"
-milestone: "m12_5"
+milestone: "m12_6"
 supersedes: "results/m11_6/m11_6_sensor_interface_schema.json (schema 1.0)"
 
 sampling:
