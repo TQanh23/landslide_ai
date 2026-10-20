@@ -1,0 +1,366 @@
+{
+  "task": "m12_7",
+  "overall_status": "PASS",
+  "plan_commit": "bde4d2f",
+  "deviations_commit": "f46a821",
+  "gates": [
+    {
+      "gate_id": "G1_INPUT_SHA256",
+      "status": "PASS",
+      "observed": {
+        "Node1": "3745f1001e43964e5c647a549e5ad88600800c19d38734bc3829c07901a0091c",
+        "Node2": "db04ec1d0055d5898624c54d921b5f0fe6f518e546844fc7919f1b72d6ec4b43",
+        "P0": "e03f69517baa7fc715fe095f7e04be5b4f9e731386e8f87f286524ab226ae855"
+      }
+    },
+    {
+      "gate_id": "G2_SIM_REPRODUCIBLE",
+      "status": "PASS",
+      "observed": "48 nodes generated twice with seeds 3000+i; NaN-aware equality"
+    },
+    {
+      "gate_id": "G3_PYTEST_AND_SMOKE",
+      "status": "PASS",
+      "observed": "pytest exit 0 (100 passed in 4.79s); smoke exit 0"
+    },
+    {
+      "gate_id": "G4_NO_LEAKAGE",
+      "status": "PASS",
+      "observed": {
+        "fit": [
+          {
+            "source": "S0",
+            "node": "Node1",
+            "h": 18,
+            "n_pairs": 775,
+            "max_bin_used": 868,
+            "train_last_bin": 1762
+          },
+          {
+            "source": "S1",
+            "node": "Node1",
+            "h": 18,
+            "n_pairs": 51781,
+            "sim_nodes": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          {
+            "source": "S2",
+            "node": "Node1",
+            "h": 18,
+            "n_pairs": 52556
+          },
+          {
+            "source": "S0",
+            "node": "Node2",
+            "h": 18,
+            "n_pairs": 1916,
+            "max_bin_used": 2369,
+            "train_last_bin": 2369
+          },
+          {
+            "source": "S1",
+            "node": "Node2",
+            "h": 18,
+            "n_pairs": 51781,
+            "sim_nodes": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          {
+            "source": "S2",
+            "node": "Node2",
+            "h": 18,
+            "n_pairs": 53697
+          },
+          {
+            "source": "S0",
+            "node": "Node1",
+            "h": 36,
+            "n_pairs": 751,
+            "max_bin_used": 807,
+            "train_last_bin": 1762
+          },
+          {
+            "source": "S1",
+            "node": "Node1",
+            "h": 36,
+            "n_pairs": 40294,
+            "sim_nodes": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          {
+            "source": "S2",
+            "node": "Node1",
+            "h": 36,
+            "n_pairs": 41045
+          },
+          {
+            "source": "S0",
+            "node": "Node2",
+            "h": 36,
+            "n_pairs": 1821,
+            "max_bin_used": 2273,
+            "train_last_bin": 2369
+          },
+          {
+            "source": "S1",
+            "node": "Node2",
+            "h": 36,
+            "n_pairs": 40294,
+            "sim_nodes": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          {
+            "source": "S2",
+            "node": "Node2",
+            "h": 36,
+            "n_pairs": 42115
+          }
+        ],
+        "log_order": {
+          "fit": 7,
+          "eval_A": 8,
+          "thresholds": 9,
+          "test_B": 10
+        },
+        "noise_and_realism_on_train_half_only": true
+      }
+    },
+    {
+      "gate_id": "G5_ONLY_NEW_M12_7_FILES",
+      "status": "PASS",
+      "observed": {
+        "base": "739a161",
+        "unexpected": [],
+        "thresholds_py_changed": false
+      }
+    },
+    {
+      "gate_id": "G6_PROVENANCE",
+      "status": "PASS",
+      "observed": "ok"
+    }
+  ],
+  "gate_R": {
+    "gate_id": "R_REALISM",
+    "status": "PASS",
+    "sim_round": 1,
+    "failing": []
+  },
+  "failure_rate_train_val": 0.5,
+  "failed_per_group": {
+    "TRAIN": 12,
+    "VAL": 4,
+    "TEST_IN": 4,
+    "TEST_OUT": 2
+  },
+  "verdict_Q1": {
+    "H_S0_better_than_P0_P1": {
+      "cells": {
+        "Node1|3h": false,
+        "Node1|6h": false,
+        "Node2|3h": false,
+        "Node2|6h": true
+      },
+      "verdict": "NOT_BETTER"
+    },
+    "H_S1_better_than_P0_P1": {
+      "cells": {
+        "Node1|3h": false,
+        "Node1|6h": true,
+        "Node2|3h": false,
+        "Node2|6h": false
+      },
+      "verdict": "NOT_BETTER"
+    },
+    "H_S2_better_than_P0_P1": {
+      "cells": {
+        "Node1|3h": false,
+        "Node1|6h": true,
+        "Node2|3h": false,
+        "Node2|6h": false
+      },
+      "verdict": "NOT_BETTER"
+    },
+    "H_S1_better_than_S0": {
+      "cells": {
+        "Node1|3h": true,
+        "Node1|6h": true,
+        "Node2|3h": false,
+        "Node2|6h": false
+      },
+      "verdict": "NOT_BETTER"
+    },
+    "H_S2_better_than_S0": {
+      "cells": {
+        "Node1|3h": true,
+        "Node1|6h": true,
+        "Node2|3h": false,
+        "Node2|6h": false
+      },
+      "verdict": "NOT_BETTER"
+    },
+    "simulation_useful": "NO"
+  },
+  "verdict_Q2": {
+    "W2_vs_W1": {
+      "groups": {
+        "TEST_IN": {
+          "evaluable": true,
+          "lead_diff_h": null,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "evaluable": true,
+          "lead_diff_h": null,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "W2b_vs_W1": {
+      "groups": {
+        "TEST_IN": {
+          "evaluable": true,
+          "lead_diff_h": null,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "evaluable": true,
+          "lead_diff_h": null,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "W2_vs_W2b": {
+      "groups": {
+        "TEST_IN": {
+          "evaluable": true,
+          "lead_diff_h": null,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "evaluable": true,
+          "lead_diff_h": null,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    }
+  }
+}

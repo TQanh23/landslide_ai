@@ -1,0 +1,311 @@
+{
+  "sim_round": 1,
+  "sim_ranges": {
+    "rain_frac": [
+      0.01,
+      0.15
+    ],
+    "storm_len_bins": [
+      24,
+      96
+    ],
+    "rain_gamma_shape": [
+      0.5,
+      1.5
+    ],
+    "rain_mean_mm": [
+      0.3,
+      1.5
+    ],
+    "rain_scale_test_out": 1.5,
+    "layer_mm": 100.0,
+    "theta_r": [
+      2,
+      10
+    ],
+    "fc": [
+      20,
+      65
+    ],
+    "sat_minus_fc": [
+      10,
+      30
+    ],
+    "sat_max": 98.0,
+    "theta0_below_fc": [
+      0,
+      10
+    ],
+    "k_drain": [
+      0.005,
+      0.05
+    ],
+    "k_drain_test_out_slow": [
+      0.001,
+      0.004
+    ],
+    "k_drain_test_out_fast": [
+      0.06,
+      0.1
+    ],
+    "k_deep": [
+      0.0005,
+      0.005
+    ],
+    "k_deep_test_out_slow": [
+      0.0001,
+      0.0004
+    ],
+    "k_deep_test_out_fast": [
+      0.006,
+      0.012
+    ],
+    "et_max_mm": [
+      0.02,
+      0.08
+    ],
+    "offset0": [
+      -10,
+      10
+    ],
+    "n_reinstall": [
+      0,
+      3
+    ],
+    "reinstall_jump": [
+      -40,
+      40
+    ],
+    "n_stuck100_20cm": [
+      0,
+      3
+    ],
+    "stuck100_len_bins": [
+      36,
+      432
+    ],
+    "loss_pi_bad": [
+      0.02,
+      0.12
+    ],
+    "loss_burst_bins": [
+      2,
+      8
+    ],
+    "n_outage": [
+      0,
+      1
+    ],
+    "outage_len_bins": [
+      144,
+      432
+    ],
+    "p_startup_zero": 0.5,
+    "startup_zero_bins": [
+      1,
+      3
+    ],
+    "p_zero": 0.0005,
+    "temp_mean": [
+      24,
+      30
+    ],
+    "temp_amp": [
+      4,
+      8
+    ],
+    "temp_ar_phi": 0.95,
+    "temp_ar_sigma": 0.3,
+    "rh_mean": [
+      65,
+      80
+    ],
+    "rh_amp": [
+      8,
+      15
+    ],
+    "rh_rain_boost": [
+      5,
+      15
+    ],
+    "rh_ar_phi": 0.95,
+    "rh_ar_sigma": 1.0,
+    "def_A_log10": [
+      -4.0,
+      -2.0
+    ],
+    "def_n": [
+      1.0,
+      2.0
+    ],
+    "def_D0_mm": [
+      5,
+      20
+    ],
+    "def_Dfail_over_D0": [
+      5,
+      10
+    ],
+    "def_c_deg_per_mm": [
+      0.01,
+      0.05
+    ],
+    "def_delta": [
+      1.5,
+      7
+    ],
+    "tilt0_deg": [
+      -2,
+      2
+    ]
+  },
+  "noise_ranges": {
+    "phi_20": [
+      0.98,
+      0.98
+    ],
+    "sigma_20": [
+      0.21569224053747607,
+      0.6004073899923431
+    ],
+    "glitch_p_20": [
+      0.014285714285714285,
+      0.05246753246753247
+    ],
+    "glitch_excess_20": [
+      3.1237623762376234,
+      4.2631578947368425
+    ],
+    "phi_40": [
+      0.98,
+      0.98
+    ],
+    "sigma_40": [
+      0.1390870618490682,
+      0.18634536380731553
+    ],
+    "glitch_p_40": [
+      0.0064285714285714285,
+      0.007142857142857143
+    ],
+    "glitch_excess_40": [
+      1.333333333333333,
+      1.5499999999999998
+    ],
+    "phi_60": [
+      0.8500000000000001,
+      0.98
+    ],
+    "sigma_60": [
+      0.0896889509126561,
+      0.18634536380731553
+    ],
+    "glitch_p_60": [
+      0.0,
+      0.002142857142857143
+    ],
+    "glitch_excess_60": [
+      0.5,
+      2.5
+    ],
+    "phi_tilt": [
+      -0.04426685131053846,
+      -0.025440478968714396
+    ],
+    "sigma_tilt": [
+      0.06570560586236018,
+      0.06856714074919573
+    ],
+    "glitch_mean_len": 10.976744186046512,
+    "glitch_dur_n_obs": 43,
+    "glitch_dur_n_censored": 29
+  },
+  "n_bins": 8640,
+  "sim_start": "2025-01-01 00:00:00+00:00",
+  "local_utc_offset_h": 7,
+  "groups": [
+    [
+      "TRAIN",
+      0,
+      24
+    ],
+    [
+      "VAL",
+      24,
+      32
+    ],
+    [
+      "TEST_IN",
+      32,
+      40
+    ],
+    [
+      "TEST_OUT",
+      40,
+      48
+    ]
+  ],
+  "seed_base": 3000,
+  "horizons": {
+    "3h": 18,
+    "6h": 36
+  },
+  "feature_names": [
+    "d1_Soil20cm",
+    "d1_Soil40cm",
+    "d1_Soil60cm",
+    "d6_Soil20cm",
+    "d6_Soil40cm",
+    "d6_Soil60cm",
+    "d18_Soil20cm",
+    "d18_Soil40cm",
+    "d18_Soil60cm",
+    "rain_bins_6",
+    "rain_bins_36",
+    "rain_bins_144",
+    "since_rain_onset",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "since_cap": 144,
+  "hgb": {
+    "max_iter": 300,
+    "learning_rate": 0.05,
+    "random_state": 17
+  },
+  "window_bins": 432,
+  "episode_gap_bins": 36,
+  "tilt_lag_bins": 144,
+  "fa_max_per_30d": 0.5,
+  "theta_grid": [
+    0,
+    100,
+    1
+  ],
+  "tau_grid": [
+    0.05,
+    5.0,
+    0.05
+  ],
+  "loss_ge": {
+    "p_bg": 0.3333333333333333,
+    "p_gb": 0.08333333333333333
+  },
+  "seeds": [
+    17,
+    29,
+    41,
+    53,
+    67
+  ],
+  "deformation": "v = A*max(0, theta60 - theta_crit)^n * exp(D/D0) (D2)",
+  "theta_crit": "theta_s_60 - delta (D1)",
+  "physics_checks": {
+    "inverse_velocity_r2": 0.999999164743996,
+    "inverse_velocity_steps": 1005,
+    "ge_loss_frac": 0.201039,
+    "ge_mean_burst": 3.0116397519249785
+  },
+  "provenance_sim": "SIMULATED_SENSOR",
+  "provenance_real": "THIRD_PARTY_SENSOR"
+}

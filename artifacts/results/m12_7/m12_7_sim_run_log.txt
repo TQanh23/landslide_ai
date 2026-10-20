@@ -1,0 +1,8 @@
+2026-10-20T10:03:19+00:00 m12_7 start; stage sim; plan commit bde4d2f; deviations commit f46a821; SIM_ROUND 1
+2026-10-20T10:03:30+00:00 noise ranges from TRAIN half: {"phi_20": [0.98, 0.98], "sigma_20": [0.21569224053747607, 0.6004073899923431], "glitch_p_20": [0.014285714285714285, 0.05246753246753247], "glitch_excess_20": [3.1237623762376234, 4.2631578947368425], "phi_40": [0.98, 0.98], "sigma_40": [0.1390870618490682, 0.18634536380731553], "glitch_p_40": [0.0064285714285714285, 0.007142857142857143], "glitch_excess_40": [1.333333333333333, 1.5499999999999998], "phi_60": [0.8500000000000001, 0.98], "sigma_60": [0.0896889509126561, 0.18634536380731553], "glitch_p_60": [0.0, 0.002142857142857143], "glitch_excess_60": [0.5, 2.5], "phi_tilt": [-0.04426685131053846, -0.025440478968714396], "sigma_tilt": [0.06570560586236018, 0.06856714074919573], "glitch_mean_len": 10.976744186046512, "glitch_dur_n_obs": 43, "glitch_dur_n_censored": 29}
+2026-10-20T10:03:31+00:00 physics checks: {'inverse_velocity_r2': np.float64(0.999999164743996), 'inverse_velocity_steps': 1005, 'ge_loss_frac': 0.201039, 'ge_mean_burst': 3.0116397519249785}
+2026-10-20T10:03:33+00:00 generated 48 virtual nodes (seed base 3000) in 3 s
+2026-10-20T10:03:33+00:00 failure rate TRAIN+VAL 0.500 (PASS, target 0.40-0.60); failed per group {'TRAIN': 12, 'VAL': 4, 'TEST_IN': 4, 'TEST_OUT': 2}
+2026-10-20T10:03:33+00:00 gate R: PASS; failing items: []
+2026-10-20T10:03:36+00:00 G2 PASS
+2026-10-20T10:03:37+00:00 m12_7 sim stage done in 18 s

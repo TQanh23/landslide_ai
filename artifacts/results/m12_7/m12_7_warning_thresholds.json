@@ -1,0 +1,71 @@
+{
+  "selected_on": "VAL virtual nodes [24, 25, 26, 27, 28, 29, 30, 31]",
+  "fa_max_per_30d": 0.5,
+  "provenance": "SIMULATED_SENSOR",
+  "thresholds": {
+    "W1": {
+      "threshold": 100.0,
+      "rule": "max median lead (miss=0) s.t. FA <= 0.5/30d; ties: lower FA, higher threshold",
+      "val": {
+        "n_nodes": 8,
+        "n_failed": 4,
+        "n_detected": 0,
+        "detection_rate": 0.0,
+        "lead_h_median": NaN,
+        "lead_h_p25": NaN,
+        "lead_h_median_miss0": 0.0,
+        "n_false_alarms": 0,
+        "node_days": 328.9583333333333,
+        "fa_per_30d": 0.0
+      }
+    },
+    "W2": {
+      "threshold": 100.0,
+      "rule": "max median lead (miss=0) s.t. FA <= 0.5/30d; ties: lower FA, higher threshold",
+      "val": {
+        "n_nodes": 8,
+        "n_failed": 4,
+        "n_detected": 0,
+        "detection_rate": 0.0,
+        "lead_h_median": NaN,
+        "lead_h_p25": NaN,
+        "lead_h_median_miss0": 0.0,
+        "n_false_alarms": 0,
+        "node_days": 328.9583333333333,
+        "fa_per_30d": 0.0
+      }
+    },
+    "W2b": {
+      "threshold": 100.0,
+      "rule": "no feasible threshold: min FA, then max median lead, then higher threshold",
+      "val": {
+        "n_nodes": 8,
+        "n_failed": 4,
+        "n_detected": 1,
+        "detection_rate": 0.25,
+        "lead_h_median": 30.833333333333332,
+        "lead_h_p25": 30.833333333333332,
+        "lead_h_median_miss0": 0.0,
+        "n_false_alarms": 6,
+        "node_days": 328.9583333333333,
+        "fa_per_30d": 0.5471817606079799
+      }
+    },
+    "W3": {
+      "threshold": 0.4,
+      "rule": "max median lead (miss=0) s.t. FA <= 0.5/30d; ties: lower FA, higher threshold",
+      "val": {
+        "n_nodes": 8,
+        "n_failed": 4,
+        "n_detected": 4,
+        "detection_rate": 1.0,
+        "lead_h_median": 15.333333333333334,
+        "lead_h_p25": 11.958333333333334,
+        "lead_h_median_miss0": 15.333333333333334,
+        "n_false_alarms": 4,
+        "node_days": 328.9583333333333,
+        "fa_per_30d": 0.36478784040531986
+      }
+    }
+  }
+}
