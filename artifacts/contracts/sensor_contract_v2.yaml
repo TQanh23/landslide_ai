@@ -1,0 +1,102 @@
+# IoT sensor contract v2 (m12_5). Replaces the M11.6 sensor interface schema for new ingestion.
+# Decision record: artifacts/decisions/m12_5_plan.md. The M11 schema (config/sensor_schema.yaml) is kept unchanged as history.
+# Experimental prototype; no operational claim.
+contract_version: "2.0"
+milestone: "m12_5"
+supersedes: "results/m11_6/m11_6_sensor_interface_schema.json (schema 1.0)"
+
+sampling:
+  # Sampling period is a parameter, not fixed (plan section 1). Default used by the pipeline.
+  default_sampling_period: "10min"
+  grid_rule: "bin [t, t+sp), last packet in bin; empty bin -> NaN (flagged MISSING by QC)"
+
+timestamp:
+  semantics: "absolute UTC time of the physical observation"
+  format: "timezone-aware datetime64[ns, UTC]"
+  sources:
+    NODE_AGE: "received_at - obs_age_s (node reports sample age)"
+    GATEWAY_RECEIVE: "received_at (obs_age_s unknown, 0xFFFF)"
+
+provenance_allowed:
+  - "PHYSICAL_SENSOR_LAB"
+  - "THIRD_PARTY_SENSOR"
+  - "SIMULATED_SENSOR"
+transmission_allowed:
+  - "RADIO"
+  - "SIMULATED_REPLAY"
+
+required_fields_long:
+  - "node_id"
+  - "timestamp"
+  - "sensor"
+  - "value"
+  - "unit"
+  - "provenance"
+  - "transmission"
+
+# Present in M11.6, removed in v2 (no hardware). Rejected in any stream that is not SIMULATED_SENSOR.
+removed_sensors:
+  - "pressure"
+  - "ground_displacement"
+  - "displacement"
+
+# qc_profile: key of PLACEHOLDER_UNCALIBRATED["sensor_limits"] (src/iot/quality/thresholds.py), used verbatim;
+#   qc_scale multiplies the value before QC (soil % -> fraction, m12_2 R2); the stored value is not changed.
+# qc_profile null: no placeholder limits exist -> MISSING_ONLY QC (MISSING / VALID). Rotation is not mapped to the
+#   'tilt' profile: the Pukrongta axes span about +-180 deg while the placeholder tilt range is +-90 deg.
+sensors:
+  soil_moisture_20cm: {unit: "percent_raw", module: "Capacitive soil moisture (uncalibrated)", qc_profile: "soil_moisture", qc_scale: 0.01, source_column: "Soil20cm"}
+  soil_moisture_40cm: {unit: "percent_raw", module: "Capacitive soil moisture (uncalibrated)", qc_profile: "soil_moisture", qc_scale: 0.01, source_column: "Soil40cm"}
+  soil_moisture_60cm: {unit: "percent_raw", module: "Capacitive soil moisture (uncalibrated)", qc_profile: "soil_moisture", qc_scale: 0.01, source_column: "Soil60cm"}
+  temperature: {unit: "celsius", module: "DHT22", qc_profile: "temperature", qc_scale: 1.0, source_column: "Temperature"}
+  humidity: {unit: "percent_rh", module: "DHT22", qc_profile: null, qc_scale: 1.0, source_column: "Humidity"}
+  rotation_x: {unit: "degrees", module: "MPU6050", qc_profile: null, qc_scale: 1.0, source_column: "Rotation X"}
+  rotation_y: {unit: "degrees", module: "MPU6050", qc_profile: null, qc_scale: 1.0, source_column: "Rotation Y"}
+  rotation_z: {unit: "degrees", module: "MPU6050", qc_profile: null, qc_scale: 1.0, source_column: "Rotation Z"}
+  acceleration_x: {unit: "g", module: "MPU6050", qc_profile: null, qc_scale: 1.0, source_column: "Acceleration X"}
+  acceleration_y: {unit: "g", module: "MPU6050", qc_profile: null, qc_scale: 1.0, source_column: "Acceleration Y"}
+  acceleration_z: {unit: "g", module: "MPU6050", qc_profile: null, qc_scale: 1.0, source_column: "Acceleration Z"}
+  rain_raw: {unit: "raw_score", module: "Raindrop detection module", qc_profile: null, qc_scale: 1.0, source_column: "Raindrop"}
+  vibration_raw: {unit: "raw_score", module: "801S", qc_profile: null, qc_scale: 1.0, source_column: "Vibration"}
+
+# Uplink payload v2: 32 bytes, big-endian, transport-independent (LoRa P2P or LoRaWAN FRMPayload).
+# Decoding divides the integer by 'scale' (division, not multiplication by 1/scale).
+payload:
+  version: 2
+  length_bytes: 32
+  byte_order: "big"
+  fields:
+    - {name: "version", offset: 0, type: "uint8"}
+    - {name: "node_code", offset: 1, type: "uint8"}
+    - {name: "seq", offset: 2, type: "uint16"}
+    - {name: "obs_age_s", offset: 4, type: "uint16", missing: 0xFFFF}
+    - {name: "soil_moisture_20cm", offset: 6, type: "uint16", scale: 10, missing: 0xFFFF}
+    - {name: "soil_moisture_40cm", offset: 8, type: "uint16", scale: 10, missing: 0xFFFF}
+    - {name: "soil_moisture_60cm", offset: 10, type: "uint16", scale: 10, missing: 0xFFFF}
+    - {name: "temperature", offset: 12, type: "int16", scale: 10, missing: 0x7FFF}
+    - {name: "humidity", offset: 14, type: "uint16", scale: 10, missing: 0xFFFF}
+    - {name: "rotation_x", offset: 16, type: "int16", scale: 100, missing: 0x7FFF}
+    - {name: "rotation_y", offset: 18, type: "int16", scale: 100, missing: 0x7FFF}
+    - {name: "rotation_z", offset: 20, type: "int16", scale: 100, missing: 0x7FFF}
+    - {name: "acceleration_x", offset: 22, type: "int16", scale: 100, missing: 0x7FFF}
+    - {name: "acceleration_y", offset: 24, type: "int16", scale: 100, missing: 0x7FFF}
+    - {name: "acceleration_z", offset: 26, type: "int16", scale: 100, missing: 0x7FFF}
+    - {name: "rain_raw", offset: 28, type: "uint16", scale: 1, missing: 0xFFFF}
+    - {name: "vibration_raw", offset: 30, type: "uint16", scale: 1, missing: 0xFFFF}
+
+# Gateway envelope, one JSON object per line.
+envelope_fields:
+  - "gateway_id"
+  - "received_at"   # ISO-8601 UTC with milliseconds
+  - "rssi"          # dBm or null
+  - "snr"           # dB or null
+  - "payload_hex"
+
+# Kept unchanged from M11.6.
+kept_from_m11_6:
+  qc_states: ["VALID", "MISSING", "OUTLIER", "STUCK"]
+  qc_precedence: "MISSING > OUTLIER > STUCK > VALID"
+  health_states: ["VALID", "DEGRADED", "FAILED"]
+  thresholds: "PLACEHOLDER_UNCALIBRATED (src/iot/quality/thresholds.py), unchanged"
+  causal_rule: "source_timestamp <= prediction_timestamp"
+  change_3h: "reference_timestamp = prediction_timestamp - 3 hours (absolute time, exact match, no interpolation)"

@@ -1,0 +1,149 @@
+{
+  "task": "m12_5",
+  "overall_status": "PASS",
+  "plan_commit": "814bd03",
+  "deviations_commit": "8f3864e",
+  "base_commit": "049a86b",
+  "gates": [
+    {
+      "gate_id": "G1_INPUT_SHA256",
+      "status": "PASS",
+      "observed": {
+        "Node1": {
+          "file": "Processed_Node1.csv",
+          "expected": "3745f1001e43964e5c647a549e5ad88600800c19d38734bc3829c07901a0091c",
+          "observed": "3745f1001e43964e5c647a549e5ad88600800c19d38734bc3829c07901a0091c"
+        },
+        "Node2": {
+          "file": "Processed_Node2.csv",
+          "expected": "db04ec1d0055d5898624c54d921b5f0fe6f518e546844fc7919f1b72d6ec4b43",
+          "observed": "db04ec1d0055d5898624c54d921b5f0fe6f518e546844fc7919f1b72d6ec4b43"
+        }
+      }
+    },
+    {
+      "gate_id": "G2_CONSERVATION_ROUNDTRIP",
+      "status": "PASS",
+      "observed": {
+        "envelopes": 40637,
+        "packets": 40637,
+        "quarantined": 0,
+        "columns_not_equal": []
+      }
+    },
+    {
+      "gate_id": "G3_GRID_EQUIVALENCE_M12_2",
+      "status": "PASS",
+      "observed": {
+        "total_mismatches": 0,
+        "bins": {
+          "Node1": 3526,
+          "Node2": 4741
+        }
+      }
+    },
+    {
+      "gate_id": "G4_PYTEST_AND_SMOKE",
+      "status": "PASS",
+      "observed": "pytest exit 0 (100 passed in 4.26s); smoke exit 0"
+    },
+    {
+      "gate_id": "G5_FROZEN_AND_SCOPE",
+      "status": "PASS",
+      "observed": {
+        "frozen": {
+          "src/iot/quality/thresholds.py": {
+            "expected": "66dc6c2b702f2d2060244383c4c4775355ecf3fbdd02cd3b03bfc46f3f9ff976",
+            "observed": "66dc6c2b702f2d2060244383c4c4775355ecf3fbdd02cd3b03bfc46f3f9ff976"
+          },
+          "config/sensor_schema.yaml": {
+            "expected": "24debb8e9223e23da885e79b39e18ff7d2e29c1ae1ac16721a78f5170b92c80f",
+            "observed": "24debb8e9223e23da885e79b39e18ff7d2e29c1ae1ac16721a78f5170b92c80f"
+          }
+        },
+        "m11_files_checked": 151,
+        "m11_changed_or_missing": [],
+        "changed_paths_vs_base": [
+          "artifacts/decisions/m12_5_deviations.md",
+          "artifacts/decisions/m12_5_plan.md",
+          "config/iot_node_registry.yaml",
+          "config/sensor_contract_v2.yaml",
+          "experiments/iot/m12/build_m12_5_golden_fixtures.py",
+          "experiments/iot/m12/run_m12_5_ingestion_replay.py",
+          "src/iot/features/__init__.py",
+          "src/iot/features/causal_features.py",
+          "src/iot/ingestion/contract_v2.py",
+          "src/iot/ingestion/ingest.py",
+          "src/iot/ingestion/lora_parser.py",
+          "src/iot/ingestion/payload_v2.py",
+          "src/iot/ingestion/regularize.py",
+          "src/iot/pipeline.py",
+          "src/iot/quality/qc_v2.py",
+          "tests/fixtures/m11_golden/fixtures_manifest_m12_5.json",
+          "tests/fixtures/m11_golden/m11_4_sensor_simulation_roundtrip.parquet",
+          "tests/fixtures/m11_golden/m11_4_temporal_features.parquet",
+          "tests/fixtures/payload_v2_vectors.json",
+          "tests/iot/test_contract_v2.py",
+          "tests/iot/test_feature_3h_change_golden.py",
+          "tests/iot/test_feature_causality.py",
+          "tests/iot/test_ingest_quarantine.py",
+          "tests/iot/test_payload_v2.py",
+          "tests/iot/test_pipeline_end_to_end.py",
+          "tests/iot/test_regularize.py"
+        ],
+        "unexpected": []
+      }
+    },
+    {
+      "gate_id": "G6_PROVENANCE",
+      "status": "PASS",
+      "observed": {
+        "frames": {
+          "packets": {
+            "provenance": [
+              "THIRD_PARTY_SENSOR"
+            ],
+            "transmission": [
+              "SIMULATED_REPLAY"
+            ]
+          },
+          "grid": {
+            "provenance": [
+              "THIRD_PARTY_SENSOR"
+            ],
+            "transmission": [
+              "SIMULATED_REPLAY"
+            ]
+          },
+          "long": {
+            "provenance": [
+              "THIRD_PARTY_SENSOR"
+            ],
+            "transmission": [
+              "SIMULATED_REPLAY"
+            ]
+          },
+          "qc_health": {
+            "provenance": [
+              "THIRD_PARTY_SENSOR"
+            ],
+            "transmission": [
+              "SIMULATED_REPLAY"
+            ]
+          },
+          "features": {
+            "provenance": [
+              "THIRD_PARTY_SENSOR"
+            ],
+            "transmission": [
+              "SIMULATED_REPLAY"
+            ]
+          }
+        },
+        "removed_sensors_present": []
+      }
+    }
+  ],
+  "provenance": "THIRD_PARTY_SENSOR",
+  "transmission": "SIMULATED_REPLAY"
+}
