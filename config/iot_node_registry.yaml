@@ -1,0 +1,15 @@
+# IoT node registry (m12_5). node_code is byte 1 of payload v2.
+# Each ingestion call declares one provenance tag; a packet whose node is not registered with that tag is quarantined.
+# Lab nodes (PHYSICAL_SENSOR_LAB) are added here when the hardware exists.
+registry_version: "1.0"
+nodes:
+  1:
+    node_id: "Node1"
+    provenance: "THIRD_PARTY_SENSOR"
+    source: "Pukrongta et al., LoRaWAN landslide monitoring dataset, CC BY 4.0"
+    local_timezone_assumption: "Asia/Bangkok"  # m12_2 D-1: 'Date' has no time zone
+  2:
+    node_id: "Node2"
+    provenance: "THIRD_PARTY_SENSOR"
+    source: "Pukrongta et al., LoRaWAN landslide monitoring dataset, CC BY 4.0"
+    local_timezone_assumption: "Asia/Bangkok"
