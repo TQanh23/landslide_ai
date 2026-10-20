@@ -64,7 +64,7 @@ TAU_GRID = np.round(np.arange(1, 101) * 0.05, 2)
 DETECTORS = ["W1", "W2", "W2b", "W3"]
 LOSS_GE = {"p_bg": 1 / 3, "p_gb": 1 / 12}  # D12: mean burst 3 packets, stationary loss 0.2
 
-SIM_ROUND = 0
+SIM_ROUND = 1
 SIM_RANGES = {
     "rain_frac": (0.01, 0.15),
     "storm_len_bins": (24, 96),
@@ -110,7 +110,8 @@ NOISE_PHI_GRID = np.r_[np.arange(0, 0.95, 0.05), 0.95, 0.98]  # D6 simulated met
 NOISE_SIGMA_GRID = np.geomspace(0.01, 3.0, 40)
 NOISE_CAL_BINS, NOISE_CAL_OFFSETS, NOISE_CAL_SEED = 20000, 8, 0
 NOISE_ACF_WEIGHT = 0.1  # the zero-difference fraction is matched first
-GLITCH_MIN = 3  # |difference| >= 3 points = glitch (spike and return, labelled CLEAN as in the real data)
+GLITCH_MIN = 3  # |difference| >= 3 points = glitch (excursion, labelled CLEAN as in the real data)
+GLITCH_RETURN_TOL, GLITCH_CENSOR = 1, 11  # D19: back within 1 point of the pre-jump level; censored after 11 bins
 LOG = []
 
 
@@ -263,6 +264,27 @@ def diff_moments(windows):
             "big_mean": float(big.mean()) if len(big) else float(GLITCH_MIN)}
 
 
+def glitch_durations(windows):
+    """D19: bins until the level is back within GLITCH_RETURN_TOL of the pre-jump value, after a jump >= GLITCH_MIN.
+    Only jumps with GLITCH_CENSOR + 1 bins of window after them; not back by then = right-censored."""
+    obs, n_cens = [], 0
+    for w in windows:
+        d = np.diff(w)
+        nxt = 0
+        for b in np.flatnonzero(np.abs(d) >= GLITCH_MIN):
+            if b < nxt or b + 1 + GLITCH_CENSOR >= len(w):
+                continue
+            seg = np.abs(w[b + 1:b + 2 + GLITCH_CENSOR] - w[b]) <= GLITCH_RETURN_TOL
+            if seg.any():
+                L = int(np.argmax(seg))
+                obs.append(L)
+                nxt = b + 1 + L
+            else:
+                n_cens += 1
+                nxt = b + 1 + GLITCH_CENSOR
+    return obs, n_cens
+
+
 def noise_moment_table():
     """Rounded Gaussian AR(1) noise on a random level: (phi, sigma) -> background moments."""
     offs = (np.arange(NOISE_CAL_OFFSETS) + 0.5) / NOISE_CAL_OFFSETS
@@ -284,6 +306,7 @@ def estimate_noise(real):
     """
     table = noise_moment_table()
     rows = []
+    dur_obs, dur_cens = [], 0
     for node, nd in real.items():
         tr = nd["train"]
         for j, d in enumerate(SOIL):
@@ -291,6 +314,9 @@ def estimate_noise(real):
             assert not (ok & ~tr).any(), "G4: noise estimated outside TRAIN"
             ws = stable_windows(nd["X"][:, j], ok)
             mo = diff_moments(ws)
+            o, c = glitch_durations(ws)
+            dur_obs += o
+            dur_cens += c
             phi, sig, mz, ma = min(table, key=lambda r: (r[2] - mo["zero_frac_small"]) ** 2
                                    + NOISE_ACF_WEIGHT * (r[3] - mo["acf1_small"]) ** 2)
             rows.append({"node": node, "channel": d, "phi": phi, "sigma": sig, "glitch_p": mo["big_frac"] / 2,
@@ -311,6 +337,9 @@ def estimate_noise(real):
         if key != "tilt":
             ranges[f"glitch_p_{key}"] = (float(e["glitch_p"].min()), float(e["glitch_p"].max()))
             ranges[f"glitch_excess_{key}"] = (float(e["glitch_excess_mean"].min()), float(e["glitch_excess_mean"].max()))
+    # D19: pooled geometric duration (support 1, 2, ...), MLE with right-censoring at GLITCH_CENSOR
+    ranges["glitch_mean_len"] = (sum(dur_obs) + GLITCH_CENSOR * dur_cens) / max(len(dur_obs), 1)
+    ranges["glitch_dur_n_obs"], ranges["glitch_dur_n_censored"] = len(dur_obs), dur_cens
     return est, ranges
 
 
@@ -476,7 +505,11 @@ def simulate_node(i, seed_base, nr):
         g = rng.random(n) < p[f"glitch_p_{d}"]
         mag = GLITCH_MIN + rng.exponential(p[f"glitch_excess_{d}"], n)
         sign = np.where(rng.random(n) < 0.5, -1.0, 1.0)
-        noise[:, j] = ar1(n, rng, p[f"noise_phi_{d}"], p[f"noise_sigma_{d}"]) + np.where(g, sign * mag, 0.0)
+        dur = rng.geometric(1.0 / nr["glitch_mean_len"], n)  # D19: excursion length (bins)
+        gl = np.zeros(n)
+        for t in np.flatnonzero(g):
+            gl[t:t + dur[t]] += sign[t] * mag[t]
+        noise[:, j] = ar1(n, rng, p[f"noise_phi_{d}"], p[f"noise_sigma_{d}"]) + gl
     n_st = int(rng.integers(R["n_stuck100_20cm"][0], R["n_stuck100_20cm"][1] + 1))
     stuck = []
     for _ in range(n_st):

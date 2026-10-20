@@ -136,3 +136,13 @@ Một vòng chỉnh gồm D-mục mới, `SIM_ROUND` + 1 và commit trước khi
 ## D18. Nơi chạy
 
 Máy local của Quynh: Windows 11, `.venv`, Python 3.12, scikit-learn 1.8.0, pandas 3.0.2, numpy 2.4.4, pyarrow 25.0.1, matplotlib 3.10.8. Chi tiết ghi trong `m12_7_environment.json`.
+
+## D19. Gate R vòng 1: glitch là đợt lệch có độ dài, không phải nhọn một ô (`SIM_ROUND = 1`)
+
+Ghi sau lần chạy `--stage sim` chính thức đầu tiên (vòng 0, commit `aeacdc9`), trước lần chạy lại. Vòng 0: G1, G2 PASS; tỷ lệ phá hủy TRAIN + VAL 0,500 (PASS; TRAIN 12, VAL 4, TEST-in 4, TEST-out 2); gate R FAIL ở đúng hai mục: ACF trễ 1 của hiệu ở 20 cm (−0,471, cần ≥ −0,468 theo Node2) và 40 cm (−0,398, cần ≥ −0,314). Chưa fit mô hình nào, chưa có chỉ số TEST nào.
+
+Chẩn đoán chỉ trên nửa TRAIN: trong các đoạn ổn định, sau một bước nhảy ≥ 3 điểm, khoảng một nửa số lần mức đo không về lại trong 2 h; những lần về lại kéo dài 1–11 ô. Glitch một ô (D6) tạo cặp hiệu (+J, −J) liền nhau nên kéo ACF xuống quá thấp.
+
+Thay đổi: mỗi glitch là một đợt lệch ±(3 + Exp(TB − 3)) kéo dài L ô, L ~ Geometric (≥ 1). Trung bình L ước lượng một lần, gộp mọi node và độ sâu, trên nửa TRAIN: sau bước nhảy, đếm số ô tới khi mức đo về trong ±1 điểm của mức trước bước nhảy. Chưa về sau 11 ô là kiểm duyệt phải (chỉ xét bước nhảy còn đủ 12 ô trong cửa sổ). MLE hình học có kiểm duyệt: TB = (tổng L quan sát + 11 × số bị kiểm duyệt) / số quan sát. Tỷ lệ bắt đầu glitch p, phân phối độ lớn, nền AR(1) và mọi tham số khác giữ nguyên. Hydrology và biến dạng được rút trước phần cảm biến, nên t_f và tỷ lệ phá hủy không đổi.
+
+Kiểm trên seed dev trước khi commit: ACF 20 cm −0,047, 40 cm −0,114 (đạt). Mục `AMBIGUOUS_100` ở 40 cm vẫn FAIL trên seed dev (0,016) như ở vòng 0 dev; ở vòng 0 chính thức mục này đạt.
