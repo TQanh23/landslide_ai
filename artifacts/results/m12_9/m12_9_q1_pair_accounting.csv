@@ -1,0 +1,3 @@
+node,test_bins,test_rain_bins,test_bins_24h_after_rain_onset,of_which_all_depths_clean,pairs_3h,pairs_3h_rain24h,pairs_6h,pairs_6h_rain24h,rain24h_Soil20cm_amb100,rain24h_Soil20cm_gap,rain24h_Soil40cm_amb100,rain24h_Soil40cm_gap,rain24h_Soil60cm_amb100,rain24h_Soil60cm_gap,provenance,train_source
+Node1,1763,0,0,0,152,0,134,0,0,0,0,0,0,0,THIRD_PARTY_SENSOR,-
+Node2,2371,195,545,0,268,0,190,0,0,110,400,110,371,110,THIRD_PARTY_SENSOR,-
