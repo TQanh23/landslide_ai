@@ -1,0 +1,17 @@
+2026-10-21T04:10:59+00:00 m12_8 start; stage full; plan commit 013fcbb; deviations commit 3462898; m12_7 SIM_ROUND 1
+2026-10-21T04:10:59+00:00 logic checks: {'compensate': 'ok', 'baseline_vs_bruteforce': 'ok', 'event_merge': 'ok', 'episode_scoring': 'ok', 'threshold_pick': 'ok'}
+2026-10-21T04:11:08+00:00 G1 PASS; noise ranges equal m12_7: True
+2026-10-21T04:11:13+00:00 generated 88 virtual nodes (seed bases {'TRAIN': [3000], 'VAL': [5000, 6000], 'TEST_IN': [5000, 6000, 7000], 'TEST_OUT': [5000, 6000, 7000]}) in 5 s
+2026-10-21T04:11:13+00:00 events per group (true theta60, before any warning evaluation): {"VAL": {"nodes": 16, "failed": 8, "events": 26, "excluded": 2}, "TEST_IN": {"nodes": 24, "failed": 11, "events": 47, "excluded": 1}, "TEST_OUT": {"nodes": 24, "failed": 10, "events": 45, "excluded": 3}}
+2026-10-21T04:11:19+00:00 G2 PASS; twice equal True; TRAIN rows equal m12_7 True []
+2026-10-21T04:11:26+00:00 models fitted (G4 checkpoint): S1 h=36 n_pairs 40294 (m12_7: 40294); nodes ['SIM3000', 'SIM3001', 'SIM3002', 'SIM3003', 'SIM3004', 'SIM3005', 'SIM3006', 'SIM3007', 'SIM3008', 'SIM3009', 'SIM3010', 'SIM3011', 'SIM3012', 'SIM3013', 'SIM3014', 'SIM3015', 'SIM3016', 'SIM3017', 'SIM3018', 'SIM3019', 'SIM3020', 'SIM3021', 'SIM3022', 'SIM3023']
+2026-10-21T04:11:27+00:00 thresholds written (G4 checkpoint): {"W1": [11.0, false], "W2": [14.0, false], "W2b": [40.0, true], "W3": [0.4, false]}
+2026-10-21T04:11:27+00:00 TEST warning evaluation starts
+2026-10-21T04:11:30+00:00 TEST evaluation written; Q2': {"W2_vs_W1": "EARLIER", "W2_vs_W2b": "NOT_EARLIER", "W2b_vs_W1": "NOT_EARLIER"}
+2026-10-21T04:11:33+00:00 packet-loss overlay seed 17: observed extra loss 0.201
+2026-10-21T04:11:36+00:00 packet-loss overlay seed 29: observed extra loss 0.201
+2026-10-21T04:11:39+00:00 packet-loss overlay seed 41: observed extra loss 0.202
+2026-10-21T04:11:42+00:00 packet-loss overlay seed 53: observed extra loss 0.201
+2026-10-21T04:11:45+00:00 packet-loss overlay seed 67: observed extra loss 0.198
+2026-10-21T04:11:48+00:00 figures written
+2026-10-21T04:11:56+00:00 m12_8 done: PASS; in 57 s
