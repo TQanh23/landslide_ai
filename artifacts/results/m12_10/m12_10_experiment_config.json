@@ -1,0 +1,204 @@
+{
+  "stage": "full",
+  "m12_7_sim_round": 1,
+  "node_sets": {
+    "TRAIN": [
+      3000
+    ],
+    "VAL": [
+      5000,
+      6000
+    ],
+    "TEST_IN": [
+      5000,
+      6000,
+      7000
+    ],
+    "TEST_OUT": [
+      5000,
+      6000,
+      7000
+    ]
+  },
+  "years": {
+    "VAL": [
+      2017,
+      2018
+    ],
+    "TEST_IN": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "TEST_OUT": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ]
+  },
+  "sites": [
+    "YenBai_001",
+    "LaiChau_001",
+    "SonLa_001"
+  ],
+  "gpm_files": {
+    "YenBai_001": "satelite_data/data/gpm_imerg_csv/YenBai_001_gpm_imerg_data_crawl_2017-01-01_2023-12-31.csv",
+    "LaiChau_001": "satelite_data/data/gpm_imerg_csv/LaiChau_001_gpm_imerg_data_crawl_2017-01-01_2023-12-31.csv",
+    "SonLa_001": "satelite_data/data/gpm_imerg_csv/SonLa_001_gpm_imerg_data_crawl_2017-01-01_2023-12-31.csv"
+  },
+  "gpm_sha256_lf": {
+    "YenBai_001": "5d57ca9e3e1695694af27f275e77a24aab4a0dbfb5b494e329482703c5fab136",
+    "LaiChau_001": "f17bbcccf4dee4c6988108c8de43153419464300e94b488e9d3c00c083e585f6",
+    "SonLa_001": "53ea47ee9efef3eb8fca24775d0dcfddd41db87e9ee9e461fb69bf48ab9631a6"
+  },
+  "window": {
+    "days": 60,
+    "season": "05-01..09-30",
+    "max_offset_days": 93,
+    "seed": "10000 + seed"
+  },
+  "split": {
+    "main": "triangle",
+    "descriptive": [
+      "uniform24h",
+      "block"
+    ],
+    "r_min_mm": 0.1,
+    "duration_clip_h": [
+      0.16666666666666666,
+      24.0
+    ],
+    "start_seed": "20000 + seed"
+  },
+  "noise_ranges": {
+    "phi_20": [
+      0.98,
+      0.98
+    ],
+    "sigma_20": [
+      0.21569224053747607,
+      0.6004073899923431
+    ],
+    "glitch_p_20": [
+      0.014285714285714285,
+      0.05246753246753247
+    ],
+    "glitch_excess_20": [
+      3.1237623762376234,
+      4.2631578947368425
+    ],
+    "phi_40": [
+      0.98,
+      0.98
+    ],
+    "sigma_40": [
+      0.1390870618490682,
+      0.18634536380731553
+    ],
+    "glitch_p_40": [
+      0.0064285714285714285,
+      0.007142857142857143
+    ],
+    "glitch_excess_40": [
+      1.333333333333333,
+      1.5499999999999998
+    ],
+    "phi_60": [
+      0.8500000000000001,
+      0.98
+    ],
+    "sigma_60": [
+      0.0896889509126561,
+      0.18634536380731553
+    ],
+    "glitch_p_60": [
+      0.0,
+      0.002142857142857143
+    ],
+    "glitch_excess_60": [
+      0.5,
+      2.5
+    ],
+    "phi_tilt": [
+      -0.04426685131053846,
+      -0.025440478968714396
+    ],
+    "sigma_tilt": [
+      0.06570560586236018,
+      0.06856714074919573
+    ],
+    "glitch_mean_len": 10.976744186046512,
+    "glitch_dur_n_obs": 43,
+    "glitch_dur_n_censored": 29
+  },
+  "H": {
+    "source": "S1",
+    "h_bins": 36,
+    "depth": "Soil60cm",
+    "hgb": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "random_state": 17
+    },
+    "feature_names": [
+      "d1_Soil20cm",
+      "d1_Soil40cm",
+      "d1_Soil60cm",
+      "d6_Soil20cm",
+      "d6_Soil40cm",
+      "d6_Soil60cm",
+      "d18_Soil20cm",
+      "d18_Soil40cm",
+      "d18_Soil60cm",
+      "rain_bins_6",
+      "rain_bins_36",
+      "rain_bins_144",
+      "since_rain_onset",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "rain": "SIMULATED:markov_m12_7"
+  },
+  "thresholds_QV1": {
+    "W1": 11.0,
+    "W2": 14.0,
+    "W2b": 40.0,
+    "W3": 0.4
+  },
+  "m12_8_constants": {
+    "J": 10.0,
+    "baseline": [
+      144,
+      864,
+      144
+    ],
+    "merge_gap": 144,
+    "min_t_c": 288,
+    "pre_post": [
+      144,
+      36
+    ],
+    "fa_pad": 144
+  },
+  "logic_checks": {
+    "triangle_integral": "ok",
+    "storm_sums": "ok",
+    "dry_threshold": "ok",
+    "midnight_overflow": "ok",
+    "window_bounds": "ok"
+  },
+  "physics_checks": {
+    "inverse_velocity_r2": 0.999999164743996,
+    "inverse_velocity_steps": 1005,
+    "ge_loss_frac": 0.201039,
+    "ge_mean_burst": 3.0116397519249785
+  },
+  "provenance": [
+    "SIMULATED_SENSOR",
+    "HISTORICAL_REMOTE_SENSING"
+  ]
+}
