@@ -1,0 +1,80 @@
+{
+  "selected_on": "VAL virtual nodes ['SIM5024', 'SIM5025', 'SIM5026', 'SIM5027', 'SIM5028', 'SIM5029', 'SIM5030', 'SIM5031', 'SIM6024', 'SIM6025', 'SIM6026', 'SIM6027', 'SIM6028', 'SIM6029', 'SIM6030', 'SIM6031']",
+  "rule": "plan section 5: s.t. FA <= 0.5/30 d and FA time <= 5 % (W3: FA only, D9); max detection rate, then max median lead, then lower FA/30 d, then higher threshold",
+  "fa_max_per_30d": 0.5,
+  "fa_time_max": 0.05,
+  "provenance": "SIMULATED_SENSOR",
+  "thresholds": {
+    "W1": {
+      "threshold": 11.0,
+      "no_feasible": false,
+      "target": "danger_state",
+      "val": {
+        "n_nodes": 16,
+        "n_events": 26,
+        "n_excluded": 2,
+        "n_detected": 20,
+        "detection_rate": 0.7692307692307693,
+        "lead_h_median": 2.416666666666667,
+        "lead_h_p25": 0.2916666666666667,
+        "n_false_alarms": 7,
+        "node_days": 635.9236111111111,
+        "fa_per_30d": 0.3302283424153408,
+        "fa_time_frac": 0.02857442379404849
+      }
+    },
+    "W2": {
+      "threshold": 14.0,
+      "no_feasible": false,
+      "target": "danger_state",
+      "val": {
+        "n_nodes": 16,
+        "n_events": 26,
+        "n_excluded": 2,
+        "n_detected": 21,
+        "detection_rate": 0.8076923076923077,
+        "lead_h_median": 5.666666666666667,
+        "lead_h_p25": 1.8333333333333333,
+        "n_false_alarms": 9,
+        "node_days": 635.9236111111111,
+        "fa_per_30d": 0.4245792973911524,
+        "fa_time_frac": 0.008476480014377069
+      }
+    },
+    "W2b": {
+      "threshold": 40.0,
+      "no_feasible": true,
+      "target": "danger_state",
+      "val": {
+        "n_nodes": 16,
+        "n_events": 26,
+        "n_excluded": 2,
+        "n_detected": 5,
+        "detection_rate": 0.19230769230769232,
+        "lead_h_median": 3.1666666666666665,
+        "lead_h_p25": -0.8333333333333334,
+        "n_false_alarms": 13,
+        "node_days": 635.9236111111111,
+        "fa_per_30d": 0.6132812073427757,
+        "fa_time_frac": 0.0007937339942791248
+      }
+    },
+    "W3": {
+      "threshold": 0.4,
+      "no_feasible": false,
+      "target": "failure_m12_7",
+      "val": {
+        "n_nodes": 16,
+        "n_failed": 8,
+        "n_detected": 7,
+        "detection_rate": 0.875,
+        "lead_h_median": 21.166666666666668,
+        "lead_h_p25": 13.0,
+        "lead_h_median_miss0": 17.583333333333336,
+        "n_false_alarms": 3,
+        "node_days": 635.9236111111111,
+        "fa_per_30d": 0.14152643246371746
+      }
+    }
+  }
+}
