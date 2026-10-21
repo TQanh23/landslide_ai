@@ -1,0 +1,568 @@
+{
+  "task": "m12_11",
+  "overall_status": "PASS",
+  "plan_commit": "b26973b",
+  "deviations_commit": "1855283",
+  "gates": [
+    {
+      "gate_id": "G1_INPUT_SHA256",
+      "status": "PASS",
+      "observed": {
+        "pukrongta_sha256": {
+          "Node1": "3745f1001e43964e5c647a549e5ad88600800c19d38734bc3829c07901a0091c",
+          "Node2": "db04ec1d0055d5898624c54d921b5f0fe6f518e546844fc7919f1b72d6ec4b43",
+          "P0": "e03f69517baa7fc715fe095f7e04be5b4f9e731386e8f87f286524ab226ae855"
+        },
+        "gpm_2017_2023": {
+          "YenBai_001": {
+            "sha256_lf": "5d57ca9e3e1695694af27f275e77a24aab4a0dbfb5b494e329482703c5fab136",
+            "sha256_raw": "0b19c4380862a7409f43129afc1cb16e41033a544a5c6bb537f2b3a9290eb8a4",
+            "sha256_ok": true,
+            "git_clean": true,
+            "rows": 2556,
+            "contiguous_2017_2023": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2023-12-31"
+            ]
+          },
+          "LaiChau_001": {
+            "sha256_lf": "f17bbcccf4dee4c6988108c8de43153419464300e94b488e9d3c00c083e585f6",
+            "sha256_raw": "87a38e4f84c952ed41bbb962d5487c73f3b75a3ce69e4ccc12c2b0485e6ee8c8",
+            "sha256_ok": true,
+            "git_clean": true,
+            "rows": 2556,
+            "contiguous_2017_2023": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2023-12-31"
+            ]
+          },
+          "SonLa_001": {
+            "sha256_lf": "53ea47ee9efef3eb8fca24775d0dcfddd41db87e9ee9e461fb69bf48ab9631a6",
+            "sha256_raw": "3c50a946e6d744a8436778e97df5cc377c12801532e5e9dbab5af2345df83b1f",
+            "sha256_ok": true,
+            "git_clean": true,
+            "rows": 2556,
+            "contiguous_2017_2023": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2023-12-31"
+            ]
+          }
+        },
+        "gpm_2010_2016": {
+          "YenBai_001": {
+            "sha256_lf": "e4e43730b6e19636e6d62d04872535fcc4d20f7862785f92811104ad5144e73d",
+            "sha256_ok": true,
+            "git_tracked_clean": true,
+            "rows": 2557,
+            "contiguous_2010_2016": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2016-12-31"
+            ]
+          },
+          "LaiChau_001": {
+            "sha256_lf": "34a4e271a79534aa1a7a107407ac13d617f94358733594c1bcb825b097dbcbaf",
+            "sha256_ok": true,
+            "git_tracked_clean": true,
+            "rows": 2557,
+            "contiguous_2010_2016": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2016-12-31"
+            ]
+          },
+          "SonLa_001": {
+            "sha256_lf": "8ecf3d49925aca6a4de71d9fc2fabdcb01287bb88f6b0db5752d13f88c09fc4c",
+            "sha256_ok": true,
+            "git_tracked_clean": true,
+            "rows": 2557,
+            "contiguous_2010_2016": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2016-12-31"
+            ]
+          }
+        },
+        "noise_ranges_equal_m12_7": true
+      }
+    },
+    {
+      "gate_id": "G2_REPRODUCE",
+      "status": "PASS",
+      "observed": {
+        "train_m_n_pairs": 40294,
+        "train_g_n_pairs": 33937,
+        "train_g_params_equal_m12_7_except_rain_columns": true,
+        "differing_columns": [],
+        "excluded_rain_columns": [
+          "deep_mm",
+          "et_mm",
+          "failed",
+          "missing_frac",
+          "n_bins",
+          "node_id",
+          "provenance",
+          "rain_bin_frac",
+          "rain_in_mm",
+          "runoff_mm",
+          "t_f_bin",
+          "t_f_utc",
+          "train_source"
+        ],
+        "generated_twice_equal": true,
+        "windows_equal_m12_10": true,
+        "vn5032_params_equal": true,
+        "vn5032_series_and_dhat_equal": true,
+        "compare_rule_equals_m8_q2p_verdict": true
+      }
+    },
+    {
+      "gate_id": "G3_PYTEST_AND_SMOKE",
+      "status": "PASS",
+      "observed": "pytest exit 0 (100 passed in 5.03s); smoke exit 0"
+    },
+    {
+      "gate_id": "G4_NO_LEAKAGE",
+      "status": "PASS",
+      "observed": {
+        "models_fit_on_train_m_train_g_only": true,
+        "log_order": {
+          "fit": 3,
+          "thresholds": 5,
+          "test": 6
+        },
+        "years": {
+          "TRAIN_G": [
+            2017,
+            2018
+          ],
+          "VAL": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "TEST_IN": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016
+          ],
+          "TEST_OUT": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016
+          ]
+        },
+        "test_years_disjoint": true,
+        "val_test_seeds_unused_before": true,
+        "pukrongta_test_evaluation": "m7.forecast_eval replaced by a guard that raises; not called"
+      }
+    },
+    {
+      "gate_id": "G5_ONLY_NEW_M12_11_FILES",
+      "status": "PASS",
+      "observed": {
+        "base": "6d92c76",
+        "unexpected": [],
+        "m12_7_to_10_touched": [],
+        "thresholds_py_changed": false,
+        "allowed_gpm_files": [
+          "satelite_data/data/gpm_imerg_csv/LaiChau_001_gpm_imerg_data_crawl_2010-01-01_2016-12-31.csv",
+          "satelite_data/data/gpm_imerg_csv/SonLa_001_gpm_imerg_data_crawl_2010-01-01_2016-12-31.csv",
+          "satelite_data/data/gpm_imerg_csv/YenBai_001_gpm_imerg_data_crawl_2010-01-01_2016-12-31.csv"
+        ],
+        "preexisting_untracked_ignored": [
+          "scratch/export_lsa2_merged_csv.py",
+          "scratch/export_yenbai_001_daily_csv.py"
+        ]
+      }
+    },
+    {
+      "gate_id": "G6_PROVENANCE",
+      "status": "PASS",
+      "observed": "ok"
+    }
+  ],
+  "events_per_set": {
+    "TRAIN_G": {
+      "nodes": 24,
+      "failed": 20,
+      "events": 0,
+      "excluded": 0
+    },
+    "VAL": {
+      "nodes": 24,
+      "failed": 14,
+      "events": 48,
+      "excluded": 0
+    },
+    "TEST_IN": {
+      "nodes": 24,
+      "failed": 13,
+      "events": 54,
+      "excluded": 2
+    },
+    "TEST_OUT": {
+      "nodes": 24,
+      "failed": 13,
+      "events": 61,
+      "excluded": 0
+    }
+  },
+  "thresholds": {
+    "W1": 16.0,
+    "W2b": 38.0,
+    "W2_M_HGB": 18.0,
+    "W2_M_RF": 18.0,
+    "W2_M_Ridge": 17.0,
+    "W2_G_HGB": 17.0,
+    "W2_G_RF": 17.0,
+    "W2_G_Ridge": 16.0,
+    "W3": 0.4
+  },
+  "no_feasible": {
+    "W1": false,
+    "W2b": false,
+    "W2_M_HGB": false,
+    "W2_M_RF": false,
+    "W2_M_Ridge": false,
+    "W2_G_HGB": false,
+    "W2_G_RF": false,
+    "W2_G_Ridge": false,
+    "W3": false
+  },
+  "verdicts": {
+    "Q11a:W2_G_HGB_vs_W1": {
+      "role": "verdict",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 9,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -0.33333333333333337,
+            1.833333333333333
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 27,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -0.33333333333333326,
+            0.33333333333333326
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "Q11a_prime:W2_G_HGB_vs_W2b": {
+      "role": "verdict",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 5,
+          "median_diff_h": -0.4999999999999999,
+          "ci95_h": [
+            -10.166666666666666,
+            27.833333333333332
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 18,
+          "median_diff_h": -1.1666666666666665,
+          "ci95_h": [
+            -1.75,
+            -2.220446049250313e-16
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "Q11b:W2_G_HGB_vs_W2_M_HGB": {
+      "role": "verdict",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 12,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -0.08333333333333348,
+            1.4999999999999998
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 30,
+          "median_diff_h": -0.9166666666666666,
+          "ci95_h": [
+            -1.5,
+            -0.6666666666666667
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": true,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "Q11b:W2_G_RF_vs_W2_M_RF": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 13,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -1.166666666666667,
+            0.0
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 30,
+          "median_diff_h": -0.5,
+          "ci95_h": [
+            -1.5,
+            -0.08333333333333326
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": true,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "Q11b:W2_G_Ridge_vs_W2_M_Ridge": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 8,
+          "median_diff_h": 0.25,
+          "ci95_h": [
+            0.0,
+            0.8333333333333333
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            0.0,
+            0.16666666666666652
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "Q11c:W2_G_RF_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 9,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            0.0,
+            2.166666666666666
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": 0.5,
+          "ci95_h": [
+            0.0,
+            1.1666666666666665
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "Q11c:W2_G_Ridge_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 10,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -0.1666666666666643,
+            0.16666666666666669
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": 0.41666666666666663,
+          "ci95_h": [
+            0.33333333333333326,
+            0.5833333333333333
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "reference_m12_10:W2_M_HGB_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 8,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -0.33333333333333215,
+            1.6666666666666667
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 27,
+          "median_diff_h": 1.1666666666666665,
+          "ci95_h": [
+            0.5,
+            1.8333333333333335
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "Q11c:W2_M_RF_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 11,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            0.0,
+            2.166666666666667
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 27,
+          "median_diff_h": 1.5,
+          "ci95_h": [
+            0.8333333333333333,
+            1.8333333333333335
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "Q11c:W2_M_Ridge_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 8,
+          "median_diff_h": -0.25,
+          "ci95_h": [
+            -0.8333333333333333,
+            0.8333333333333334
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": 0.3333333333333334,
+          "ci95_h": [
+            0.16666666666666663,
+            0.5833333333333334
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    }
+  }
+}
