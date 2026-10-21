@@ -1,0 +1,6 @@
+source,Soil20cm,Soil40cm,Soil60cm,provenance,train_source,note
+SIM_TRAIN,28.0,38.0,44.0,SIMULATED_SENSOR,-,median over nodes of per-node CLEAN median
+Node1_TRAIN,93.0,52.0,72.0,THIRD_PARTY_SENSOR,-,CLEAN median
+Node1_TEST,98.0,90.0,87.0,THIRD_PARTY_SENSOR,-,CLEAN median
+Node2_TRAIN,83.0,90.0,93.0,THIRD_PARTY_SENSOR,-,CLEAN median
+Node2_TEST,33.0,96.0,99.0,THIRD_PARTY_SENSOR,-,CLEAN median

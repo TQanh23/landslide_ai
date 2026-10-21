@@ -1,0 +1,10 @@
+2026-10-21T05:17:46+00:00 m12_9 start; plan commit uncommitted; head 0e75be0
+2026-10-21T05:17:58+00:00 generated 88 nodes in 5 s; params equal m12_8: True
+2026-10-21T05:18:03+00:00 H refit: n_pairs 40294 (m12_8: 40294)
+2026-10-21T05:18:04+00:00 A, B, C written
+2026-10-21T05:18:09+00:00 D written; PRE = 24 h reproduces m12_8: True ({'TEST_IN': 1.4166666666666665, 'TEST_OUT': 1.5, 'rho': (11.0, 14.0)})
+2026-10-21T05:18:13+00:00 variant V1_no_offset_no_reinstall: 64 nodes in 3 s
+2026-10-21T05:18:16+00:00 variant V2_ideal_sensor: 64 nodes in 4 s
+2026-10-21T05:18:31+00:00 E written; theta and D equal across variants: True
+2026-10-21T05:18:34+00:00 figures written
+2026-10-21T05:18:41+00:00 m12_9 done: PASS; in 55 s
