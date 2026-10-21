@@ -75,3 +75,10 @@ Không tham số hay quy tắc nào được chọn hoặc đổi sau khi xem k�
 - `warning_nodes.csv`.
 - `sim_params.csv`.
 - `sim_nodes.parquet`, không mirror sang `artifacts/`.
+
+## Ghi sau lần chạy chính thức (`7964e61`, 2026-10-21)
+
+- **D17. Kiểm chéo D12 ra `False` là do cách đọc CSV, không phải do kết quả khác.** `gate_result.json` ghi `m12_8_warning_events_recomputed_equal: false`. Đây không phải gate; G1–G6 đều PASS.
+  - Chẩn đoán bằng một script riêng, không ghi vào `results/`: cả 288 dòng (nút, t_c, bộ báo) đều khớp, `detected` khớp hết, `lead_h` lệch tối đa 3,6e−15.
+  - Nguyên nhân: code đọc `m12_8_warning_events.csv` mà không đặt `float_precision="round_trip"`, nên số thực lệch 1 ulp (như m12_6 D1). Đọc với round-trip thì `lead_h` bằng nhau tuyệt đối (sai khác 0).
+  - Code và kết quả giữ nguyên; không chạy lại. `vs_m12_8.csv` không bị ảnh hưởng, vì phía m12_8 được tính từ các nút sinh lại, không từ CSV.

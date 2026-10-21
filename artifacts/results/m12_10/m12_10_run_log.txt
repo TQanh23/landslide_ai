@@ -1,0 +1,14 @@
+2026-10-21T06:59:14+00:00 m12_10 start; stage full; plan commit e272273; deviations commit 7964e61; m12_7 SIM_ROUND 1
+2026-10-21T06:59:15+00:00 logic checks: {'triangle_integral': 'ok', 'storm_sums': 'ok', 'dry_threshold': 'ok', 'midnight_overflow': 'ok', 'window_bounds': 'ok'}; m12_7 physics checks: {'inverse_velocity_r2': np.float64(0.999999164743996), 'inverse_velocity_steps': 1005, 'ge_loss_frac': 0.201039, 'ge_mean_burst': 3.0116397519249785}
+2026-10-21T06:59:25+00:00 G1 PASS; GPM LF sha256 ok True; noise ranges equal m12_7: True
+2026-10-21T06:59:30+00:00 generated 64 VN nodes in 5 s; events per group (true theta60, before any warning evaluation): {"VAL": {"nodes": 16, "failed": 12, "events": 22, "excluded": 0}, "TEST_IN": {"nodes": 24, "failed": 13, "events": 45, "excluded": 0}, "TEST_OUT": {"nodes": 24, "failed": 14, "events": 57, "excluded": 0}}
+2026-10-21T06:59:52+00:00 models fitted (G4 checkpoint): S1 h=36 n_pairs 40294 (m12_7: 40294); nodes ['SIM3000', 'SIM3001', 'SIM3002', 'SIM3003', 'SIM3004', 'SIM3005', 'SIM3006', 'SIM3007', 'SIM3008', 'SIM3009', 'SIM3010', 'SIM3011', 'SIM3012', 'SIM3013', 'SIM3014', 'SIM3015', 'SIM3016', 'SIM3017', 'SIM3018', 'SIM3019', 'SIM3020', 'SIM3021', 'SIM3022', 'SIM3023']
+2026-10-21T06:59:52+00:00 G2 PASS; Markov path equal m12_8 True, params True []; storm sum err 2.8e-14; twice equal True
+2026-10-21T06:59:53+00:00 thresholds written (G4 checkpoint): QV2 {"W1": [12.0, false], "W2": [15.0, false], "W2b": [38.0, false], "W3": [0.4, false]}
+2026-10-21T06:59:53+00:00 TEST warning evaluation starts
+2026-10-21T06:59:57+00:00 TEST evaluation done; verdicts {"QV1": {"W2_vs_W1": "NOT_EARLIER", "W2_vs_W2b": "NOT_EARLIER", "W2b_vs_W1": "NOT_EARLIER"}, "QV2": {"W2_vs_W1": "NOT_EARLIER", "W2_vs_W2b": "NOT_EARLIER", "W2b_vs_W1": "NOT_EARLIER"}}
+2026-10-21T07:00:01+00:00 QV3 written; m12_8 warning events recomputed equal: False
+2026-10-21T07:00:08+00:00 split uniform24h: events {"VAL": {"nodes": 0, "failed": 0, "events": 0, "excluded": 0}, "TEST_IN": {"nodes": 24, "failed": 14, "events": 38, "excluded": 0}, "TEST_OUT": {"nodes": 24, "failed": 14, "events": 47, "excluded": 0}}; verdicts {"W2_vs_W1": "NOT_EARLIER", "W2_vs_W2b": "NOT_EVALUABLE", "W2b_vs_W1": "NOT_EVALUABLE"}
+2026-10-21T07:00:15+00:00 split block: events {"VAL": {"nodes": 0, "failed": 0, "events": 0, "excluded": 0}, "TEST_IN": {"nodes": 24, "failed": 13, "events": 46, "excluded": 0}, "TEST_OUT": {"nodes": 24, "failed": 14, "events": 57, "excluded": 0}}; verdicts {"W2_vs_W1": "NOT_EARLIER", "W2_vs_W2b": "NOT_EARLIER", "W2b_vs_W1": "NOT_EARLIER"}
+2026-10-21T07:00:24+00:00 tables and figures written; example node VN5032
+2026-10-21T07:00:33+00:00 m12_10 done: PASS; in 79 s
