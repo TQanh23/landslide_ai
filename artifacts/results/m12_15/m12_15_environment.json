@@ -1,0 +1,21 @@
+{
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1",
+    "pyarrow": "25.0.1",
+    "matplotlib": "3.10.8",
+    "torch": "2.11.0+cu126",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0"
+  },
+  "torch_threads": 4,
+  "torch_deterministic": true,
+  "device": "cpu",
+  "git_head": "f5a3878ca1557ac16c2cddd6bc7bfe085e9762af",
+  "runtime_s": 5186.5,
+  "sequence_training_s": 3855.5
+}
