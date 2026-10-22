@@ -1,0 +1,933 @@
+{
+  "task": "m12_13",
+  "stage": "official",
+  "overall_status": "PASS",
+  "plan_commit": "c107063",
+  "deviations_commit": "5dcbfb2",
+  "gates": [
+    {
+      "gate_id": "G1_DATA",
+      "status": "PASS",
+      "observed": {
+        "sha256_lf_16": {
+          "satelite_data/data/era5_land_csv/YenBai_001_era5_land_data_crawl_2017-01-01_2023-12-31.csv": "61ac8e26a278d2e2",
+          "satelite_data/data/era5_land_csv/LaiChau_001_era5_land_data_crawl_2017-01-01_2023-12-31.csv": "5fb7944dec699d3a",
+          "satelite_data/data/era5_land_csv/SonLa_001_era5_land_data_crawl_2017-01-01_2023-12-31.csv": "142ab1f1a7c44630",
+          "satelite_data/data/geotechnical_csv/YenBai_001_soil_properties.csv": "ee2829fd7dd0620c",
+          "satelite_data/data/geotechnical_csv/SonLa_001_soil_properties.csv": "b7757b19d47782dd",
+          "satelite_data/data/landslide_inventory/landslide_events_vietnam_coolr.csv": "c561c6f16a00492b"
+        },
+        "sha256_ok": true,
+        "git_tracked_unchanged_since_base": {
+          "satelite_data/data/era5_land_csv/YenBai_001_era5_land_data_crawl_2017-01-01_2023-12-31.csv": true,
+          "satelite_data/data/era5_land_csv/LaiChau_001_era5_land_data_crawl_2017-01-01_2023-12-31.csv": true,
+          "satelite_data/data/era5_land_csv/SonLa_001_era5_land_data_crawl_2017-01-01_2023-12-31.csv": true,
+          "satelite_data/data/geotechnical_csv/YenBai_001_soil_properties.csv": true,
+          "satelite_data/data/geotechnical_csv/SonLa_001_soil_properties.csv": true,
+          "satelite_data/data/landslide_inventory/landslide_events_vietnam_coolr.csv": true
+        },
+        "era5": {
+          "YenBai_001": {
+            "rows": 2556,
+            "nan_dates": [
+              "2023-12-31"
+            ],
+            "lat": 21.81,
+            "lon": 104.08
+          },
+          "LaiChau_001": {
+            "rows": 2556,
+            "nan_dates": [
+              "2023-12-31"
+            ],
+            "lat": 22.25,
+            "lon": 103.25
+          },
+          "SonLa_001": {
+            "rows": 2556,
+            "nan_dates": [
+              "2023-12-31"
+            ],
+            "lat": 21.5,
+            "lon": 103.5
+          }
+        },
+        "era5_ok": true,
+        "soil_ratio_rows": [
+          {
+            "site": "YenBai_001",
+            "sand_percent": 33.0,
+            "clay_percent": 38.0,
+            "om_percent": 1.0,
+            "theta_1500": 0.230090008,
+            "theta_33": 0.3607659053220971,
+            "theta_s": 0.45326629572209715,
+            "ratio_fc_s": 0.7959248431374366
+          },
+          {
+            "site": "YenBai_001",
+            "sand_percent": 33.0,
+            "clay_percent": 38.0,
+            "om_percent": 4.0,
+            "theta_1500": 0.239358208,
+            "theta_33": 0.37328109767294515,
+            "theta_s": 0.4942478880729452,
+            "ratio_fc_s": 0.7552507692614627
+          },
+          {
+            "site": "SonLa_001",
+            "sand_percent": 32.0,
+            "clay_percent": 40.0,
+            "om_percent": 1.0,
+            "theta_1500": 0.24131535999999998,
+            "theta_33": 0.371468749497088,
+            "theta_s": 0.458430477497088,
+            "ratio_fc_s": 0.8103055266421453
+          },
+          {
+            "site": "SonLa_001",
+            "sand_percent": 32.0,
+            "clay_percent": 40.0,
+            "om_percent": 4.0,
+            "theta_1500": 0.24952336,
+            "theta_33": 0.381322546656448,
+            "theta_s": 0.494983794656448,
+            "ratio_fc_s": 0.7703737996536058
+          }
+        ],
+        "ratio_range": [
+          0.7552507692614627,
+          0.8103055266421453
+        ],
+        "ratio_range_ok": "True",
+        "gpm_2017_2023": {
+          "YenBai_001": {
+            "sha256_lf": "5d57ca9e3e1695694af27f275e77a24aab4a0dbfb5b494e329482703c5fab136",
+            "sha256_raw": "0b19c4380862a7409f43129afc1cb16e41033a544a5c6bb537f2b3a9290eb8a4",
+            "sha256_ok": true,
+            "git_clean": true,
+            "rows": 2556,
+            "contiguous_2017_2023": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2023-12-31"
+            ]
+          },
+          "LaiChau_001": {
+            "sha256_lf": "f17bbcccf4dee4c6988108c8de43153419464300e94b488e9d3c00c083e585f6",
+            "sha256_raw": "87a38e4f84c952ed41bbb962d5487c73f3b75a3ce69e4ccc12c2b0485e6ee8c8",
+            "sha256_ok": true,
+            "git_clean": true,
+            "rows": 2556,
+            "contiguous_2017_2023": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2023-12-31"
+            ]
+          },
+          "SonLa_001": {
+            "sha256_lf": "53ea47ee9efef3eb8fca24775d0dcfddd41db87e9ee9e461fb69bf48ab9631a6",
+            "sha256_raw": "3c50a946e6d744a8436778e97df5cc377c12801532e5e9dbab5af2345df83b1f",
+            "sha256_ok": true,
+            "git_clean": true,
+            "rows": 2556,
+            "contiguous_2017_2023": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2023-12-31"
+            ]
+          }
+        },
+        "gpm_2017_2023_ok": true,
+        "era5_points_equal_gpm": true,
+        "pukrongta_sha256_ok": true,
+        "noise_ranges_equal_m12_7": true,
+        "gpm_2010_2016": {
+          "YenBai_001": {
+            "sha256_lf": "e4e43730b6e19636e6d62d04872535fcc4d20f7862785f92811104ad5144e73d",
+            "sha256_ok": true,
+            "git_tracked_clean": true,
+            "rows": 2557,
+            "contiguous_2010_2016": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2016-12-31"
+            ]
+          },
+          "LaiChau_001": {
+            "sha256_lf": "34a4e271a79534aa1a7a107407ac13d617f94358733594c1bcb825b097dbcbaf",
+            "sha256_ok": true,
+            "git_tracked_clean": true,
+            "rows": 2557,
+            "contiguous_2010_2016": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2016-12-31"
+            ]
+          },
+          "SonLa_001": {
+            "sha256_lf": "8ecf3d49925aca6a4de71d9fc2fabdcb01287bb88f6b0db5752d13f88c09fc4c",
+            "sha256_ok": true,
+            "git_tracked_clean": true,
+            "rows": 2557,
+            "contiguous_2010_2016": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2016-12-31"
+            ]
+          }
+        },
+        "gpm_2010_2016_ok": true,
+        "coolr": {
+          "events_found": [
+            {
+              "site": "YenBai_001",
+              "date": "2017-08-02",
+              "n_25km": 718
+            },
+            {
+              "site": "LaiChau_001",
+              "date": "2018-06-23",
+              "n_25km": 343
+            },
+            {
+              "site": "YenBai_001",
+              "date": "2023-08-05",
+              "n_25km": 957
+            }
+          ],
+          "table_equal_plan": true,
+          "excluded_years": {
+            "EV1": [
+              2017,
+              2023
+            ],
+            "EV2": [
+              2018
+            ],
+            "EV3": [
+              2017,
+              2023
+            ]
+          },
+          "excluded_equal_plan": true,
+          "coolr_rows_by_year": {
+            "2017": 1911,
+            "2018": 1849,
+            "2020": 957,
+            "2021": 12,
+            "2023": 1301
+          }
+        }
+      }
+    },
+    {
+      "gate_id": "G2_REPRODUCE",
+      "status": "PASS",
+      "observed": {
+        "train_m_n_pairs": 40294,
+        "train_g_n_pairs_P": 33937,
+        "train_g_n_pairs_C": 47628,
+        "m12_11_reproduction": {
+          "n_nodes": 48,
+          "n_rows": 936,
+          "n_rows_m12_11": 936,
+          "columns_equal": true,
+          "dtypes_equal": true,
+          "values_equal_nan_aware": true,
+          "differing_columns": [],
+          "compare_sites_equals_m11_compare_on_two_groups": true
+        },
+        "generated_twice_equal": true,
+        "branch_C_path_constraints_off_equals_P": true,
+        "sensor_draws_equal_across_branches": true,
+        "hydrology_only_equals_full_node": true
+      }
+    },
+    {
+      "gate_id": "G3_PHYSICS",
+      "status": "PASS",
+      "observed": {
+        "hydrology_runs_without_assertion": {
+          "CAL": 6048,
+          "P": 408,
+          "C": 408,
+          "C1": 384,
+          "G2": 384,
+          "EVENT_P": 1344,
+          "EVENT_C": 1344
+        },
+        "max_theta_s": {
+          "P": 93.74190365595399,
+          "C1": 85.65967657225089,
+          "C": 85.65967657225089,
+          "CAL_EVENT_constrained": 85.65967657225089
+        },
+        "theta_s_le_98": true,
+        "theta0_le_theta_s": true
+      }
+    },
+    {
+      "gate_id": "G4_ORDER",
+      "status": "PASS",
+      "observed": {
+        "log_order": {
+          "cal_done": 7,
+          "coolr_read": 8,
+          "nodes_generated": 9,
+          "fit": 10,
+          "thresholds": 12,
+          "test": 13
+        },
+        "cal_years": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "cal_gpm_max_date": "2023-12-31",
+        "calibration_json_written_before_nodes": true,
+        "q13c_event_table_equal_plan": true,
+        "pukrongta_test_evaluation": "m7.forecast_eval replaced by a guard that raises; not called"
+      }
+    },
+    {
+      "gate_id": "G5_SEEDS",
+      "status": "PASS",
+      "observed": {
+        "CAL": [
+          7124,
+          7239,
+          96
+        ],
+        "VAL": [
+          7324,
+          7439,
+          96
+        ],
+        "TEST": [
+          7524,
+          7639,
+          96
+        ],
+        "EVENT": [
+          7724,
+          7759,
+          32
+        ],
+        "disjoint_from_used": true
+      }
+    },
+    {
+      "gate_id": "G6_OUTPUTS",
+      "status": "PASS",
+      "observed": {
+        "report_exists": true,
+        "gate_json_exists": true,
+        "provenance_columns": "ok",
+        "mirror_targets": [
+          "artifacts/results/m12_13\\m12_13_report.md",
+          "artifacts/gates\\m12_13_gate_result.json",
+          "reports\\m12_13_report.md"
+        ],
+        "n_files_mirrored": 19,
+        "missing_after_mirror": []
+      }
+    }
+  ],
+  "events_per_set": {
+    "P": {
+      "VAL:YenBai_001": {
+        "nodes": 32,
+        "failed": 24,
+        "events": 73,
+        "excluded": 0
+      },
+      "VAL:LaiChau_001": {
+        "nodes": 32,
+        "failed": 20,
+        "events": 54,
+        "excluded": 1
+      },
+      "VAL:SonLa_001": {
+        "nodes": 32,
+        "failed": 15,
+        "events": 64,
+        "excluded": 2
+      },
+      "TEST:YenBai_001": {
+        "nodes": 32,
+        "failed": 21,
+        "events": 57,
+        "excluded": 1
+      },
+      "TEST:LaiChau_001": {
+        "nodes": 32,
+        "failed": 18,
+        "events": 80,
+        "excluded": 1
+      },
+      "TEST:SonLa_001": {
+        "nodes": 32,
+        "failed": 19,
+        "events": 66,
+        "excluded": 0
+      }
+    },
+    "C1": {
+      "VAL:YenBai_001": {
+        "nodes": 32,
+        "failed": 26,
+        "events": 56,
+        "excluded": 1
+      },
+      "VAL:LaiChau_001": {
+        "nodes": 32,
+        "failed": 21,
+        "events": 52,
+        "excluded": 2
+      },
+      "VAL:SonLa_001": {
+        "nodes": 32,
+        "failed": 16,
+        "events": 75,
+        "excluded": 1
+      },
+      "TEST:YenBai_001": {
+        "nodes": 32,
+        "failed": 24,
+        "events": 66,
+        "excluded": 2
+      },
+      "TEST:LaiChau_001": {
+        "nodes": 32,
+        "failed": 22,
+        "events": 57,
+        "excluded": 4
+      },
+      "TEST:SonLa_001": {
+        "nodes": 32,
+        "failed": 19,
+        "events": 72,
+        "excluded": 0
+      }
+    },
+    "C": {
+      "VAL:YenBai_001": {
+        "nodes": 32,
+        "failed": 16,
+        "events": 34,
+        "excluded": 0
+      },
+      "VAL:LaiChau_001": {
+        "nodes": 32,
+        "failed": 14,
+        "events": 58,
+        "excluded": 0
+      },
+      "VAL:SonLa_001": {
+        "nodes": 32,
+        "failed": 17,
+        "events": 94,
+        "excluded": 3
+      },
+      "TEST:YenBai_001": {
+        "nodes": 32,
+        "failed": 16,
+        "events": 27,
+        "excluded": 0
+      },
+      "TEST:LaiChau_001": {
+        "nodes": 32,
+        "failed": 13,
+        "events": 38,
+        "excluded": 0
+      },
+      "TEST:SonLa_001": {
+        "nodes": 32,
+        "failed": 19,
+        "events": 83,
+        "excluded": 3
+      }
+    }
+  },
+  "calibration": {
+    "YenBai_001": {
+      "m_drain": 0.15848931924611134,
+      "m_deep": 0.6309573444801934,
+      "T_star_era": {
+        "20": 2.102443715587286,
+        "60": 4.311233696707251
+      },
+      "T_star_sim_final": {
+        "20": 2.277075334059368,
+        "60": 60.0
+      },
+      "CAL_LIMIT": [
+        "m_deep:objective_gt_ln1.5"
+      ]
+    },
+    "LaiChau_001": {
+      "m_drain": 0.31622776601683794,
+      "m_deep": 1.584893192461114,
+      "T_star_era": {
+        "20": 3.3934581902715886,
+        "60": 9.574845452023876
+      },
+      "T_star_sim_final": {
+        "20": 1.6548754598234363,
+        "60": 4.311233696707251
+      },
+      "CAL_LIMIT": [
+        "m_drain:objective_gt_ln1.5",
+        "m_deep:objective_gt_ln1.5"
+      ]
+    },
+    "SonLa_001": {
+      "m_drain": 1.9952623149688797,
+      "m_deep": 1.584893192461114,
+      "T_star_era": {
+        "20": 3.980600051519414,
+        "60": 9.574845452023876
+      },
+      "T_star_sim_final": {
+        "20": 3.980600051519414,
+        "60": 37.173471975248134
+      },
+      "CAL_LIMIT": [
+        "m_deep:objective_gt_ln1.5"
+      ]
+    }
+  },
+  "thresholds_pooled": {
+    "P": {
+      "W1": 13.0,
+      "W2_G_HGB": 15.0,
+      "A1": 76.0,
+      "W3": 0.4
+    },
+    "C1": {
+      "W1": 8.0,
+      "A1": 75.0,
+      "W3": 0.4
+    },
+    "C": {
+      "W1": 8.0,
+      "W2_G_HGB": 10.0,
+      "A1": 75.0,
+      "W3": 0.4
+    }
+  },
+  "q2p_W2_G_HGB_vs_W1": {
+    "P": {
+      "groups": {
+        "YenBai_001": {
+          "n_paired": 29,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            0.0,
+            1.8333333333333335
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "LaiChau_001": {
+          "n_paired": 33,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -0.5,
+            0.0
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "SonLa_001": {
+          "n_paired": 29,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -0.6666666666666667,
+            1.833333333333333
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "C": {
+      "groups": {
+        "YenBai_001": {
+          "n_paired": 12,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            0.0,
+            1.8333333333333335
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": false,
+          "all_ok": false
+        },
+        "LaiChau_001": {
+          "n_paired": 12,
+          "median_diff_h": -4.666666666666667,
+          "ci95_h": [
+            -10.416666666666666,
+            -0.41666666666666674
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": false,
+          "all_ok": false
+        },
+        "SonLa_001": {
+          "n_paired": 35,
+          "median_diff_h": -1.6666666666666667,
+          "ci95_h": [
+            -2.0,
+            -1.1666666666666667
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": true,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    }
+  },
+  "rules": {
+    "Q13a": {
+      "role": "verdict",
+      "verdict": "UNCHANGED",
+      "held": {
+        "K1_tilt": true,
+        "K2_W1": true,
+        "K3_forecast": true
+      },
+      "changed": [],
+      "K1": {
+        "P": {
+          "detection_rate": 0.9655172413793104,
+          "lead_h_median": 19.166666666666668,
+          "n_failed": 58,
+          "holds": true
+        },
+        "C1": {
+          "detection_rate": 0.9538461538461539,
+          "lead_h_median": 16.5,
+          "n_failed": 65,
+          "holds": true
+        },
+        "C": {
+          "detection_rate": 0.9583333333333334,
+          "lead_h_median": 17.083333333333336,
+          "n_failed": 48,
+          "holds": true
+        }
+      },
+      "K2_detection_diff_vs_P": {
+        "C1": 0.05037261588985725,
+        "C": -0.018373052855811478
+      },
+      "K3_q2p_W2_vs_W1": {
+        "P": "NOT_EARLIER",
+        "C": "NOT_EARLIER"
+      },
+      "C1_W1_A1_W3": {
+        "W1": {
+          "n_nodes": 96,
+          "n_events": 195,
+          "n_excluded": 6,
+          "n_detected": 103,
+          "detection_rate": 0.5282051282051282,
+          "lead_h_median": 6.0,
+          "lead_h_p25": -0.3333333333333333,
+          "n_false_alarms": 43,
+          "node_days": 3140.2083333333335,
+          "fa_per_30d": 0.41080076958800504,
+          "fa_time_frac": 0.06483554583972403
+        },
+        "A1": {
+          "n_nodes": 96,
+          "n_events": 195,
+          "n_excluded": 6,
+          "n_detected": 35,
+          "detection_rate": 0.1794871794871795,
+          "lead_h_median": 7.833333333333333,
+          "lead_h_p25": 2.3333333333333335,
+          "n_false_alarms": 7,
+          "node_days": 3140.2083333333335,
+          "fa_per_30d": 0.06687454388641942,
+          "fa_time_frac": 0.03498286997044115
+        },
+        "W3": {
+          "n_nodes": 96,
+          "n_failed": 65,
+          "n_detected": 62,
+          "detection_rate": 0.9538461538461539,
+          "lead_h_median": 16.5,
+          "lead_h_p25": 9.208333333333332,
+          "lead_h_median_miss0": 16.166666666666668,
+          "n_false_alarms": 42,
+          "node_days": 3140.2083333333335,
+          "fa_per_30d": 0.4012472633185165
+        }
+      },
+      "_meta": [
+        "C",
+        "W1,W2_G_HGB,W3"
+      ]
+    },
+    "Q13b:P:W1": {
+      "role": "descriptive",
+      "verdict": "NOT_TRANSFER",
+      "violations": [
+        {
+          "pair": "LaiChau_001->SonLa_001",
+          "why": [
+            "detection 0.348 < 0.500 - 0.15"
+          ]
+        }
+      ],
+      "not_evaluable_pairs": [],
+      "diagonal_ci_width": {
+        "YenBai_001": 0.22477931266846352,
+        "LaiChau_001": 0.24774936595667163,
+        "SonLa_001": 0.23060419668716386
+      },
+      "descriptive_only_ci_gt_0.3": false,
+      "_meta": [
+        "P",
+        "W1"
+      ]
+    },
+    "Q13b:P:A1": {
+      "role": "descriptive",
+      "verdict": "NOT_TRANSFER",
+      "violations": [
+        {
+          "pair": "YenBai_001->LaiChau_001",
+          "why": [
+            "detection 0.237 < 0.400 - 0.15"
+          ]
+        },
+        {
+          "pair": "LaiChau_001->YenBai_001",
+          "why": [
+            "FA 0.388 > 0.259 + 0.1"
+          ]
+        },
+        {
+          "pair": "SonLa_001->LaiChau_001",
+          "why": [
+            "detection 0.150 < 0.400 - 0.15"
+          ]
+        }
+      ],
+      "not_evaluable_pairs": [],
+      "diagonal_ci_width": {
+        "YenBai_001": 0.26092625661375657,
+        "LaiChau_001": 0.4456641389432484,
+        "SonLa_001": 0.2027428087267646
+      },
+      "descriptive_only_ci_gt_0.3": true,
+      "_meta": [
+        "P",
+        "A1"
+      ]
+    },
+    "Q13b:P:W3": {
+      "role": "descriptive",
+      "verdict": "TRANSFERS",
+      "violations": [],
+      "not_evaluable_pairs": [],
+      "diagonal_ci_width": {
+        "YenBai_001": 0.25,
+        "LaiChau_001": 0.0,
+        "SonLa_001": 0.0
+      },
+      "descriptive_only_ci_gt_0.3": false,
+      "_meta": [
+        "P",
+        "W3"
+      ]
+    },
+    "Q13b:C:W1": {
+      "role": "verdict",
+      "verdict": "NOT_TRANSFER",
+      "violations": [
+        {
+          "pair": "LaiChau_001->YenBai_001",
+          "why": [
+            "FA 0.434 > 0.217 + 0.1"
+          ]
+        },
+        {
+          "pair": "SonLa_001->YenBai_001",
+          "why": [
+            "FA 0.434 > 0.217 + 0.1"
+          ]
+        }
+      ],
+      "not_evaluable_pairs": [],
+      "diagonal_ci_width": {
+        "YenBai_001": 0.368262315270936,
+        "LaiChau_001": 0.3451953408762972,
+        "SonLa_001": 0.2629244015632633
+      },
+      "descriptive_only_ci_gt_0.3": true,
+      "_meta": [
+        "C",
+        "W1"
+      ]
+    },
+    "Q13b:C:A1": {
+      "role": "verdict",
+      "verdict": "TRANSFERS",
+      "violations": [],
+      "not_evaluable_pairs": [],
+      "diagonal_ci_width": {
+        "YenBai_001": 0.4215384615384616,
+        "LaiChau_001": 0.0,
+        "SonLa_001": 0.225
+      },
+      "descriptive_only_ci_gt_0.3": true,
+      "_meta": [
+        "C",
+        "A1"
+      ]
+    },
+    "Q13b:C:W3": {
+      "role": "verdict",
+      "verdict": "TRANSFERS",
+      "violations": [],
+      "not_evaluable_pairs": [],
+      "diagonal_ci_width": {
+        "YenBai_001": 0.0,
+        "LaiChau_001": 0.0,
+        "SonLa_001": 0.2777777777777778
+      },
+      "descriptive_only_ci_gt_0.3": false,
+      "_meta": [
+        "C",
+        "W3"
+      ]
+    },
+    "Q13c:P": {
+      "role": "descriptive",
+      "events": {
+        "EV1": {
+          "ranks": {
+            "D": 0.6666666666666666,
+            "rain_3d_mm": 0.8333333333333334,
+            "rain_30d_mm": 0.4166666666666667,
+            "api_T_era_60": 0.6666666666666666
+          },
+          "SIM_HIGH": false,
+          "adds_over_rain": false,
+          "n_control": 12,
+          "D_event": 1.0
+        },
+        "EV2": {
+          "ranks": {
+            "D": 0.7692307692307692,
+            "rain_3d_mm": 1.0,
+            "rain_30d_mm": 0.6923076923076923,
+            "api_T_era_60": 1.0
+          },
+          "SIM_HIGH": false,
+          "adds_over_rain": false,
+          "n_control": 13,
+          "D_event": 1.0
+        },
+        "EV3": {
+          "ranks": {
+            "D": 0.625,
+            "rain_3d_mm": 0.9166666666666666,
+            "rain_30d_mm": 0.5,
+            "api_T_era_60": 1.0
+          },
+          "SIM_HIGH": false,
+          "adds_over_rain": false,
+          "n_control": 12,
+          "D_event": 1.0
+        }
+      },
+      "n_events": 3,
+      "n_SIM_HIGH": 0,
+      "n_adds_over_rain": 0,
+      "verdict": "NOT_CONSISTENT",
+      "verdict_rain": "RAIN_EXPLAINS",
+      "_meta": [
+        "P",
+        "D"
+      ]
+    },
+    "Q13c:C": {
+      "role": "verdict",
+      "events": {
+        "EV1": {
+          "ranks": {
+            "D": 0.20833333333333331,
+            "rain_3d_mm": 0.8333333333333334,
+            "rain_30d_mm": 0.4166666666666667,
+            "api_T_era_60": 0.6666666666666666
+          },
+          "SIM_HIGH": false,
+          "adds_over_rain": false,
+          "n_control": 12,
+          "D_event": 0.8
+        },
+        "EV2": {
+          "ranks": {
+            "D": 0.9230769230769231,
+            "rain_3d_mm": 1.0,
+            "rain_30d_mm": 0.6923076923076923,
+            "api_T_era_60": 1.0
+          },
+          "SIM_HIGH": true,
+          "adds_over_rain": false,
+          "n_control": 13,
+          "D_event": 0.8636363636363636
+        },
+        "EV3": {
+          "ranks": {
+            "D": 0.8333333333333334,
+            "rain_3d_mm": 0.9166666666666666,
+            "rain_30d_mm": 0.5,
+            "api_T_era_60": 1.0
+          },
+          "SIM_HIGH": true,
+          "adds_over_rain": false,
+          "n_control": 12,
+          "D_event": 0.875
+        }
+      },
+      "n_events": 3,
+      "n_SIM_HIGH": 2,
+      "n_adds_over_rain": 0,
+      "verdict": "CONSISTENT",
+      "verdict_rain": "RAIN_EXPLAINS",
+      "_meta": [
+        "C",
+        "D"
+      ]
+    }
+  }
+}
