@@ -91,6 +91,12 @@ Code đã được chạy thử bằng `--stage smoke` và `--stage dev`. Cả h
   Lần chạy full huấn luyện trên đúng các nút TRAIN đó và suy luận trên 72 thay vì 24 nút (thêm khoảng 800–1 000 s). Ước tính full khoảng 8 200 s ≈ 2,3 h < 4 h.
 - **D27. G7 ở dev: PASS.** LSTM nguồn G seed 17 huấn luyện hai lần cho dự báo giống hệt trên nút VAL dev `V11_9024` (1 768 ô, sai lệch lớn nhất 0,0 ≤ 1e-5).
 
+- **D28. Lần chạy chính thức thứ nhất bị dừng tay.**
+  - Lần chạy `--stage full` đầu tiên bắt đầu lúc 2026-10-22 11:17 UTC trên commit `293527b`.
+  - Khoảng một phút sau, nó bị tạm dừng theo yêu cầu của Quynh, rồi tiến trình mất khi phiên làm việc kết thúc.
+  - Lúc dừng, lần chạy mới qua G1 (PASS) và bước sinh 120 nút; số sự kiện khớp m12_11. Chưa fit xong mô hình nào, chưa chọn ngưỡng, chưa đánh giá TEST, và chưa ghi tệp nào vào `results/m12_15/`.
+  - Lần chạy lại dùng đúng code đó, không sửa gì, và được tính là **lần chạy chính thức thứ hai**. Mọi bước đều tất định (G2, G7), nên lần chạy lại cho đúng kết quả mà lần thứ nhất lẽ ra cho.
+
 ## Lỗi code sửa sau khi chạy thử
 
 Các lần chạy thử chỉ dùng nút dev và nửa TRAIN thật; không kết quả TEST chính thức nào được xem.
