@@ -1,0 +1,50 @@
+2026-10-22T12:53:47+00:00 m12_15 start; stage full; commits {"plan": "9514b61", "addendum": "ef57b60", "addendum2": "54dc888", "deviations": "f5a3878", "head": "f5a3878"}; sequence seeds [17, 29, 41, 53, 67]
+2026-10-22T12:53:47+00:00 hyper-parameters equal the plan tables (G4 assert)
+2026-10-22T12:53:58+00:00 G1 PASS; gpm 2017-2023 ok True; gpm 2010-2016 ok True; noise ranges equal m12_7 True
+2026-10-22T12:54:06+00:00 generated 120 nodes in 8 s; events per set (true theta60, before any warning evaluation): {"TRAIN_G": {"nodes": 24, "failed": 20, "events": 0, "excluded": 0}, "VAL": {"nodes": 24, "failed": 14, "events": 48, "excluded": 0}, "TEST_IN": {"nodes": 24, "failed": 13, "events": 54, "excluded": 2}, "TEST_OUT": {"nodes": 24, "failed": 13, "events": 61, "excluded": 0}}
+2026-10-22T12:57:38+00:00 tabular models fitted in 212 s; pairs {"M": 40294, "G": 33937}
+2026-10-22T13:00:01+00:00 trained LSTM M seed 17: best epoch 7, stop 12, 142 s
+2026-10-22T13:02:42+00:00 trained GRU M seed 17: best epoch 5, stop 10, 162 s
+2026-10-22T13:05:57+00:00 trained TCN M seed 17: best epoch 11, stop 16, 195 s
+2026-10-22T13:07:23+00:00 trained LSTM G seed 17: best epoch 4, stop 9, 86 s
+2026-10-22T13:09:41+00:00 trained GRU G seed 17: best epoch 5, stop 10, 139 s
+2026-10-22T13:12:03+00:00 trained TCN G seed 17: best epoch 8, stop 13, 141 s
+2026-10-22T13:12:03+00:00 sequence training round 1 took 864 s; projected sequence training 4321 s for 5 seeds
+2026-10-22T13:13:57+00:00 trained LSTM M seed 29: best epoch 6, stop 11, 115 s
+2026-10-22T13:16:53+00:00 trained GRU M seed 29: best epoch 7, stop 12, 175 s
+2026-10-22T13:19:55+00:00 trained TCN M seed 29: best epoch 10, stop 15, 182 s
+2026-10-22T13:21:47+00:00 trained LSTM G seed 29: best epoch 7, stop 12, 113 s
+2026-10-22T13:23:32+00:00 trained GRU G seed 29: best epoch 3, stop 8, 105 s
+2026-10-22T13:24:58+00:00 trained TCN G seed 29: best epoch 3, stop 8, 86 s
+2026-10-22T13:27:04+00:00 trained LSTM M seed 41: best epoch 7, stop 12, 126 s
+2026-10-22T13:30:06+00:00 trained GRU M seed 41: best epoch 7, stop 12, 182 s
+2026-10-22T13:31:54+00:00 trained TCN M seed 41: best epoch 4, stop 9, 108 s
+2026-10-22T13:33:29+00:00 trained LSTM G seed 41: best epoch 5, stop 10, 95 s
+2026-10-22T13:35:20+00:00 trained GRU G seed 41: best epoch 3, stop 8, 111 s
+2026-10-22T13:37:41+00:00 trained TCN G seed 41: best epoch 8, stop 13, 141 s
+2026-10-22T13:40:06+00:00 trained LSTM M seed 53: best epoch 9, stop 14, 145 s
+2026-10-22T13:41:46+00:00 trained GRU M seed 53: best epoch 2, stop 7, 99 s
+2026-10-22T13:44:35+00:00 trained TCN M seed 53: best epoch 9, stop 14, 169 s
+2026-10-22T13:45:49+00:00 trained LSTM G seed 53: best epoch 3, stop 8, 75 s
+2026-10-22T13:48:13+00:00 trained GRU G seed 53: best epoch 6, stop 11, 144 s
+2026-10-22T13:50:12+00:00 trained TCN G seed 53: best epoch 6, stop 11, 119 s
+2026-10-22T13:52:58+00:00 trained LSTM M seed 67: best epoch 9, stop 14, 165 s
+2026-10-22T13:54:44+00:00 trained GRU M seed 67: best epoch 2, stop 7, 106 s
+2026-10-22T13:56:43+00:00 trained TCN M seed 67: best epoch 5, stop 10, 120 s
+2026-10-22T13:57:57+00:00 trained LSTM G seed 67: best epoch 3, stop 8, 74 s
+2026-10-22T14:00:28+00:00 trained GRU G seed 67: best epoch 6, stop 11, 150 s
+2026-10-22T14:01:54+00:00 trained TCN G seed 67: best epoch 3, stop 8, 86 s
+2026-10-22T14:01:54+00:00 models fitted (G4 checkpoint): sequence training 3856 s; pairs {"M": 40294, "G": 33937}; sequence fit/ES pairs {"M": [30285, 10009], "G": [27825, 6112]}
+2026-10-22T14:06:19+00:00 thresholds written (G4 checkpoint): {"W1": [16.0, false], "W2b": [38.0, false], "W2_M_HGB": [18.0, false], "W2_M_RF": [18.0, false], "W2_M_Ridge": [17.0, false], "W2_M_XGB": [20.0, false], "W2_M_LGBM": [19.0, false], "W2_M_MLP": [19.0, false], "W2_M_LSTM": [16.0, false], "W2_M_GRU": [17.0, false], "W2_M_TCN": [17.0, false], "W2_G_HGB": [17.0, false], "W2_G_RF": [17.0, false], "W2_G_Ridge": [16.0, false], "W2_G_XGB": [18.0, false], "W2_G_LGBM": [17.0, false], "W2_G_MLP": [17.0, false], "W2_G_LSTM": [16.0, false], "W2_G_GRU": [16.0, false], "W2_G_TCN": [16.0, false], "W3": [0.4, false]}
+2026-10-22T14:06:19+00:00 G2 checks before TEST: {"train_m_n_pairs": 40294, "train_g_n_pairs": 33937, "pairs_equal_m12_11": true, "events_per_set_equal_m12_11": true, "thresholds_equal_m12_11": true, "thresholds_m12_11": {"W1": 16.0, "W2b": 38.0, "W2_M_HGB": 18.0, "W2_M_RF": 18.0, "W2_M_Ridge": 17.0, "W2_G_HGB": 17.0, "W2_G_RF": 17.0, "W2_G_Ridge": 16.0, "W3": 0.4}, "xgb_lgbm_refit_max_abs_diff": {"M_XGB": 0.0, "M_LGBM": 0.0, "G_XGB": 0.0, "G_LGBM": 0.0}, "xgb_lgbm_refit_equal": true}
+2026-10-22T14:06:19+00:00 TEST warning evaluation starts
+2026-10-22T14:15:46+00:00 TEST evaluation done (828 s since VAL inference); Q15b W2_G_LSTM vs W1 NOT_EARLIER
+2026-10-22T14:16:14+00:00 G2 MAE vs m12_11: {"rows": 48, "rows_matched": true, "max_abs_mae_diff": 4.440892098500626e-16, "n_pairs_equal": true, "pass": true, "node_table_vs_m11_forecast_mae_max_diff": 2.220446049250313e-16, "node_table_consistent": true}
+2026-10-22T14:16:14+00:00 Q15a NO; Q15b NOT_EARLIER; Q15c HGB-L1 within 0.02 of P0 False
+2026-10-22T14:18:42+00:00 TSTR Node1: 134 TEST pairs (134 dry), 751 TRAIN pairs, sequence early stopping False (0 ES pairs)
+2026-10-22T14:19:48+00:00 TSTR Node2: 190 TEST pairs (190 dry), 1821 TRAIN pairs, sequence early stopping True (256 ES pairs)
+2026-10-22T14:19:48+00:00 TSTR done in 209 s; E3 PARTIAL (4/10 TSTR_OK)
+2026-10-22T14:19:48+00:00 E4a DISCRIMINATES; E4b RANK_AGREES; tau 0.718
+2026-10-22T14:19:55+00:00 dataset written in 7 s; G8 {"nodes": [{"split": "TEST_OUT", "node_id": "V11_8044", "rows": 4015, "equal": true}, {"split": "TRAIN_M", "node_id": "SIM3012", "rows": 8640, "equal": true}, {"split": "TEST_IN", "node_id": "V11_8139", "rows": 5214, "equal": true}], "sha256_equal": {"m12_15_dataset_train_m.parquet": true, "m12_15_dataset_train_g.parquet": true, "m12_15_dataset_val.parquet": true, "m12_15_dataset_test_in.parquet": true, "m12_15_dataset_test_out.parquet": true, "m12_15_dataset_nodes.parquet": true}, "pass": true, "train_m_equal_m8_make_node": true}; schema True
+2026-10-22T14:19:58+00:00 tables and figures written
+2026-10-22T14:20:13+00:00 m12_15 done: PASS; in 5187 s

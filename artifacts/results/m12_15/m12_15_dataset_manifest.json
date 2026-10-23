@@ -1,0 +1,350 @@
+{
+  "name": "LEWS-Sim v0",
+  "task": "m12_15",
+  "files": {
+    "m12_15_dataset_train_m.parquet": {
+      "split": "TRAIN_M",
+      "rows": 139040,
+      "nodes": 24,
+      "n_failed": 12,
+      "seeds": [
+        3000,
+        3001,
+        3002,
+        3003,
+        3004,
+        3005,
+        3006,
+        3007,
+        3008,
+        3009,
+        3010,
+        3011,
+        3012,
+        3013,
+        3014,
+        3015,
+        3016,
+        3017,
+        3018,
+        3019,
+        3020,
+        3021,
+        3022,
+        3023
+      ],
+      "danger_bins": 16495,
+      "packet_lost_frac": 0.07391398158803222,
+      "sha256": "659845d3725aeec84fa751c8d26d77eb30a36717d5b92777c705b97516063c20"
+    },
+    "m12_15_dataset_train_g.parquet": {
+      "split": "TRAIN_G",
+      "rows": 92440,
+      "nodes": 24,
+      "n_failed": 20,
+      "seeds": [
+        3000,
+        3001,
+        3002,
+        3003,
+        3004,
+        3005,
+        3006,
+        3007,
+        3008,
+        3009,
+        3010,
+        3011,
+        3012,
+        3013,
+        3014,
+        3015,
+        3016,
+        3017,
+        3018,
+        3019,
+        3020,
+        3021,
+        3022,
+        3023
+      ],
+      "danger_bins": 37411,
+      "packet_lost_frac": 0.08177196019039377,
+      "sha256": "16bbafd152c3d8423b5e6d72f0c8c41a4a792d68ce6900f9cf5a3db307a17fa1"
+    },
+    "m12_15_dataset_val.parquet": {
+      "split": "VAL",
+      "rows": 132564,
+      "nodes": 24,
+      "n_failed": 14,
+      "seeds": [
+        8024,
+        8025,
+        8026,
+        8027,
+        8028,
+        8029,
+        8030,
+        8031,
+        8124,
+        8125,
+        8126,
+        8127,
+        8128,
+        8129,
+        8130,
+        8131,
+        8224,
+        8225,
+        8226,
+        8227,
+        8228,
+        8229,
+        8230,
+        8231
+      ],
+      "danger_bins": 42176,
+      "packet_lost_frac": 0.09211399776711626,
+      "sha256": "eabc3073a9c05cca4eb3f0c4fa087431d6043efe49f43c03f825227bd3ba2bd1"
+    },
+    "m12_15_dataset_test_in.parquet": {
+      "split": "TEST_IN",
+      "rows": 139478,
+      "nodes": 24,
+      "n_failed": 13,
+      "seeds": [
+        8032,
+        8033,
+        8034,
+        8035,
+        8036,
+        8037,
+        8038,
+        8039,
+        8132,
+        8133,
+        8134,
+        8135,
+        8136,
+        8137,
+        8138,
+        8139,
+        8232,
+        8233,
+        8234,
+        8235,
+        8236,
+        8237,
+        8238,
+        8239
+      ],
+      "danger_bins": 77263,
+      "packet_lost_frac": 0.08706749451526406,
+      "sha256": "1f8cc2a5eacc631023da4c1d6323be5171b2c7b266f92eb66367d771fad4bd26"
+    },
+    "m12_15_dataset_test_out.parquet": {
+      "split": "TEST_OUT",
+      "rows": 154149,
+      "nodes": 24,
+      "n_failed": 13,
+      "seeds": [
+        8040,
+        8041,
+        8042,
+        8043,
+        8044,
+        8045,
+        8046,
+        8047,
+        8140,
+        8141,
+        8142,
+        8143,
+        8144,
+        8145,
+        8146,
+        8147,
+        8240,
+        8241,
+        8242,
+        8243,
+        8244,
+        8245,
+        8246,
+        8247
+      ],
+      "danger_bins": 41986,
+      "packet_lost_frac": 0.09008167422428949,
+      "sha256": "49ccc633f3ae260200063b4c85ff826a6420bd3b375efa18e6b1bc4956804bc7"
+    },
+    "m12_15_dataset_nodes.parquet": {
+      "split": "ALL",
+      "rows": 120,
+      "nodes": 120,
+      "sha256": "38967a3cd50ee3e6402c7f004a44a32b8770ef97e4f38961f71f5e6ee4c739e8"
+    }
+  },
+  "columns": [
+    "split",
+    "node_id",
+    "timestamp_utc",
+    "soil20_meas",
+    "soil40_meas",
+    "soil60_meas",
+    "tilt_meas",
+    "rain_bin_mm",
+    "label20",
+    "label40",
+    "label60",
+    "packet_lost",
+    "theta20_true",
+    "theta40_true",
+    "theta60_true",
+    "D_true_mm",
+    "danger",
+    "failed_at_utc",
+    "provenance",
+    "rain_source",
+    "rain_site",
+    "rain_year"
+  ],
+  "node_sets_seed_bases": {
+    "TRAIN_G": [
+      3000
+    ],
+    "VAL": [
+      8000,
+      8100,
+      8200
+    ],
+    "TEST_IN": [
+      8000,
+      8100,
+      8200
+    ],
+    "TEST_OUT": [
+      8000,
+      8100,
+      8200
+    ],
+    "TRAIN_M": [
+      3000
+    ]
+  },
+  "years": {
+    "TRAIN_G": [
+      2017,
+      2018
+    ],
+    "VAL": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "TEST_IN": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+    ],
+    "TEST_OUT": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+    ]
+  },
+  "commits": {
+    "plan": "9514b61",
+    "addendum": "ef57b60",
+    "addendum2": "54dc888",
+    "deviations": "f5a3878",
+    "head": "f5a3878"
+  },
+  "generator": "experiments/iot/m12/run_m12_15_deep_baselines.py (simulator m12_10 simulate_node_vn, m12_7 simulate_node)",
+  "noise_ranges": {
+    "phi_20": [
+      0.98,
+      0.98
+    ],
+    "sigma_20": [
+      0.21569224053747607,
+      0.6004073899923431
+    ],
+    "glitch_p_20": [
+      0.014285714285714285,
+      0.05246753246753247
+    ],
+    "glitch_excess_20": [
+      3.1237623762376234,
+      4.2631578947368425
+    ],
+    "phi_40": [
+      0.98,
+      0.98
+    ],
+    "sigma_40": [
+      0.1390870618490682,
+      0.18634536380731553
+    ],
+    "glitch_p_40": [
+      0.0064285714285714285,
+      0.007142857142857143
+    ],
+    "glitch_excess_40": [
+      1.333333333333333,
+      1.5499999999999998
+    ],
+    "phi_60": [
+      0.8500000000000001,
+      0.98
+    ],
+    "sigma_60": [
+      0.0896889509126561,
+      0.18634536380731553
+    ],
+    "glitch_p_60": [
+      0.0,
+      0.002142857142857143
+    ],
+    "glitch_excess_60": [
+      0.5,
+      2.5
+    ],
+    "phi_tilt": [
+      -0.04426685131053846,
+      -0.025440478968714396
+    ],
+    "sigma_tilt": [
+      0.06570560586236018,
+      0.06856714074919573
+    ],
+    "glitch_mean_len": 10.976744186046512,
+    "glitch_dur_n_obs": 43,
+    "glitch_dur_n_censored": 29
+  },
+  "gpm_sha256_lf": {
+    "YenBai_001": "e4e43730b6e19636e6d62d04872535fcc4d20f7862785f92811104ad5144e73d",
+    "LaiChau_001": "34a4e271a79534aa1a7a107407ac13d617f94358733594c1bcb825b097dbcbaf",
+    "SonLa_001": "8ecf3d49925aca6a4de71d9fc2fabdcb01287bb88f6b0db5752d13f88c09fc4c"
+  },
+  "provenance": "SIMULATED_SENSOR",
+  "rain_source_values": [
+    "HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily",
+    "MARKOV"
+  ],
+  "operational_use": "not allowed",
+  "packages": {
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "pyarrow": "25.0.1"
+  }
+}

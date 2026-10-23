@@ -1,0 +1,1072 @@
+{
+  "task": "m12_15",
+  "stage": "full",
+  "overall_status": "PASS",
+  "commits": {
+    "plan": "9514b61",
+    "addendum": "ef57b60",
+    "addendum2": "54dc888",
+    "deviations": "f5a3878",
+    "head": "f5a3878"
+  },
+  "gates": [
+    {
+      "gate_id": "G1_INPUT_SHA256",
+      "status": "PASS",
+      "observed": {
+        "pukrongta_sha256": {
+          "Node1": "3745f1001e43964e5c647a549e5ad88600800c19d38734bc3829c07901a0091c",
+          "Node2": "db04ec1d0055d5898624c54d921b5f0fe6f518e546844fc7919f1b72d6ec4b43",
+          "P0": "e03f69517baa7fc715fe095f7e04be5b4f9e731386e8f87f286524ab226ae855"
+        },
+        "gpm_2017_2023": {
+          "YenBai_001": {
+            "sha256_lf": "5d57ca9e3e1695694af27f275e77a24aab4a0dbfb5b494e329482703c5fab136",
+            "sha256_raw": "0b19c4380862a7409f43129afc1cb16e41033a544a5c6bb537f2b3a9290eb8a4",
+            "sha256_ok": true,
+            "git_clean": true,
+            "rows": 2556,
+            "contiguous_2017_2023": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2023-12-31"
+            ]
+          },
+          "LaiChau_001": {
+            "sha256_lf": "f17bbcccf4dee4c6988108c8de43153419464300e94b488e9d3c00c083e585f6",
+            "sha256_raw": "87a38e4f84c952ed41bbb962d5487c73f3b75a3ce69e4ccc12c2b0485e6ee8c8",
+            "sha256_ok": true,
+            "git_clean": true,
+            "rows": 2556,
+            "contiguous_2017_2023": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2023-12-31"
+            ]
+          },
+          "SonLa_001": {
+            "sha256_lf": "53ea47ee9efef3eb8fca24775d0dcfddd41db87e9ee9e461fb69bf48ab9631a6",
+            "sha256_raw": "3c50a946e6d744a8436778e97df5cc377c12801532e5e9dbab5af2345df83b1f",
+            "sha256_ok": true,
+            "git_clean": true,
+            "rows": 2556,
+            "contiguous_2017_2023": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2023-12-31"
+            ]
+          }
+        },
+        "gpm_2010_2016": {
+          "YenBai_001": {
+            "sha256_lf": "e4e43730b6e19636e6d62d04872535fcc4d20f7862785f92811104ad5144e73d",
+            "sha256_ok": true,
+            "git_tracked_clean": true,
+            "rows": 2557,
+            "contiguous_2010_2016": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2016-12-31"
+            ]
+          },
+          "LaiChau_001": {
+            "sha256_lf": "34a4e271a79534aa1a7a107407ac13d617f94358733594c1bcb825b097dbcbaf",
+            "sha256_ok": true,
+            "git_tracked_clean": true,
+            "rows": 2557,
+            "contiguous_2010_2016": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2016-12-31"
+            ]
+          },
+          "SonLa_001": {
+            "sha256_lf": "8ecf3d49925aca6a4de71d9fc2fabdcb01287bb88f6b0db5752d13f88c09fc4c",
+            "sha256_ok": true,
+            "git_tracked_clean": true,
+            "rows": 2557,
+            "contiguous_2010_2016": true,
+            "nan_may_sep": 0,
+            "nan_dates": [
+              "2016-12-31"
+            ]
+          }
+        },
+        "noise_ranges_equal_m12_7": true
+      }
+    },
+    {
+      "gate_id": "G2_REPRODUCE",
+      "status": "PASS",
+      "observed": {
+        "train_m_n_pairs": 40294,
+        "train_g_n_pairs": 33937,
+        "pairs_equal_m12_11": true,
+        "events_per_set_equal_m12_11": true,
+        "thresholds_equal_m12_11": true,
+        "thresholds_m12_11": {
+          "W1": 16.0,
+          "W2b": 38.0,
+          "W2_M_HGB": 18.0,
+          "W2_M_RF": 18.0,
+          "W2_M_Ridge": 17.0,
+          "W2_G_HGB": 17.0,
+          "W2_G_RF": 17.0,
+          "W2_G_Ridge": 16.0,
+          "W3": 0.4
+        },
+        "xgb_lgbm_refit_max_abs_diff": {
+          "M_XGB": 0.0,
+          "M_LGBM": 0.0,
+          "G_XGB": 0.0,
+          "G_LGBM": 0.0
+        },
+        "xgb_lgbm_refit_equal": true,
+        "forecast_mae_equal_m12_11": {
+          "rows": 48,
+          "rows_matched": true,
+          "max_abs_mae_diff": 4.440892098500626e-16,
+          "n_pairs_equal": true,
+          "pass": true,
+          "node_table_vs_m11_forecast_mae_max_diff": 2.220446049250313e-16,
+          "node_table_consistent": true
+        }
+      }
+    },
+    {
+      "gate_id": "G3_PYTEST_AND_SMOKE",
+      "status": "PASS",
+      "observed": "pytest exit 0 (100 passed in 8.86s); smoke exit 0"
+    },
+    {
+      "gate_id": "G4_NO_LEAKAGE",
+      "status": "PASS",
+      "observed": {
+        "models_fit_on_train_m_train_g_only": true,
+        "sequence_es_nodes_i": {
+          "M": [
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "G": [
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        "es_nodes_ok": true,
+        "log_order": {
+          "fit": 36,
+          "thresholds": 37,
+          "test": 39
+        },
+        "hyper_parameters_asserted": true
+      }
+    },
+    {
+      "gate_id": "G5_ONLY_NEW_M12_15_FILES",
+      "status": "PASS",
+      "observed": {
+        "base": "4fd6925",
+        "unexpected": [],
+        "m12_7_to_14_touched": [],
+        "thresholds_py_changed": false,
+        "satelite_data_changed": false,
+        "preexisting_untracked_ignored": [
+          "scratch/export_lsa2_merged_csv.py",
+          "scratch/export_yenbai_001_daily_csv.py"
+        ]
+      }
+    },
+    {
+      "gate_id": "G6_PROVENANCE",
+      "status": "PASS",
+      "observed": "ok"
+    },
+    {
+      "gate_id": "G7_SEQ_REPRODUCIBLE",
+      "status": "PASS",
+      "observed": {
+        "node": "V11_9024",
+        "n_bins": 1768,
+        "max_abs_diff": 0.0,
+        "tolerance": 1e-05,
+        "pass": true,
+        "source": "results/m12_15_dev\\m12_15_g7.json"
+      }
+    },
+    {
+      "gate_id": "G8_DATASET_REPRODUCIBLE",
+      "status": "PASS",
+      "observed": {
+        "nodes": [
+          {
+            "split": "TEST_OUT",
+            "node_id": "V11_8044",
+            "rows": 4015,
+            "equal": true
+          },
+          {
+            "split": "TRAIN_M",
+            "node_id": "SIM3012",
+            "rows": 8640,
+            "equal": true
+          },
+          {
+            "split": "TEST_IN",
+            "node_id": "V11_8139",
+            "rows": 5214,
+            "equal": true
+          }
+        ],
+        "sha256_equal": {
+          "m12_15_dataset_train_m.parquet": true,
+          "m12_15_dataset_train_g.parquet": true,
+          "m12_15_dataset_val.parquet": true,
+          "m12_15_dataset_test_in.parquet": true,
+          "m12_15_dataset_test_out.parquet": true,
+          "m12_15_dataset_nodes.parquet": true
+        },
+        "pass": true,
+        "train_m_equal_m8_make_node": true
+      }
+    },
+    {
+      "gate_id": "G9_NO_LEAKAGE_DATASET_TSTR",
+      "status": "PASS",
+      "observed": {
+        "node_id_overlap": [],
+        "seed_overlap_except_train_m_train_g": [],
+        "train_m_train_g_share_seeds_by_design": true,
+        "years": {
+          "TRAIN_G": [
+            2017,
+            2018
+          ],
+          "VAL": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "TEST_IN": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016
+          ],
+          "TEST_OUT": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016
+          ]
+        },
+        "test_years_disjoint": true,
+        "tstr_training_before_test_half": {
+          "Node1": {
+            "train_end_bin": 1763,
+            "test_start_bin": 1763,
+            "max_bin_used_in_training": 807,
+            "n_train_pairs": 751,
+            "n_seq_fit_pairs": 751,
+            "n_seq_es_pairs": 0,
+            "seq_early_stopping": false,
+            "n_test_pairs": 134,
+            "ok": true
+          },
+          "Node2": {
+            "train_end_bin": 2370,
+            "test_start_bin": 2370,
+            "max_bin_used_in_training": 2273,
+            "n_train_pairs": 1821,
+            "n_seq_fit_pairs": 1511,
+            "n_seq_es_pairs": 256,
+            "seq_early_stopping": true,
+            "n_test_pairs": 190,
+            "ok": true
+          }
+        }
+      }
+    }
+  ],
+  "events_per_set": {
+    "TRAIN_G": {
+      "nodes": 24,
+      "failed": 20,
+      "events": 0,
+      "excluded": 0
+    },
+    "VAL": {
+      "nodes": 24,
+      "failed": 14,
+      "events": 48,
+      "excluded": 0
+    },
+    "TEST_IN": {
+      "nodes": 24,
+      "failed": 13,
+      "events": 54,
+      "excluded": 2
+    },
+    "TEST_OUT": {
+      "nodes": 24,
+      "failed": 13,
+      "events": 61,
+      "excluded": 0
+    }
+  },
+  "thresholds": {
+    "W1": 16.0,
+    "W2b": 38.0,
+    "W2_M_HGB": 18.0,
+    "W2_M_RF": 18.0,
+    "W2_M_Ridge": 17.0,
+    "W2_M_XGB": 20.0,
+    "W2_M_LGBM": 19.0,
+    "W2_M_MLP": 19.0,
+    "W2_M_LSTM": 16.0,
+    "W2_M_GRU": 17.0,
+    "W2_M_TCN": 17.0,
+    "W2_G_HGB": 17.0,
+    "W2_G_RF": 17.0,
+    "W2_G_Ridge": 16.0,
+    "W2_G_XGB": 18.0,
+    "W2_G_LGBM": 17.0,
+    "W2_G_MLP": 17.0,
+    "W2_G_LSTM": 16.0,
+    "W2_G_GRU": 16.0,
+    "W2_G_TCN": 16.0,
+    "W3": 0.4
+  },
+  "no_feasible": {
+    "W1": false,
+    "W2b": false,
+    "W2_M_HGB": false,
+    "W2_M_RF": false,
+    "W2_M_Ridge": false,
+    "W2_M_XGB": false,
+    "W2_M_LGBM": false,
+    "W2_M_MLP": false,
+    "W2_M_LSTM": false,
+    "W2_M_GRU": false,
+    "W2_M_TCN": false,
+    "W2_G_HGB": false,
+    "W2_G_RF": false,
+    "W2_G_Ridge": false,
+    "W2_G_XGB": false,
+    "W2_G_LGBM": false,
+    "W2_G_MLP": false,
+    "W2_G_LSTM": false,
+    "W2_G_GRU": false,
+    "W2_G_TCN": false,
+    "W3": false
+  },
+  "questions": {
+    "Q15a": {
+      "verdict": "NO",
+      "BEATS_P0": {
+        "Ridge": false,
+        "RF": false,
+        "HGB": false,
+        "XGB": false,
+        "LGBM": false,
+        "HGB-L1": true,
+        "MLP": false,
+        "LSTM": false,
+        "GRU": false,
+        "TCN": false
+      },
+      "by_group": {
+        "Ridge": {
+          "TEST_IN": false,
+          "TEST_OUT": false
+        },
+        "RF": {
+          "TEST_IN": false,
+          "TEST_OUT": false
+        },
+        "HGB": {
+          "TEST_IN": false,
+          "TEST_OUT": false
+        },
+        "XGB": {
+          "TEST_IN": false,
+          "TEST_OUT": false
+        },
+        "LGBM": {
+          "TEST_IN": false,
+          "TEST_OUT": false
+        },
+        "HGB-L1": {
+          "TEST_IN": true,
+          "TEST_OUT": true
+        },
+        "MLP": {
+          "TEST_IN": false,
+          "TEST_OUT": false
+        },
+        "LSTM": {
+          "TEST_IN": false,
+          "TEST_OUT": false
+        },
+        "GRU": {
+          "TEST_IN": false,
+          "TEST_OUT": true
+        },
+        "TCN": {
+          "TEST_IN": false,
+          "TEST_OUT": false
+        }
+      },
+      "rule": "MAE(H[G, m]) < MAE(P0) on TEST-in and TEST-out, m in MLP, LSTM, TCN"
+    },
+    "Q15b": {
+      "verdict": "NOT_EARLIER",
+      "comparison": "W2_G_LSTM vs W1 (Q2' rule)"
+    },
+    "Q15c": {
+      "role": "descriptive",
+      "mae": {
+        "TEST_IN": {
+          "HGB-L1": 0.7981198845002899,
+          "HGB": 0.8706040523852075,
+          "P0": 0.8108382329985951,
+          "HGB-L1_minus_P0": -0.01271834849830522
+        },
+        "TEST_OUT": {
+          "HGB-L1": 1.2633306950082257,
+          "HGB": 1.3370949489312438,
+          "P0": 1.3059827524254402,
+          "HGB-L1_minus_P0": -0.04265205741721445
+        }
+      },
+      "within_0.02_of_P0": false
+    }
+  },
+  "E3": "PARTIAL",
+  "E4a": "DISCRIMINATES",
+  "E4b": "RANK_AGREES",
+  "verdicts": {
+    "Q15b:W2_G_LSTM_vs_W1": {
+      "role": "verdict",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 10,
+          "median_diff_h": 1.5833333333333335,
+          "ci95_h": [
+            0.6666666666666665,
+            2.3333333333333357
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": true
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": 1.4166666666666665,
+          "ci95_h": [
+            0.8333333333333333,
+            2.333333333333333
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "Q15b:W2_G_LSTM_vs_W2_G_HGB": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 10,
+          "median_diff_h": 0.25,
+          "ci95_h": [
+            0.0,
+            1.0833333333333341
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 31,
+          "median_diff_h": 1.5,
+          "ci95_h": [
+            0.8333333333333333,
+            2.1666666666666665
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": true
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_M_HGB_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 8,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -0.33333333333333215,
+            1.6666666666666667
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 27,
+          "median_diff_h": 1.1666666666666665,
+          "ci95_h": [
+            0.5,
+            1.8333333333333335
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_M_RF_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 11,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            0.0,
+            2.166666666666667
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 27,
+          "median_diff_h": 1.5,
+          "ci95_h": [
+            0.8333333333333333,
+            1.8333333333333335
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_M_Ridge_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 8,
+          "median_diff_h": -0.25,
+          "ci95_h": [
+            -0.8333333333333333,
+            0.8333333333333334
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": 0.3333333333333334,
+          "ci95_h": [
+            0.16666666666666663,
+            0.5833333333333334
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_M_XGB_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 8,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -1.3333333333333333,
+            1.1666666666666667
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 26,
+          "median_diff_h": 0.5833333333333335,
+          "ci95_h": [
+            0.3333333333333335,
+            1.0
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_M_LGBM_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 7,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -1.1666666666666643,
+            1.5
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": false,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 26,
+          "median_diff_h": 0.9999999999999998,
+          "ci95_h": [
+            0.5,
+            1.5
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_M_MLP_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 8,
+          "median_diff_h": 0.33333333333333304,
+          "ci95_h": [
+            -1.1666666666666667,
+            3.3333333333333357
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 27,
+          "median_diff_h": 1.8333333333333335,
+          "ci95_h": [
+            0.0,
+            2.5
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_M_LSTM_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 11,
+          "median_diff_h": 2.5,
+          "ci95_h": [
+            0.0,
+            2.9999999999999982
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": true
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": 2.25,
+          "ci95_h": [
+            1.8333333333333335,
+            3.416666666666667
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_M_GRU_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 10,
+          "median_diff_h": 2.583333333333333,
+          "ci95_h": [
+            0.5,
+            3.666666666666667
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": true
+        },
+        "TEST_OUT": {
+          "n_paired": 27,
+          "median_diff_h": 2.0,
+          "ci95_h": [
+            1.5,
+            2.6666666666666665
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_M_TCN_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 10,
+          "median_diff_h": 1.5833333333333335,
+          "ci95_h": [
+            0.0,
+            3.25
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": true
+        },
+        "TEST_OUT": {
+          "n_paired": 26,
+          "median_diff_h": 2.166666666666667,
+          "ci95_h": [
+            1.75,
+            2.583333333333334
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_G_HGB_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 9,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -0.33333333333333337,
+            1.833333333333333
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 27,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -0.33333333333333326,
+            0.33333333333333326
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_G_RF_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 9,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            0.0,
+            2.166666666666666
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": 0.5,
+          "ci95_h": [
+            0.0,
+            1.1666666666666665
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_G_Ridge_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 10,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -0.1666666666666643,
+            0.16666666666666669
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": 0.41666666666666663,
+          "ci95_h": [
+            0.33333333333333326,
+            0.5833333333333333
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_G_XGB_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 8,
+          "median_diff_h": -0.16666666666666669,
+          "ci95_h": [
+            -0.5,
+            1.9999999999999982
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 25,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -0.33333333333333337,
+            0.16666666666666663
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_G_LGBM_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 8,
+          "median_diff_h": 0.3333333333333339,
+          "ci95_h": [
+            -0.33333333333333337,
+            1.833333333333333
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": -0.25,
+          "ci95_h": [
+            -0.5833333333333334,
+            0.0
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_G_MLP_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 8,
+          "median_diff_h": 0.41666666666666674,
+          "ci95_h": [
+            0.0,
+            1.8333333333333333
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": 0.0,
+          "ci95_h": [
+            -1.0,
+            0.4166666666666667
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_G_GRU_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 11,
+          "median_diff_h": 1.833333333333333,
+          "ci95_h": [
+            0.0,
+            2.3333333333333357
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": true
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": 1.5,
+          "ci95_h": [
+            1.1645833333333333,
+            2.083333333333333
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    },
+    "comparison:W2_G_TCN_vs_W1": {
+      "role": "descriptive",
+      "groups": {
+        "TEST_IN": {
+          "n_paired": 10,
+          "median_diff_h": 0.5833333333333333,
+          "ci95_h": [
+            0.0,
+            1.6666666666666663
+          ],
+          "evaluable": true,
+          "lead_ok": false,
+          "detection_ok": true,
+          "fa_ok": true,
+          "all_ok": false
+        },
+        "TEST_OUT": {
+          "n_paired": 28,
+          "median_diff_h": 1.5833333333333333,
+          "ci95_h": [
+            0.6666666666666667,
+            2.75
+          ],
+          "evaluable": true,
+          "lead_ok": true,
+          "detection_ok": true,
+          "fa_ok": false,
+          "all_ok": false
+        }
+      },
+      "verdict": "NOT_EARLIER"
+    }
+  }
+}

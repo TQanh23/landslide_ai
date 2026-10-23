@@ -1,0 +1,265 @@
+{
+  "E4a": "DISCRIMINATES",
+  "friedman_p": 3.0515586453526563e-49,
+  "stability_test_in_vs_test_out": {
+    "kendall_tau": 0.7878787878787877,
+    "p": 0.00010742344075677409,
+    "mean_rank_test_in": {
+      "P0": 3.9583333333333335,
+      "P1": 11.541666666666666,
+      "Ridge": 9.166666666666666,
+      "RF": 7.5,
+      "HGB": 5.625,
+      "XGB": 6.541666666666667,
+      "LGBM": 5.416666666666667,
+      "HGB-L1": 3.125,
+      "MLP": 9.708333333333334,
+      "LSTM": 4.208333333333333,
+      "GRU": 5.208333333333333,
+      "TCN": 6.0
+    },
+    "mean_rank_test_out": {
+      "P0": 4.541666666666667,
+      "P1": 12.0,
+      "Ridge": 7.333333333333333,
+      "RF": 8.333333333333334,
+      "HGB": 6.333333333333333,
+      "XGB": 6.583333333333333,
+      "LGBM": 6.875,
+      "HGB-L1": 2.25,
+      "MLP": 9.291666666666666,
+      "LSTM": 4.583333333333333,
+      "GRU": 3.9583333333333335,
+      "TCN": 5.916666666666667
+    },
+    "train_source": "G",
+    "role": "descriptive"
+  },
+  "agreement_sim_vs_real": {
+    "kendall_tau": 0.7175781594491397,
+    "p": 0.001235678681634664,
+    "ci95_node_bootstrap": [
+      0.5757575757575757,
+      0.7272727272727272
+    ],
+    "n_boot": 2000,
+    "n_boot_nan": 0,
+    "n_sim_nodes": 23,
+    "sim_mean_rank": {
+      "P0": 2.4782608695652173,
+      "P1": 11.543478260869565,
+      "Ridge": 5.869565217391305,
+      "RF": 7.304347826086956,
+      "HGB": 8.695652173913043,
+      "XGB": 8.652173913043478,
+      "LGBM": 7.956521739130435,
+      "HGB-L1": 2.6739130434782608,
+      "MLP": 9.347826086956522,
+      "LSTM": 4.869565217391305,
+      "GRU": 4.304347826086956,
+      "TCN": 4.304347826086956
+    },
+    "real_rank": {
+      "P0": 1.0,
+      "P1": 12.0,
+      "Ridge": 4.0,
+      "RF": 6.0,
+      "HGB": 9.0,
+      "XGB": 8.0,
+      "LGBM": 7.0,
+      "HGB-L1": 5.0,
+      "MLP": 10.0,
+      "LSTM": 11.0,
+      "GRU": 2.0,
+      "TCN": 3.0
+    },
+    "real_mae_pooled": {
+      "P0": 0.5555555555555556,
+      "P1": 1.2839506172839505,
+      "Ridge": 0.6266066661045296,
+      "RF": 0.7368150068617804,
+      "HGB": 0.7735509280843526,
+      "XGB": 0.7479127894245867,
+      "LGBM": 0.7402262247959066,
+      "HGB-L1": 0.6339702789864805,
+      "MLP": 0.8143255970534385,
+      "LSTM": 0.8703481483892618,
+      "GRU": 0.5601734206591639,
+      "TCN": 0.5746497098259012
+    },
+    "sim": "train_source M, TEST-in nodes, dry pairs (since >= 144)",
+    "real": "train_source Sim (TRAIN-M models), Pukrongta TEST half, MAE pooled over Node1 and Node2",
+    "threshold_tau": 0.5,
+    "note": "2 real nodes: no interval on the real side"
+  },
+  "E4b": "RANK_AGREES",
+  "provenance": [
+    "SIMULATED_SENSOR",
+    "THIRD_PARTY_SENSOR"
+  ],
+  "evidence": {
+    "E1": "26/26 ch\u1ec9 s\u1ed1 k\u00eanh \u0111o \u0111\u1ea1t quy t\u1eafc c\u1ee7a m12_7",
+    "E2": "PASS",
+    "E3": "PARTIAL",
+    "E4a": "DISCRIMINATES",
+    "E4b": "RANK_AGREES"
+  },
+  "E3_detail": {
+    "models": {
+      "Ridge": {
+        "sim_le_real": {
+          "Node1": true,
+          "Node2": false
+        },
+        "ratio_tstr_trtr": {
+          "Node1": 0.1677558997784199,
+          "Node2": 1.0075973441398767
+        },
+        "TSTR_OK": false
+      },
+      "RF": {
+        "sim_le_real": {
+          "Node1": true,
+          "Node2": false
+        },
+        "ratio_tstr_trtr": {
+          "Node1": 0.294848053820531,
+          "Node2": 1.11986272120497
+        },
+        "TSTR_OK": false
+      },
+      "HGB": {
+        "sim_le_real": {
+          "Node1": true,
+          "Node2": false
+        },
+        "ratio_tstr_trtr": {
+          "Node1": 0.2844710469655898,
+          "Node2": 1.0598424866899196
+        },
+        "TSTR_OK": false
+      },
+      "XGB": {
+        "sim_le_real": {
+          "Node1": true,
+          "Node2": false
+        },
+        "ratio_tstr_trtr": {
+          "Node1": 0.3430768237621004,
+          "Node2": 1.022774328299604
+        },
+        "TSTR_OK": false
+      },
+      "LGBM": {
+        "sim_le_real": {
+          "Node1": true,
+          "Node2": true
+        },
+        "ratio_tstr_trtr": {
+          "Node1": 0.26951389252872576,
+          "Node2": 0.9706723079666871
+        },
+        "TSTR_OK": true
+      },
+      "HGB-L1": {
+        "sim_le_real": {
+          "Node1": true,
+          "Node2": true
+        },
+        "ratio_tstr_trtr": {
+          "Node1": 0.26199292393570844,
+          "Node2": 0.9912424275419195
+        },
+        "TSTR_OK": true
+      },
+      "MLP": {
+        "sim_le_real": {
+          "Node1": true,
+          "Node2": false
+        },
+        "ratio_tstr_trtr": {
+          "Node1": 0.25525894066499577,
+          "Node2": 1.1653793195959703
+        },
+        "TSTR_OK": false
+      },
+      "LSTM": {
+        "sim_le_real": {
+          "Node1": true,
+          "Node2": false
+        },
+        "ratio_tstr_trtr": {
+          "Node1": 0.27482626120618414,
+          "Node2": 1.5181077514751846
+        },
+        "TSTR_OK": false
+      },
+      "GRU": {
+        "sim_le_real": {
+          "Node1": true,
+          "Node2": true
+        },
+        "ratio_tstr_trtr": {
+          "Node1": 0.19273411269769003,
+          "Node2": 0.8868131437329377
+        },
+        "TSTR_OK": true
+      },
+      "TCN": {
+        "sim_le_real": {
+          "Node1": true,
+          "Node2": true
+        },
+        "ratio_tstr_trtr": {
+          "Node1": 0.13060639298004784,
+          "Node2": 0.9086382134334384
+        },
+        "TSTR_OK": true
+      }
+    },
+    "n_tstr_ok": 4,
+    "n_models": 10,
+    "sim_le_real_per_node": {
+      "Node1": 10,
+      "Node2": 4
+    },
+    "E3": "PARTIAL"
+  },
+  "schema_check": {
+    "files": {
+      "m12_15_dataset_train_m.parquet": {
+        "columns_equal": true,
+        "truth_non_null": true,
+        "failed_at_consistent": true
+      },
+      "m12_15_dataset_train_g.parquet": {
+        "columns_equal": true,
+        "truth_non_null": true,
+        "failed_at_consistent": true
+      },
+      "m12_15_dataset_val.parquet": {
+        "columns_equal": true,
+        "truth_non_null": true,
+        "failed_at_consistent": true
+      },
+      "m12_15_dataset_test_in.parquet": {
+        "columns_equal": true,
+        "truth_non_null": true,
+        "failed_at_consistent": true
+      },
+      "m12_15_dataset_test_out.parquet": {
+        "columns_equal": true,
+        "truth_non_null": true,
+        "failed_at_consistent": true
+      },
+      "nodes_params_present": true
+    },
+    "pass": true
+  },
+  "train_source_values": [
+    "Sim",
+    "Real",
+    "M",
+    "G"
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "statistic": 259.3621794871792,
+  "p_value": 3.0515586453526563e-49,
+  "k": 12,
+  "n_nodes": 48,
+  "significant": true,
+  "mean_rank": {
+    "P0": 4.25,
+    "P1": 11.770833333333334,
+    "Ridge": 8.25,
+    "RF": 7.916666666666667,
+    "HGB": 5.979166666666667,
+    "XGB": 6.5625,
+    "LGBM": 6.145833333333333,
+    "HGB-L1": 2.6875,
+    "MLP": 9.5,
+    "LSTM": 4.395833333333333,
+    "GRU": 4.583333333333333,
+    "TCN": 5.958333333333333
+  },
+  "nemenyi_q_alpha_0.05": 3.2680039244661407,
+  "critical_difference": 2.4051857642588237,
+  "nemenyi_pairs": [
+    {
+      "a": "P0",
+      "b": "P1",
+      "rank_diff": 7.520833333333334,
+      "significant": true
+    },
+    {
+      "a": "P0",
+      "b": "Ridge",
+      "rank_diff": 4.0,
+      "significant": true
+    },
+    {
+      "a": "P0",
+      "b": "RF",
+      "rank_diff": 3.666666666666667,
+      "significant": true
+    },
+    {
+      "a": "P0",
+      "b": "HGB",
+      "rank_diff": 1.729166666666667,
+      "significant": false
+    },
+    {
+      "a": "P0",
+      "b": "XGB",
+      "rank_diff": 2.3125,
+      "significant": false
+    },
+    {
+      "a": "P0",
+      "b": "LGBM",
+      "rank_diff": 1.895833333333333,
+      "significant": false
+    },
+    {
+      "a": "P0",
+      "b": "HGB-L1",
+      "rank_diff": 1.5625,
+      "significant": false
+    },
+    {
+      "a": "P0",
+      "b": "MLP",
+      "rank_diff": 5.25,
+      "significant": true
+    },
+    {
+      "a": "P0",
+      "b": "LSTM",
+      "rank_diff": 0.14583333333333304,
+      "significant": false
+    },
+    {
+      "a": "P0",
+      "b": "GRU",
+      "rank_diff": 0.33333333333333304,
+      "significant": false
+    },
+    {
+      "a": "P0",
+      "b": "TCN",
+      "rank_diff": 1.708333333333333,
+      "significant": false
+    },
+    {
+      "a": "P1",
+      "b": "Ridge",
+      "rank_diff": 3.520833333333334,
+      "significant": true
+    },
+    {
+      "a": "P1",
+      "b": "RF",
+      "rank_diff": 3.854166666666667,
+      "significant": true
+    },
+    {
+      "a": "P1",
+      "b": "HGB",
+      "rank_diff": 5.791666666666667,
+      "significant": true
+    },
+    {
+      "a": "P1",
+      "b": "XGB",
+      "rank_diff": 5.208333333333334,
+      "significant": true
+    },
+    {
+      "a": "P1",
+      "b": "LGBM",
+      "rank_diff": 5.625000000000001,
+      "significant": true
+    },
+    {
+      "a": "P1",
+      "b": "HGB-L1",
+      "rank_diff": 9.083333333333334,
+      "significant": true
+    },
+    {
+      "a": "P1",
+      "b": "MLP",
+      "rank_diff": 2.270833333333334,
+      "significant": false
+    },
+    {
+      "a": "P1",
+      "b": "LSTM",
+      "rank_diff": 7.375000000000001,
+      "significant": true
+    },
+    {
+      "a": "P1",
+      "b": "GRU",
+      "rank_diff": 7.187500000000001,
+      "significant": true
+    },
+    {
+      "a": "P1",
+      "b": "TCN",
+      "rank_diff": 5.812500000000001,
+      "significant": true
+    },
+    {
+      "a": "Ridge",
+      "b": "RF",
+      "rank_diff": 0.33333333333333304,
+      "significant": false
+    },
+    {
+      "a": "Ridge",
+      "b": "HGB",
+      "rank_diff": 2.270833333333333,
+      "significant": false
+    },
+    {
+      "a": "Ridge",
+      "b": "XGB",
+      "rank_diff": 1.6875,
+      "significant": false
+    },
+    {
+      "a": "Ridge",
+      "b": "LGBM",
+      "rank_diff": 2.104166666666667,
+      "significant": false
+    },
+    {
+      "a": "Ridge",
+      "b": "HGB-L1",
+      "rank_diff": 5.5625,
+      "significant": true
+    },
+    {
+      "a": "Ridge",
+      "b": "MLP",
+      "rank_diff": 1.25,
+      "significant": false
+    },
+    {
+      "a": "Ridge",
+      "b": "LSTM",
+      "rank_diff": 3.854166666666667,
+      "significant": true
+    },
+    {
+      "a": "Ridge",
+      "b": "GRU",
+      "rank_diff": 3.666666666666667,
+      "significant": true
+    },
+    {
+      "a": "Ridge",
+      "b": "TCN",
+      "rank_diff": 2.291666666666667,
+      "significant": false
+    },
+    {
+      "a": "RF",
+      "b": "HGB",
+      "rank_diff": 1.9375,
+      "significant": false
+    },
+    {
+      "a": "RF",
+      "b": "XGB",
+      "rank_diff": 1.354166666666667,
+      "significant": false
+    },
+    {
+      "a": "RF",
+      "b": "LGBM",
+      "rank_diff": 1.770833333333334,
+      "significant": false
+    },
+    {
+      "a": "RF",
+      "b": "HGB-L1",
+      "rank_diff": 5.229166666666667,
+      "significant": true
+    },
+    {
+      "a": "RF",
+      "b": "MLP",
+      "rank_diff": 1.583333333333333,
+      "significant": false
+    },
+    {
+      "a": "RF",
+      "b": "LSTM",
+      "rank_diff": 3.520833333333334,
+      "significant": true
+    },
+    {
+      "a": "RF",
+      "b": "GRU",
+      "rank_diff": 3.333333333333334,
+      "significant": true
+    },
+    {
+      "a": "RF",
+      "b": "TCN",
+      "rank_diff": 1.958333333333334,
+      "significant": false
+    },
+    {
+      "a": "HGB",
+      "b": "XGB",
+      "rank_diff": 0.583333333333333,
+      "significant": false
+    },
+    {
+      "a": "HGB",
+      "b": "LGBM",
+      "rank_diff": 0.16666666666666607,
+      "significant": false
+    },
+    {
+      "a": "HGB",
+      "b": "HGB-L1",
+      "rank_diff": 3.291666666666667,
+      "significant": true
+    },
+    {
+      "a": "HGB",
+      "b": "MLP",
+      "rank_diff": 3.520833333333333,
+      "significant": true
+    },
+    {
+      "a": "HGB",
+      "b": "LSTM",
+      "rank_diff": 1.583333333333334,
+      "significant": false
+    },
+    {
+      "a": "HGB",
+      "b": "GRU",
+      "rank_diff": 1.395833333333334,
+      "significant": false
+    },
+    {
+      "a": "HGB",
+      "b": "TCN",
+      "rank_diff": 0.020833333333333925,
+      "significant": false
+    },
+    {
+      "a": "XGB",
+      "b": "LGBM",
+      "rank_diff": 0.41666666666666696,
+      "significant": false
+    },
+    {
+      "a": "XGB",
+      "b": "HGB-L1",
+      "rank_diff": 3.875,
+      "significant": true
+    },
+    {
+      "a": "XGB",
+      "b": "MLP",
+      "rank_diff": 2.9375,
+      "significant": true
+    },
+    {
+      "a": "XGB",
+      "b": "LSTM",
+      "rank_diff": 2.166666666666667,
+      "significant": false
+    },
+    {
+      "a": "XGB",
+      "b": "GRU",
+      "rank_diff": 1.979166666666667,
+      "significant": false
+    },
+    {
+      "a": "XGB",
+      "b": "TCN",
+      "rank_diff": 0.604166666666667,
+      "significant": false
+    },
+    {
+      "a": "LGBM",
+      "b": "HGB-L1",
+      "rank_diff": 3.458333333333333,
+      "significant": true
+    },
+    {
+      "a": "LGBM",
+      "b": "MLP",
+      "rank_diff": 3.354166666666667,
+      "significant": true
+    },
+    {
+      "a": "LGBM",
+      "b": "LSTM",
+      "rank_diff": 1.75,
+      "significant": false
+    },
+    {
+      "a": "LGBM",
+      "b": "GRU",
+      "rank_diff": 1.5625,
+      "significant": false
+    },
+    {
+      "a": "LGBM",
+      "b": "TCN",
+      "rank_diff": 0.1875,
+      "significant": false
+    },
+    {
+      "a": "HGB-L1",
+      "b": "MLP",
+      "rank_diff": 6.8125,
+      "significant": true
+    },
+    {
+      "a": "HGB-L1",
+      "b": "LSTM",
+      "rank_diff": 1.708333333333333,
+      "significant": false
+    },
+    {
+      "a": "HGB-L1",
+      "b": "GRU",
+      "rank_diff": 1.895833333333333,
+      "significant": false
+    },
+    {
+      "a": "HGB-L1",
+      "b": "TCN",
+      "rank_diff": 3.270833333333333,
+      "significant": true
+    },
+    {
+      "a": "MLP",
+      "b": "LSTM",
+      "rank_diff": 5.104166666666667,
+      "significant": true
+    },
+    {
+      "a": "MLP",
+      "b": "GRU",
+      "rank_diff": 4.916666666666667,
+      "significant": true
+    },
+    {
+      "a": "MLP",
+      "b": "TCN",
+      "rank_diff": 3.541666666666667,
+      "significant": true
+    },
+    {
+      "a": "LSTM",
+      "b": "GRU",
+      "rank_diff": 0.1875,
+      "significant": false
+    },
+    {
+      "a": "LSTM",
+      "b": "TCN",
+      "rank_diff": 1.5625,
+      "significant": false
+    },
+    {
+      "a": "GRU",
+      "b": "TCN",
+      "rank_diff": 1.375,
+      "significant": false
+    }
+  ],
+  "rank1_rank2": {
+    "rank1": "HGB-L1",
+    "rank2": "P0",
+    "rank_diff": 1.5625,
+    "significant": false
+  },
+  "train_source": "G",
+  "subset": "all",
+  "provenance": "SIMULATED_SENSOR",
+  "rain_source": "HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily"
+}
