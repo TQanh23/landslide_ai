@@ -43,3 +43,8 @@ Lần chạy dev dùng seed `9000 + i`, chỉ mưa 2017–2018, không đọc t�
 - **D17. G2** so thêm ngưỡng m12_8 (W1 11, W2 14, W2b 40, W3 0,4), số cặp ghép (34, 33) và số cặp huấn luyện H(S1) (40294).
 - **D18. Mục 4.** Số phép so sánh cảnh báo đếm từ gate file: m12_10 (4 bộ × 3 cặp), m12_11, m12_12, m12_15 (`verdicts`), m12_13 và m12_14 (`q2p_*`). Gate của m12_14 chỉ có ở `results/m12_14/` (chưa mirror), nên đọc từ đó.
 - **D19. Hạn chót.** Plan mục 8 đặt hạn có kết quả trước 24/10 12:00; code bắt đầu lúc 11:45 nên kết quả có sau hạn. Theo plan, bài giữ câu "chưa được kiểm tra" trừ khi tác giả quyết định khác; báo cáo ghi rõ điều này.
+
+## Sau lần chạy chính thức thứ nhất (ghi trước lần thứ hai)
+
+- **D20. G4 có dung sai 1e-12.** Lần `g4` thứ nhất (code `fc6aeca`) cho 5/6 CSV bằng hệt, nhưng `wetting_mae.csv` lệch 4,4·10⁻¹⁶ ở một ô (trung vị MAE theo nút, RF nguồn G, TEST_OUT, pha ướt). RF của m12_11 có `n_jobs=-1`, nên tổng các cây theo thứ tự luồng có thể lệch 1 ulp giữa hai tiến trình; file m12_11 không được sửa. G4 giờ so số với dung sai tuyệt đối 1e-12 (chuỗi vẫn bằng hệt) và ghi cờ `exact` cho từng file.
+- **D21. Lần chạy chính thức thứ nhất dừng ở G1 vì lỗi đọc CSV.** G1 so `m12_11_warning_events.csv` đọc bằng bộ phân tích số mặc định của pandas, làm lệch 1 ulp 46/333 giá trị `lead_h`, nên cả bốn bộ (kể cả W1) báo lệch. Ngưỡng và MAE khớp (sai lệch ≤ 4,4·10⁻¹⁶); G2 PASS. Script dừng đúng như plan mục 5, **trước khi ghi hay log bảng Q16 nào**; không kết quả Q16 nào được xem. Sửa: mọi CSV tham chiếu đọc bằng `float_precision="round_trip"` (như m12_11). Đầu ra lần thứ nhất giữ ở `results/m12_16_run1_stopped/`. Không quy tắc hay tham số nào đổi.

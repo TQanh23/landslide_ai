@@ -79,6 +79,7 @@ WARNING_GATES = {"m12_10": "artifacts/results/m12_10/m12_10_gate_result.json",
                  "m12_13": "artifacts/results/m12_13/m12_13_gate_result.json",
                  "m12_14": "results/m12_14/m12_14_gate_result.json",
                  "m12_15": "artifacts/results/m12_15/m12_15_gate_result.json"}
+G4_ATOL = 1e-12  # RF of m12_11 has n_jobs=-1: tree sums in thread order differ by ~1 ulp (D20)
 LOG = []
 
 
@@ -486,7 +487,7 @@ def main(stage, out=None):
         with open(os.path.join(M11_DIR, "m12_11_thresholds.json"), encoding="utf-8") as f:
             thr11 = {d: v["threshold"] for d, v in json.load(f)["thresholds"].items()}
         thr_ok = all(thr["B-GPM"][d] == v for d, v in thr11.items())
-        ref = pd.read_csv(os.path.join(M11_DIR, "m12_11_warning_events.csv"), keep_default_na=False, na_values=[""])
+        ref = pd.read_csv(os.path.join(M11_DIR, "m12_11_warning_events.csv"), keep_default_na=False, na_values=[""], float_precision="round_trip")
         cols = ["node_id", "group", "seed", "failed", "t_c", "t_e", "excluded", "detected", "lead_h", "episode_start",
                 "detector", "threshold"]
         ev_eq = {}
@@ -494,7 +495,7 @@ def main(stage, out=None):
             a = evdf_g[evdf_g["detector"] == det][cols].reset_index(drop=True)
             b = ref[ref["detector"] == det][cols].reset_index(drop=True)
             ev_eq[det] = frames_equal(a, b)[0]
-        m11_mae = pd.read_csv(os.path.join(M11_DIR, "m12_11_forecast_mae.csv"), keep_default_na=False, na_values=[""])
+        m11_mae = pd.read_csv(os.path.join(M11_DIR, "m12_11_forecast_mae.csv"), keep_default_na=False, na_values=[""], float_precision="round_trip")
         mae_d = {}
         for grp in TEST_GROUPS:
             x = ne[(ne["group"] == grp) & (ne["subset"] == "all")]
@@ -505,7 +506,7 @@ def main(stage, out=None):
                             & (m11_mae["subset"] == "all")].iloc[0]
                 mae_d[f"{grp}:{name}_{src}"] = [abs(y["sum_abs_err"].sum() / y["n_pairs"].sum() - r["mae"]),
                                                 int(y["n_pairs"].sum()) == int(r["n_pairs"])]
-        mc = pd.read_csv(os.path.join(M15_DIR, "m12_15_model_comparison.csv"))
+        mc = pd.read_csv(os.path.join(M15_DIR, "m12_15_model_comparison.csv"), float_precision="round_trip")
         for name in G1_TAB:
             for gname in ("TEST_IN", "TEST_OUT", "ALL"):
                 y = wmae[(wmae["group"] == gname) & (wmae["predictor"] == name) & (wmae["train_source"] == "G")
@@ -611,7 +612,7 @@ def main(stage, out=None):
     bad = []
     for f in sorted(os.listdir(OUT)):
         if f.endswith(".csv"):
-            d = pd.read_csv(os.path.join(OUT, f), keep_default_na=False, na_values=[""])
+            d = pd.read_csv(os.path.join(OUT, f), keep_default_na=False, na_values=[""], float_precision="round_trip")
             if not {"provenance", "rain_source"} <= set(d.columns):
                 bad.append(f"{f}: missing column")
             elif set(d["provenance"]) != {PROV_SIM} or not set(d["rain_source"]) <= {RS_GPM, RS_MARKOV}:
@@ -656,7 +657,7 @@ def main(stage, out=None):
 
 
 def g4():
-    """Plan section 5 G4: stage dev twice in fresh processes; every CSV equal (NaN-aware)."""
+    """Plan section 5 G4: stage dev twice in fresh processes; every CSV equal (NaN-aware, numbers within G4_ATOL, D20)."""
     runs = [os.path.join(DEV_OUT, f"run{k}") for k in (1, 2)]
     for r in runs:
         if os.path.isdir(r):
@@ -665,12 +666,13 @@ def g4():
     files = sorted(f for f in os.listdir(runs[0]) if f.endswith(".csv"))
     res = {}
     for f in files:
-        a = pd.read_csv(os.path.join(runs[0], f), keep_default_na=False, na_values=[""])
-        b = pd.read_csv(os.path.join(runs[1], f), keep_default_na=False, na_values=[""])
-        eq, d = frames_equal(a, b)
-        res[f] = {"equal": eq, "max_abs_diff": d}
+        a = pd.read_csv(os.path.join(runs[0], f), keep_default_na=False, na_values=[""], float_precision="round_trip")
+        b = pd.read_csv(os.path.join(runs[1], f), keep_default_na=False, na_values=[""], float_precision="round_trip")
+        eq, d = frames_equal(a, b, G4_ATOL)
+        res[f] = {"equal": eq, "max_abs_diff": d, "exact": bool(eq and d == 0.0)}
     same_files = files == sorted(f for f in os.listdir(runs[1]) if f.endswith(".csv"))
     out = {"script_sha256_lf": sha256_lf(SCRIPT), "runs": runs, "files": res, "same_file_set": same_files,
+           "atol": G4_ATOL,
            "pass": bool(same_files and all(v["equal"] for v in res.values()))}
     write_text(os.path.join(DEV_OUT, P + "g4.json"), json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=2))
