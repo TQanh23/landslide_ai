@@ -33,3 +33,18 @@ Như vậy, verdict "không đạt" dưới GPM vững trước việc rút lạ
 - Chỉ áp dụng cho thí nghiệm 1.
 - Lớp thủy văn chưa được kiểm chứng.
 - Kiểm định đặt ra sau khi xem kết quả.
+
+## Addendum: bootstrap theo cụm điểm-năm (`22af902`, đặt ra sau)
+
+**Kết luận không đổi: vẫn là hàng 2. Ở TEST-out, ΔF vẫn loại 0 khi lấy mẫu lại 15 điểm-năm mưa thay vì 24 nút; ở TEST-in, cả ΔL và ΔF vẫn chưa phân biệt được với nhiễu.** Có một lần chạy, G1–G5 PASS. Ước lượng điểm bằng đúng kết quả theo nút (sai lệch lớn nhất 2,2e−16).
+
+| QV1 | ΔL (KTC 95%, theo cụm) | ΔF đợt/30 ngày (KTC 95%, theo cụm) | Q2′ đạt: Markov / GPM |
+|---|---|---|---|
+| TEST-in | −1,4 h [−2,8; 0,0] | +0,27 [−0,05; 0,64] | 73% / 0% |
+| TEST-out | −0,2 h [−0,7; 0,5] | **+1,14 [0,48; 1,83]** | 85% / 0% |
+
+QV2 (chỉ để mô tả):
+- TEST-in: ΔF = +0,50, KTC [−0,005; 1,06]. KTC này *chứa* 0, khác với kết quả theo nút.
+- TEST-out: ΔF = +1,01, KTC [0,52; 1,48].
+
+Lấy mẫu theo cụm gần như không làm KTC rộng thêm ở phép so sánh chính.

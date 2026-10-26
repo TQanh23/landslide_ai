@@ -1,0 +1,189 @@
+{
+  "task": "m12_18",
+  "plan": "artifacts/decisions/m12_18_plan.md",
+  "resampling_unit": "siteyear",
+  "all_pass": true,
+  "gates": {
+    "G1": {
+      "pass": true,
+      "max_abs_err": 2.220446049250313e-16,
+      "rows": [
+        {
+          "scenario": "M",
+          "group": "TEST_IN",
+          "L": 2.220446049250313e-16,
+          "n_paired": 0.0,
+          "fa1": 5.551115123125783e-17,
+          "fa2": 5.551115123125783e-17,
+          "ft1": 4.163336342344337e-17,
+          "ft2": 9.020562075079397e-17,
+          "dr1": 0.0,
+          "dr2": 0.0
+        },
+        {
+          "scenario": "M",
+          "group": "TEST_OUT",
+          "L": 0.0,
+          "n_paired": 0.0,
+          "fa1": 8.326672684688674e-17,
+          "fa2": 2.7755575615628914e-17,
+          "ft1": 6.418476861114186e-17,
+          "ft2": 8.760353553682876e-17,
+          "dr1": 0.0,
+          "dr2": 0.0
+        },
+        {
+          "scenario": "G_QV1",
+          "group": "TEST_IN",
+          "L": 0.0,
+          "n_paired": 0.0,
+          "fa1": 0.0,
+          "fa2": 0.0,
+          "ft1": 9.71445146547012e-17,
+          "ft2": 7.632783294297951e-17,
+          "dr1": 0.0,
+          "dr2": 0.0
+        },
+        {
+          "scenario": "G_QV1",
+          "group": "TEST_OUT",
+          "L": 2.220446049250313e-16,
+          "n_paired": 0.0,
+          "fa1": 0.0,
+          "fa2": 2.220446049250313e-16,
+          "ft1": 7.632783294297951e-17,
+          "ft2": 8.326672684688674e-17,
+          "dr1": 0.0,
+          "dr2": 0.0
+        },
+        {
+          "scenario": "G_QV2",
+          "group": "TEST_IN",
+          "L": 0.0,
+          "n_paired": 0.0,
+          "fa1": 5.551115123125783e-17,
+          "fa2": 0.0,
+          "ft1": 8.326672684688674e-17,
+          "ft2": 7.632783294297951e-17,
+          "dr1": 0.0,
+          "dr2": 0.0
+        },
+        {
+          "scenario": "G_QV2",
+          "group": "TEST_OUT",
+          "L": 2.220446049250313e-16,
+          "n_paired": 0.0,
+          "fa1": 0.0,
+          "fa2": 0.0,
+          "ft1": 7.632783294297951e-17,
+          "ft2": 3.8163916471489756e-17,
+          "dr1": 0.0,
+          "dr2": 0.0
+        }
+      ]
+    },
+    "G2": {
+      "pass": true,
+      "rows": [
+        {
+          "scenario": "M",
+          "group": "TEST_IN",
+          "n_seeds": 24,
+          "days_equal": true
+        },
+        {
+          "scenario": "M",
+          "group": "TEST_OUT",
+          "n_seeds": 24,
+          "days_equal": true
+        },
+        {
+          "scenario": "G_QV1",
+          "group": "TEST_IN",
+          "n_seeds": 24,
+          "same_seeds": true,
+          "days_equal": true
+        },
+        {
+          "scenario": "G_QV1",
+          "group": "TEST_OUT",
+          "n_seeds": 24,
+          "same_seeds": true,
+          "days_equal": true
+        },
+        {
+          "scenario": "G_QV2",
+          "group": "TEST_IN",
+          "n_seeds": 24,
+          "same_seeds": true,
+          "days_equal": true
+        },
+        {
+          "scenario": "G_QV2",
+          "group": "TEST_OUT",
+          "n_seeds": 24,
+          "same_seeds": true,
+          "days_equal": true
+        }
+      ]
+    },
+    "G3": {
+      "pass": true,
+      "sha256": {
+        "m8_events": "54964fc0e72616773f1ca05e31178c90d969f7bfa6e474c0b0e6bccb08a70152",
+        "m8_nodes": "e019c1dc5d0f1675bd74c3168940b170cce6582bb5b701ab08d4bb93c1aa15bd",
+        "m8_summary": "338de137765a8e2a8db093fe5097093a1220c02363763981df8648fe7bda26a3",
+        "m10_events": "a0e51ed75f244bda89756f718b6b11e16c62741c92925b0402c7799227729cb2",
+        "m10_nodes": "fa4e2840f0c2911147615b3c4ec1c612bfe8de3ac5944470a0d39930a408412f",
+        "m10_summary": "c11e76a58bd09d0f4bf340b16c2551f3472380606d5af47b090ef645444fd431",
+        "m10_windows": "930fb5c8079599bed53534511e7ae98b2f1b55f03894a9d7cf78dff560272ba8"
+      }
+    },
+    "G4": {
+      "pass": true
+    },
+    "G5": {
+      "pass": true,
+      "rows": [
+        {
+          "threshold_set": "QV1",
+          "group": "TEST_IN",
+          "n_clusters": 15,
+          "all_seeds_one_cluster": true
+        },
+        {
+          "threshold_set": "QV1",
+          "group": "TEST_OUT",
+          "n_clusters": 15,
+          "all_seeds_one_cluster": true
+        },
+        {
+          "threshold_set": "QV2",
+          "group": "TEST_IN",
+          "n_clusters": 15,
+          "all_seeds_one_cluster": true
+        },
+        {
+          "threshold_set": "QV2",
+          "group": "TEST_OUT",
+          "n_clusters": 15,
+          "all_seeds_one_cluster": true
+        }
+      ],
+      "point_estimates_max_abs_diff_vs_40da52f": 2.220446049250313e-16
+    }
+  },
+  "q18": {
+    "per_group": {
+      "TEST_IN": {
+        "dL": "NOT_DISTINGUISHABLE",
+        "dF": "NOT_DISTINGUISHABLE"
+      },
+      "TEST_OUT": {
+        "dL": "NOT_DISTINGUISHABLE",
+        "dF": "WORSE"
+      }
+    },
+    "plan_row": "row 2: degradation significant only in TEST_OUT"
+  }
+}
