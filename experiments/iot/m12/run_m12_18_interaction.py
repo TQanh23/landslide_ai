@@ -25,7 +25,10 @@ INPUTS = {
     "m10_events": f"{A}/m12_10/m12_10_warning_events.csv",
     "m10_nodes": f"{A}/m12_10/m12_10_warning_nodes.csv",
     "m10_summary": f"{A}/m12_10/m12_10_warning_summary.csv",
+    "m10_windows": f"{A}/m12_10/m12_10_rain_windows.csv",
 }
+CLUSTER = "siteyear" if "--cluster" in sys.argv and sys.argv[sys.argv.index("--cluster") + 1] == "siteyear" else "node"
+SFX = "_siteyear" if CLUSTER == "siteyear" else ""  # addendum artifacts/decisions/m12_18_addendum_siteyear.md
 GROUPS = ["TEST_IN", "TEST_OUT"]
 N_BOOT, BOOT_SEED = 2000, 17
 LEAD_MIN, FA_TOL, FA_TIME_TOL, MIN_PAIRED = 1.0, 0.1, 0.01, 5  # m12_8 plan section 6
@@ -115,10 +118,19 @@ def reading(lo, hi, bad_sign):
     return "WORSE" if lo > 0 else ("BETTER" if hi < 0 else "NOT_DISTINGUISHABLE")
 
 
+def site_years():
+    """seed -> (site, year) of the node's GPM window (addendum); one row per node."""
+    w = pd.read_csv(INPUTS["m10_windows"])
+    w = w[w["group"].isin(GROUPS)]
+    assert not w["seed"].duplicated().any()
+    return {int(r.seed): (r.site, int(r.year)) for r in w.itertuples()}
+
+
 def main():
     t0 = time.time()
     os.makedirs(OUT, exist_ok=True)
-    log("m12_18 start (reads existing m12_8 / m12_10 results only)")
+    log(f"m12_18 start (reads existing m12_8 / m12_10 results only; resampling unit = {CLUSTER})")
+    sy = site_years()
     h0 = {k: sha(v) for k, v in INPUTS.items()}
     gates = {}
 
@@ -142,7 +154,7 @@ def main():
         g2.append({"scenario": "M", "group": g, "n_seeds": len(M[g]),
                    "days_equal": all(M[g][s]["days1"] == M[g][s]["days2"] for s in M[g])})
 
-    rows = []
+    rows, g5 = [], []
     for qv in ["QV1", "QV2"]:
         g_ev, g_nd = load(INPUTS["m10_events"], INPUTS["m10_nodes"], qv)
         G = {g: per_seed(g_ev, g_nd, g) for g in GROUPS}
@@ -167,9 +179,17 @@ def main():
         for g in GROUPS:
             seeds = np.array(sorted(M[g]))
             fm, fg = stats(M[g], list(seeds)), stats(G[g], list(seeds))
+            clus = sorted({sy[int(s)] for s in seeds})
+            members = {c: [int(s) for s in seeds if sy[int(s)] == c] for c in clus}
+            g5.append({"threshold_set": qv, "group": g, "n_clusters": len(clus),
+                       "all_seeds_one_cluster": sum(len(v) for v in members.values()) == len(seeds)})
             dl, df, dt, pm, pg, pmg, skipped = [], [], [], [], [], [], 0
             for _ in range(N_BOOT):
-                pick = list(rng.choice(seeds, len(seeds), replace=True))
+                if CLUSTER == "siteyear":
+                    idx = rng.choice(len(clus), len(clus), replace=True)
+                    pick = [s for i in idx for s in members[clus[i]]]
+                else:
+                    pick = list(rng.choice(seeds, len(seeds), replace=True))
                 a, b = stats(M[g], pick), stats(G[g], pick)
                 if np.isfinite(a["L"]) and np.isfinite(b["L"]):
                     dl.append(b["L"] - a["L"])
@@ -181,7 +201,7 @@ def main():
             (l_lo, l_hi), (f_lo, f_hi), (t_lo, t_hi) = ci(dl), ci(df), ci(dt)
             rows.append({
                 "threshold_set_gpm": qv, "group": g, "role": "primary" if qv == "QV1" else "descriptive",
-                "n_seeds": len(seeds),
+                "n_seeds": len(seeds), **({"resampling_unit": CLUSTER, "n_clusters": len(clus)} if SFX else {}),
                 "L_markov_h": fm["L"], "L_gpm_h": fg["L"], "n_paired_markov": fm["n_paired"], "n_paired_gpm": fg["n_paired"],
                 "dL_h": fg["L"] - fm["L"], "dL_ci_lo_h": l_lo, "dL_ci_hi_h": l_hi, "dL_reading": reading(l_lo, l_hi, -1),
                 "F_markov_per30d": fm["F"], "F_gpm_per30d": fg["F"],
@@ -194,7 +214,7 @@ def main():
             })
     log("bootstrap done")
     res = pd.DataFrame(rows)
-    res.to_csv(f"{OUT}/{P}interaction.csv", index=False, lineterminator="\n")
+    res.to_csv(f"{OUT}/{P}interaction{SFX}.csv", index=False, lineterminator="\n")
 
     max_err = max(v for r in g1 for k, v in r.items() if k not in ("scenario", "group"))
     gates["G1"] = {"pass": bool(max_err <= 1e-9), "max_abs_err": float(max_err), "rows": g1}
@@ -203,6 +223,12 @@ def main():
     h1 = {k: sha(v) for k, v in INPUTS.items()}
     gates["G3"] = {"pass": h0 == h1, "sha256": h0}
     gates["G4"] = {"pass": bool({"provenance", "rain_source"} <= set(res.columns))}
+    if CLUSTER == "siteyear":
+        old = pd.read_csv(f"{A}/m12_18/{P}interaction.csv")
+        cols = ["L_markov_h", "L_gpm_h", "dL_h", "F_markov_per30d", "F_gpm_per30d", "dF_per30d", "dT"]
+        pt = float((res[cols].to_numpy() - old[cols].to_numpy()).__abs__().max())
+        gates["G5"] = {"pass": all(r["n_clusters"] == 15 and r["all_seeds_one_cluster"] for r in g5) and pt <= 1e-12,
+                       "rows": g5, "point_estimates_max_abs_diff_vs_40da52f": pt}
 
     # plan section 2 table, QV1 only
     prim = res[res["role"] == "primary"]
@@ -215,10 +241,16 @@ def main():
            "plan_row": row}
     log(f"Q18: {row}")
 
-    gate = {"task": "m12_18", "plan": PLAN, "all_pass": all(v["pass"] for v in gates.values()),
+    gate = {"task": "m12_18", "plan": PLAN, "resampling_unit": CLUSTER, "all_pass": all(v["pass"] for v in gates.values()),
             "gates": gates, "q18": q18}
-    with open(f"{OUT}/{P}gate_result.json", "w", newline="\n") as f:
+    with open(f"{OUT}/{P}gate_result{SFX}.json", "w", newline="\n") as f:
         json.dump(gate, f, indent=2, default=str)
+    if SFX:
+        log(f"gates: {', '.join(f'{k}={v['pass']}' for k, v in gates.items())}")
+        log("m12_18 end")
+        with open(f"{OUT}/{P}run_log{SFX}.txt", "w", newline="\n") as f:
+            f.write("\n".join(LOG) + "\n")
+        return
     with open(f"{OUT}/{P}environment.json", "w", newline="\n") as f:
         json.dump({"python": sys.version, "platform": platform.platform(), "numpy": np.__version__,
                    "pandas": pd.__version__, "runtime_s": round(time.time() - t0, 1)}, f, indent=2)
@@ -238,7 +270,9 @@ def mirror():
     os.makedirs(f"{A}/m12_18", exist_ok=True)
     for fn in os.listdir(OUT):
         shutil.copy2(f"{OUT}/{fn}", f"{A}/m12_18/{fn}")
-    shutil.copy2(f"{OUT}/{P}gate_result.json", f"artifacts/gates/{P}gate_result.json")
+    for sfx in ("", "_siteyear"):
+        if os.path.exists(f"{OUT}/{P}gate_result{sfx}.json"):
+            shutil.copy2(f"{OUT}/{P}gate_result{sfx}.json", f"artifacts/gates/{P}gate_result{sfx}.json")
     if os.path.exists(f"{OUT}/{P}report.md"):
         os.makedirs("reports", exist_ok=True)
         shutil.copy2(f"{OUT}/{P}report.md", f"reports/{P}report.md")
