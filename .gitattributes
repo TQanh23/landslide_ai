@@ -1,1 +1,2 @@
 artifacts/** -text
+data/raw/iot_physical/** -text
