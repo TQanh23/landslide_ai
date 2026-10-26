@@ -1,0 +1,41 @@
+{
+  "inputs": {
+    "m8_events": "artifacts/results/m12_8/m12_8_warning_events.csv",
+    "m8_nodes": "artifacts/results/m12_8/m12_8_warning_nodes.csv",
+    "m8_summary": "artifacts/results/m12_8/m12_8_warning_summary.csv",
+    "m10_events": "artifacts/results/m12_10/m12_10_warning_events.csv",
+    "m10_nodes": "artifacts/results/m12_10/m12_10_warning_nodes.csv",
+    "m10_summary": "artifacts/results/m12_10/m12_10_warning_summary.csv"
+  },
+  "groups": [
+    "TEST_IN",
+    "TEST_OUT"
+  ],
+  "n_boot": 2000,
+  "boot_seed": 17,
+  "q2prime": {
+    "lead_min_h": 1.0,
+    "fa_tol_per_30d": 0.1,
+    "fa_time_tol": 0.01,
+    "min_paired": 5
+  },
+  "thresholds": {
+    "markov": {
+      "W1": 11,
+      "W2": 14
+    },
+    "QV1": {
+      "W1": 11,
+      "W2": 14
+    },
+    "QV2": {
+      "W1": 12,
+      "W2": 15
+    }
+  },
+  "provenance": "SIMULATED_SENSOR",
+  "rain_source": {
+    "M": "SIMULATED:markov_m12_7",
+    "G": "HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily"
+  }
+}
