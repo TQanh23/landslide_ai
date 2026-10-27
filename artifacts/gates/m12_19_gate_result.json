@@ -1,0 +1,39 @@
+{
+  "milestone": "m12_19",
+  "overall": "FAIL",
+  "gates": [
+    {
+      "gate_id": "G3_DEBOUNCE_LOGIC",
+      "status": "PASS"
+    },
+    {
+      "gate_id": "G1_INPUTS",
+      "status": "PASS",
+      "observed": {
+        "pukrongta_sha256_ok": true,
+        "gpm_ok": true,
+        "noise_ranges_equal_m12_7_rtol1e-12": true,
+        "noise_ranges_bitwise_equal": false
+      }
+    },
+    {
+      "gate_id": "G2_REPRODUCE_K1",
+      "status": "FAIL",
+      "observed": {
+        "thr_markov_equal_m12_8": true,
+        "thr_gpm_equal_m12_10_qv2": true,
+        "markov_events_fa_equal_m12_8": false,
+        "markov_W1_only_equal_m12_8": true,
+        "gpm_QV1_events_fa_equal_m12_10": false,
+        "gpm_QV1_W1_only_equal_m12_10": true,
+        "gpm_QV2_events_fa_equal_m12_10": false,
+        "gpm_QV2_W1_only_equal_m12_10": true
+      },
+      "note": "D2: W2 differs because H is refit with scikit-learn 1.9.1 (m12_8/m12_10: 1.8.0)"
+    },
+    {
+      "gate_id": "G4_THRESHOLDS_BEFORE_TEST",
+      "status": "PASS"
+    }
+  ]
+}

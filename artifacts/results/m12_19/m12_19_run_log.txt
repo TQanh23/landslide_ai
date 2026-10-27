@@ -1,0 +1,5 @@
+2026-10-27T08:44:57Z m12_19 start; plan commit 5558e78
+2026-10-27T08:45:10Z generated 88 Markov + 64 GPM nodes; H n_pairs 40294 (m12_7 40294)
+2026-10-27T08:45:19Z thresholds written (G4 checkpoint): {"markov_k1": [11.0, 14.0], "gpm_k1": [12.0, 15.0], "markov_k3": [11.0, 12.0], "gpm_k3": [12.0, 14.0], "markov_k6": [10.0, 11.0], "gpm_k6": [12.0, 13.0]}
+2026-10-27T08:45:19Z TEST evaluation starts
+2026-10-27T08:45:19Z gates: {"G3_DEBOUNCE_LOGIC": "PASS", "G1_INPUTS": "PASS", "G2_REPRODUCE_K1": "FAIL", "G4_THRESHOLDS_BEFORE_TEST": "PASS"}; G2 {"thr_markov_equal_m12_8": true, "thr_gpm_equal_m12_10_qv2": true, "markov_events_fa_equal_m12_8": false, "markov_W1_only_equal_m12_8": true, "gpm_QV1_events_fa_equal_m12_10": false, "gpm_QV1_W1_only_equal_m12_10": true, "gpm_QV2_events_fa_equal_m12_10": false, "gpm_QV2_W1_only_equal_m12_10": true}

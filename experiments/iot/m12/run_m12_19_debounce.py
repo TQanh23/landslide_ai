@@ -81,10 +81,10 @@ def summary_rows(rain, tset, k, thr, agg, q2p):
     for grp in GROUPS:
         for det in ("W1", "W2"):
             x = agg[(grp, det)]
-            rows.append({"part": "warning", "rain": rain, "threshold_set": tset, "k_bins": k, "debounce_min": 10 * (k - 1),
+            rows.append({"part": "warning", "rain": rain, "threshold_set": tset, "k_bins": k, "debounce_min": 0 if k == 1 else 10 * k,
                          "group": grp, "detector": det, "threshold": thr[det], **x})
         g = q2p["W2_vs_W1"]["groups"][grp]
-        rows.append({"part": "paired", "rain": rain, "threshold_set": tset, "k_bins": k, "debounce_min": 10 * (k - 1),
+        rows.append({"part": "paired", "rain": rain, "threshold_set": tset, "k_bins": k, "debounce_min": 0 if k == 1 else 10 * k,
                      "group": grp, "detector": "W2_vs_W1", "n_paired": g["n_paired"], "median_diff_h": g["median_diff_h"],
                      "lead_ok": g.get("lead_ok"), "detection_ok": g.get("detection_ok"), "fa_ok": g.get("fa_ok"),
                      "all_ok": g.get("all_ok"), "verdict": q2p["W2_vs_W1"]["verdict"]})
@@ -175,8 +175,10 @@ def main():
     obs2["thr_markov_equal_m12_8"] = all(thr[("markov", 1)][d] == t8[d]["threshold"] for d in ("W1", "W2"))
     obs2["thr_gpm_equal_m12_10_qv2"] = all(thr[("gpm", 1)][d] == t10[d]["threshold"] for d in ("W1", "W2"))
 
-    def same(new, old_ev, old_nd):
+    def same(new, old_ev, old_nd, dets=("W1", "W2")):
         e, n = new
+        old_ev, old_nd = old_ev[old_ev["detector"].isin(dets)], old_nd[old_nd["detector"].isin(dets)]
+        e, n = e[e["detector"].isin(dets)], n[n["detector"].isin(dets)]
         e = e[e["detector"].isin(["W1", "W2"])][["node_id", "t_c", "detector", "detected", "lead_h"]]
         o = old_ev[old_ev["detector"].isin(["W1", "W2"])][["node_id", "t_c", "detector", "detected", "lead_h"]]
         m = o.merge(e, on=["node_id", "t_c", "detector"], suffixes=("", "_re"), how="outer", indicator=True)
@@ -191,11 +193,13 @@ def main():
     if "loss" in nd8.columns:
         nd8 = nd8[nd8["loss"] == 0]
     obs2["markov_events_fa_equal_m12_8"] = same(ev_keep[("markov", "M")], ev8, nd8)
+    obs2["markov_W1_only_equal_m12_8"] = same(ev_keep[("markov", "M")], ev8, nd8, ("W1",))
     ev10, nd10 = pd.read_csv(f"{A}/m12_10/m12_10_warning_events.csv"), pd.read_csv(f"{A}/m12_10/m12_10_warning_nodes.csv")
     for tset in ("QV1", "QV2"):
         f = lambda df: df[(df["threshold_set"] == tset) & (df["rain_split"] == "triangle")]  # noqa: E731
         obs2[f"gpm_{tset}_events_fa_equal_m12_10"] = same(ev_keep[("gpm", tset)], f(ev10), f(nd10))
-    gates.append({"gate_id": "G2_REPRODUCE_K1", "status": "PASS" if all(obs2.values()) else "FAIL", "observed": obs2})
+        obs2[f"gpm_{tset}_W1_only_equal_m12_10"] = same(ev_keep[("gpm", tset)], f(ev10), f(nd10), ("W1",))
+    gates.append({"gate_id": "G2_REPRODUCE_K1", "status": "PASS" if all(obs2.values()) else "FAIL", "observed": obs2, "note": "D2: W2 differs because H is refit with scikit-learn 1.9.1 (m12_8/m12_10: 1.8.0)"})
     gates.append({"gate_id": "G4_THRESHOLDS_BEFORE_TEST", "status": "PASS" if any(
         "thresholds written" in x for x in LOG[:LOG.index(next(x for x in LOG if "TEST evaluation starts" in x))]) else "FAIL"})
     log(f"gates: {json.dumps({g['gate_id']: g['status'] for g in gates})}; G2 {json.dumps(obs2)}")
