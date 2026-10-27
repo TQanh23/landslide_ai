@@ -1,0 +1,5 @@
+2026-10-27T11:40:47Z m12_20 start; plan commit 80b50fd
+2026-10-27T11:41:04Z G3 max |mm_hat - rain| = 0.0250 mm over 128 nodes
+2026-10-27T11:41:10Z thresholds written (G4 checkpoint): {"markov": {"W1": 11.0, "W2": 14.0, "W0": 60.0, "W0_24": 50.0}, "gpm": {"W1": 12.0, "W2": 15.0, "W0": 55.0, "W0_24": 36.0}}
+2026-10-27T11:41:10Z TEST evaluation starts
+2026-10-27T11:41:10Z gates: {"G1_INPUTS": "PASS", "G3_RAIN_ESTIMATE": "PASS", "G2_W1_EQUALS_M12_19": "PASS", "G4_THRESHOLDS_BEFORE_TEST": "PASS"}
