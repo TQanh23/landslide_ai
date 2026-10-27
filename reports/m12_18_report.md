@@ -48,3 +48,30 @@ QV2 (chỉ để mô tả):
 - TEST-out: ΔF = +1,01, KTC [0,52; 1,48].
 
 Lấy mẫu theo cụm gần như không làm KTC rộng thêm ở phép so sánh chính.
+
+## Addendum 2: xác suất đạt đồng thời và KTC theo điểm-năm (27/10, plan `d88e7d5`)
+
+Addendum này đặt ra sau khi xem kết quả, theo phản biện B–D. Nó chỉ đọc lại kết quả có sẵn và chỉ mô tả. Các gate J-G1 đến J-G4 đều PASS.
+
+**Xác suất đạt Q2′.** Mỗi lần rút lấy chung 15 điểm-năm cho cả hai nhóm (2000 lần rút).
+
+| Kịch bản | Đạt TEST_IN | Đạt TEST_OUT | Đạt đồng thời | Tích (nếu độc lập) |
+|---|---|---|---|---|
+| Markov | 0,730 | 0,839 | **0,597** | 0,612 |
+| GPM QV1 (giữ ngưỡng) | 0,000 | 0,000 | 0,000 | 0,000 |
+| GPM QV2 (chọn lại) | 0,002 | 0,000 | 0,000 | 0,000 |
+
+**KTC 95% theo điểm-năm cho hiệu cặp L (h).** Ước lượng điểm không đổi.
+
+| Thí nghiệm | Nhóm | Số cặp | L | KTC theo điểm-năm |
+|---|---|---|---|---|
+| m12_8 Markov | TEST_IN | 34 | 1,42 | [0,00; 2,83] |
+| m12_8 Markov | TEST_OUT | 33 | 1,50 | [1,08; 1,59] |
+| m12_10 GPM QV1 | TEST_IN | 29 | 0,00 | [0,00; 0,75] |
+| m12_10 GPM QV1 | TEST_OUT | 42 | 1,33 | [0,67; 1,83] |
+| m12_10 GPM QV2 | TEST_IN | 28 | 0,00 | [−0,17; 1,33] |
+| m12_10 GPM QV2 | TEST_OUT | 36 | 1,42 | [0,67; 1,75] |
+| m12_11 W2[G,HGB] | TEST_IN | 9 | 0,00 | [0,00; 1,67] (20 cụm) |
+| m12_11 W2[G,HGB] | TEST_OUT | 27 | 0,00 | [−0,25; 0,00] (21 cụm) |
+
+Không có KTC nào đổi phía so với 0 khi so với KTC theo nút. Quy tắc dưới mưa Markov đạt đồng thời ở cả hai nhóm trong 60% số lần lấy mẫu lại; dưới mưa GPM thì không lần nào đạt.

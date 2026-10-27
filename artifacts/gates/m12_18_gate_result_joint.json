@@ -1,0 +1,47 @@
+{
+  "task": "m12_18_addendum2",
+  "plan": "artifacts/decisions/m12_18_addendum2_joint.md",
+  "all_pass": true,
+  "gates": {
+    "J-G2": {
+      "pass": true,
+      "n_clusters": {
+        "TEST_IN": 15,
+        "TEST_OUT": 15
+      },
+      "m12_11": {
+        "TEST_IN": {
+          "n_clusters": 20,
+          "all_seeds_one_cluster": true
+        },
+        "TEST_OUT": {
+          "n_clusters": 21,
+          "all_seeds_one_cluster": true
+        }
+      }
+    },
+    "J-G1": {
+      "pass": true,
+      "max_abs_err": 2.220446049250313e-16
+    },
+    "J-G3": {
+      "pass": true,
+      "sha256": {
+        "m8_events": "54964fc0e72616773f1ca05e31178c90d969f7bfa6e474c0b0e6bccb08a70152",
+        "m8_nodes": "e019c1dc5d0f1675bd74c3168940b170cce6582bb5b701ab08d4bb93c1aa15bd",
+        "m8_summary": "338de137765a8e2a8db093fe5097093a1220c02363763981df8648fe7bda26a3",
+        "m10_events": "a0e51ed75f244bda89756f718b6b11e16c62741c92925b0402c7799227729cb2",
+        "m10_nodes": "fa4e2840f0c2911147615b3c4ec1c612bfe8de3ac5944470a0d39930a408412f",
+        "m10_summary": "c11e76a58bd09d0f4bf340b16c2551f3472380606d5af47b090ef645444fd431",
+        "m10_windows": "930fb5c8079599bed53534511e7ae98b2f1b55f03894a9d7cf78dff560272ba8",
+        "m18_interaction": "6f512467a1ccaa1084792e51a9e70ac64e32841b584b6bb13cb129fce373eb9e",
+        "m11_events": "f0b058eee3e2b38b1ac373c71d9fe2b4e69aec27317b0fcec64ec7a799fbfb10",
+        "m11_summary": "242d60ba8c6d1dfad7eeec9d76de337fe36f6cb70d054913b4391dd3400d7d27",
+        "m11_windows": "bed4f0fcf35acf130ba79b19c78ccf929a1adba09ee5dbe484ce42609f03cb4b"
+      }
+    },
+    "J-G4": {
+      "pass": true
+    }
+  }
+}
