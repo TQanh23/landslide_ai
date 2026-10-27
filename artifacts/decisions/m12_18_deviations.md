@@ -7,3 +7,7 @@
 ## Addendum điểm-năm (`22af902`)
 
 - **D4. Đầu ra của lần chạy mặc định.** Khi kiểm tra code addendum, mình chạy lại chế độ mặc định (theo nút) vào `results/m12_18/`. Bảng `interaction.csv` cho ra đúng bảng của `40da52f`, nhưng `gate_result.json`, `experiment_config.json`, `environment.json` và `run_log.txt` khác ở phần metadata: thêm đầu vào `m10_windows` và trường `resampling_unit`. Các tệp này đã được chép lại từ `artifacts/results/m12_18/` (bản `40da52f`), nên kết quả theo nút vẫn là bản gốc. Chỉ thêm các tệp `_siteyear`.
+
+## D5 (addendum 3, 27/10)
+
+Các số của addendum 3 đã được xem trong một lần đọc lại thăm dò, trước khi commit plan `6e0ca1a`, và đã được dùng trong bản đề xuất gửi Quynh. Plan chỉ ghi lại đúng phép tính đã chạy. Phép tính chỉ để mô tả, không có quy tắc quyết định.

@@ -75,3 +75,26 @@ Addendum này đặt ra sau khi xem kết quả, theo phản biện B–D. Nó c
 | m12_11 W2[G,HGB] | TEST_OUT | 27 | 0,00 | [−0,25; 0,00] (21 cụm) |
 
 Không có KTC nào đổi phía so với 0 khi so với KTC theo nút. Quy tắc dưới mưa Markov đạt đồng thời ở cả hai nhóm trong 60% số lần lấy mẫu lại; dưới mưa GPM thì không lần nào đạt.
+
+## Addendum 3: mô tả cơ chế TEST-in / TEST-out (27/10, plan `6e0ca1a`, D5)
+
+Addendum này được đặt ra sau khi xem kết quả, theo ý G6 của phản biện vòng 2. Các số đã được xem trước khi commit plan (D5), nên toàn bộ chỉ để mô tả. Gate đạt: trung vị khớp `m12_18_interaction.csv`, sai số 2e-16.
+
+| Kịch bản | Nhóm | Cặp | W2 sớm hơn / bằng / muộn hơn | Chạm trần | Trung vị | HL | Cặp nút chậm (trung vị) | Cặp nút nhanh (trung vị) | Phát hiện có lead > 0, W1 / W2 |
+|---|---|---|---|---|---|---|---|---|---|
+| Markov | TEST_IN | 34 | 22 / 6 / 6 | 5 | 1,42 | 1,75 | – | – | 25/35 / 31/37 |
+| Markov | TEST_OUT | 33 | 30 / 2 / 1 | 1 | 1,50 | 1,33 | 1 (2,33) | 32 (1,42) | 32/35 / 32/37 |
+| GPM QV1 | TEST_IN | 29 | 11 / 14 / 4 | 11 | 0,00 | 0,17 | – | – | 26/30 / 26/29 |
+| GPM QV1 | TEST_OUT | 42 | 31 / 6 / 5 | 5 | 1,33 | 1,33 | 6 (0,00) | 36 (1,75) | 38/45 / 47/48 |
+| GPM QV2 | TEST_IN | 28 | 10 / 9 / 9 | 8 | 0,00 | 0,00 | – | – | 24/29 / 25/29 |
+| GPM QV2 | TEST_OUT | 36 | 29 / 5 / 2 | 3 | 1,42 | 1,46 | 4 (0,00) | 32 (1,58) | 31/41 / 41/46 |
+
+- "Chạm trần" là số cặp mà cả hai bộ cùng có lead ≥ 24 h. Nút chậm có i = 40–43, nút nhanh có i = 44–47 (TEST_OUT).
+- Khoảng tham số (`m12_18_param_ranges.csv`):
+  - TRAIN: k₂₀ 0,0069–0,049, k₄₀ 0,0061–0,049, k₆₀ 0,0005–0,0048, rain_mean_mm 0,32–1,50.
+  - TEST_OUT: k₂₀ 0,0011–0,098, k₄₀ 0,0011–0,100, k₆₀ 0,0001–0,0114, rain_mean_mm 0,70–2,24.
+  - TEST_IN nằm trong khoảng của TRAIN.
+
+**Đọc mô tả.**
+- Lợi thế của W2 ở TEST_OUT gần như hoàn toàn đến từ các nút thoát nước nhanh. Dưới cả hai kiểu mưa, 32/33 và 36/42 cặp thuộc nút nhanh.
+- Ở TEST_IN dưới mưa GPM, 11/29 cặp chạm trần: W1 và W2 đều đã bật từ trước t_c − 24 h, nên W2 không còn chỗ để sớm hơn.

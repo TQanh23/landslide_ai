@@ -1,0 +1,8 @@
+{
+  "task": "m12_18_addendum3",
+  "plan": "artifacts/decisions/m12_18_addendum3_mechanism.md",
+  "median_matches_interaction": true,
+  "max_abs_err": 2.220446049250313e-16,
+  "provenance_cols": true,
+  "all_pass": true
+}
