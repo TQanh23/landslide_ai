@@ -1,0 +1,8 @@
+{
+  "python": "3.13.16",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scikit_learn": "1.9.1",
+  "runtime_s": 31.2,
+  "git_head": "d2a711a"
+}

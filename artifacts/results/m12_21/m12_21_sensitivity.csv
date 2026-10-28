@@ -1,0 +1,7 @@
+rain,threshold_set,group,n_paired,median_diff_h,lead_ok,detection_ok,fa_ok_original,fa_ok_prime,group_ok_original,group_ok_prime,verdict_original,verdict_prime,provenance
+markov,M,TEST_IN,34,1.4166666666666665,True,True,True,True,True,True,W2_EARLIER,W2_EARLIER,SIMULATED_SENSOR
+markov,M,TEST_OUT,33,1.3333333333333335,True,True,True,True,True,True,W2_EARLIER,W2_EARLIER,SIMULATED_SENSOR
+gpm,QV1,TEST_IN,29,0.0,False,False,False,False,False,False,W2_NOT_EARLIER,W2_NOT_EARLIER,SIMULATED_SENSOR
+gpm,QV1,TEST_OUT,42,1.5833333333333335,True,True,False,False,False,False,W2_NOT_EARLIER,W2_NOT_EARLIER,SIMULATED_SENSOR
+gpm,QV2,TEST_IN,28,0.0,False,True,False,False,False,False,W2_NOT_EARLIER,W2_NOT_EARLIER,SIMULATED_SENSOR
+gpm,QV2,TEST_OUT,36,1.583333333333333,True,True,False,False,False,False,W2_NOT_EARLIER,W2_NOT_EARLIER,SIMULATED_SENSOR
