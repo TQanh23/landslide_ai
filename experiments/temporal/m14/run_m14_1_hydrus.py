@@ -9,6 +9,8 @@ run_m12_13_era5_coolr.py (node_rho, median_tstar, per_node, api_matrix, rho_curv
 Provenance: GPM IMERG rain, soil properties (OpenLandMap) and ERA5-Land: HISTORICAL_REMOTE_SENSING; HYDRUS-1D and bucket
 soil moisture: model output (SIMULATED). No slope stability, no factor of safety. Experimental prototype; no
 operational claim. HYDRUS work folders are written under results/m14_1/hydrus_ws/ (gitignored, never mirrored).
+Official run 1 failed (G1); its folder is results/m14_1/run1_failed/ and run 2 uses hCritS = 0 and solver setting A
+for all 7 configs (D10). A config that fails in any season is NOT_CONVERGED: no T*, a different class in the count.
 
 Run from the repo root:
     python experiments/temporal/m14/run_m14_1_hydrus.py --stage dev --out <scratch dir>   # 2017, Rosetta x1 only
@@ -61,6 +63,9 @@ CP_CLAY_LOAM = {"thr": 0.095, "ths": 0.41, "Alfa": 0.019, "n": 1.31, "Ks": 6.24}
 L_PORE = 0.5
 ET_MM_DAY = (0.0, 3.0)  # no potential ET column in ERA5-Land: 0 (main), 3 mm/day (sensitivity, plan section 2; D4)
 HCRITA_CM = 1e5
+HCRITS_CM = 0.0  # BC 3 with surface runoff; the phydrus default 1e30 means unlimited ponding (run 1; D10)
+SOLVER = {"maxit": 20, "tolth": 1e-4, "dt": 1e-5, "dtmin": 1e-8}  # setting A (D10); TolH 1 cm, dtMax 1/24 day kept
+RUN1_WS = "results/m14_1/run1_failed/hydrus_ws"
 OBS_DT_DAY = 1 / 24  # hourly obs-node print; daily mean of the 24 values of a day (D5)
 # plan section 3 (m12_13 / m12_14 constants)
 T_GRID = np.geomspace(0.5, 60, 61)
@@ -250,9 +255,10 @@ def run_hydrus(exe, ws, vg, c, rain_mm):
     n = len(rain_mm)
     ml = ps.Model(exe_name=exe, ws_name=ws, name="m14_1", time_unit="days", length_unit="cm")
     print_days = list(range(7, n, 7)) + [n]
-    ml.add_time_info(tinit=0, tmax=n, print_array=print_days, dt=1e-3, dtmin=1e-6, dtmax=OBS_DT_DAY)
+    ml.add_time_info(tinit=0, tmax=n, print_array=print_days, dt=SOLVER["dt"], dtmin=SOLVER["dtmin"],
+                     dtmax=OBS_DT_DAY)
     ml.time_info.update({"lPrint": True, "tPrintInterval": OBS_DT_DAY})
-    ml.add_waterflow(model=0, top_bc=3, bot_bc=4)
+    ml.add_waterflow(model=0, maxit=SOLVER["maxit"], tolth=SOLVER["tolth"], top_bc=3, bot_bc=4)
     m = ml.get_empty_material_df(n=1)
     m.loc[1] = [vg["thr"], vg["ths"], vg["Alfa"], vg["n"], vg["Ks"] * c["ks_scale"], L_PORE]
     ml.add_material(m)
@@ -262,7 +268,7 @@ def run_hydrus(exe, ws, vg, c, rain_mm):
     ml.add_obs_nodes([-float(d) for d in OBS_CM])
     atm = pd.DataFrame({"tAtm": np.arange(1, n + 1, dtype=float), "Prec": rain_mm.to_numpy() / 10.0,
                         "rSoil": np.full(n, c["et_mm_day"] / 10.0)})
-    ml.add_atmospheric_bc(atm, tatm=0.0, prec=0.0, rsoil=0.0, rroot=0.0, hcrita=HCRITA_CM, rb=0.0, hb=0.0, ht=0.0,
+    ml.add_atmospheric_bc(atm, hcrits=HCRITS_CM, tatm=0.0, prec=0.0, rsoil=0.0, rroot=0.0, hcrita=HCRITA_CM, rb=0.0, hb=0.0, ht=0.0,
                           ttop=0.0, tbot=0.0, ampl=0.0)
     with pd.option_context("display.precision", 12):
         ml.write_input()
@@ -271,9 +277,13 @@ def run_hydrus(exe, ws, vg, c, rain_mm):
 
 
 def read_obs(ws):
-    """Obs_Node.out -> DataFrame time, theta_20, theta_40, theta_60 (phydrus readers need pandas < 3)."""
-    rows, started = [], False
-    with open(os.path.join(ws, "Obs_Node.out"), encoding="latin-1") as f:
+    """Obs_Node.out -> (DataFrame time, theta_20, theta_40, theta_60; overflow). phydrus readers need pandas < 3.
+    Reading stops at the first record with a '****' field (value out of the print format; run 1, D10)."""
+    rows, started, overflow = [], False, False
+    path = os.path.join(ws, "Obs_Node.out")
+    if not os.path.exists(path):
+        return pd.DataFrame(columns=["time", "theta_20", "theta_40", "theta_60"]), False
+    with open(path, encoding="latin-1") as f:
         for line in f:
             s = line.split()
             if not s:
@@ -284,9 +294,27 @@ def read_obs(ws):
             if started:
                 if s[0].lower() == "end":
                     break
+                if "*" in line:
+                    overflow = True
+                    break
                 v = [float(x) for x in s]
                 rows.append([v[0], v[2], v[5], v[8]])
-    return pd.DataFrame(rows, columns=["time", "theta_20", "theta_40", "theta_60"])
+    return pd.DataFrame(rows, columns=["time", "theta_20", "theta_40", "theta_60"]), overflow
+
+
+def run_status(ws, rc):
+    """OK, ERROR_MSG (HYDRUS stopped and wrote Error.msg), RC_<code> or OVERFLOW (D10)."""
+    obs, overflow = read_obs(ws)
+    err = os.path.join(ws, "Error.msg")
+    if os.path.exists(err):
+        with open(err, encoding="latin-1") as f:
+            msg = " ".join(f.read().split())
+        status = "ERROR_MSG"
+    else:
+        msg = ""
+        status = f"RC_{rc}" if rc != 0 else "OVERFLOW" if overflow else "OK"
+    t_last = float(obs["time"].max()) if len(obs) else 0.0
+    return status, obs, {"status": status, "t_last_obs_day": t_last, "error_msg": msg}
 
 
 def read_balance(ws):
@@ -410,6 +438,43 @@ def classify(t_h, t_c, t_p):
     return v, dC, dP
 
 
+def verdict_of(h, tb):
+    if not h:
+        return {"verdict": "NOT_CONVERGED", "d_C": None, "d_P": None, "T_star_hydrus_60": None}
+    v, dC, dP = classify(h["60"]["T_star"], tb["C"]["60"]["T_star"], tb["P"]["60"]["T_star"])
+    return {"verdict": v, "d_C": dC, "d_P": dP, "T_star_hydrus_60": h["60"]["T_star"]}
+
+
+def run1_rosetta(wins, gpm, tb):
+    """Run 1 (failed, D10) crashed before writing any output. Status of each of its runs, and T* and the verdict class
+    from its finished Rosetta seasons (hCritS 1e30, default solver), read only with the same functions."""
+    runs = []
+    for name in sorted(os.listdir(RUN1_WS)):
+        ws = os.path.join(RUN1_WS, name)
+        status, obs, st = run_status(ws, 0)  # run 1 return codes were not saved
+        bal = read_balance(ws) if status == "OK" else []
+        runs.append({"run": name, **st, "max_abs_watbalr_pct": float(np.max(np.abs(bal))) if bal else None})
+    ros = {}
+    for k in KS_SCALES:
+        name = cfg_name({"soil": "ROSETTA3", "ks_scale": k, "et_mm_day": 0.0})
+        by_year, bal = {}, []
+        for y in YEARS:
+            ws = os.path.join(RUN1_WS, f"{name}_{y}")
+            status, obs, _ = run_status(ws, 0)
+            assert status == "OK", (ws, status)
+            d, counts = hydrus_daily(obs, pd.Timestamp(y, *SPIN_START))
+            assert (counts == round(1 / OBS_DT_DAY)).all() and len(counts) == len(season_rain(gpm, y))
+            by_year[y] = d
+            bal += read_balance(ws)
+        r = hydrus_tstar(by_year, wins, gpm)
+        ros[name] = {"T_star": {d: r[d]["T_star"] for d in LAYERS}, "rho_max": {d: r[d]["rho_max"] for d in LAYERS},
+                     "max_abs_watbalr_pct": float(np.max(np.abs(bal))), **verdict_of(r, tb)}
+    return {"note": "official run 1, failed G1 (D10); hCritS 1e30 (phydrus default), MaxIt 10, TolTh 1e-3, dt 1e-3, "
+                    "dtMin 1e-6; crashed in read_obs on CARSEL_PARRISH_CL_Ks1_ET0_2017 before writing output; "
+                    "T* recomputed post hoc from its Obs_Node.out files; descriptive only",
+            "runs": runs, "rosetta": ros}
+
+
 # ----------------------------------------------------------------------------- figure
 def figure(daily_h, bucket_daily, wins, gpm, year):
     import matplotlib
@@ -490,9 +555,9 @@ def main(stage, exe, out=None):
             ws = os.path.join(ws_root, f"{name}_{y}")
             rain = season_rain(gpm, y)
             rc = run_hydrus(exe, ws, vg[c["soil"]], c, rain)
-            ok_run = rc == 0 and not os.path.exists(os.path.join(ws, "Error.msg"))
+            status, obs, st = run_status(ws, rc)
+            ok_run = status == "OK"
             bal = read_balance(ws) if ok_run else []
-            obs = read_obs(ws) if ok_run else pd.DataFrame()
             prec = read_atm_prec(ws) * 10.0
             g3_rows.append({"config": name, "year": y, "n_days": len(rain),
                             "max_abs_diff_mm": float(np.max(np.abs(prec - rain.to_numpy()))),
@@ -504,24 +569,48 @@ def main(stage, exe, out=None):
                 full_days = bool((counts == round(1 / OBS_DT_DAY)).all()) and len(counts) == len(rain)
             else:
                 full_days = False
-            g1_rows.append({"config": name, "year": y, "returncode": rc, "ok_run": ok_run, "n_balance_prints": len(bal),
+            g1_rows.append({"config": name, "year": y, "returncode": rc, "ok_run": ok_run, **st,
+                            "n_balance_prints": len(bal),
                             "max_abs_watbalr_pct": float(np.max(np.abs(bal))) if bal else np.nan,
                             "final_watbalr_pct": bal[-1] if bal else np.nan, "hourly_obs_complete": full_days})
             if ok_run:
                 season = d.loc[pd.Timestamp(y, 5, 1):pd.Timestamp(y, *SEASON_END)]
                 rec_rows += recession("HYDRUS", name, -1, season, gpm)
-        log(f"HYDRUS {name}: {len(by_year)}/{len(years)} seasons run")
-        hyd[name] = hydrus_tstar(by_year, wins, gpm) if by_year else None
+        log(f"HYDRUS {name}: {len(by_year)}/{len(years)} seasons run"
+            + "".join(f"; {r['year']} {r['status']} at t {r['t_last_obs_day']:g}" for r in g1_rows
+                      if r["config"] == name and not r["ok_run"]))
+        hyd[name] = hydrus_tstar(by_year, wins, gpm) if len(by_year) == len(years) else None  # else NOT_CONVERGED
         if (c["soil"], c["ks_scale"], c["et_mm_day"]) == ("ROSETTA3", 1.0, 0.0):
             daily_main = by_year
     g1 = pd.DataFrame(g1_rows)
-    ok1 = bool(g1["ok_run"].all() and (g1["max_abs_watbalr_pct"] < G1_BAL_PCT).all() and g1["hourly_obs_complete"].all())
+    g1_cfg = {}
+    for name, g in g1.groupby("config", sort=False):
+        conv = bool(g["ok_run"].all())
+        g1_cfg[name] = {"converged": conv, "n_seasons_ok": int(g["ok_run"].sum()), "n_seasons": len(g),
+                        "max_abs_watbalr_pct": float(g["max_abs_watbalr_pct"].max()) if conv else None,
+                        "status": ("PASS" if (g["max_abs_watbalr_pct"] < G1_BAL_PCT).all()
+                                   and g["hourly_obs_complete"].all() else "FAIL") if conv else "NOT_CONVERGED"}
+    not_conv = [k for k, v in g1_cfg.items() if v["status"] == "NOT_CONVERGED"]
+    bad_conv = [k for k, v in g1_cfg.items() if v["status"] == "FAIL"]
+    ok1 = not not_conv and not bad_conv
+    conv_names = [k for k, v in g1_cfg.items() if v["converged"]]
     gates.append({"gate_id": "G1_HYDRUS_RUNS_BALANCE", "status": "PASS" if ok1 else "FAIL",
                   "observed": {"n_runs": len(g1), "all_ok": bool(g1["ok_run"].all()),
-                               "max_abs_watbalr_pct": float(g1["max_abs_watbalr_pct"].max()), "limit_pct": G1_BAL_PCT,
-                               "hourly_obs_complete": bool(g1["hourly_obs_complete"].all()),
-                               "per_run": g1.to_dict("records")}})
-    log(f"G1 {'PASS' if ok1 else 'FAIL'}: runs {len(g1)}, max |WatBalR| {g1['max_abs_watbalr_pct'].max():.4f} %")
+                               "max_abs_watbalr_pct_converged":
+                                   float(g1.loc[g1["config"].isin(conv_names), "max_abs_watbalr_pct"].max()),
+                               "limit_pct": G1_BAL_PCT, "not_converged_configs": not_conv,
+                               "converged_configs_failing_balance_or_obs": bad_conv,
+                               "rule": "per config: every season OK (no Error.msg, rc 0, no '****'), |WatBalR| < 1 %, "
+                                       "24 hourly obs per day; NOT_CONVERGED reported as a result (D10)",
+                               "per_config": g1_cfg, "per_run": g1.to_dict("records")}})
+    log(f"G1 {'PASS' if ok1 else 'FAIL'}: runs {len(g1)}, per config "
+        f"{jdump({k: [v['status'], v['max_abs_watbalr_pct']] for k, v in g1_cfg.items()})}")
+    main_name = cfg_name({"soil": "ROSETTA3", "ks_scale": 1.0, "et_mm_day": 0.0})
+    expected = {cfg_name({"soil": "CARSEL_PARRISH_CL", "ks_scale": 0.1, "et_mm_day": 0.0})}
+    if bad_conv or main_name in not_conv or set(not_conv) - expected:
+        write_text(os.path.join(OUT, P + "run_log.txt"), "\n".join(LOG) + "\n")
+        write_text(os.path.join(OUT, P + "g1_stop.json"), jdump(gates[-1], indent=2) + "\n")
+        raise SystemExit("G1: stop condition of D10 met; report to Quynh, no further fixes")
     g3 = pd.DataFrame(g3_rows)
     ok3 = bool((g3["max_abs_diff_mm"] <= G3_TOL_MM).all())
     gates.append({"gate_id": "G3_RAIN_INPUT", "status": "PASS" if ok3 else "FAIL",
@@ -540,6 +629,7 @@ def main(stage, exe, out=None):
     trows, summary = [], {}
     era = {d: cal["T_star_era_window"][d] for d in LAYERS}
     src_res = {f"HYDRUS:{k}": v for k, v in hyd.items() if v} | {"BUCKET:P_m1": tb["P"], "BUCKET:C": tb["C"]}
+    summary.update({f"HYDRUS:{k}": "NOT_CONVERGED" for k, v in hyd.items() if not v})
     for key, res in src_res.items():
         summary[key] = {}
         for d in LAYERS:
@@ -553,31 +643,31 @@ def main(stage, exe, out=None):
     summary["ERA5_LAND_window_m12_14"] = {d: {"T_star": era[d], "rho_max": cal["rho_era_window"][d]} for d in LAYERS}
     verdict = None
     if not dev:
-        per = {}
-        for c in [c for c in cfgs if c["et_mm_day"] == 0.0]:
-            name = cfg_name(c)
-            v, dC, dP = classify(hyd[name]["60"]["T_star"], tb["C"]["60"]["T_star"], tb["P"]["60"]["T_star"])
-            per[name] = {"verdict": v, "d_C": dC, "d_P": dP, "T_star_hydrus_60": hyd[name]["60"]["T_star"]}
-        main_name = cfg_name({"soil": "ROSETTA3", "ks_scale": 1.0, "et_mm_day": 0.0})
+        per = {cfg_name(c): verdict_of(hyd[cfg_name(c)], tb) for c in cfgs if c["et_mm_day"] == 0.0}
         mv = per[main_name]["verdict"]
-        n_same = sum(1 for x in per.values() if x["verdict"] == mv)
+        n_same = sum(1 for x in per.values() if x["verdict"] == mv)  # NOT_CONVERGED never equals mv (D10)
         et_name = cfg_name({"soil": "ROSETTA3", "ks_scale": 1.0, "et_mm_day": 3.0})
-        ve = classify(hyd[et_name]["60"]["T_star"], tb["C"]["60"]["T_star"], tb["P"]["60"]["T_star"])
+        ve = verdict_of(hyd[et_name], tb)
         verdict = {"question": "Q14_1", "depth_cm": 60, "role": "verdict", "main_config": main_name,
                    "verdict": mv, "robust": n_same >= ROBUST_MIN, "n_configs_same": n_same, "n_configs": len(per),
                    "label": mv if n_same >= ROBUST_MIN else f"{mv} (SENSITIVE)",
                    "changed_in": [k for k, x in per.items() if x["verdict"] != mv], "per_config": per,
                    "T_star_C_60": tb["C"]["60"]["T_star"], "T_star_P_m1_60": tb["P"]["60"]["T_star"],
                    "T_star_ERA5_window_60": era["60"],
-                   "et_3mm_sensitivity_descriptive": {"config": et_name, "verdict": ve[0], "d_C": ve[1], "d_P": ve[2],
-                                                      "T_star_hydrus_60": hyd[et_name]["60"]["T_star"]},
-                   "rule": "plan section 4: d = |ln T*_HYDRUS - ln T*_bucket|; robust if the same class in >= 4 of 6",
+                   "et_3mm_sensitivity_descriptive": {"config": et_name, **ve},
+                   "not_converged": not_conv,
+                   "rule": "plan section 4: d = |ln T*_HYDRUS - ln T*_bucket|; robust if the same class in >= 4 of 6; "
+                           "NOT_CONVERGED counts as a different class (D10)",
                    "descriptive_only": "20 cm, recession constant, peak lag", "tstar": summary,
                    "recession": recession_summary(rec)}
         write_text(os.path.join(OUT, P + "verdict.json"), jdump(verdict, indent=2) + "\n")
         log(f"Q14_1: {verdict['label']}; per config {jdump({k: [x['verdict'], x['T_star_hydrus_60']] for k, x in per.items()})}; "
-            f"T* C {tb['C']['60']['T_star']:.3g}, P(m=1) {tb['P']['60']['T_star']:.3g}; ET 3 mm/d: {ve[0]}")
-    log(f"T* summary: {jdump({k: {d: v[d]['T_star'] for d in LAYERS} for k, v in summary.items()})}")
+            f"T* C {tb['C']['60']['T_star']:.3g}, P(m=1) {tb['P']['60']['T_star']:.3g}; ET 3 mm/d: {ve['verdict']}")
+        r1 = run1_rosetta(wins, gpm, tb)
+        write_text(os.path.join(OUT, P + "run1_failed_summary.json"), jdump(r1, indent=2) + "\n")
+        log(f"run 1 (failed, D10) Rosetta T* 20/60 and verdict: "
+            f"{jdump({k: [v['T_star']['20'], v['T_star']['60'], v['verdict']] for k, v in r1['rosetta'].items()})}")
+    log(f"T* summary: {jdump({k: {d: v[d]['T_star'] for d in LAYERS} if isinstance(v, dict) else v for k, v in summary.items()})}")
 
     # ---- outputs
     pd.DataFrame([{"soil": s, "ks_scale": k, "config": f"{s}_Ks{k:g}", **{kk: vv for kk, vv in vg[s].items()},
@@ -609,7 +699,8 @@ def main(stage, exe, out=None):
     cfg = {"stage": stage, "site": SITE, "years": years, "configs": [cfg_name(c) for c in cfgs],
            "column_cm": COLUMN_CM, "dx_cm": DX_CM, "obs_cm": OBS_CM, "h_bottom_initial_cm": H_BOTTOM_CM,
            "spin_start": SPIN_START, "season_end": SEASON_END, "top_bc": "3 atmospheric with surface runoff",
-           "bot_bc": "4 free drainage", "hCritA_cm": HCRITA_CM, "l": L_PORE, "obs_print_day": OBS_DT_DAY,
+           "bot_bc": "4 free drainage", "hCritA_cm": HCRITA_CM, "hCritS_cm": HCRITS_CM, "solver_setting_A": SOLVER,
+           "runs": {"dev": 1, "official": "2 (run 1 failed: results/m14_1/run1_failed/; run 2 with D10)"}, "l": L_PORE, "obs_print_day": OBS_DT_DAY,
            "rosetta": ros_raw, "carsel_parrish_clay_loam": CP_CLAY_LOAM, "et_mm_day": ET_MM_DAY,
            "era5_columns": {"used": "none for ET (no potential evaporation column; D4)",
                             "not_used": "evaporation_sum_mm (actual evaporation, mm/day, negative = upward)",
