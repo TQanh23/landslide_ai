@@ -1,0 +1,345 @@
+{
+  "task": "m13_1",
+  "stage": "official",
+  "overall_status": "PASS",
+  "plan_commit": "d3313ed",
+  "deviations_commit": "c19dcba",
+  "gates": [
+    {
+      "gate_id": "G1_EQUIVALENCE",
+      "blocking": true,
+      "status": "PASS",
+      "observed": {
+        "fixture_dir": "D:\\landslide_ai\\tests\\fixtures\\m13_1_golden",
+        "fixture_stage": "official",
+        "fixture_sha256_ok": true,
+        "n_nodes": 24,
+        "seeds": [
+          8564,
+          8565,
+          8566,
+          8567,
+          8568,
+          8569,
+          8570,
+          8588,
+          8595,
+          8597,
+          8631,
+          8634
+        ],
+        "branches": [
+          "C",
+          "P"
+        ],
+        "n_fields_compared": 432,
+        "n_not_equal": 0,
+        "all_exact": true,
+        "max_abs_diff": 0.0,
+        "tolerance": 1e-12,
+        "first_mismatch": null
+      }
+    },
+    {
+      "gate_id": "G2_PHYSICS",
+      "status": "PASS",
+      "observed": {
+        "n_nodes": 100,
+        "n_ok": 100,
+        "n_hydrology_assertion": 0,
+        "n_theta0_gt_theta_s": 0,
+        "theta_le_theta_s_all": true,
+        "theta_s_le_98_all": true,
+        "n_failed": 29,
+        "seeds": [
+          9724,
+          9847
+        ],
+        "sites": {
+          "YenBai_001": 34,
+          "LaiChau_001": 33,
+          "SonLa_001": 33
+        },
+        "note": "water balance and theta bounds: the assertions of hydrology (|balance| < 1e-6 max(1, rain in)) on every node; a node that raised is counted, not dropped"
+      }
+    },
+    {
+      "gate_id": "G3_DETECTORS",
+      "status": "PASS",
+      "observed": {
+        "n_nodes": 96,
+        "n_failed": 29,
+        "n_events_true_theta60": 337,
+        "n_checks": 212,
+        "n_not_equal": 0,
+        "not_equal": [],
+        "headline": {
+          "pooled:ALL:W1": {
+            "n_detected": 148.0,
+            "n": 337.0,
+            "fa_per_30d": 0.5689484112466818,
+            "n_false_alarms": 90.0
+          },
+          "pooled:ALL:W3": {
+            "n_detected": 28.0,
+            "n": 29.0,
+            "fa_per_30d": 0.30343915266489696,
+            "n_false_alarms": 48.0
+          },
+          "per_site:YenBai_001->YenBai_001:W1": {
+            "n_detected": 14.0,
+            "n": 100.0,
+            "fa_per_30d": 0.16826070022071235
+          },
+          "per_site:YenBai_001->YenBai_001:W3": {
+            "n_detected": 10.0,
+            "n": 11.0,
+            "fa_per_30d": 0.26173886700999693
+          }
+        },
+        "thresholds": {
+          "branch": "C",
+          "use": "per_site",
+          "rule": "m12_14 VAL selection (m12_8 plan section 5); not re-selected in m13_1",
+          "per_site": {
+            "YenBai_001": {
+              "W1_rho": 10.0,
+              "W3_tau": 0.4
+            },
+            "LaiChau_001": {
+              "W1_rho": 10.0,
+              "W3_tau": 0.4
+            },
+            "SonLa_001": {
+              "W1_rho": 7.0,
+              "W3_tau": 0.4
+            }
+          },
+          "pooled": {
+            "W1_rho": 9.0,
+            "W3_tau": 0.4
+          }
+        },
+        "references": [
+          "m12_14_summary.csv",
+          "m12_14_warning_events.csv",
+          "m12_14_warning_nodes.csv",
+          "m12_14_transfer_matrix.csv"
+        ]
+      }
+    },
+    {
+      "gate_id": "G4_PIPELINE",
+      "status": "PASS",
+      "observed": {
+        "n_nodes": 6,
+        "seeds": [
+          9924,
+          9925,
+          9926,
+          9927,
+          9928,
+          9929
+        ],
+        "n_envelopes": 44553,
+        "n_packets": 44553,
+        "n_quarantine": 0,
+        "quarantine_reasons": [],
+        "quarantine_only_known": true,
+        "conservation": true,
+        "simulated_sensors_missing_equals_lost": true,
+        "simulated_sensors_values_equal": true,
+        "not_simulated_all_missing": true,
+        "n_lost_inside_span": 3792,
+        "n_lost_outside_span": 0,
+        "feature_rows_equal_grid_rows": true,
+        "stage_counts": {
+          "envelopes": 44553,
+          "feature_rows": 48345,
+          "grid_bins": 48345,
+          "grid_empty_bins": 3792,
+          "long_rows": 628485,
+          "packets": 44553,
+          "qc_health_rows": 628485,
+          "quarantine": 0
+        }
+      }
+    },
+    {
+      "gate_id": "G5_TESTS",
+      "status": "PASS",
+      "observed": {
+        "pytest_returncode": 0,
+        "pytest_summary": "115 passed in 8.42s",
+        "smoke_returncode": 0,
+        "smoke_last_line": "ALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!"
+      }
+    }
+  ],
+  "seeds": {
+    "G2": [
+      9724,
+      9847,
+      100
+    ],
+    "G4": [
+      9924,
+      9929,
+      6
+    ],
+    "S1": [
+      9974,
+      9976,
+      3
+    ],
+    "dev": [
+      9624,
+      9639,
+      16
+    ],
+    "n_used_checked": 3492
+  },
+  "scenario_S1": {
+    "check": {
+      "gpm_point_file": [
+        104.08,
+        21.81
+      ],
+      "gpm_point_scenario": [
+        104.08,
+        21.81
+      ],
+      "points_equal": true,
+      "n_positives_mcc": 1171,
+      "centre": [
+        104.08511786565197,
+        21.805870472173698
+      ],
+      "distance_km": 0.699373248052377,
+      "nearest_positive_km": 0.022146280042547702,
+      "max_km": 15.0,
+      "within": true,
+      "source": "artifacts/results/lsa2_5/lsa2_5_explore_20170802_positives.parquet",
+      "event_day_rain_mm": 28.58909136751764
+    },
+    "alarms": [
+      {
+        "node_id": "S1_9974",
+        "seed": 9974,
+        "site": "YenBai_001",
+        "branch": "C",
+        "w1_rho": 10.0,
+        "w3_tau": 0.4,
+        "w1_first_on_utc": "2017-06-21 00:40:00+00:00",
+        "w1_first_on_h_from_event_day": -1007.33,
+        "w1_n_episodes": 1,
+        "w3_first_on_utc": "",
+        "w3_first_on_h_from_event_day": NaN,
+        "w3_n_episodes": 0,
+        "failed_simulated": false,
+        "t_f_utc": "",
+        "t_f_h_from_event_day": NaN,
+        "danger_first_tc_utc": "",
+        "n_danger_runs": 0,
+        "theta60_max": 72.94658663210224,
+        "theta_crit": 80.75633514888904,
+        "n_bins": 8640,
+        "n_lost": 685,
+        "provenance": "SIMULATED_SENSOR",
+        "rain_source": "HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily",
+        "scenario": "MCC_2017-08-02",
+        "event_date": "2017-08-02",
+        "note": "failure is simulated (theta_crit), not a real event; descriptive, no verdict"
+      },
+      {
+        "node_id": "S1_9975",
+        "seed": 9975,
+        "site": "YenBai_001",
+        "branch": "C",
+        "w1_rho": 10.0,
+        "w3_tau": 0.4,
+        "w1_first_on_utc": "",
+        "w1_first_on_h_from_event_day": NaN,
+        "w1_n_episodes": 0,
+        "w3_first_on_utc": "2017-08-07 16:30:00+00:00",
+        "w3_first_on_h_from_event_day": 136.5,
+        "w3_n_episodes": 1,
+        "failed_simulated": false,
+        "t_f_utc": "",
+        "t_f_h_from_event_day": NaN,
+        "danger_first_tc_utc": "",
+        "n_danger_runs": 0,
+        "theta60_max": 65.58855216337025,
+        "theta_crit": 73.82297287956816,
+        "n_bins": 8640,
+        "n_lost": 677,
+        "provenance": "SIMULATED_SENSOR",
+        "rain_source": "HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily",
+        "scenario": "MCC_2017-08-02",
+        "event_date": "2017-08-02",
+        "note": "failure is simulated (theta_crit), not a real event; descriptive, no verdict"
+      },
+      {
+        "node_id": "S1_9976",
+        "seed": 9976,
+        "site": "YenBai_001",
+        "branch": "C",
+        "w1_rho": 10.0,
+        "w3_tau": 0.4,
+        "w1_first_on_utc": "2017-06-21 17:30:00+00:00",
+        "w1_first_on_h_from_event_day": -990.5,
+        "w1_n_episodes": 1,
+        "w3_first_on_utc": "",
+        "w3_first_on_h_from_event_day": NaN,
+        "w3_n_episodes": 0,
+        "failed_simulated": false,
+        "t_f_utc": "",
+        "t_f_h_from_event_day": NaN,
+        "danger_first_tc_utc": "",
+        "n_danger_runs": 0,
+        "theta60_max": 43.356084412700405,
+        "theta_crit": 46.82325486472888,
+        "n_bins": 8640,
+        "n_lost": 536,
+        "provenance": "SIMULATED_SENSOR",
+        "rain_source": "HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily",
+        "scenario": "MCC_2017-08-02",
+        "event_date": "2017-08-02",
+        "note": "failure is simulated (theta_crit), not a real event; descriptive, no verdict"
+      }
+    ]
+  },
+  "scenario_S2": {
+    "scenario": "TT_2017-10-10",
+    "status": "SKIPPED",
+    "reason": "no GPM IMERG file at Tram Tau in satelite_data/data/gpm_imerg_csv (plan section 4: optional)"
+  },
+  "thresholds_used_for_S1": {
+    "W1_rho": 10.0,
+    "W3_tau": 0.4
+  },
+  "config": {
+    "path": "config/simulator_v1.yaml",
+    "sources": {
+      "calibration": {
+        "path": "artifacts/results/m12_14/m12_14_calibration.json",
+        "sha256": "e301854e70a65b7e9d308f0744092caab32986ff499ed0ac2f36d68c0fcbb318",
+        "key": "Q14a.per_site"
+      },
+      "thresholds": {
+        "path": "artifacts/results/m12_14/m12_14_thresholds.json",
+        "sha256": "941e09fcd8c96a7281774604b782c8743f6220c4542d0526d194ccd4b4fff39e",
+        "key": "per_site.C, pooled.C"
+      },
+      "noise_ranges": {
+        "path": "artifacts/results/m12_7/m12_7_sim_check.json",
+        "sha256": "2ae9cb8f8dd811725798b8f389d621cc1ec5bc6271742feee2ea4bb398da2057",
+        "key": "noise_ranges"
+      },
+      "results_m12_14_copies_equal": {
+        "m12_14_calibration.json": true,
+        "m12_14_thresholds.json": true
+      }
+    }
+  }
+}
