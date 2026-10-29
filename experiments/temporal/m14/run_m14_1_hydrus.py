@@ -412,6 +412,8 @@ def recession(source, cfg, node, daily, gpm):
 
 
 def recession_summary(df):
+    if df.empty:  # no storm meets the plan rule in the GPM series (D12)
+        return {"n_storms": 0, "rule": f"GPM >= {STORM_MM:g} mm, next {DRY_DAYS} days < {DRY_MM:g} mm (D7, D12)"}
     out = {}
     for (src, cfg), g in df.groupby(["source", "config"], sort=False):
         o = {}
@@ -660,7 +662,9 @@ def main(stage, exe, out=None, reuse=False):
     for br in ("P", "C"):
         for s, dfb in bdaily[br].items():
             rec_rows += recession(f"BUCKET_{br}", "C_SOIL_m1" if br == "P" else "C_SOIL_m_site", s, dfb, gpm)
-    rec = pd.DataFrame(rec_rows)
+    rec = pd.DataFrame(rec_rows, columns=["source", "config", "node_seed", "storm_date", "rain_mm", "depth_cm",
+                                          "tau_days", "status", "peak_day_after_storm"])
+    log(f"recession: {rec['storm_date'].nunique()} storms meet the plan rule (D12 if 0)")
 
     # ---- T* table and verdict
     trows, summary = [], {}

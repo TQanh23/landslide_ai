@@ -80,3 +80,8 @@ File này được ghi ngày 2026-10-29, sau khi viết code và chạy dev mộ
   - Hằng số suy giảm và độ trễ đỉnh lấy từ mọi mùa hội tụ, kể cả của cấu hình không đủ 7/7 mùa, như D7.
   - **Giới hạn thêm**, ngoài plan mục 5: với biên có runoff (`hCritS` = 0), HYDRUS chỉ hội tụ khi mưa ngày thấp hơn Ks rõ rệt. Các ngày hỏng có mưa xấp xỉ hoặc vượt Ks. Vì vậy kiểm tra chỉ bao được một phần dải Ks của plan, và bỏ đúng những ngày mưa lớn nhất.
   - **Số lần chạy:** dev 1; chính thức 2, cả hai dừng ở G1. Kết quả m14_1 lấy từ lần 2, theo D11.
+
+- **D12. Không có trận nào cho hằng số suy giảm và độ trễ đỉnh.** Ghi ngày 2026-10-29, khi tính kết quả lần 2 (`--reuse-ws`), trước khi T\* được tính hay xem.
+  - Theo định nghĩa của plan mục 3 (D7), một trận là ngày GPM ≥ 20 mm mà 5 ngày sau đều < 1 mm. Chuỗi GPM `YenBai_001` tháng 5–10, 2017–2023 có 155 ngày ≥ 20 mm, nhưng không ngày nào có 5 ngày khô theo sau. Vì vậy chỉ số 2 và 3 của plan không có giá trị nào, cho cả HYDRUS và bể chứa.
+  - Script dừng ở `recession_summary` vì bảng rỗng. Script được sửa để ghi bảng rỗng và tóm tắt `n_storms = 0`.
+  - Định nghĩa không được nới (ví dụ ít ngày khô hơn hoặc ngưỡng khô cao hơn), vì đó là thêm chỉ số sau khi đã thấy dữ liệu.
