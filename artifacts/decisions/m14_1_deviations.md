@@ -63,3 +63,20 @@ File này được ghi ngày 2026-10-29, sau khi viết code và chạy dev mộ
   - **Dừng.** Nếu ở lần 2 cấu hình chính (Rosetta, Ks × 1) không hội tụ, hoặc một cấu hình khác ngoài CP Ks × 0,1 không hội tụ, hoặc một cấu hình hội tụ có |WatBalR| ≥ 1 %, thì dừng và báo Quynh, không sửa thêm.
   - **So với lần 1.** Lần 1 không ghi T\*, nhưng `Obs_Node.out` của 21 mùa Rosetta còn đủ. Script tính T\* và verdict từ các file đó bằng cùng hàm, chỉ đọc, và ghi vào `m14_1_run1_failed_summary.json` cùng trạng thái từng lần chạy của lần 1. Report đặt số này cạnh lần 2 và nói verdict có đổi không.
   - **Số lần chạy:** dev 1; chính thức 2 (lần 1 thất bại, lần 2 với D10).
+
+- **D11. Lần 2: ba cấu hình không hội tụ; tính kết quả từ chính lần 2.** Ghi ngày 2026-10-29, sau lần 2 và trước khi tính T\* của lần 2; hướng xử lý do Quynh chọn (phương án 1). Khi ghi, T\* và θ của lần 2 chưa được tính hay xem.
+  - **Lần 2 dừng ở G1.** Lần 2 chạy với thiết lập D10. Bốn cấu hình hội tụ đủ 7/7 mùa: Rosetta Ks × 1, Rosetta Ks × 10, Rosetta ET 3 mm/ngày, CP Ks × 10 (max |WatBalR| ≤ 0,003 %). Ba cấu hình không hội tụ, đều với `Error.msg` "not converged in 10 consecutive time steps" (mã thoát 0):
+    - CP Ks × 0,1: 0/7 mùa (dừng ở ngày 17–42).
+    - Rosetta Ks × 0,1: 5/7 mùa. Hỏng 12/7/2020, sau 52,8 và 43,9 mm, và 8/8/2023, sau 45,8 mm. Ks của cấu hình này là 47,8 mm/ngày.
+    - CP Ks × 1: 5/7 mùa. Hỏng 6/7/2018 (61,5 mm) và 18/8/2020 (60,5 mm). Ks của cấu hình này là 62,4 mm/ngày.
+  - Lần 2 chạm điều kiện dừng của D10. Script dừng trước khi tính T\*, ghi `m14_1_g1_stop.json` và log.
+  - **Không chạy lần 3.** Script đọc lại thư mục làm việc của lần 2 (`results/m14_1/hydrus_ws/`) và không gọi HYDRUS (`--reuse-ws`). Mã thoát lấy từ `m14_1_g1_stop.json`. G1 và G3 được đánh giá lại trên cùng các file đó, nên phải ra đúng như lần dừng.
+  - **Nhãn chính** theo plan mục 4: verdict 60 cm từ Rosetta Ks × 1. Cấu hình không đủ 7/7 mùa tính là không cùng loại (D10). "Bền" là ≥ 4/6, nên với 3/6 không hội tụ, nhãn chắc chắn là `SENSITIVE`. Report ghi cạnh nhãn rằng `SENSITIVE` là do 3/6 cấu hình không hội tụ.
+  - **Phần mô tả, không có verdict:**
+    - Số cấu hình đủ 7/7 mùa cùng loại với cấu hình chính.
+    - T\* của Rosetta Ks × 0,1 và CP Ks × 1 trên 5 mùa hội tụ: bỏ mọi cửa sổ CAL của mùa hỏng, cùng quy tắc nút. Mùa bị bỏ là mùa có trận mưa lớn làm HYDRUS dừng. Kèm loại theo bảng của plan, so với T\* bể chứa trên 32 cửa sổ và trên đúng các cửa sổ còn lại (trung vị đường ρ của các nút bể chứa cùng seed).
+    - CP Ks × 0,1 không có mùa nào, nên không có T\*.
+    - Bảng T\* lần 1 (D10) được ghi là "hCritS = 1e30, không runoff".
+  - Hằng số suy giảm và độ trễ đỉnh lấy từ mọi mùa hội tụ, kể cả của cấu hình không đủ 7/7 mùa, như D7.
+  - **Giới hạn thêm**, ngoài plan mục 5: với biên có runoff (`hCritS` = 0), HYDRUS chỉ hội tụ khi mưa ngày thấp hơn Ks rõ rệt. Các ngày hỏng có mưa xấp xỉ hoặc vượt Ks. Vì vậy kiểm tra chỉ bao được một phần dải Ks của plan, và bỏ đúng những ngày mưa lớn nhất.
+  - **Số lần chạy:** dev 1; chính thức 2, cả hai dừng ở G1. Kết quả m14_1 lấy từ lần 2, theo D11.

@@ -11,10 +11,13 @@ soil moisture: model output (SIMULATED). No slope stability, no factor of safety
 operational claim. HYDRUS work folders are written under results/m14_1/hydrus_ws/ (gitignored, never mirrored).
 Official run 1 failed (G1); its folder is results/m14_1/run1_failed/ and run 2 uses hCritS = 0 and solver setting A
 for all 7 configs (D10). A config that fails in any season is NOT_CONVERGED: no T*, a different class in the count.
+Run 2 also stopped at G1 (3 configs not converged); results come from its own work folders with --reuse-ws, which does
+not call HYDRUS (D11). T* of a NOT_CONVERGED config on its converged seasons is descriptive only (D11).
 
 Run from the repo root:
     python experiments/temporal/m14/run_m14_1_hydrus.py --stage dev --out <scratch dir>   # 2017, Rosetta x1 only
     python experiments/temporal/m14/run_m14_1_hydrus.py --stage official                  # writes results/m14_1/
+    python experiments/temporal/m14/run_m14_1_hydrus.py --stage official --reuse-ws       # run 2 folders (D11)
     python experiments/temporal/m14/run_m14_1_hydrus.py --mirror                          # after the report
 """
 import argparse
@@ -445,6 +448,23 @@ def verdict_of(h, tb):
     return {"verdict": v, "d_C": dC, "d_P": dP, "T_star_hydrus_60": h["60"]["T_star"]}
 
 
+def partial_tstar(by_year, wins, gpm, tb):
+    """D11, descriptive: T* on the CAL windows of the converged seasons only; bucket T* on the same windows is the
+    median rho curve of the bucket nodes with those seeds."""
+    keep = wins[wins["year"].isin(list(by_year))]
+    h = hydrus_tstar(by_year, keep, gpm)
+    seeds = set(keep["seed"])
+    out = {"seasons_used": sorted(by_year), "seasons_dropped": sorted(set(YEARS) - set(by_year)),
+           "n_windows": len(keep), "T_star": {d: h[d]["T_star"] for d in LAYERS},
+           "rho_max": {d: h[d]["rho_max"] for d in LAYERS}, "rho": {d: h[d]["rho"] for d in LAYERS},
+           "vs_bucket_32_windows": verdict_of(h, tb)}
+    sub = {br: {d: {"T_star": median_tstar([x for sd, x in tb[br][d]["nodes"] if sd in seeds])[0]} for d in LAYERS}
+           for br in ("C", "P")}
+    out["bucket_same_windows"] = {br: {d: sub[br][d]["T_star"] for d in LAYERS} for br in ("C", "P")}
+    out["vs_bucket_same_windows"] = verdict_of(h, sub)
+    return out
+
+
 def run1_rosetta(wins, gpm, tb):
     """Run 1 (failed, D10) crashed before writing any output. Status of each of its runs, and T* and the verdict class
     from its finished Rosetta seasons (hCritS 1e30, default solver), read only with the same functions."""
@@ -506,7 +526,7 @@ def figure(daily_h, bucket_daily, wins, gpm, year):
 
 
 # ----------------------------------------------------------------------------- main
-def main(stage, exe, out=None):
+def main(stage, exe, out=None, reuse=False):
     global OUT
     dev = stage == "dev"
     if out:
@@ -515,9 +535,15 @@ def main(stage, exe, out=None):
     ws_root = os.path.abspath(os.path.join(OUT, "hydrus_ws"))
     os.makedirs(ws_root, exist_ok=True)
     t0 = time.time()
+    saved = None
+    if reuse:  # D11: the G1 record of run 2 holds its return codes and per-config status
+        with open(os.path.join(OUT, P + "g1_stop.json"), encoding="utf-8") as f:
+            saved = json.load(f)["observed"]
+        saved_rc = {(r["config"], r["year"]): r["returncode"] for r in saved["per_run"]}
     plan_commit = git("log", "-1", "--format=%h", "--", PLAN)
     dev_commit = git("log", "-1", "--format=%h", "--", DEV) or "uncommitted"
-    log(f"m14_1 start; stage {stage}; plan commit {plan_commit}; deviations commit {dev_commit}; exe {exe}")
+    log(f"m14_1 start; stage {stage}; plan commit {plan_commit}; deviations commit {dev_commit}; exe {exe}"
+        + ("; --reuse-ws: run 2 work folders, HYDRUS not called (D11)" if reuse else ""))
     gates = []
     sim = load_simulator_config()
     gpm = rain_mod.load_gpm(SITE)  # LF SHA256 of both GPM files checked against config/simulator_v1.yaml (m12_10 hashes)
@@ -547,14 +573,14 @@ def main(stage, exe, out=None):
     # ---- HYDRUS
     vg, ros_raw = vg_params()
     cfgs = configs(dev)
-    hyd, g1_rows, g3_rows, rec_rows, daily_main = {}, [], [], [], {}
+    hyd, g1_rows, g3_rows, rec_rows, daily_main, part = {}, [], [], [], {}, {}
     for c in cfgs:
         name = cfg_name(c)
         by_year = {}
         for y in years:
             ws = os.path.join(ws_root, f"{name}_{y}")
             rain = season_rain(gpm, y)
-            rc = run_hydrus(exe, ws, vg[c["soil"]], c, rain)
+            rc = saved_rc[(name, y)] if reuse else run_hydrus(exe, ws, vg[c["soil"]], c, rain)
             status, obs, st = run_status(ws, rc)
             ok_run = status == "OK"
             bal = read_balance(ws) if ok_run else []
@@ -580,6 +606,8 @@ def main(stage, exe, out=None):
             + "".join(f"; {r['year']} {r['status']} at t {r['t_last_obs_day']:g}" for r in g1_rows
                       if r["config"] == name and not r["ok_run"]))
         hyd[name] = hydrus_tstar(by_year, wins, gpm) if len(by_year) == len(years) else None  # else NOT_CONVERGED
+        if 0 < len(by_year) < len(years):
+            part[name] = by_year  # converged seasons of a NOT_CONVERGED config (descriptive, D11)
         if (c["soil"], c["ks_scale"], c["et_mm_day"]) == ("ROSETTA3", 1.0, 0.0):
             daily_main = by_year
     g1 = pd.DataFrame(g1_rows)
@@ -606,11 +634,20 @@ def main(stage, exe, out=None):
     log(f"G1 {'PASS' if ok1 else 'FAIL'}: runs {len(g1)}, per config "
         f"{jdump({k: [v['status'], v['max_abs_watbalr_pct']] for k, v in g1_cfg.items()})}")
     main_name = cfg_name({"soil": "ROSETTA3", "ks_scale": 1.0, "et_mm_day": 0.0})
-    expected = {cfg_name({"soil": "CARSEL_PARRISH_CL", "ks_scale": 0.1, "et_mm_day": 0.0})}
+    expected = {cfg_name({"soil": "CARSEL_PARRISH_CL", "ks_scale": 0.1, "et_mm_day": 0.0}),
+                cfg_name({"soil": "CARSEL_PARRISH_CL", "ks_scale": 1.0, "et_mm_day": 0.0}),
+                cfg_name({"soil": "ROSETTA3", "ks_scale": 0.1, "et_mm_day": 0.0})}  # D11 (run 2)
+    if reuse:
+        same = ({k: v["status"] for k, v in g1_cfg.items()} == {k: v["status"] for k, v in saved["per_config"].items()}
+                and g1["max_abs_watbalr_pct"].fillna(-1).tolist()
+                == [-1 if r["max_abs_watbalr_pct"] is None or r["max_abs_watbalr_pct"] != r["max_abs_watbalr_pct"]
+                    else r["max_abs_watbalr_pct"] for r in saved["per_run"]])
+        assert same, "re-read G1 differs from the run 2 record"
+        log("G1 re-read from the run 2 folders equals m14_1_g1_stop.json")
     if bad_conv or main_name in not_conv or set(not_conv) - expected:
         write_text(os.path.join(OUT, P + "run_log.txt"), "\n".join(LOG) + "\n")
         write_text(os.path.join(OUT, P + "g1_stop.json"), jdump(gates[-1], indent=2) + "\n")
-        raise SystemExit("G1: stop condition of D10 met; report to Quynh, no further fixes")
+        raise SystemExit("G1: stop condition of D10/D11 met; report to Quynh, no further fixes")
     g3 = pd.DataFrame(g3_rows)
     ok3 = bool((g3["max_abs_diff_mm"] <= G3_TOL_MM).all())
     gates.append({"gate_id": "G3_RAIN_INPUT", "status": "PASS" if ok3 else "FAIL",
@@ -646,18 +683,30 @@ def main(stage, exe, out=None):
         per = {cfg_name(c): verdict_of(hyd[cfg_name(c)], tb) for c in cfgs if c["et_mm_day"] == 0.0}
         mv = per[main_name]["verdict"]
         n_same = sum(1 for x in per.values() if x["verdict"] == mv)  # NOT_CONVERGED never equals mv (D10)
+        conv7 = [k for k, x in per.items() if x["verdict"] != "NOT_CONVERGED"]
+        partial = {k: partial_tstar(by_year, wins, gpm, tb) for k, by_year in part.items()}
+        for k, x in partial.items():
+            trows += [{"source": f"HYDRUS_PARTIAL:{k}", "depth_cm": int(d), "T": float(T), "rho_median": float(v),
+                       "is_T_star": j == int(np.nanargmax(x["rho"][d])), "provenance": PROV_MODEL,
+                       "rain_source": rain_mod.RS_GPM} for d in LAYERS for j, (T, v) in enumerate(zip(T_GRID, x["rho"][d]))]
+            del x["rho"]
         et_name = cfg_name({"soil": "ROSETTA3", "ks_scale": 1.0, "et_mm_day": 3.0})
         ve = verdict_of(hyd[et_name], tb)
         verdict = {"question": "Q14_1", "depth_cm": 60, "role": "verdict", "main_config": main_name,
                    "verdict": mv, "robust": n_same >= ROBUST_MIN, "n_configs_same": n_same, "n_configs": len(per),
                    "label": mv if n_same >= ROBUST_MIN else f"{mv} (SENSITIVE)",
+                   "sensitive_reason": (f"{len(not_conv)}/{len(per)} configs not converged (D11)"
+                                        if n_same < ROBUST_MIN and not_conv else None),
                    "changed_in": [k for k, x in per.items() if x["verdict"] != mv], "per_config": per,
                    "T_star_C_60": tb["C"]["60"]["T_star"], "T_star_P_m1_60": tb["P"]["60"]["T_star"],
                    "T_star_ERA5_window_60": era["60"],
                    "et_3mm_sensitivity_descriptive": {"config": et_name, **ve},
                    "not_converged": not_conv,
+                   "descriptive_converged_7of7": {"configs": conv7,
+                                                  "n_same_as_main": sum(per[k]["verdict"] == mv for k in conv7)},
+                   "descriptive_partial_seasons": partial,
                    "rule": "plan section 4: d = |ln T*_HYDRUS - ln T*_bucket|; robust if the same class in >= 4 of 6; "
-                           "NOT_CONVERGED counts as a different class (D10)",
+                           "NOT_CONVERGED (fewer than 7/7 seasons) counts as a different class (D10, D11)",
                    "descriptive_only": "20 cm, recession constant, peak lag", "tstar": summary,
                    "recession": recession_summary(rec)}
         write_text(os.path.join(OUT, P + "verdict.json"), jdump(verdict, indent=2) + "\n")
@@ -700,7 +749,9 @@ def main(stage, exe, out=None):
            "column_cm": COLUMN_CM, "dx_cm": DX_CM, "obs_cm": OBS_CM, "h_bottom_initial_cm": H_BOTTOM_CM,
            "spin_start": SPIN_START, "season_end": SEASON_END, "top_bc": "3 atmospheric with surface runoff",
            "bot_bc": "4 free drainage", "hCritA_cm": HCRITA_CM, "hCritS_cm": HCRITS_CM, "solver_setting_A": SOLVER,
-           "runs": {"dev": 1, "official": "2 (run 1 failed: results/m14_1/run1_failed/; run 2 with D10)"}, "l": L_PORE, "obs_print_day": OBS_DT_DAY,
+           "runs": {"dev": 1, "official": "2, both stopped at G1 (run 1: results/m14_1/run1_failed/, D10; run 2 with "
+                                          "D10, results read back from its folders with --reuse-ws, D11)",
+                    "reuse_ws": reuse}, "l": L_PORE, "obs_print_day": OBS_DT_DAY,
            "rosetta": ros_raw, "carsel_parrish_clay_loam": CP_CLAY_LOAM, "et_mm_day": ET_MM_DAY,
            "era5_columns": {"used": "none for ET (no potential evaporation column; D4)",
                             "not_used": "evaporation_sum_mm (actual evaporation, mm/day, negative = upward)",
@@ -743,6 +794,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=None)
     ap.add_argument("--exe", default=os.environ.get("HYDRUS_EXE", DEFAULT_EXE))
     ap.add_argument("--mirror", action="store_true")
+    ap.add_argument("--reuse-ws", action="store_true", help="read run 2 work folders, do not call HYDRUS (D11)")
     a = ap.parse_args()
     if a.mirror:
         mirror()
@@ -751,6 +803,6 @@ if __name__ == "__main__":
             raise SystemExit("--stage dev needs --out outside results/")
         main("dev", a.exe, a.out)
     elif a.stage == "official":
-        main("official", a.exe)
+        main("official", a.exe, reuse=a.reuse_ws)
     else:
         ap.error("--stage or --mirror")
