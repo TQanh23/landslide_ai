@@ -1,0 +1,4 @@
+site_id,row,col,x,y,lon,lat,distance_km,class_code,class,outside_training_domain,crs,rule,gpm_lon,gpm_lat,provenance
+SITE_HIGH,1769,671,405135.0,2412045.0,104.08219930946949,21.809691308908075,0.22989502685560947,1,High,False,EPSG:32648,"valid in-domain pixel of the class nearest to the GPM point YenBai_001 (pixel centre, Euclidean distance in the raster CRS)",104.08,21.81,HISTORICAL_EVENT
+SITE_MEDIUM,1769,663,404895.0,2412045.0,104.0798775833474,21.809678388601714,0.03778307382876918,2,Medium,False,EPSG:32648,"valid in-domain pixel of the class nearest to the GPM point YenBai_001 (pixel centre, Euclidean distance in the raster CRS)",104.08,21.81,HISTORICAL_EVENT
+SITE_LOW,1768,663,404895.0,2412075.0,104.07987585164697,21.809949396770968,0.014002388047727129,3,Low,False,EPSG:32648,"valid in-domain pixel of the class nearest to the GPM point YenBai_001 (pixel centre, Euclidean distance in the raster CRS)",104.08,21.81,HISTORICAL_EVENT

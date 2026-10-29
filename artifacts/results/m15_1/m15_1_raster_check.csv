@@ -1,0 +1,12 @@
+check,item,observed,expected,pass,role,n_positives,n_positives_capture_csv,capture_observed,capture_csv,n_unknown,n_outside_training_domain,n_pixel_lonlat_vs_xy_differ
+sha256,lsa2_8_classes_yenbai.tif,21384092e2af3497a28c6134f4c438b35ec33527436a9fdf696087d4d349829f,lsa2_8_artifact_manifest.csv,True,,,,,,,,
+sha256,lsa2_8_outside_domain_yenbai.tif,d9960fbd90109cde03dfd214a1982dcea9485a219bdffc034902bb8b5e004add,lsa2_8_artifact_manifest.csv,True,,,,,,,,
+crs,lsa2_8_classes_yenbai.tif,EPSG:32648,read from file (plan: EPSG:32648),True,,,,,,,,
+capture_top10_xy,Tram Tau positives (2017-10-10),655,655,True,gate,1258.0,1258.0,0.5206677265500795,0.5206677265500795,0.0,0.0,17.0
+capture_top20_xy,Tram Tau positives (2017-10-10),911,911,True,gate,1258.0,1258.0,0.7241653418124007,0.7241653418124007,0.0,0.0,17.0
+capture_top10_lonlat,Tram Tau positives (2017-10-10),658,655,,descriptive (D9),1258.0,1258.0,0.5230524642289348,0.5206677265500795,0.0,0.0,17.0
+capture_top20_lonlat,Tram Tau positives (2017-10-10),909,911,,descriptive (D9),1258.0,1258.0,0.7225755166931638,0.7241653418124007,0.0,0.0,17.0
+capture_top10_xy,Mu Cang Chai positives (2017-08-02),388,388,True,gate,1170.0,1170.0,0.3316239316239316,0.3316239316239316,0.0,18.0,15.0
+capture_top20_xy,Mu Cang Chai positives (2017-08-02),697,697,True,gate,1170.0,1170.0,0.5957264957264957,0.5957264957264957,0.0,18.0,15.0
+capture_top10_lonlat,Mu Cang Chai positives (2017-08-02),387,388,,descriptive (D9),1170.0,1170.0,0.33076923076923076,0.3316239316239316,0.0,18.0,15.0
+capture_top20_lonlat,Mu Cang Chai positives (2017-08-02),695,697,,descriptive (D9),1170.0,1170.0,0.594017094017094,0.5957264957264957,0.0,18.0,15.0
