@@ -1,0 +1,16 @@
+2026-10-27T04:16:11Z m12_18 addendum 2 start (reads existing m12_8 / m12_10 / m12_11 results only)
+2026-10-27T04:16:14Z   scenario  n_boot  pass_point_TEST_IN  pass_point_TEST_OUT  p_pass_TEST_IN  p_pass_TEST_OUT  p_joint  p_product_if_independent                resampling_unit        provenance                                rain_source
+0   markov    2000                True                 True           0.730            0.839    0.597                   0.61247  siteyear_shared_across_groups  SIMULATED_SENSOR                     SIMULATED:markov_m12_7
+1  gpm_QV1    2000               False                False           0.000            0.000    0.000                   0.00000  siteyear_shared_across_groups  SIMULATED_SENSOR  HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily
+2  gpm_QV2    2000               False                False           0.002            0.000    0.000                   0.00000  siteyear_shared_across_groups  SIMULATED_SENSOR  HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily
+2026-10-27T04:16:14Z   experiment        scenario      comparison     group  n_paired       L_h   ci_lo_h   ci_hi_h  boot_skipped  n_clusters        provenance                                rain_source  ci_node_lo_h_m12_11  ci_node_hi_h_m12_11
+0      m12_8          markov        W2_vs_W1   TEST_IN        34  1.416667  0.000000  2.833333             0          15  SIMULATED_SENSOR                     SIMULATED:markov_m12_7                  NaN                  NaN
+1      m12_8          markov        W2_vs_W1  TEST_OUT        33  1.500000  1.083333  1.585417             0          15  SIMULATED_SENSOR                     SIMULATED:markov_m12_7                  NaN                  NaN
+2     m12_10         gpm_QV1        W2_vs_W1   TEST_IN        29  0.000000  0.000000  0.750000             0          15  SIMULATED_SENSOR  HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily                  NaN                  NaN
+3     m12_10         gpm_QV1        W2_vs_W1  TEST_OUT        42  1.333333  0.666667  1.833333             0          15  SIMULATED_SENSOR  HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily                  NaN                  NaN
+4     m12_10         gpm_QV2        W2_vs_W1   TEST_IN        28  0.000000 -0.166667  1.333333             0          15  SIMULATED_SENSOR  HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily                  NaN                  NaN
+5     m12_10         gpm_QV2        W2_vs_W1  TEST_OUT        36  1.416667  0.666667  1.750000             0          15  SIMULATED_SENSOR  HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily                  NaN                  NaN
+6     m12_11  gpm_trainG_HGB  W2_G_HGB_vs_W1   TEST_IN         9  0.000000  0.000000  1.666667             0          20  SIMULATED_SENSOR  HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily                 0.00             1.666667
+7     m12_11  gpm_trainG_HGB  W2_G_HGB_vs_W1  TEST_OUT        27  0.000000 -0.250000  0.000000             0          21  SIMULATED_SENSOR  HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily                -0.25             0.000000
+2026-10-27T04:16:14Z gates: J-G2=True, J-G1=True, J-G3=True, J-G4=True
+2026-10-27T04:16:14Z m12_18 addendum 2 end

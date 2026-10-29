@@ -1,0 +1,4 @@
+scenario,n_boot,pass_point_TEST_IN,pass_point_TEST_OUT,p_pass_TEST_IN,p_pass_TEST_OUT,p_joint,p_product_if_independent,resampling_unit,provenance,rain_source
+markov,2000,True,True,0.73,0.839,0.597,0.61247,siteyear_shared_across_groups,SIMULATED_SENSOR,SIMULATED:markov_m12_7
+gpm_QV1,2000,False,False,0.0,0.0,0.0,0.0,siteyear_shared_across_groups,SIMULATED_SENSOR,HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily
+gpm_QV2,2000,False,False,0.002,0.0,0.0,0.0,siteyear_shared_across_groups,SIMULATED_SENSOR,HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily

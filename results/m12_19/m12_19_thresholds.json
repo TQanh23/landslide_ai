@@ -1,0 +1,62 @@
+{
+  "markov_k1": {
+    "W1": 11.0,
+    "W2": 14.0,
+    "W2b": 40.0,
+    "W3": 0.4,
+    "no_feasible": {
+      "W1": false,
+      "W2": false
+    }
+  },
+  "gpm_k1": {
+    "W1": 12.0,
+    "W2": 15.0,
+    "W2b": 38.0,
+    "W3": 0.4,
+    "no_feasible": {
+      "W1": false,
+      "W2": false
+    }
+  },
+  "markov_k3": {
+    "W1": 11.0,
+    "W2": 12.0,
+    "W2b": 40.0,
+    "W3": 0.4,
+    "no_feasible": {
+      "W1": false,
+      "W2": false
+    }
+  },
+  "gpm_k3": {
+    "W1": 12.0,
+    "W2": 14.0,
+    "W2b": 36.0,
+    "W3": 0.4,
+    "no_feasible": {
+      "W1": false,
+      "W2": false
+    }
+  },
+  "markov_k6": {
+    "W1": 10.0,
+    "W2": 11.0,
+    "W2b": 33.0,
+    "W3": 0.4,
+    "no_feasible": {
+      "W1": false,
+      "W2": false
+    }
+  },
+  "gpm_k6": {
+    "W1": 12.0,
+    "W2": 13.0,
+    "W2b": 25.0,
+    "W3": 0.4,
+    "no_feasible": {
+      "W1": false,
+      "W2": false
+    }
+  }
+}

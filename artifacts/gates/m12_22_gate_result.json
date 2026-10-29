@@ -1,0 +1,21 @@
+{
+  "milestone": "m12_22",
+  "overall": "PASS",
+  "gates": [
+    {
+      "gate_id": "G1_INPUTS",
+      "status": "PASS",
+      "observed": {
+        "pukrongta_sha256_ok": true,
+        "gpm_ok": true
+      }
+    },
+    {
+      "gate_id": "G2_BASE_EQUALS_M12_21",
+      "status": "PASS",
+      "observed": {
+        "rows": 6
+      }
+    }
+  ]
+}

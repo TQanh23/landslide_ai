@@ -1,0 +1,5 @@
+2026-10-26T08:57:50Z m12_18 start (reads existing m12_8 / m12_10 results only; resampling unit = siteyear)
+2026-10-26T08:57:55Z bootstrap done
+2026-10-26T08:57:55Z Q18: row 2: degradation significant only in TEST_OUT
+2026-10-26T08:57:55Z gates: G1=True, G2=True, G3=True, G4=True, G5=True
+2026-10-26T08:57:55Z m12_18 end
