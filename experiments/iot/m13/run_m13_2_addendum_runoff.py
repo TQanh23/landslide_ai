@@ -90,6 +90,8 @@ def main():
                                 "q75": float(g["runoff_frac"].quantile(0.75)), "mean": float(g["runoff_frac"].mean())}
                             for k, g in (("triangle", tri), ("uniform24h", uni))},
             "runoff_mm_mean": {"triangle": float(tri["runoff_mm"].mean()), "uniform24h": float(uni["runoff_mm"].mean())},
+            "runoff_mm_median": {"triangle": float(tri["runoff_mm"].median()),
+                                 "uniform24h": float(uni["runoff_mm"].median())},
             "rain_in_mm_mean": {"triangle": float(tri["rain_in_mm"].mean()), "uniform24h": float(uni["rain_in_mm"].mean())},
             "n_seeds_runoff_frac_tri_gt_uni": int((tri["runoff_frac"] > uni.loc[tri.index, "runoff_frac"]).sum()),
             "n_failed": {"triangle": int(tri["failed"].sum()), "uniform24h": int(uni["failed"].sum())},
