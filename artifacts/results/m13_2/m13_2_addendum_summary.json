@@ -1,0 +1,97 @@
+{
+  "role": "descriptive (post hoc), no verdict",
+  "branch": "C",
+  "seeds": [
+    12024,
+    12099,
+    64
+  ],
+  "runoff_frac": {
+    "triangle": {
+      "median": 0.27000356497072253,
+      "q25": 0.1787498908778721,
+      "q75": 0.36033647286520765,
+      "mean": 0.2749222763659932
+    },
+    "uniform24h": {
+      "median": 0.20543249380154666,
+      "q25": 0.09578036026598263,
+      "q75": 0.26834766380187175,
+      "mean": 0.19641976287153007
+    }
+  },
+  "runoff_mm_mean": {
+    "triangle": 176.9282980630361,
+    "uniform24h": 122.26819078026291
+  },
+  "rain_in_mm_mean": {
+    "triangle": 575.6970306546399,
+    "uniform24h": 557.808888783163
+  },
+  "n_seeds_runoff_frac_tri_gt_uni": 60,
+  "n_failed": {
+    "triangle": 22,
+    "uniform24h": 27
+  },
+  "days_abs_dp_gt_0.10": {
+    "n": 11,
+    "n_days": 60,
+    "n_dp_positive": 11,
+    "n_dp_negative": 0,
+    "dates": [
+      "2017-06-28",
+      "2017-07-01",
+      "2017-07-17",
+      "2017-07-18",
+      "2017-07-20",
+      "2017-07-31",
+      "2017-08-01",
+      "2017-08-02",
+      "2017-08-03",
+      "2017-08-04",
+      "2017-08-05"
+    ],
+    "dp": [
+      0.125141,
+      0.125,
+      0.103175,
+      0.187229,
+      0.105205,
+      0.150879,
+      0.111174,
+      0.137833,
+      0.119115,
+      0.192286,
+      0.100397
+    ]
+  },
+  "rain_days_dp_sign": {
+    "rule": "GPM day >= R_MIN (0.1 mm)",
+    "n": 59,
+    "n_dp_positive": 35,
+    "n_dp_negative": 21
+  },
+  "max_abs_dp": {
+    "value": 0.19228587634713556,
+    "date": "2017-08-04"
+  },
+  "n_alive_start_of_E": {
+    "date": "2017-07-31",
+    "triangle": 43,
+    "uniform24h": 41
+  },
+  "wilcoxon_paired_runoff_frac": {
+    "statistic": 20.0,
+    "p_value": 1.9990651832563233e-11,
+    "n_pairs": 64,
+    "note": "scipy.stats.wilcoxon, two-sided, paired by seed; descriptive"
+  },
+  "reproduction": {
+    "reference": "artifacts/results/m13_2/m13_2_ensemble_daily.parquet",
+    "tolerance": 1e-12,
+    "equal": true
+  },
+  "runoff_source": "SimNode.params (water balance of hydrology); deviation note 2026-10-29",
+  "provenance": "SIMULATED_SENSOR",
+  "rain_source": "HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily"
+}

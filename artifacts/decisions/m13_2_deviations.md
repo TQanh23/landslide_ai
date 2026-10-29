@@ -33,3 +33,5 @@ File này được ghi ngày 2026-10-29, sau khi viết code và chạy dev, tr�
 
 - **D3. Tên nút.** Plan ghi `S1E{nhánh}_{seed}`, nhưng không phân biệt cách chia mưa. Tên dùng: `S1EC_{seed}` (C, `triangle`), `S1EP_{seed}` (P, `triangle`), `S1ECu_{seed}` (C, `uniform24h`).
 - **D8. Dev.** Base 12500, i = 24–31 (8 nút, seed 12524–12531), cửa sổ 10 ngày 2017-06-15 đến 2017-06-24 (`NodeConfig.n_days = 10`), đủ ba cấu hình. Dev không có trung bình E và không có Q13_2b. Seed dev được kiểm không trùng cùng seed chính thức. Kết quả dev nằm ở scratch, ngoài `results/`.
+
+Ghi chú 2026-10-29: D1–D9 được Quynh duyệt. Addendum post hoc về runoff: `m13_2_report_addendum.md`. Prompt addendum ghi đọc `runoff_mm` và `rain_in_mm` từ `SimNode.info`, nhưng `info` chỉ chứa thông tin chia mưa GPM. Cân bằng nước của `hydrology` nằm trong `SimNode.params` (`p.update(wb)` trong `src/iot/simulator/node.py`). Quynh duyệt đọc hai khóa này từ `SimNode.params`; `src/` không sửa.
