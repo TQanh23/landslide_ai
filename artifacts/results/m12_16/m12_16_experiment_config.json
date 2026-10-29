@@ -1,0 +1,314 @@
+{
+  "stage": "full",
+  "b_mk_node_sets": {
+    "TRAIN": [
+      3000
+    ],
+    "VAL": [
+      5000,
+      6000
+    ],
+    "TEST_IN": [
+      5000,
+      6000,
+      7000
+    ],
+    "TEST_OUT": [
+      5000,
+      6000,
+      7000
+    ]
+  },
+  "b_gpm_node_sets": {
+    "TRAIN_G": [
+      3000
+    ],
+    "VAL": [
+      8000,
+      8100,
+      8200
+    ],
+    "TEST_IN": [
+      8000,
+      8100,
+      8200
+    ],
+    "TEST_OUT": [
+      8000,
+      8100,
+      8200
+    ]
+  },
+  "b_gpm_years": {
+    "TRAIN_G": [
+      2017,
+      2018
+    ],
+    "VAL": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "TEST_IN": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+    ],
+    "TEST_OUT": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+    ]
+  },
+  "bias_pairs": [
+    [
+      "B-MK",
+      "W2",
+      "W1s",
+      "dhat"
+    ],
+    [
+      "B-GPM",
+      "W2_G_HGB",
+      "W1s_G_HGB",
+      "G_HGB"
+    ],
+    [
+      "B-GPM",
+      "W2_M_HGB",
+      "W1s_M_HGB",
+      "M_HGB"
+    ]
+  ],
+  "bias_rule": {
+    "explains_lead_h": 0.5,
+    "explains_detection": 0.05,
+    "explains_fa_per_30d": 0.1,
+    "partial": "|median W2 - W1s| <= 0.5 |median W2 - W1|"
+  },
+  "mu_bins": "VAL bins where the W2 score is defined (D2)",
+  "wet_min_points": 1.0,
+  "min_wet_pairs": 5,
+  "q16b_predictors": [
+    [
+      "P0",
+      "-"
+    ],
+    [
+      "P1",
+      "-"
+    ],
+    [
+      "Ridge",
+      "G"
+    ],
+    [
+      "RF",
+      "G"
+    ],
+    [
+      "HGB",
+      "G"
+    ],
+    [
+      "XGB",
+      "G"
+    ],
+    [
+      "LGBM",
+      "G"
+    ],
+    [
+      "HGB-L1",
+      "G"
+    ],
+    [
+      "MLP",
+      "G"
+    ],
+    [
+      "HGB",
+      "M"
+    ]
+  ],
+  "curves": {
+    "B-GPM": [
+      "W1",
+      "W2_G_HGB",
+      "W2_M_HGB",
+      "W2b"
+    ],
+    "B-MK": [
+      "W1",
+      "W2"
+    ]
+  },
+  "pauc_pairs": {
+    "B-GPM": [
+      [
+        "W2_G_HGB",
+        "W1"
+      ],
+      [
+        "W2_M_HGB",
+        "W1"
+      ]
+    ],
+    "B-MK": [
+      [
+        "W2",
+        "W1"
+      ]
+    ]
+  },
+  "rho_grid": [
+    1.0,
+    40.0,
+    1.0
+  ],
+  "pauc_fa_max_per_30d": 1.0,
+  "fa_levels": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "n_boot": 2000,
+  "boot_seed": 17,
+  "hyper_parameters": {
+    "m12_11": {
+      "HGB": "HistGradientBoostingRegressor(learning_rate=0.05, max_iter=300, random_state=17)",
+      "RF": "Pipeline(steps=[('simpleimputer',\n                 SimpleImputer(add_indicator=True, strategy='median')),\n                ('randomforestregressor',\n                 RandomForestRegressor(min_samples_leaf=20, n_estimators=300,\n                                       n_jobs=-1, random_state=17))])",
+      "Ridge": "Pipeline(steps=[('simpleimputer',\n                 SimpleImputer(add_indicator=True, strategy='median')),\n                ('standardscaler', StandardScaler()), ('ridge', Ridge())])"
+    },
+    "XGB": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "tree_method": "hist",
+      "random_state": 17,
+      "n_jobs": 4
+    },
+    "LGBM": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "random_state": 17,
+      "n_jobs": 4,
+      "deterministic": true,
+      "force_col_wise": true,
+      "verbose": -1
+    },
+    "HGB-L1": {
+      "loss": "absolute_error",
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "random_state": 17
+    },
+    "MLP": {
+      "hidden_layer_sizes": [
+        64,
+        64
+      ],
+      "alpha": 0.0001,
+      "learning_rate_init": 0.001,
+      "batch_size": 256,
+      "max_iter": 200,
+      "early_stopping": true,
+      "validation_fraction": 0.2,
+      "n_iter_no_change": 10
+    },
+    "MLP_seeds": [
+      17,
+      29,
+      41,
+      53,
+      67
+    ],
+    "H_S1_m12_8": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "random_state": 17
+    }
+  },
+  "noise_ranges": {
+    "phi_20": [
+      0.98,
+      0.98
+    ],
+    "sigma_20": [
+      0.21569224053747607,
+      0.6004073899923431
+    ],
+    "glitch_p_20": [
+      0.014285714285714285,
+      0.05246753246753247
+    ],
+    "glitch_excess_20": [
+      3.1237623762376234,
+      4.2631578947368425
+    ],
+    "phi_40": [
+      0.98,
+      0.98
+    ],
+    "sigma_40": [
+      0.1390870618490682,
+      0.18634536380731553
+    ],
+    "glitch_p_40": [
+      0.0064285714285714285,
+      0.007142857142857143
+    ],
+    "glitch_excess_40": [
+      1.333333333333333,
+      1.5499999999999998
+    ],
+    "phi_60": [
+      0.8500000000000001,
+      0.98
+    ],
+    "sigma_60": [
+      0.0896889509126561,
+      0.18634536380731553
+    ],
+    "glitch_p_60": [
+      0.0,
+      0.002142857142857143
+    ],
+    "glitch_excess_60": [
+      0.5,
+      2.5
+    ],
+    "phi_tilt": [
+      -0.04426685131053846,
+      -0.025440478968714396
+    ],
+    "sigma_tilt": [
+      0.06570560586236018,
+      0.06856714074919573
+    ],
+    "glitch_mean_len": 10.976744186046512,
+    "glitch_dur_n_obs": 43,
+    "glitch_dur_n_censored": 29
+  },
+  "provenance": "SIMULATED_SENSOR",
+  "rain_source": [
+    "SIMULATED:markov_m12_7",
+    "HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily"
+  ]
+}

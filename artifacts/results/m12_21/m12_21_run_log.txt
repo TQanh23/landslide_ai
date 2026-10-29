@@ -1,0 +1,3 @@
+2026-10-28T03:56:33Z m12_21 start; plan commit 357dfc9
+2026-10-28T03:57:04Z thresholds {"markov": {"W1": 11.0, "W2": 14.0}, "gpm": {"W1": 12.0, "W2": 15.0}}; equal m12_20: True
+2026-10-28T03:57:04Z gates: {"G1_INPUTS": "PASS", "G2_EQUALS_M12_20": "PASS", "G3_PARTITION": "PASS"}

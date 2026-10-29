@@ -1,0 +1,17 @@
+{
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0",
+    "torch": "2.11.0+cu126",
+    "matplotlib": "3.10.8"
+  },
+  "git_head": "1d04d1917d76bd1e1bac5f171c41bf6c84699560",
+  "script_sha256_lf": "a40648e5dc3dceb7528534ed32aff0dfe2dbf13a2651f2936c205d235ea47b0b",
+  "runtime_s": 236.2
+}

@@ -1,0 +1,64 @@
+{
+  "milestone": "m12_23",
+  "overall": "PASS",
+  "gates": [
+    {
+      "gate_id": "G1_INPUTS",
+      "status": "PASS",
+      "observed": {
+        "nodes": 48,
+        "clusters": 21
+      }
+    },
+    {
+      "gate_id": "G2_NODE_LABELS_EQUAL_M12_15",
+      "status": "PASS",
+      "observed": {
+        "P1": [
+          "WORSE_THAN_P0",
+          "WORSE_THAN_P0"
+        ],
+        "Ridge": [
+          "WORSE_THAN_P0",
+          "WORSE_THAN_P0"
+        ],
+        "RF": [
+          "WORSE_THAN_P0",
+          "WORSE_THAN_P0"
+        ],
+        "HGB": [
+          "WORSE_THAN_P0",
+          "WORSE_THAN_P0"
+        ],
+        "XGB": [
+          "WORSE_THAN_P0",
+          "WORSE_THAN_P0"
+        ],
+        "LGBM": [
+          "WORSE_THAN_P0",
+          "WORSE_THAN_P0"
+        ],
+        "HGB-L1": [
+          "NO_DIFFERENCE",
+          "NO_DIFFERENCE"
+        ],
+        "MLP": [
+          "WORSE_THAN_P0",
+          "WORSE_THAN_P0"
+        ],
+        "LSTM": [
+          "NO_DIFFERENCE",
+          "NO_DIFFERENCE"
+        ],
+        "GRU": [
+          "NO_DIFFERENCE",
+          "NO_DIFFERENCE"
+        ],
+        "TCN": [
+          "NO_DIFFERENCE",
+          "NO_DIFFERENCE"
+        ]
+      }
+    }
+  ]
+}

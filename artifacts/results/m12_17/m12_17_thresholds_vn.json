@@ -1,0 +1,108 @@
+{
+  "selected_on": "VAL-VN virtual nodes ['VN5024', 'VN5025', 'VN5026', 'VN5027', 'VN5028', 'VN5029', 'VN5030', 'VN5031', 'VN6024', 'VN6025', 'VN6026', 'VN6027', 'VN6028', 'VN6029', 'VN6030', 'VN6031']",
+  "val_site_years": [
+    [
+      "LaiChau_001",
+      2017
+    ],
+    [
+      "LaiChau_001",
+      2018
+    ],
+    [
+      "SonLa_001",
+      2017
+    ],
+    [
+      "SonLa_001",
+      2018
+    ],
+    [
+      "YenBai_001",
+      2017
+    ],
+    [
+      "YenBai_001",
+      2018
+    ]
+  ],
+  "rule": "m12_8 plan section 5 (unchanged)",
+  "fa_max_per_30d": 0.5,
+  "fa_time_max": 0.05,
+  "r_min_mm": 1.0,
+  "provenance": "SIMULATED_SENSOR",
+  "rain_source": "HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily_Rge1mm",
+  "thresholds": {
+    "W1": {
+      "threshold": 12.0,
+      "no_feasible": false,
+      "target": "danger_state",
+      "val": {
+        "n_nodes": 16,
+        "n_events": 22,
+        "n_excluded": 0,
+        "n_detected": 16,
+        "detection_rate": 0.7272727272727273,
+        "lead_h_median": 9.416666666666668,
+        "lead_h_p25": 0.45833333333333337,
+        "n_false_alarms": 7,
+        "node_days": 494.46527777777777,
+        "fa_per_30d": 0.42470120640984227,
+        "fa_time_frac": 0.025488443366109052
+      }
+    },
+    "W2": {
+      "threshold": 15.0,
+      "no_feasible": false,
+      "target": "danger_state",
+      "val": {
+        "n_nodes": 16,
+        "n_events": 22,
+        "n_excluded": 0,
+        "n_detected": 18,
+        "detection_rate": 0.8181818181818182,
+        "lead_h_median": 11.416666666666668,
+        "lead_h_p25": 3.208333333333333,
+        "n_false_alarms": 8,
+        "node_days": 494.46527777777777,
+        "fa_per_30d": 0.4853728073255341,
+        "fa_time_frac": 0.011620482696973567
+      }
+    },
+    "W2b": {
+      "threshold": 40.0,
+      "no_feasible": false,
+      "target": "danger_state",
+      "val": {
+        "n_nodes": 16,
+        "n_events": 22,
+        "n_excluded": 0,
+        "n_detected": 6,
+        "detection_rate": 0.2727272727272727,
+        "lead_h_median": 2.083333333333333,
+        "lead_h_p25": -0.5,
+        "n_false_alarms": 7,
+        "node_days": 494.46527777777777,
+        "fa_per_30d": 0.42470120640984227,
+        "fa_time_frac": 0.000919422806793513
+      }
+    },
+    "W3": {
+      "threshold": 0.4,
+      "no_feasible": false,
+      "target": "failure_m12_7",
+      "val": {
+        "n_nodes": 16,
+        "n_failed": 12,
+        "n_detected": 12,
+        "detection_rate": 1.0,
+        "lead_h_median": 41.91666666666667,
+        "lead_h_p25": 26.166666666666664,
+        "lead_h_median_miss0": 41.91666666666667,
+        "n_false_alarms": 3,
+        "node_days": 494.46527777777777,
+        "fa_per_30d": 0.18201480274707527
+      }
+    }
+  }
+}
