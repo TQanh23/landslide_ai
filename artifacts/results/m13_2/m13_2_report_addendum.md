@@ -5,6 +5,7 @@ Addendum post hoc, viết sau khi đã có kết quả m13_2; verdict Q13_2b kh�
 Code: `experiments/iot/m13/run_m13_2_addendum_runoff.py`. Script sinh lại đúng 64 nút nhánh C của m13_2 (seed 12024–12099), không có seed mới. Trước khi ghi đầu ra, nó kiểm p_danger theo ngày của cả hai cách chia khớp `m13_2_ensemble_daily.parquet` (sai số ≤ 1e−12). Runoff đọc từ `SimNode.params`, theo ghi chú deviation ngày 29/10. Nhãn: `SIMULATED_SENSOR`; mưa `HISTORICAL_REMOTE_SENSING`. Phần này chỉ mô tả, không có verdict.
 
 **Runoff.**
+
 - Với `triangle`, runoff chiếm trung vị 0,27 lượng mưa vào (tứ phân vị 0,18–0,36). Với `uniform24h` là 0,21 (0,10–0,27).
 - Runoff mỗi nút: trung vị 179,6 và 104,2 mm; trung bình 176,9 và 122,3 mm. Ở 60/64 seed, tỷ lệ runoff của `triangle` cao hơn (Wilcoxon cặp theo seed, p = 2e−11, mô tả).
 - Mưa dồn thành trận ngắn, nên phần vượt khả năng thấm của bể 20 cm chảy tràn nhiều hơn và θ₆₀ tăng ít hơn.
