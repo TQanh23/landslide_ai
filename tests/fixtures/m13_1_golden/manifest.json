@@ -1,0 +1,148 @@
+{
+  "task": "m13_1",
+  "stage": "official",
+  "built_by": "experiments/iot/m13/build_m13_1_golden_fixtures.py",
+  "git_head": "b6ed4632d6ad80f154d2af7f6a5dccdf4c13e02b",
+  "script": {
+    "path": "experiments/iot/m12/run_m12_14_tstar_fix.py",
+    "git_blob": "a44617e96e338db29dd8a02997a17da68103dc1e"
+  },
+  "seed_rule": "D3: per site, first 2 TEST seeds failing in branch C and first 2 not failing",
+  "windows": [
+    {
+      "seed": 8564,
+      "i": 24,
+      "seed_base": 8540,
+      "site": "YenBai_001",
+      "year": 2010,
+      "start_date": "2010-07-07"
+    },
+    {
+      "seed": 8565,
+      "i": 25,
+      "seed_base": 8540,
+      "site": "LaiChau_001",
+      "year": 2010,
+      "start_date": "2010-06-03"
+    },
+    {
+      "seed": 8566,
+      "i": 26,
+      "seed_base": 8540,
+      "site": "SonLa_001",
+      "year": 2010,
+      "start_date": "2010-06-15"
+    },
+    {
+      "seed": 8567,
+      "i": 27,
+      "seed_base": 8540,
+      "site": "YenBai_001",
+      "year": 2011,
+      "start_date": "2011-05-15"
+    },
+    {
+      "seed": 8568,
+      "i": 28,
+      "seed_base": 8540,
+      "site": "LaiChau_001",
+      "year": 2011,
+      "start_date": "2011-05-30"
+    },
+    {
+      "seed": 8569,
+      "i": 29,
+      "seed_base": 8540,
+      "site": "SonLa_001",
+      "year": 2011,
+      "start_date": "2011-05-30"
+    },
+    {
+      "seed": 8570,
+      "i": 30,
+      "seed_base": 8540,
+      "site": "YenBai_001",
+      "year": 2012,
+      "start_date": "2012-06-13"
+    },
+    {
+      "seed": 8588,
+      "i": 28,
+      "seed_base": 8560,
+      "site": "SonLa_001",
+      "year": 2016,
+      "start_date": "2016-07-25"
+    },
+    {
+      "seed": 8595,
+      "i": 35,
+      "seed_base": 8560,
+      "site": "YenBai_001",
+      "year": 2012,
+      "start_date": "2012-05-30"
+    },
+    {
+      "seed": 8597,
+      "i": 37,
+      "seed_base": 8560,
+      "site": "SonLa_001",
+      "year": 2012,
+      "start_date": "2012-06-21"
+    },
+    {
+      "seed": 8631,
+      "i": 31,
+      "seed_base": 8600,
+      "site": "LaiChau_001",
+      "year": 2014,
+      "start_date": "2014-06-12"
+    },
+    {
+      "seed": 8634,
+      "i": 34,
+      "seed_base": 8600,
+      "site": "LaiChau_001",
+      "year": 2015,
+      "start_date": "2015-07-17"
+    }
+  ],
+  "branches": [
+    "P",
+    "C"
+  ],
+  "markov_node": {
+    "i": 0,
+    "seed_base": 3000,
+    "branch": "P"
+  },
+  "m": {
+    "YenBai_001": {
+      "m_drain": 0.7943282347242815,
+      "m_deep": 3.981071705534973
+    },
+    "LaiChau_001": {
+      "m_drain": 0.7943282347242815,
+      "m_deep": 7.943282347242818
+    },
+    "SonLa_001": {
+      "m_drain": 10.0,
+      "m_deep": 3.981071705534973
+    }
+  },
+  "params_checked_against": "artifacts/results/m12_14/m12_14_sim_params.csv",
+  "n_failed": {
+    "P": 9,
+    "C": 6,
+    "M": 0
+  },
+  "provenance": "SIMULATED_SENSOR",
+  "rain_source": [
+    "HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily",
+    "SIMULATED:markov_m12_7"
+  ],
+  "sha256": {
+    "series.parquet": "fe94520c880c353c4d85b9e58b179f471424a274373e459fe592e8f938294b21",
+    "rain.parquet": "f43d0a1d276342900c8b1d24bcb0f704832f2f9fae90d9b719526ea1a843ec24",
+    "params.parquet": "c17fb2b76f74ade6b0d1aa35af18565ad524a1aea3b9c159e377a0cee36f6d49"
+  }
+}

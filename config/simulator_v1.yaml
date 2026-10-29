@@ -1,0 +1,130 @@
+# Simulator v1 (m13_1): values copied from the m12_14 and m12_7 artifacts by
+# experiments/iot/m13/build_m13_1_simulator_config.py. Do not edit by hand.
+# Plan: artifacts/decisions/m13_1_plan.md; deviations D1 (source), D2 (per-site thresholds).
+# Scenarios use CALIBRATED sites only. Experimental prototype; no operational claim.
+config_version: '1.0'
+milestone: m13_1
+provenance: SIMULATED_SENSOR
+sources:
+  calibration:
+    path: artifacts/results/m12_14/m12_14_calibration.json
+    sha256: e301854e70a65b7e9d308f0744092caab32986ff499ed0ac2f36d68c0fcbb318
+    key: Q14a.per_site
+  thresholds:
+    path: artifacts/results/m12_14/m12_14_thresholds.json
+    sha256: 941e09fcd8c96a7281774604b782c8743f6220c4542d0526d194ccd4b4fff39e
+    key: per_site.C, pooled.C
+  noise_ranges:
+    path: artifacts/results/m12_7/m12_7_sim_check.json
+    sha256: 2ae9cb8f8dd811725798b8f389d621cc1ec5bc6271742feee2ea4bb398da2057
+    key: noise_ranges
+  results_m12_14_copies_equal:
+    m12_14_calibration.json: true
+    m12_14_thresholds.json: true
+noise_ranges:
+  phi_20:
+  - 0.98
+  - 0.98
+  sigma_20:
+  - 0.21569224053747607
+  - 0.6004073899923431
+  glitch_p_20:
+  - 0.014285714285714285
+  - 0.05246753246753247
+  glitch_excess_20:
+  - 3.1237623762376234
+  - 4.2631578947368425
+  phi_40:
+  - 0.98
+  - 0.98
+  sigma_40:
+  - 0.1390870618490682
+  - 0.18634536380731553
+  glitch_p_40:
+  - 0.0064285714285714285
+  - 0.007142857142857143
+  glitch_excess_40:
+  - 1.333333333333333
+  - 1.5499999999999998
+  phi_60:
+  - 0.8500000000000001
+  - 0.98
+  sigma_60:
+  - 0.0896889509126561
+  - 0.18634536380731553
+  glitch_p_60:
+  - 0.0
+  - 0.002142857142857143
+  glitch_excess_60:
+  - 0.5
+  - 2.5
+  phi_tilt:
+  - -0.04426685131053846
+  - -0.025440478968714396
+  sigma_tilt:
+  - 0.06570560586236018
+  - 0.06856714074919573
+  glitch_mean_len: 10.976744186046512
+  glitch_dur_n_obs: 43
+  glitch_dur_n_censored: 29
+sites:
+  YenBai_001:
+    m_drain: 0.7943282347242815
+    m_deep: 3.981071705534973
+    verdict: CALIBRATED
+    flags:
+      '20': []
+      '60': []
+  LaiChau_001:
+    m_drain: 0.7943282347242815
+    m_deep: 7.943282347242818
+    verdict: PARTIAL
+    flags:
+      '20': []
+      '60':
+      - CAL_LIMIT
+  SonLa_001:
+    m_drain: 10.0
+    m_deep: 3.981071705534973
+    verdict: FAILED
+    flags:
+      '20':
+      - CAL_LIMIT
+      '60':
+      - CAL_LIMIT
+thresholds:
+  branch: C
+  use: per_site
+  rule: m12_14 VAL selection (m12_8 plan section 5); not re-selected in m13_1
+  per_site:
+    YenBai_001:
+      W1_rho: 10.0
+      W3_tau: 0.4
+    LaiChau_001:
+      W1_rho: 10.0
+      W3_tau: 0.4
+    SonLa_001:
+      W1_rho: 7.0
+      W3_tau: 0.4
+  pooled:
+    W1_rho: 9.0
+    W3_tau: 0.4
+gpm:
+  provenance: HISTORICAL_REMOTE_SENSING
+  rain_source: HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily
+  files:
+    YenBai_001:
+    - path: satelite_data/data/gpm_imerg_csv/YenBai_001_gpm_imerg_data_crawl_2010-01-01_2016-12-31.csv
+      sha256_lf: e4e43730b6e19636e6d62d04872535fcc4d20f7862785f92811104ad5144e73d
+    - path: satelite_data/data/gpm_imerg_csv/YenBai_001_gpm_imerg_data_crawl_2017-01-01_2023-12-31.csv
+      sha256_lf: 5d57ca9e3e1695694af27f275e77a24aab4a0dbfb5b494e329482703c5fab136
+    LaiChau_001:
+    - path: satelite_data/data/gpm_imerg_csv/LaiChau_001_gpm_imerg_data_crawl_2010-01-01_2016-12-31.csv
+      sha256_lf: 34a4e271a79534aa1a7a107407ac13d617f94358733594c1bcb825b097dbcbaf
+    - path: satelite_data/data/gpm_imerg_csv/LaiChau_001_gpm_imerg_data_crawl_2017-01-01_2023-12-31.csv
+      sha256_lf: f17bbcccf4dee4c6988108c8de43153419464300e94b488e9d3c00c083e585f6
+    SonLa_001:
+    - path: satelite_data/data/gpm_imerg_csv/SonLa_001_gpm_imerg_data_crawl_2010-01-01_2016-12-31.csv
+      sha256_lf: 8ecf3d49925aca6a4de71d9fc2fabdcb01287bb88f6b0db5752d13f88c09fc4c
+    - path: satelite_data/data/gpm_imerg_csv/SonLa_001_gpm_imerg_data_crawl_2017-01-01_2023-12-31.csv
+      sha256_lf: 53ea47ee9efef3eb8fca24775d0dcfddd41db87e9ee9e461fb69bf48ab9631a6

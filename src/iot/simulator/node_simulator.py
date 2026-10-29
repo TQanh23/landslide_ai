@@ -1,19 +1,26 @@
-"""Simulates IoT nodes under physical geotechnical constraints."""
-import pandas as pd
-import numpy as np
+"""Simulated node stream under sensor contract v2 (m13_1; replaces the pre-M12 stub).
 
-def generate_simulated_node_stream(node_id: str, start_time: str, periods: int, freq: str = "10min") -> pd.DataFrame:
-    timestamps = pd.date_range(start=start_time, periods=periods, freq=freq, tz="UTC")
-    data = {
-        "node_id": node_id,
-        "timestamp": timestamps.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "temperature": 25.0 + 3.0 * np.sin(np.linspace(0, 3.14 * 2, periods)),
-        "soil_moisture_20cm": 45.0 + np.random.normal(0, 0.5, periods),
-        "soil_moisture_40cm": 50.0 + np.random.normal(0, 0.3, periods),
-        "soil_moisture_60cm": 55.0 + np.random.normal(0, 0.2, periods),
-        "pressure": 1013.25 + np.random.normal(0, 1.0, periods),
-        "tilt": 0.5 + np.random.normal(0, 0.05, periods),
-        "displacement": 0.0 + np.cumsum(np.maximum(0, np.random.normal(0.01, 0.02, periods))),
-        "provenance": "SIMULATED_SENSOR"
-    }
-    return pd.DataFrame(data)
+Kept for the old entry point: generate_simulated_node_stream now runs src.iot.simulator.node.simulate_node (Markov
+rain, branch P soil) and returns the first `periods` bins as a contract v2 long table (SIMULATED_SENSOR,
+SIMULATED_REPLAY). The removed v2 channels (pressure, displacement) are no longer produced.
+"""
+import pandas as pd
+
+from src.iot.ingestion.contract_v2 import load_contract
+from src.iot.simulator.export import to_long_v2
+from src.iot.simulator.node import FREQ, NodeConfig, simulate_node
+
+
+def generate_simulated_node_stream(node_id: str, start_time: str, periods: int, freq: str = FREQ,
+                                   seed_base: int = 0, i: int = 24) -> pd.DataFrame:
+    """Long v2 table of one simulated node: one row per (sensor, 10-min bin) for the first `periods` bins."""
+    if pd.Timedelta(freq) != pd.Timedelta(FREQ):
+        raise ValueError(f"the simulator samples every {FREQ}")
+    start = pd.Timestamp(start_time)
+    start = start.tz_localize("UTC") if start.tzinfo is None else start.tz_convert("UTC")
+    nd = simulate_node(NodeConfig(i=i, seed_base=seed_base, branch="P", start_utc=str(start.tz_localize(None)),
+                                  node_id=node_id))
+    if periods > nd.n:
+        raise ValueError(f"node fails after {nd.n} bins; asked for {periods}")
+    long = to_long_v2(nd, load_contract())
+    return long[long["timestamp"] < nd.index[0] + periods * pd.Timedelta(FREQ)].reset_index(drop=True)

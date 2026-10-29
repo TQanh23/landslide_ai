@@ -1,0 +1,24 @@
+# Named replay scenarios of the m13_1 simulator (plan section 4). Rain: GPM IMERG daily (HISTORICAL_REMOTE_SENSING)
+# at the site GPM point; nodes: SIMULATED_SENSOR, branch C soil (m12_14 m per site), new seeds (checked against every
+# seed of m12_7-m12_23 in experiments/iot/m13/run_m13_1_port.py). Replays use CALIBRATED sites only (deviation D1).
+# A simulated failure is the model's (theta_crit, D_fail), not a real event. Experimental prototype; no operational claim.
+scenarios:
+  MCC_2017-08-02:
+    status: ACTIVE
+    description: "GPM rain at YenBai_001 over 60 days that contain the 2017-08-02 Mu Cang Chai storm"
+    site: YenBai_001
+    gpm_point: {lon: 104.08, lat: 21.81}
+    start_date: "2017-06-15"
+    n_days: 60            # 2017-06-15 .. 2017-08-13 (deviation D6)
+    event_date: "2017-08-02"
+    branch: C
+    seed_base: 9950
+    node_idx: [24, 25, 26]  # seeds 9974-9976; i in the m12_13 range 24-39 (no TEST_OUT ranges)
+    node_prefix: "S1_"
+    thresholds: per_site   # config/simulator_v1.yaml thresholds.per_site.YenBai_001 (deviation D2)
+    check: "GPM point within 15 km of the centre of the lsa2_5 Mu Cang Chai positives (checked before nodes are made)"
+  TT_2017-10-10:
+    status: SKIPPED
+    reason: "no GPM IMERG file at Tram Tau in satelite_data/data/gpm_imerg_csv (plan section 4: optional)"
+    site: TramTau
+    event_date: "2017-10-10"
