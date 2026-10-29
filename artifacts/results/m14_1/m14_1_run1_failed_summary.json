@@ -1,0 +1,255 @@
+{
+  "note": "official run 1, failed G1 (D10); hCritS 1e30 (phydrus default), MaxIt 10, TolTh 1e-3, dt 1e-3, dtMin 1e-6; crashed in read_obs on CARSEL_PARRISH_CL_Ks1_ET0_2017 before writing output; T* recomputed post hoc from its Obs_Node.out files; descriptive only",
+  "runs": [
+    {
+      "run": "CARSEL_PARRISH_CL_Ks0.1_ET0_2017",
+      "status": "ERROR_MSG",
+      "t_last_obs_day": 21.0,
+      "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+      "max_abs_watbalr_pct": null
+    },
+    {
+      "run": "CARSEL_PARRISH_CL_Ks0.1_ET0_2018",
+      "status": "ERROR_MSG",
+      "t_last_obs_day": 26.0,
+      "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+      "max_abs_watbalr_pct": null
+    },
+    {
+      "run": "CARSEL_PARRISH_CL_Ks0.1_ET0_2019",
+      "status": "ERROR_MSG",
+      "t_last_obs_day": 58.0,
+      "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+      "max_abs_watbalr_pct": null
+    },
+    {
+      "run": "CARSEL_PARRISH_CL_Ks0.1_ET0_2020",
+      "status": "ERROR_MSG",
+      "t_last_obs_day": 24.0,
+      "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+      "max_abs_watbalr_pct": null
+    },
+    {
+      "run": "CARSEL_PARRISH_CL_Ks0.1_ET0_2021",
+      "status": "ERROR_MSG",
+      "t_last_obs_day": 26.0,
+      "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+      "max_abs_watbalr_pct": null
+    },
+    {
+      "run": "CARSEL_PARRISH_CL_Ks0.1_ET0_2022",
+      "status": "ERROR_MSG",
+      "t_last_obs_day": 21.0,
+      "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+      "max_abs_watbalr_pct": null
+    },
+    {
+      "run": "CARSEL_PARRISH_CL_Ks0.1_ET0_2023",
+      "status": "ERROR_MSG",
+      "t_last_obs_day": 66.0,
+      "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+      "max_abs_watbalr_pct": null
+    },
+    {
+      "run": "CARSEL_PARRISH_CL_Ks1_ET0_2017",
+      "status": "OVERFLOW",
+      "t_last_obs_day": 93.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": null
+    },
+    {
+      "run": "ROSETTA3_Ks0.1_ET0_2017",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.007
+    },
+    {
+      "run": "ROSETTA3_Ks0.1_ET0_2018",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.001
+    },
+    {
+      "run": "ROSETTA3_Ks0.1_ET0_2019",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.001
+    },
+    {
+      "run": "ROSETTA3_Ks0.1_ET0_2020",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.002
+    },
+    {
+      "run": "ROSETTA3_Ks0.1_ET0_2021",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks0.1_ET0_2022",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.001
+    },
+    {
+      "run": "ROSETTA3_Ks0.1_ET0_2023",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.002
+    },
+    {
+      "run": "ROSETTA3_Ks10_ET0_2017",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks10_ET0_2018",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks10_ET0_2019",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks10_ET0_2020",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks10_ET0_2021",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks10_ET0_2022",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks10_ET0_2023",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks1_ET0_2017",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks1_ET0_2018",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks1_ET0_2019",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks1_ET0_2020",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks1_ET0_2021",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks1_ET0_2022",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.0
+    },
+    {
+      "run": "ROSETTA3_Ks1_ET0_2023",
+      "status": "OK",
+      "t_last_obs_day": 214.0,
+      "error_msg": "",
+      "max_abs_watbalr_pct": 0.001
+    }
+  ],
+  "rosetta": {
+    "ROSETTA3_Ks0.1_ET0": {
+      "T_star": {
+        "20": 1.6548754598234363,
+        "60": 3.3934581902715886
+      },
+      "rho_max": {
+        "20": 0.9495971103084191,
+        "60": 0.8768824673520426
+      },
+      "max_abs_watbalr_pct": 0.007,
+      "verdict": "SUPPORTS_C",
+      "d_C": 0.2393745871391023,
+      "d_P": 1.5958305809273483,
+      "T_star_hydrus_60": 3.3934581902715886
+    },
+    "ROSETTA3_Ks1_ET0": {
+      "T_star": {
+        "20": 2.671058750054874,
+        "60": 5.057170624474865
+      },
+      "rho_max": {
+        "20": 0.9759099749930538,
+        "60": 0.9293970547374274
+      },
+      "max_abs_watbalr_pct": 0.001,
+      "verdict": "SUPPORTS_C",
+      "d_C": 0.6383322323709396,
+      "d_P": 1.196872935695511,
+      "T_star_hydrus_60": 5.057170624474865
+    },
+    "ROSETTA3_Ks10_ET0": {
+      "T_star": {
+        "20": 3.6753230942359427,
+        "60": 5.057170624474865
+      },
+      "rho_max": {
+        "20": 0.9872186718532928,
+        "60": 0.957099194220617
+      },
+      "max_abs_watbalr_pct": 0.0,
+      "verdict": "SUPPORTS_C",
+      "d_C": 0.6383322323709396,
+      "d_P": 1.196872935695511,
+      "T_star_hydrus_60": 5.057170624474865
+    }
+  }
+}

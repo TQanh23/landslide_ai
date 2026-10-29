@@ -1,0 +1,1168 @@
+{
+  "task": "m14_1",
+  "stage": "official",
+  "overall_status": "FAIL",
+  "plan_commit": "d3313ed",
+  "deviations_commit": "46671c9",
+  "gates": [
+    {
+      "gate_id": "G1_HYDRUS_RUNS_BALANCE",
+      "status": "FAIL",
+      "observed": {
+        "n_runs": 49,
+        "all_ok": false,
+        "max_abs_watbalr_pct_converged": 0.003,
+        "limit_pct": 1.0,
+        "not_converged_configs": [
+          "ROSETTA3_Ks0.1_ET0",
+          "CARSEL_PARRISH_CL_Ks0.1_ET0",
+          "CARSEL_PARRISH_CL_Ks1_ET0"
+        ],
+        "converged_configs_failing_balance_or_obs": [],
+        "rule": "per config: every season OK (no Error.msg, rc 0, no '****'), |WatBalR| < 1 %, 24 hourly obs per day; NOT_CONVERGED reported as a result (D10)",
+        "per_config": {
+          "ROSETTA3_Ks0.1_ET0": {
+            "converged": false,
+            "n_seasons_ok": 5,
+            "n_seasons": 7,
+            "max_abs_watbalr_pct": null,
+            "status": "NOT_CONVERGED"
+          },
+          "ROSETTA3_Ks1_ET0": {
+            "converged": true,
+            "n_seasons_ok": 7,
+            "n_seasons": 7,
+            "max_abs_watbalr_pct": 0.001,
+            "status": "PASS"
+          },
+          "ROSETTA3_Ks10_ET0": {
+            "converged": true,
+            "n_seasons_ok": 7,
+            "n_seasons": 7,
+            "max_abs_watbalr_pct": 0.0,
+            "status": "PASS"
+          },
+          "CARSEL_PARRISH_CL_Ks0.1_ET0": {
+            "converged": false,
+            "n_seasons_ok": 0,
+            "n_seasons": 7,
+            "max_abs_watbalr_pct": null,
+            "status": "NOT_CONVERGED"
+          },
+          "CARSEL_PARRISH_CL_Ks1_ET0": {
+            "converged": false,
+            "n_seasons_ok": 5,
+            "n_seasons": 7,
+            "max_abs_watbalr_pct": null,
+            "status": "NOT_CONVERGED"
+          },
+          "CARSEL_PARRISH_CL_Ks10_ET0": {
+            "converged": true,
+            "n_seasons_ok": 7,
+            "n_seasons": 7,
+            "max_abs_watbalr_pct": 0.003,
+            "status": "PASS"
+          },
+          "ROSETTA3_Ks1_ET3": {
+            "converged": true,
+            "n_seasons_ok": 7,
+            "n_seasons": 7,
+            "max_abs_watbalr_pct": 0.0,
+            "status": "PASS"
+          }
+        },
+        "per_run": [
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2017,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.001,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2018,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.001,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2019,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2020,
+            "returncode": 0,
+            "ok_run": false,
+            "status": "ERROR_MSG",
+            "t_last_obs_day": 102.0,
+            "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+            "n_balance_prints": 0,
+            "max_abs_watbalr_pct": NaN,
+            "final_watbalr_pct": NaN,
+            "hourly_obs_complete": false
+          },
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2021,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2022,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2023,
+            "returncode": 0,
+            "ok_run": false,
+            "status": "ERROR_MSG",
+            "t_last_obs_day": 129.0,
+            "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+            "n_balance_prints": 0,
+            "max_abs_watbalr_pct": NaN,
+            "final_watbalr_pct": NaN,
+            "hourly_obs_complete": false
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2017,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.001,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2018,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2019,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2020,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2021,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2022,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2023,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.001,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2017,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2018,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2019,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2020,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2021,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2022,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2023,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2017,
+            "returncode": 0,
+            "ok_run": false,
+            "status": "ERROR_MSG",
+            "t_last_obs_day": 42.0,
+            "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+            "n_balance_prints": 0,
+            "max_abs_watbalr_pct": NaN,
+            "final_watbalr_pct": NaN,
+            "hourly_obs_complete": false
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2018,
+            "returncode": 0,
+            "ok_run": false,
+            "status": "ERROR_MSG",
+            "t_last_obs_day": 29.0,
+            "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+            "n_balance_prints": 0,
+            "max_abs_watbalr_pct": NaN,
+            "final_watbalr_pct": NaN,
+            "hourly_obs_complete": false
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2019,
+            "returncode": 0,
+            "ok_run": false,
+            "status": "ERROR_MSG",
+            "t_last_obs_day": 30.0,
+            "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+            "n_balance_prints": 0,
+            "max_abs_watbalr_pct": NaN,
+            "final_watbalr_pct": NaN,
+            "hourly_obs_complete": false
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2020,
+            "returncode": 0,
+            "ok_run": false,
+            "status": "ERROR_MSG",
+            "t_last_obs_day": 21.0,
+            "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+            "n_balance_prints": 0,
+            "max_abs_watbalr_pct": NaN,
+            "final_watbalr_pct": NaN,
+            "hourly_obs_complete": false
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2021,
+            "returncode": 0,
+            "ok_run": false,
+            "status": "ERROR_MSG",
+            "t_last_obs_day": 34.0,
+            "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+            "n_balance_prints": 0,
+            "max_abs_watbalr_pct": NaN,
+            "final_watbalr_pct": NaN,
+            "hourly_obs_complete": false
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2022,
+            "returncode": 0,
+            "ok_run": false,
+            "status": "ERROR_MSG",
+            "t_last_obs_day": 17.0,
+            "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+            "n_balance_prints": 0,
+            "max_abs_watbalr_pct": NaN,
+            "final_watbalr_pct": NaN,
+            "hourly_obs_complete": false
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2023,
+            "returncode": 0,
+            "ok_run": false,
+            "status": "ERROR_MSG",
+            "t_last_obs_day": 29.0,
+            "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+            "n_balance_prints": 0,
+            "max_abs_watbalr_pct": NaN,
+            "final_watbalr_pct": NaN,
+            "hourly_obs_complete": false
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2017,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.002,
+            "final_watbalr_pct": 0.001,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2018,
+            "returncode": 0,
+            "ok_run": false,
+            "status": "ERROR_MSG",
+            "t_last_obs_day": 96.75,
+            "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+            "n_balance_prints": 0,
+            "max_abs_watbalr_pct": NaN,
+            "final_watbalr_pct": NaN,
+            "hourly_obs_complete": false
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2019,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.002,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2020,
+            "returncode": 0,
+            "ok_run": false,
+            "status": "ERROR_MSG",
+            "t_last_obs_day": 139.0,
+            "error_msg": "Numerical solution has been stopped since it has not converged in 10 consecutiv e time steps !",
+            "n_balance_prints": 0,
+            "max_abs_watbalr_pct": NaN,
+            "final_watbalr_pct": NaN,
+            "hourly_obs_complete": false
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2021,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2022,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.001,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2023,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.016,
+            "final_watbalr_pct": 0.001,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2017,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2018,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2019,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2020,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2021,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2022,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2023,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.003,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2017,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2018,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2019,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2020,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2021,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2022,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2023,
+            "returncode": 0,
+            "ok_run": true,
+            "status": "OK",
+            "t_last_obs_day": 214.0,
+            "error_msg": "",
+            "n_balance_prints": 31,
+            "max_abs_watbalr_pct": 0.0,
+            "final_watbalr_pct": 0.0,
+            "hourly_obs_complete": true
+          }
+        ]
+      }
+    },
+    {
+      "gate_id": "G2_BUCKET_REPRODUCES_M12_14",
+      "status": "PASS",
+      "observed": {
+        "C": {
+          "20": [
+            1.302585542348676,
+            1.302585542348676
+          ],
+          "60": [
+            2.671058750054874,
+            2.671058750054874
+          ]
+        },
+        "C_rho": {
+          "20": [
+            0.7437621561544875,
+            0.7437621561544875
+          ],
+          "60": [
+            0.6830230619616561,
+            0.6830230619616561
+          ]
+        },
+        "P_m1": {
+          "20": [
+            1.7923314962329397,
+            1.7923314962329397
+          ],
+          "60": [
+            16.73797512516683,
+            16.73797512516683
+          ]
+        },
+        "rule": "same T grid point (T*_C, T*_m1) and |rho*_C diff| <= 1e-12",
+        "n_windows": 32
+      }
+    },
+    {
+      "gate_id": "G3_RAIN_INPUT",
+      "status": "PASS",
+      "observed": {
+        "max_abs_diff_mm": 4.990674540295004e-12,
+        "tol_mm": 1e-06,
+        "rule": "ATMOSPH.IN Prec (cm/day) x 10 vs GPM daily with the R_MIN rule (D6)",
+        "per_run": [
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2017,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.957367849556249e-12,
+            "sum_input_mm": 1662.3945918641602,
+            "sum_gpm_mm": 1662.3945918641846
+          },
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2018,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.968914169012351e-12,
+            "sum_input_mm": 1816.59581945863,
+            "sum_gpm_mm": 1816.5958194586412
+          },
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2019,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.9897863618753036e-12,
+            "sum_input_mm": 1533.40062702525,
+            "sum_gpm_mm": 1533.4006270251302
+          },
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2020,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.921063556651006e-12,
+            "sum_input_mm": 1808.55161542917,
+            "sum_gpm_mm": 1808.5516154291172
+          },
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2021,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.972799949598539e-12,
+            "sum_input_mm": 1360.13094265569,
+            "sum_gpm_mm": 1360.1309426556866
+          },
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2022,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.990674540295004e-12,
+            "sum_input_mm": 1639.93050197221,
+            "sum_gpm_mm": 1639.9305019721787
+          },
+          {
+            "config": "ROSETTA3_Ks0.1_ET0",
+            "year": 2023,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.979128220838902e-12,
+            "sum_input_mm": 1428.5897165463398,
+            "sum_gpm_mm": 1428.5897165462698
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2017,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.957367849556249e-12,
+            "sum_input_mm": 1662.3945918641602,
+            "sum_gpm_mm": 1662.3945918641846
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2018,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.968914169012351e-12,
+            "sum_input_mm": 1816.59581945863,
+            "sum_gpm_mm": 1816.5958194586412
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2019,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.9897863618753036e-12,
+            "sum_input_mm": 1533.40062702525,
+            "sum_gpm_mm": 1533.4006270251302
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2020,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.921063556651006e-12,
+            "sum_input_mm": 1808.55161542917,
+            "sum_gpm_mm": 1808.5516154291172
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2021,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.972799949598539e-12,
+            "sum_input_mm": 1360.13094265569,
+            "sum_gpm_mm": 1360.1309426556866
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2022,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.990674540295004e-12,
+            "sum_input_mm": 1639.93050197221,
+            "sum_gpm_mm": 1639.9305019721787
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET0",
+            "year": 2023,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.979128220838902e-12,
+            "sum_input_mm": 1428.5897165463398,
+            "sum_gpm_mm": 1428.5897165462698
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2017,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.957367849556249e-12,
+            "sum_input_mm": 1662.3945918641602,
+            "sum_gpm_mm": 1662.3945918641846
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2018,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.968914169012351e-12,
+            "sum_input_mm": 1816.59581945863,
+            "sum_gpm_mm": 1816.5958194586412
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2019,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.9897863618753036e-12,
+            "sum_input_mm": 1533.40062702525,
+            "sum_gpm_mm": 1533.4006270251302
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2020,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.921063556651006e-12,
+            "sum_input_mm": 1808.55161542917,
+            "sum_gpm_mm": 1808.5516154291172
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2021,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.972799949598539e-12,
+            "sum_input_mm": 1360.13094265569,
+            "sum_gpm_mm": 1360.1309426556866
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2022,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.990674540295004e-12,
+            "sum_input_mm": 1639.93050197221,
+            "sum_gpm_mm": 1639.9305019721787
+          },
+          {
+            "config": "ROSETTA3_Ks10_ET0",
+            "year": 2023,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.979128220838902e-12,
+            "sum_input_mm": 1428.5897165463398,
+            "sum_gpm_mm": 1428.5897165462698
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2017,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.957367849556249e-12,
+            "sum_input_mm": 1662.3945918641602,
+            "sum_gpm_mm": 1662.3945918641846
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2018,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.968914169012351e-12,
+            "sum_input_mm": 1816.59581945863,
+            "sum_gpm_mm": 1816.5958194586412
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2019,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.9897863618753036e-12,
+            "sum_input_mm": 1533.40062702525,
+            "sum_gpm_mm": 1533.4006270251302
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2020,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.921063556651006e-12,
+            "sum_input_mm": 1808.55161542917,
+            "sum_gpm_mm": 1808.5516154291172
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2021,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.972799949598539e-12,
+            "sum_input_mm": 1360.13094265569,
+            "sum_gpm_mm": 1360.1309426556866
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2022,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.990674540295004e-12,
+            "sum_input_mm": 1639.93050197221,
+            "sum_gpm_mm": 1639.9305019721787
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks0.1_ET0",
+            "year": 2023,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.979128220838902e-12,
+            "sum_input_mm": 1428.5897165463398,
+            "sum_gpm_mm": 1428.5897165462698
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2017,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.957367849556249e-12,
+            "sum_input_mm": 1662.3945918641602,
+            "sum_gpm_mm": 1662.3945918641846
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2018,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.968914169012351e-12,
+            "sum_input_mm": 1816.59581945863,
+            "sum_gpm_mm": 1816.5958194586412
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2019,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.9897863618753036e-12,
+            "sum_input_mm": 1533.40062702525,
+            "sum_gpm_mm": 1533.4006270251302
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2020,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.921063556651006e-12,
+            "sum_input_mm": 1808.55161542917,
+            "sum_gpm_mm": 1808.5516154291172
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2021,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.972799949598539e-12,
+            "sum_input_mm": 1360.13094265569,
+            "sum_gpm_mm": 1360.1309426556866
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2022,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.990674540295004e-12,
+            "sum_input_mm": 1639.93050197221,
+            "sum_gpm_mm": 1639.9305019721787
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks1_ET0",
+            "year": 2023,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.979128220838902e-12,
+            "sum_input_mm": 1428.5897165463398,
+            "sum_gpm_mm": 1428.5897165462698
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2017,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.957367849556249e-12,
+            "sum_input_mm": 1662.3945918641602,
+            "sum_gpm_mm": 1662.3945918641846
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2018,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.968914169012351e-12,
+            "sum_input_mm": 1816.59581945863,
+            "sum_gpm_mm": 1816.5958194586412
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2019,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.9897863618753036e-12,
+            "sum_input_mm": 1533.40062702525,
+            "sum_gpm_mm": 1533.4006270251302
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2020,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.921063556651006e-12,
+            "sum_input_mm": 1808.55161542917,
+            "sum_gpm_mm": 1808.5516154291172
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2021,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.972799949598539e-12,
+            "sum_input_mm": 1360.13094265569,
+            "sum_gpm_mm": 1360.1309426556866
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2022,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.990674540295004e-12,
+            "sum_input_mm": 1639.93050197221,
+            "sum_gpm_mm": 1639.9305019721787
+          },
+          {
+            "config": "CARSEL_PARRISH_CL_Ks10_ET0",
+            "year": 2023,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.979128220838902e-12,
+            "sum_input_mm": 1428.5897165463398,
+            "sum_gpm_mm": 1428.5897165462698
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2017,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.957367849556249e-12,
+            "sum_input_mm": 1662.3945918641602,
+            "sum_gpm_mm": 1662.3945918641846
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2018,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.968914169012351e-12,
+            "sum_input_mm": 1816.59581945863,
+            "sum_gpm_mm": 1816.5958194586412
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2019,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.9897863618753036e-12,
+            "sum_input_mm": 1533.40062702525,
+            "sum_gpm_mm": 1533.4006270251302
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2020,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.921063556651006e-12,
+            "sum_input_mm": 1808.55161542917,
+            "sum_gpm_mm": 1808.5516154291172
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2021,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.972799949598539e-12,
+            "sum_input_mm": 1360.13094265569,
+            "sum_gpm_mm": 1360.1309426556866
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2022,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.990674540295004e-12,
+            "sum_input_mm": 1639.93050197221,
+            "sum_gpm_mm": 1639.9305019721787
+          },
+          {
+            "config": "ROSETTA3_Ks1_ET3",
+            "year": 2023,
+            "n_days": 214,
+            "max_abs_diff_mm": 4.979128220838902e-12,
+            "sum_input_mm": 1428.5897165463398,
+            "sum_gpm_mm": 1428.5897165462698
+          }
+        ]
+      }
+    }
+  ],
+  "verdict": {
+    "verdict": "SUPPORTS_C",
+    "robust": false,
+    "label": "SUPPORTS_C (SENSITIVE)",
+    "n_configs_same": 3,
+    "changed_in": [
+      "ROSETTA3_Ks0.1_ET0",
+      "CARSEL_PARRISH_CL_Ks0.1_ET0",
+      "CARSEL_PARRISH_CL_Ks1_ET0"
+    ]
+  }
+}
