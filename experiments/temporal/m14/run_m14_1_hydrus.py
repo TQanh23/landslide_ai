@@ -212,6 +212,22 @@ def bucket(wins, gpm, m, sim):
 
 
 # ----------------------------------------------------------------------------- HYDRUS-1D
+def bucket_et(wins, gpm, m, sim):
+    """D13, post hoc, descriptive: actual bucket ET (mm/day) per CAL window, and its wet-soil maximum."""
+    nr, et, etmax = sim["noise_ranges"], [], []
+    sun = sun_forcing(N_DAYS * 144)
+    for w in wins.to_dict("records"):
+        rain, _ = rain_mod.gpm_rain(SITE, w["start"], N_DAYS, w["seed"], "triangle", gpm)
+        p = constrain(sample_params(w["i"], np.random.default_rng(w["seed"]), nr), w["seed"], True, m)
+        theta, _, _, wb = hydrology(p, rain, sun)
+        et.append(wb["et_mm"] / (len(theta) / 144))
+        etmax.append(p["et_max_mm"] * float(sun[:144].sum()))
+    return {"actual_mm_day_median": float(np.median(et)),
+            "actual_mm_day_p10_p90": [float(np.percentile(et, q)) for q in (10, 90)],
+            "wet_max_mm_day_median": float(np.median(etmax)),
+            "wet_max_mm_day_min_max": [float(min(etmax)), float(max(etmax))], "n_windows": len(et)}
+
+
 def vg_params():
     """Rosetta 3 (SSC + BD, log10 estimates back-transformed) and Carsel & Parrish (1988) clay loam."""
     from rosetta import rosetta
@@ -705,6 +721,9 @@ def main(stage, exe, out=None, reuse=False):
                    "T_star_C_60": tb["C"]["60"]["T_star"], "T_star_P_m1_60": tb["P"]["60"]["T_star"],
                    "T_star_ERA5_window_60": era["60"],
                    "et_3mm_sensitivity_descriptive": {"config": et_name, **ve},
+                   "bucket_et_descriptive": {"note": "D13, post hoc: the bucket has surface ET; HYDRUS main config ET = 0",
+                                             "C": bucket_et(wins, gpm, m_c, sim),
+                                             "P_m1": bucket_et(wins, gpm, (1.0, 1.0), sim)},
                    "not_converged": not_conv,
                    "descriptive_converged_7of7": {"configs": conv7,
                                                   "n_same_as_main": sum(per[k]["verdict"] == mv for k in conv7)},

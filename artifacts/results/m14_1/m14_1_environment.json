@@ -16,6 +16,6 @@
     "gui_installer": "Hydrus1D_4.17.0150.exe (PC-Progress)"
   },
   "phydrus_version": "0.2.0",
-  "git_head": "46671c9b72770378954c663d16c35a573cee26c8",
-  "runtime_s": 19.4
+  "git_head": "916e89948ab64cfdcd00264291f936cef6b0611e",
+  "runtime_s": 18.8
 }

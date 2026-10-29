@@ -62,6 +62,35 @@
     "d_P": 0.4787491742782044,
     "T_star_hydrus_60": 10.370144153963164
   },
+  "bucket_et_descriptive": {
+    "note": "D13, post hoc: the bucket has surface ET; HYDRUS main config ET = 0",
+    "C": {
+      "actual_mm_day_median": 2.3864831160301083,
+      "actual_mm_day_p10_p90": [
+        1.1834899258263207,
+        2.9485105607039777
+      ],
+      "wet_max_mm_day_median": 2.446808198786771,
+      "wet_max_mm_day_min_max": [
+        0.933388343273821,
+        3.6261429182434455
+      ],
+      "n_windows": 32
+    },
+    "P_m1": {
+      "actual_mm_day_median": 2.38814541450987,
+      "actual_mm_day_p10_p90": [
+        1.1864027473009335,
+        3.052568385641145
+      ],
+      "wet_max_mm_day_median": 2.446808198786771,
+      "wet_max_mm_day_min_max": [
+        0.933388343273821,
+        3.6261429182434455
+      ],
+      "n_windows": 32
+    }
+  },
   "not_converged": [
     "ROSETTA3_Ks0.1_ET0",
     "CARSEL_PARRISH_CL_Ks0.1_ET0",

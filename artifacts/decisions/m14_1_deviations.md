@@ -85,3 +85,11 @@ File này được ghi ngày 2026-10-29, sau khi viết code và chạy dev mộ
   - Theo định nghĩa của plan mục 3 (D7), một trận là ngày GPM ≥ 20 mm mà 5 ngày sau đều < 1 mm. Chuỗi GPM `YenBai_001` tháng 5–10, 2017–2023 có 155 ngày ≥ 20 mm, nhưng không ngày nào có 5 ngày khô theo sau. Vì vậy chỉ số 2 và 3 của plan không có giá trị nào, cho cả HYDRUS và bể chứa.
   - Script dừng ở `recession_summary` vì bảng rỗng. Script được sửa để ghi bảng rỗng và tóm tắt `n_storms = 0`.
   - Định nghĩa không được nới (ví dụ ít ngày khô hơn hoặc ngưỡng khô cao hơn), vì đó là thêm chỉ số sau khi đã thấy dữ liệu.
+
+- **D13. Bốc thoát hơi của bể chứa (post hoc, Quynh nêu sau khi có kết quả; nhãn không đổi).**
+  - **Bể chứa có ET.** Bể chứa có bốc hơi bề mặt e = `et_max_mm` × sun × min(1, (θ20 − θr)/(θ_fc − θr)), với `et_max_mm` 0,02–0,08 mm mỗi ô 10 phút. Khi đất ướt, mức tối đa là 0,92–3,67 mm/ngày (Σsun = 45,8 mỗi ngày).
+  - **ET thực trên 32 cửa sổ CAL** (`hydrology` trả `et_mm`), ghi vào `m14_1_verdict.json` dưới khóa `bucket_et_descriptive`:
+    - trung vị 2,39 mm/ngày, p10–p90 1,2–3,0, ở nhánh C;
+    - nhánh P gần như trùng (m không đổi lớp 20 cm).
+  - **Hệ quả cho so sánh.** Cấu hình chính của HYDRUS (ET = 0, plan mục 2 và D4) không cùng điều kiện với bể chứa; lần chạy độ nhạy ET 3 mm/ngày gần với bể chứa hơn. Ở cấu hình chính d_C = 0,64, sát ngưỡng ln 2 = 0,69. Lần chạy ET 3 mm/ngày ra `SUPPORTS_P`.
+  - **Nhãn vẫn tính theo plan mục 4.** Report ghi rằng `SUPPORTS_C` chỉ đúng với ET = 0, nên không đủ để nói HYDRUS ủng hộ hiệu chỉnh m12_14. Không thêm cấu hình ET nào.

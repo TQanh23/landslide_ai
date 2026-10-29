@@ -2,7 +2,16 @@
 
 **Q14_1 ở 60 cm: `SUPPORTS_C` (SENSITIVE). SENSITIVE là do 3/6 cấu hình không hội tụ, không phải do cấu hình nào ra loại khác.** Với cấu hình chính (Rosetta, Ks × 1), T\*_HYDRUS là 5,06 ngày. Số này gần nhánh C (2,67 ngày; d_C = 0,64 ≤ ln 2) hơn nhánh P (16,7 ngày; d_P = 1,20).
 
-- **Căn cứ:** plan `d3313ed`, deviation D1–D12 (`artifacts/decisions/m14_1_deviations.md`), code `experiments/temporal/m14/run_m14_1_hydrus.py`.
+**Nhãn này chỉ đúng với ET = 0, nên không đủ để nói HYDRUS ủng hộ hiệu chỉnh m12_14** (D13, post hoc; nhãn vẫn tính theo plan).
+
+- **ET không cùng điều kiện.** Bể chứa có bốc hơi bề mặt:
+  - tối đa 0,9–3,7 mm/ngày khi đất ướt;
+  - ET thực trên 32 cửa sổ CAL có trung vị 2,4 mm/ngày (p10–p90: 1,2–3,0).
+  - Cấu hình chính của HYDRUS dùng ET = 0.
+- **Ở điều kiện gần bể chứa hơn, nhãn đổi.** Lần chạy ET 3 mm/ngày ra T\* 60 cm 10,4 ngày, `SUPPORTS_P`.
+- **Biên mỏng ngay ở ET = 0.** d_C = 0,64 sát ngưỡng ln 2 = 0,69.
+
+- **Căn cứ:** plan `d3313ed`, deviation D1–D13 (`artifacts/decisions/m14_1_deviations.md`), code `experiments/temporal/m14/run_m14_1_hydrus.py`.
 - **Nhãn dữ liệu:** mưa GPM, đất OpenLandMap và ERA5-Land là `HISTORICAL_REMOTE_SENSING`; θ của HYDRUS và của bể chứa là `SIMULATED`.
 - Prototype thử nghiệm, không tuyên bố vận hành, không tính hệ số an toàn.
 
@@ -49,7 +58,7 @@
   Với Ks × 1 và × 10, T\* lần 1 trùng lần 2 trên lưới T. Verdict không đổi.
 - **ET 3 mm/ngày** (Rosetta Ks × 1): 3,98 / 10,4 ngày, `SUPPORTS_P` (d_P = 0,48, d_C = 1,36).
   - Cấu hình này không tính vào phép đếm.
-  - Nó cho thấy kết luận phụ thuộc vào ET. Không có số đo ET: ERA5-Land không có bốc hơi tiềm năng, nên cấu hình chính dùng ET = 0.
+  - Nó cho thấy kết luận phụ thuộc vào ET. ERA5-Land không có bốc hơi tiềm năng, nên cấu hình chính dùng ET = 0 theo plan. Mức 3 mm/ngày nằm trong dải ET thực của bể chứa (D13).
 - **Hằng số suy giảm và độ trễ đỉnh: không có giá trị.** Không trận nào trong GPM tháng 5–10, 2017–2023 thỏa định nghĩa của plan (≥ 20 mm, 5 ngày sau < 1 mm) (D12).
 
 ![θ(t) ở 20 và 60 cm, mùa 2017: HYDRUS Rosetta Ks × 1 và bể chứa P, C trên các cửa sổ CAL](m14_1_fig_theta_2017.png)
