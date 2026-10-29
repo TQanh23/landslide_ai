@@ -24,6 +24,10 @@
     "triangle": 176.9282980630361,
     "uniform24h": 122.26819078026291
   },
+  "runoff_mm_median": {
+    "triangle": 179.55987584657868,
+    "uniform24h": 104.16530818753361
+  },
   "rain_in_mm_mean": {
     "triangle": 575.6970306546399,
     "uniform24h": 557.808888783163
