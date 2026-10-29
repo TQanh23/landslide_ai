@@ -1,0 +1,63 @@
+{
+  "stage": "official",
+  "scenario": "MCC_2017-08-02",
+  "site": "YenBai_001",
+  "nodes": [
+    "S1_9974",
+    "S1_9975",
+    "S1_9976"
+  ],
+  "seeds": {
+    "seeds": [
+      9974,
+      9975,
+      9976
+    ],
+    "source": "src/iot/simulator/scenarios.yaml S1 (m13_1)"
+  },
+  "n_days": 60,
+  "start": "2017-06-15 00:00:00+00:00",
+  "thresholds": {
+    "W1_rho": 10.0,
+    "W3_tau": 0.4
+  },
+  "thresholds_source": "config/simulator_v1.yaml thresholds.per_site (m12_14 VAL, branch C)",
+  "rasters": {
+    "lsa2_8_classes_yenbai.tif": "21384092e2af3497a28c6134f4c438b35ec33527436a9fdf696087d4d349829f",
+    "lsa2_8_outside_domain_yenbai.tif": "d9960fbd90109cde03dfd214a1982dcea9485a219bdffc034902bb8b5e004add"
+  },
+  "crs": "EPSG:32648",
+  "gpm_point": [
+    104.08,
+    21.81
+  ],
+  "sites": [
+    {
+      "site_id": "SITE_HIGH",
+      "row": 1769,
+      "col": 671,
+      "lon": 104.08219930946949,
+      "lat": 21.809691308908075
+    },
+    {
+      "site_id": "SITE_MEDIUM",
+      "row": 1769,
+      "col": 663,
+      "lon": 104.0798775833474,
+      "lat": 21.809678388601714
+    },
+    {
+      "site_id": "SITE_LOW",
+      "row": 1768,
+      "col": 663,
+      "lon": 104.07987585164697,
+      "lat": 21.809949396770968
+    }
+  ],
+  "fusion": "src/fusion/spatial_temporal/matrix_fusion.py fuse(); config/warning_config.yaml",
+  "provenance": {
+    "nodes": "SIMULATED_SENSOR",
+    "rain": "HISTORICAL_REMOTE_SENSING:GPM_IMERG_daily",
+    "map_and_positives": "HISTORICAL_EVENT"
+  }
+}

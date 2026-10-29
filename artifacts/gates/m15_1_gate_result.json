@@ -1,0 +1,269 @@
+{
+  "task": "m15_1",
+  "stage": "official",
+  "overall_status": "PASS",
+  "plan_commit": "d3313ed",
+  "deviations_commit": "ad43d36",
+  "gates": [
+    {
+      "gate_id": "G1_RASTER",
+      "status": "PASS",
+      "observed": {
+        "rows": [
+          {
+            "check": "sha256",
+            "item": "lsa2_8_classes_yenbai.tif",
+            "observed": "21384092e2af3497a28c6134f4c438b35ec33527436a9fdf696087d4d349829f",
+            "expected": "lsa2_8_artifact_manifest.csv",
+            "pass": true,
+            "role": NaN,
+            "n_positives": NaN,
+            "n_positives_capture_csv": NaN,
+            "capture_observed": NaN,
+            "capture_csv": NaN,
+            "n_unknown": NaN,
+            "n_outside_training_domain": NaN,
+            "n_pixel_lonlat_vs_xy_differ": NaN
+          },
+          {
+            "check": "sha256",
+            "item": "lsa2_8_outside_domain_yenbai.tif",
+            "observed": "d9960fbd90109cde03dfd214a1982dcea9485a219bdffc034902bb8b5e004add",
+            "expected": "lsa2_8_artifact_manifest.csv",
+            "pass": true,
+            "role": NaN,
+            "n_positives": NaN,
+            "n_positives_capture_csv": NaN,
+            "capture_observed": NaN,
+            "capture_csv": NaN,
+            "n_unknown": NaN,
+            "n_outside_training_domain": NaN,
+            "n_pixel_lonlat_vs_xy_differ": NaN
+          },
+          {
+            "check": "crs",
+            "item": "lsa2_8_classes_yenbai.tif",
+            "observed": "EPSG:32648",
+            "expected": "read from file (plan: EPSG:32648)",
+            "pass": true,
+            "role": NaN,
+            "n_positives": NaN,
+            "n_positives_capture_csv": NaN,
+            "capture_observed": NaN,
+            "capture_csv": NaN,
+            "n_unknown": NaN,
+            "n_outside_training_domain": NaN,
+            "n_pixel_lonlat_vs_xy_differ": NaN
+          },
+          {
+            "check": "capture_top10_xy",
+            "item": "Tram Tau positives (2017-10-10)",
+            "observed": 655,
+            "expected": 655,
+            "pass": true,
+            "role": "gate",
+            "n_positives": 1258.0,
+            "n_positives_capture_csv": 1258.0,
+            "capture_observed": 0.5206677265500795,
+            "capture_csv": 0.5206677265500795,
+            "n_unknown": 0.0,
+            "n_outside_training_domain": 0.0,
+            "n_pixel_lonlat_vs_xy_differ": 17.0
+          },
+          {
+            "check": "capture_top20_xy",
+            "item": "Tram Tau positives (2017-10-10)",
+            "observed": 911,
+            "expected": 911,
+            "pass": true,
+            "role": "gate",
+            "n_positives": 1258.0,
+            "n_positives_capture_csv": 1258.0,
+            "capture_observed": 0.7241653418124007,
+            "capture_csv": 0.7241653418124007,
+            "n_unknown": 0.0,
+            "n_outside_training_domain": 0.0,
+            "n_pixel_lonlat_vs_xy_differ": 17.0
+          },
+          {
+            "check": "capture_top10_lonlat",
+            "item": "Tram Tau positives (2017-10-10)",
+            "observed": 658,
+            "expected": 655,
+            "pass": null,
+            "role": "descriptive (D9)",
+            "n_positives": 1258.0,
+            "n_positives_capture_csv": 1258.0,
+            "capture_observed": 0.5230524642289348,
+            "capture_csv": 0.5206677265500795,
+            "n_unknown": 0.0,
+            "n_outside_training_domain": 0.0,
+            "n_pixel_lonlat_vs_xy_differ": 17.0
+          },
+          {
+            "check": "capture_top20_lonlat",
+            "item": "Tram Tau positives (2017-10-10)",
+            "observed": 909,
+            "expected": 911,
+            "pass": null,
+            "role": "descriptive (D9)",
+            "n_positives": 1258.0,
+            "n_positives_capture_csv": 1258.0,
+            "capture_observed": 0.7225755166931638,
+            "capture_csv": 0.7241653418124007,
+            "n_unknown": 0.0,
+            "n_outside_training_domain": 0.0,
+            "n_pixel_lonlat_vs_xy_differ": 17.0
+          },
+          {
+            "check": "capture_top10_xy",
+            "item": "Mu Cang Chai positives (2017-08-02)",
+            "observed": 388,
+            "expected": 388,
+            "pass": true,
+            "role": "gate",
+            "n_positives": 1170.0,
+            "n_positives_capture_csv": 1170.0,
+            "capture_observed": 0.3316239316239316,
+            "capture_csv": 0.3316239316239316,
+            "n_unknown": 0.0,
+            "n_outside_training_domain": 18.0,
+            "n_pixel_lonlat_vs_xy_differ": 15.0
+          },
+          {
+            "check": "capture_top20_xy",
+            "item": "Mu Cang Chai positives (2017-08-02)",
+            "observed": 697,
+            "expected": 697,
+            "pass": true,
+            "role": "gate",
+            "n_positives": 1170.0,
+            "n_positives_capture_csv": 1170.0,
+            "capture_observed": 0.5957264957264957,
+            "capture_csv": 0.5957264957264957,
+            "n_unknown": 0.0,
+            "n_outside_training_domain": 18.0,
+            "n_pixel_lonlat_vs_xy_differ": 15.0
+          },
+          {
+            "check": "capture_top10_lonlat",
+            "item": "Mu Cang Chai positives (2017-08-02)",
+            "observed": 387,
+            "expected": 388,
+            "pass": null,
+            "role": "descriptive (D9)",
+            "n_positives": 1170.0,
+            "n_positives_capture_csv": 1170.0,
+            "capture_observed": 0.33076923076923076,
+            "capture_csv": 0.3316239316239316,
+            "n_unknown": 0.0,
+            "n_outside_training_domain": 18.0,
+            "n_pixel_lonlat_vs_xy_differ": 15.0
+          },
+          {
+            "check": "capture_top20_lonlat",
+            "item": "Mu Cang Chai positives (2017-08-02)",
+            "observed": 695,
+            "expected": 697,
+            "pass": null,
+            "role": "descriptive (D9)",
+            "n_positives": 1170.0,
+            "n_positives_capture_csv": 1170.0,
+            "capture_observed": 0.594017094017094,
+            "capture_csv": 0.5957264957264957,
+            "n_unknown": 0.0,
+            "n_outside_training_domain": 18.0,
+            "n_pixel_lonlat_vs_xy_differ": 15.0
+          }
+        ],
+        "sources": {
+          "lsa2_3_dataset": {
+            "path": "artifacts/datasets\\lsa2_3_dataset_2017-10-10.parquet",
+            "sha256": "314d3ca3c488a6fcfab0ec709833944cdb64cdf62199538143f10d8d04e42839"
+          },
+          "mcc_file": {
+            "path": "artifacts/results/lsa2_5/lsa2_5_explore_20170802_positives_features.parquet",
+            "sha256": "257ecabd6ca483b4f1009eefb8a08c5009c88ad77d42cab2b674e686cd3458af"
+          },
+          "yenbai_polygon": {
+            "path": "artifacts/decisions/lsa2_7_yenbai_gaul2015.geojson",
+            "sha256": "e8c926787dff5bf6fb5c3dbbed60fa745e40580314072569ad76a444228fd34e"
+          }
+        }
+      }
+    },
+    {
+      "gate_id": "G2_FUSION_TABLE",
+      "status": "PASS",
+      "observed": {
+        "returncode": 0,
+        "summary": "80 passed in 1.66s"
+      }
+    },
+    {
+      "gate_id": "G3_END_TO_END",
+      "status": "PASS",
+      "observed": {
+        "n_node_bins": 25920,
+        "n_node_bins_degraded": 14657,
+        "n_ordered_bins": 11263,
+        "n_violations": 0,
+        "degraded_same_at_every_site": true,
+        "no_spatial_unknown": true,
+        "one_site_per_class": true,
+        "rule": "level(class 1 site) >= level(class 2 site) >= level(class 3 site) per node and bin, NODE_DEGRADED excluded; LEVEL_ORDER NORMAL < ADVISORY < WATCH < WARNING < DANGER",
+        "quarantine_reasons": [],
+        "n_quarantine": 0,
+        "nodes_equal_m13_1_S1": {
+          "S1_9974": true,
+          "S1_9975": true,
+          "S1_9976": true
+        }
+      }
+    },
+    {
+      "gate_id": "G4_TESTS_SMOKE",
+      "status": "PASS",
+      "observed": {
+        "pytest_returncode": 0,
+        "pytest_summary": "195 passed in 8.61s",
+        "smoke_returncode": 0,
+        "smoke_tail": [
+          "  Fusion & Warning Logic check: PASS",
+          "",
+          "ALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!"
+        ]
+      }
+    }
+  ],
+  "mandatory_sentence": "Ng\u01b0\u1ee1ng gh\u00e9p mang t\u00ednh minh h\u1ecda, ch\u01b0a hi\u1ec7u ch\u1ec9nh v\u1edbi s\u1ef1 ki\u1ec7n th\u1eadt. Ph\u00e1 h\u1ee7y l\u00e0 c\u1ee7a m\u00f4 ph\u1ecfng.",
+  "level_hours_all_nodes": {
+    "SITE_HIGH": {
+      "ADVISORY": 0.0,
+      "DANGER": 0.16666666666666666,
+      "NODE_DEGRADED": 2442.8333333333335,
+      "NORMAL": 0.0,
+      "SPATIAL_UNKNOWN": 0.0,
+      "WARNING": 10.166666666666666,
+      "WATCH": 1866.8333333333333
+    },
+    "SITE_LOW": {
+      "ADVISORY": 10.166666666666666,
+      "DANGER": 0.0,
+      "NODE_DEGRADED": 2442.8333333333335,
+      "NORMAL": 1866.8333333333333,
+      "SPATIAL_UNKNOWN": 0.0,
+      "WARNING": 0.16666666666666666,
+      "WATCH": 0.0
+    },
+    "SITE_MEDIUM": {
+      "ADVISORY": 1866.8333333333333,
+      "DANGER": 0.0,
+      "NODE_DEGRADED": 2442.8333333333335,
+      "NORMAL": 0.0,
+      "SPATIAL_UNKNOWN": 0.0,
+      "WARNING": 0.16666666666666666,
+      "WATCH": 10.166666666666666
+    }
+  }
+}
