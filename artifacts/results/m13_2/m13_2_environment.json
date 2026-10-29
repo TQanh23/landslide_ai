@@ -1,0 +1,15 @@
+{
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "pyarrow": "25.0.1",
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.10.8"
+  },
+  "git_head": "86ae13c57208324972f12bea5e59812abbca470b",
+  "uncommitted_script_or_deviations": false,
+  "runtime_s": 22.4
+}
