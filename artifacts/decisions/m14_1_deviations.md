@@ -1,0 +1,53 @@
+# m14_1 deviations
+
+Plan: `artifacts/decisions/m14_1_plan.md` (`d3313ed`, PR #26). Base: `main` sau merge m13_1 và m13_2 (`4cd0337`). Prototype thử nghiệm, không tuyên bố vận hành; không tính hệ số an toàn.
+
+File này được ghi ngày 2026-10-29, sau khi viết code và chạy dev một lần, trước lần chạy chính thức. Dev chạy mùa 2017 với một cấu hình (Rosetta, Ks × 1): G1–G3 PASS. Dev có in T\*_HYDRUS trên 5 cửa sổ CAL năm 2017 (3,1 / 5,1 ngày). Không tham số, cấu hình hay quy tắc nào được đổi sau khi thấy số đó. D1–D9 do agent ghi, chưa qua duyệt.
+
+## Công cụ (plan mục 1)
+
+- **D1. HYDRUS-1D trên Windows, không biên dịch.**
+  - Máy Quynh có sẵn HYDRUS-1D cài từ `Hydrus1D_4.17.0150.exe` (PC-Progress), tại `D:\HYDRUS-1D`. Module tính `H1D_CALC.EXE` tự báo "version 4.14"; SHA256 `63bc242cd4140c34acad088816aa43180d12616111ce42d64a825061a1634674`. File nhị phân không được commit.
+  - Ví dụ mẫu tối thiểu theo `phydrus` (cột 100 cm, mưa không đổi, thoát nước tự do) chạy xong trước khi đụng dữ liệu Yên Bái.
+  - Script nhận đường dẫn qua `--exe` hoặc biến môi trường `HYDRUS_EXE`, nên chạy được với bản biên dịch Linux, nhưng bản đó chưa được thử.
+- **D2. `phydrus` 0.2.0 với pandas 3.**
+  - Các hàm đọc output của `phydrus` dùng `read_csv(delim_whitespace=...)`, đã bị bỏ ở pandas 3. Script tự đọc `Obs_Node.out`, `Balance.out` và `ATMOSPH.IN` dưới dạng text. Đây không phải bộ giải; Richards vẫn do HYDRUS giải.
+  - `add_atmospheric_bc` được gọi với các mặc định ở dạng số thực (0.0), vì mặc định số nguyên làm pandas 3 báo lỗi kiểu dữ liệu.
+  - `write_input` chạy trong `pd.option_context("display.precision", 12)`, vì mặc định 6 chữ số thập phân (theo cm) làm G3 vượt 1e−6 mm.
+  - Thư viện không được vá.
+
+## Đất (plan mục 2)
+
+- **D3. Tham số van Genuchten.**
+  - **Rosetta 3** (`rosetta-soil` 0.3.2, `estimate_type="log"`, mô hình mã 3 = SSC+BD) với cát 33, bụi 29 (= 100 − 33 − 38), sét 38 (%), BD 1,11 g/cm³ (1110 kg/m³ trong file đất).
+    - Rosetta trả θr và θs (v/v), log10(α) theo 1/cm, log10(n), và log10(Ks) theo cm/ngày. Ba đại lượng log được đưa về dạng thường bằng 10^x.
+    - Kết quả: θr 0,117; θs 0,519; α 0,00801 1/cm; n 1,349; Ks 47,8 cm/ngày.
+  - **Carsel & Parrish (1988), clay loam:** θr 0,095; θs 0,41; α 0,019 1/cm; n 1,31; Ks 0,26 cm/h = 6,24 cm/ngày.
+    - Các số khớp bảng chép lại trong Leij, Alves & van Genuchten (1996), theo kết quả tìm kiếm ngày 29/10. Bài gốc (Water Resour. Res. 24, 755–769) không truy cập được, và catalog đất của HYDRUS không đọc được từ file nhị phân. Vì vậy nguồn ghi là "Carsel & Parrish (1988), qua Leij et al. (1996)".
+  - Tham số kết nối lỗ rỗng l = 0,5 (mặc định HYDRUS, Mualem) cho cả hai bộ. Plan chỉ liệt kê θr, θs, α, n, Ks; giá trị L của Rosetta (−0,52) chỉ được ghi để tham khảo.
+- **D4. Bốc thoát hơi.** `era5_land_csv` không có cột bốc hơi tiềm năng. File chỉ có `evaporation_sum_mm`, là bốc hơi thực (mm/ngày, âm là bốc lên). Theo plan mục 2:
+  - ET = 0 cho 6 cấu hình chính.
+  - Thêm một lần chạy độ nhạy 3 mm/ngày, chỉ cho cấu hình chính (Rosetta, Ks × 1). Kết quả này chỉ mô tả và không tính vào phép đếm "bền".
+  - Không có rễ cây, nên ET áp hết vào bề mặt (`rSoil`). `hCritA` = 1e5 cm.
+
+## HYDRUS (plan mục 2)
+
+- **D5. Thời gian và đọc output.**
+  - Mỗi năm là một lần chạy, từ 1/4 đến 31/10 (214 ngày, t = 0 lúc 1/4 00:00), với các bản ghi khí quyển theo ngày (mưa đều trong ngày).
+  - Điểm quan trắc được in mỗi giờ (`tPrintInterval` = 1/24 ngày, `dtMax` = 1/24 ngày). θ ngày là trung bình 24 giá trị trong (k − 1, k] ngày. Bể chứa lấy trung bình 144 ô 10 phút.
+  - `Balance.out` được in mỗi 7 ngày và cuối mùa. G1 lấy max |WatBalR| qua mọi lần in. HYDRUS in WatBalR đến 3 chữ số thập phân (%).
+  - Biên trên mã 3 (khí quyển, có runoff bề mặt); biên dưới mã 4 (thoát nước tự do).
+  - Ban đầu: h(x) = −100 − (x + 150) cm, tức −100 cm ở đáy và −250 cm ở mặt.
+- **D6. Mưa vào HYDRUS.** Ngày có GPM < R_MIN (0,1 mm) được đặt bằng 0, như quy tắc chia mưa của simulator (m12_10), để HYDRUS và bể chứa nhận cùng lượng mưa. G3 so `Prec × 10` đọc lại từ `ATMOSPH.IN` với GPM theo đúng quy tắc này. API của T\* vẫn dùng GPM ngày gốc, như m12_14.
+
+## So sánh (plan mục 3–4)
+
+- **D7. Bể chứa, cửa sổ, chỉ số.**
+  - **Cửa sổ:** 32 cửa sổ CAL Yên Bái của m12_14. Quy tắc `windows13` được chép, và script assert seed và năm khớp `m12_14_calibration.json`.
+  - **Mưa của bể chứa:** chia `triangle`, như m12_14, để G2 kiểm được và để "nhánh C" đúng là nhánh đã hiệu chỉnh. HYDRUS nhận mưa đều theo ngày. m13_2 đã cho thấy kết quả nhạy với cách chia, nên đây là một giới hạn; không thêm lần chạy bể chứa `uniform24h`.
+  - **"Nhánh P (m = 1)"** theo plan mục 3 là bể chứa C-ĐẤT với m = (1, 1). Đó là đường `m1` của m12_14 (`T_star_sim_m1`), không phải nhánh P không ràng buộc đất của m12_14. G2 so T\*_C với `T_star_sim_final` và `rho_sim_final`, và T\*_P với `T_star_sim_m1`, theo điểm lưới T.
+  - **T\* HYDRUS:** cùng 32 cửa sổ trên chuỗi θ của mùa tương ứng, cùng API và quy tắc nút. Trong `tstar` có ghi thêm T của đỉnh ρ từng cửa sổ (p10, p50, p90), chỉ để mô tả dải.
+  - **Hằng số suy giảm:** trận là ngày GPM ≥ 20 mm mà 5 ngày sau đều < 1 mm, nằm trọn trong chuỗi (mùa 1/5–31/10 cho HYDRUS, cửa sổ 60 ngày cho bể chứa). Gọi b là θ ngày trước trận, đỉnh là max θ từ ngày trận đến ngày +5. τ là số ngày từ đỉnh đến khi phần vượt b còn 1/e phần vượt ở đỉnh, nội suy tuyến tính. Không đạt trong cửa sổ thì là `CENSORED`; không có phần vượt thì là `NO_RESPONSE`. Báo trung vị các τ đạt, kèm số bị kiểm duyệt.
+  - **Độ trễ đỉnh:** ngày đỉnh θ60 trừ ngày đỉnh θ20 trong cùng khoảng, theo ngày.
+- **D8. Trường hợp ngoài bảng diễn giải.** Nếu d_C = d_P ≤ ln 2, bảng của plan không có loại; ghi `UNCLASSIFIED`. "Bền" nghĩa là ít nhất 4 trong 6 cấu hình (ET = 0) cùng loại với cấu hình chính. Phép so có TOL 1e−9.
+- **D9. Đầu ra thêm.** Ngoài danh sách của plan mục 7: `m14_1_run_log.txt`, và hình `m14_1_fig_theta_2017.{png,pdf}` (năm nhỏ nhất). Thư mục làm việc `results/m14_1/hydrus_ws/` không được mirror hay commit.
