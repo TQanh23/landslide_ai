@@ -159,3 +159,53 @@ R-ID dev (B2(150), khô, D = 24 h):
   - Code tải là cùng một hàm, nên nguyên nhân có thể là collection `NASA/GPM_L3/IMERG_V07` trên Earth Engine đã đổi ảnh ở mốc đầu tháng sau lần tải cũ. Chưa kiểm được.
   - File GPM của MCC và TT tải cùng lần với bản `YenBai_001` mới, nên cùng trạng thái collection.
   - File trong `satelite_data/data/` không bị sửa.
+
+## D16–D17 (ghi ngày 2026-11-04, trước lần chạy chính thức)
+
+Khi ghi D16 và D17, FS của R-GPM trong cửa sổ sự kiện chưa được tính hay xem. D1–D15 giữ nguyên.
+
+- **D16. Cột B2 bão hòa (phương án A, Quynh chọn trên card ngày 2026-11-04).**
+  - **Hiện tượng (dev, D14):** với Ks_nền = Ks/100 (≈ 4,8 mm/ngày), lớp nền thoát chậm hơn mưa mùa mưa.
+    - Cột B2(150) bão hòa đến mặt đất từ 7/7/2017 và HYDRUS đứng ở dt ≈ 1e−8 ngày.
+    - Ý định của B2 trong plan là mực nước treo hình thành trong các trận mưa, không phải bão hòa cả mùa. Ở mưa của Yên Bái, Ks/100 không cho cơ chế đó.
+  - **Thay đổi 1, cột:** thêm biến thể B2′(H) với Ks_nền = Ks/10, H ∈ {150, 300}. B2(Ks/100) vẫn chạy và vẫn báo.
+  - **Thay đổi 2, cấu hình chính:** cấu hình chính đổi từ B2(150) sang B2′(150).
+    - Các thành phần khác giữ nguyên: Rosetta Ks × 1, z = 150 cm, c′ = 5 kPa, φ′ = 30°, β p50, ET = 0.
+    - Lý do: phù hợp ý định của plan. Quyết định dựa trên trạng thái bão hòa của dev, không dựa trên FS hay cửa sổ sự kiện.
+    - Report nêu verdict của cả B2(150) và B2′(150); cấu hình chính là B2′.
+  - **Thay đổi 3, quy tắc bão hòa:** một mùa là `SATURATED` từ giờ đầu tiên mà h ≥ 0 ở mọi điểm quan trắc trong lớp đất, kéo dài ≥ 24 h.
+    - Script dừng HYDRUS của mùa đó ở giờ ấy, không chờ giới hạn 3600 s. FS chỉ tính đến giờ dừng.
+    - Mùa `SATURATED` khác `NOT_CONVERGED` và được báo riêng, kèm ngày bắt đầu.
+    - Q14_2b: nếu cửa sổ sự kiện nằm sau giờ dừng thì sự kiện là `SATURATED` (không trúng, không trượt). Ngày sau giờ dừng không vào mẫu số của tỷ lệ ngày khác.
+    - Mô tả thêm: FS ở trạng thái bão hòa đến mặt đất, tính giải tích với h(z) = z (cột áp thủy tĩnh, mực nước ở mặt đất), cho từng ô c′, φ′, β. Đây là cận dưới của FS, không vào verdict.
+  - **Giới hạn thời gian:** giữ 3600 s mỗi lần chạy như dev. Chạm giới hạn mà chưa `SATURATED` thì là `NOT_CONVERGED`.
+  - **Dev bổ sung:** chỉ MCC 2017, B2′(150) cấu hình chính, kiểm hội tụ và G3. Không tính FS trong cửa sổ sự kiện.
+  - **Áp dụng trong code (agent, những chỗ D16 chưa nói):**
+    - **R-ID:** chạy cột B1, B2(150) như plan, thêm B2′(150) vì đó là cột chính mới. Lần chạy ET 2,39 mm/ngày dùng B2′(150) (cấu hình chính).
+    - **Quy tắc bão hòa áp cho mọi lần chạy** (R-GPM, R-ET, R-ID).
+      - "Lớp đất" của B1 là cả cột, tức mọi điểm quan trắc. Của B2 và B2′ là các điểm quan trắc ≤ H.
+      - Script đọc `Obs_Node.out` mỗi 15 s trong lúc HYDRUS chạy. Khi đã đủ 24 h bão hòa thì dừng tiến trình.
+      - Giờ dừng là giờ đầu của chuỗi 24 h; FS tính đến và gồm giờ đó.
+      - Nếu HYDRUS chạy hết mùa (hoặc dừng vì lỗi) sau khi đã có chuỗi ≥ 24 h bão hòa, mùa vẫn là `SATURATED` từ giờ đầu chuỗi, vì quy tắc dựa trên trạng thái.
+      - Mùa `SATURATED` vào G3 với các bản in `Balance.out` có đến lúc dừng.
+    - **Cửa sổ cắt ngang giờ dừng:** `HIT` nếu FS < 1 ở một giờ của cửa sổ trước giờ dừng; nếu không thì `SATURATED`.
+    - **Lớp tổng của Q14_2b:** một sự kiện `SATURATED` hay `NOT_CONVERGED` được tính là không trúng.
+      - Nếu không sự kiện nào xét được, lớp tổng là `SATURATED` khi có ít nhất một sự kiện `SATURATED`; nếu không thì `NOT_CONVERGED`.
+      - Trạng thái từng sự kiện ghi cạnh lớp.
+    - **Song song:** 14 lần chạy cùng lúc (D1 ghi 8). Thứ tự và kết quả không phụ thuộc số luồng.
+    - **Kiểm offline** trên `Obs_Node.out` của dev D14 (MCC GPM bản mới, B2(150)): quy tắc cho `SATURATED` từ t = 87,25 ngày (27/6/2017 01:00 UTC), trước lúc bộ giải bắt đầu bò (≈ 97,7 ngày). Lần chạy G2 (150 cm, một lớp) không bị gắn `SATURATED`.
+- **D17. G1 lệch ở ngày 1 của tháng (D15).**
+  - **Kiểm nguyên nhân** (một lần thử, `--check-gpm`, `results/m14_2/m14_2_gpm_check.json`).
+    - Lấy 3 ngày lệch nhiều nhất: 2020-02-01, 2017-07-01, 2022-08-01.
+    - Tổng hợp lại từ IMERG V07 nửa giờ trên Earth Engine, cùng vùng đệm 15 km, theo hai cách:
+      - (a) ngày UTC trong khối năm, như code crawl;
+      - (b) ngày UTC trong khối tháng.
+    - Cả (a) và (b) cho 48 ảnh (00:00 đến 23:30 UTC) và trùng file mới tải: 2,9594 / 35,8744 / 4,3432 mm.
+    - Không cách nào khớp file cũ (0,7567 / 34,8828 / 3,6223 mm). File chunk cũ `YenBai_001_gpm_raw_chunk_2017.csv` cũng ghi 34,8828 mm cho 2017-07-01.
+    - Vậy cách tổng hợp không gây lệch. Collection trên Earth Engine đã đổi giá trị ảnh của ngày 1 mỗi tháng sau lần tải cũ. Lý do đổi không kiểm được từ đây.
+  - **Ô IMERG 0,1°** (phép chiếu của collection: 0,1°, gốc −180; 90):
+    - tâm MCC và `YenBai_001` cùng ô (cột 2840, hàng 681);
+    - tâm TT ở ô (2843, 684).
+    - Vì vậy MCC dùng file `YenBai_001` cũ (đầu vào đã đóng băng của m12_x, m14_1, SHA256 kiểm theo `config/simulator_v1.yaml`), không dùng `data/m14_2/gpm_MCC.csv`.
+  - **TT** dùng file mới tải (`data/m14_2/gpm_TT.csv`). Report ghi độ lệch đo ở `YenBai_001` (80 ngày, max 2,2 mm/ngày, tổng 0,9 mm / 7 năm) làm sai số của pipeline tải.
+  - **G1** giữ là FAIL trong `m14_2_gate_result.json`, kèm tham chiếu D17. Không đổi định nghĩa gate.
