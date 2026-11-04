@@ -955,9 +955,15 @@ def mirror():
         raise SystemExit("write results/m14_2/m14_2_report.md first")
     dst = "artifacts/results/m14_2"
     os.makedirs(dst, exist_ok=True)
-    files = [f for f in sorted(os.listdir(OUT)) if os.path.isfile(os.path.join(OUT, f))]  # hydrus_ws not mirrored
+    allf = [f for f in sorted(os.listdir(OUT)) if os.path.isfile(os.path.join(OUT, f))]  # hydrus_ws not mirrored
+    big = (P + "hydrus_obs.parquet", P + "fs_hourly.parquet")  # 23-25 MB each: hash only (D18)
+    files = [f for f in allf if f not in big]
     for f in files:
         shutil.copyfile(os.path.join(OUT, f), os.path.join(dst, f))
+    write_text(os.path.join(dst, P + "mirror_manifest.json"), jdump(
+        {"source": OUT, "not_mirrored_D18": list(big),
+         "files": {f: {"sha256": sha256(os.path.join(OUT, f)), "bytes": os.path.getsize(os.path.join(OUT, f))}
+                   for f in allf}}, indent=2) + "\n")
     shutil.copyfile(os.path.join(OUT, P + "gate_result.json"), os.path.join("artifacts/gates", P + "gate_result.json"))
     shutil.copyfile(rpath, os.path.join("reports", P + "report.md"))
     print(f"mirror done: {len(files)} files to {dst}")

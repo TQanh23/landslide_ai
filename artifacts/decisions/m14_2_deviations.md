@@ -214,3 +214,11 @@ Khi ghi D16 và D17, FS của R-GPM trong cửa sổ sự kiện chưa được 
     - Vì vậy MCC dùng file `YenBai_001` cũ (đầu vào đã đóng băng của m12_x, m14_1, SHA256 kiểm theo `config/simulator_v1.yaml`), không dùng `data/m14_2/gpm_MCC.csv`.
   - **TT** dùng file mới tải (`data/m14_2/gpm_TT.csv`). Report ghi độ lệch đo ở `YenBai_001` (80 ngày, max 2,2 mm/ngày, tổng 0,9 mm / 7 năm) làm sai số của pipeline tải.
   - **G1** giữ là FAIL trong `m14_2_gate_result.json`, kèm tham chiếu D17. Không đổi định nghĩa gate.
+
+## Sau lần chạy chính thức (2026-11-04)
+
+- **D18. Mirror không gồm hai file parquet lớn.**
+  - `m14_2_hydrus_obs.parquet` (25 MB) và `m14_2_fs_hourly.parquet` (23 MB) chỉ nằm ở `results/m14_2/`. File lớn nhất đang có trong `artifacts/` là 10 MB.
+  - SHA256 và kích thước của mọi file trong `results/m14_2/`, kể cả hai file này, ghi trong `artifacts/results/m14_2/m14_2_mirror_manifest.json`.
+  - `m14_2_fs_hourly.parquet` tính lại được từ `m14_2_hydrus_obs.parquet` (plan mục 8). Hai file này tái tạo được bằng một lần chạy chính thức.
+  - Chạy chính thức một lần: 459 lần chạy HYDRUS, 3759 s.

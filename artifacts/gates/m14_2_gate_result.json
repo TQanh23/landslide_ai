@@ -1,0 +1,93 @@
+{
+  "task": "m14_2",
+  "stage": "official",
+  "overall_status": "FAIL",
+  "plan_commit": "3c4d4c3",
+  "deviations_commit": "0bbd4a0",
+  "gates": [
+    {
+      "gate_id": "G1_INPUT_HASHES_GPM",
+      "status": "FAIL",
+      "observed": {
+        "vg_params": [
+          "a61b650ed45590a971d5a5806b3f31027291ed1808f1b6885f831d7c841b3a12",
+          "a61b650ed45590a971d5a5806b3f31027291ed1808f1b6885f831d7c841b3a12"
+        ],
+        "lsa2_3_dataset_2017-10-10": [
+          "314d3ca3c488a6fcfab0ec709833944cdb64cdf62199538143f10d8d04e42839",
+          "314d3ca3c488a6fcfab0ec709833944cdb64cdf62199538143f10d8d04e42839"
+        ],
+        "lsa2_5_positives_features_2017-08-02": [
+          "257ecabd6ca483b4f1009eefb8a08c5009c88ad77d42cab2b674e686cd3458af",
+          "257ecabd6ca483b4f1009eefb8a08c5009c88ad77d42cab2b674e686cd3458af"
+        ],
+        "gpm_YenBai_001_files": "SHA256 = config/simulator_v1.yaml (rain.load_gpm)",
+        "gpm_YenBai_001_redownload": {
+          "rows": [
+            2556,
+            2556
+          ],
+          "same_dates": true,
+          "same_nan": true,
+          "max_abs_diff_mm": 2.2026586812091487,
+          "tol_mm": 1e-06
+        },
+        "gpm_new_sha256": {
+          "MCC": "885c30aa11c4b4c8baf9129d813f2ba834cb12377dc69b082fbda896ed8e6e43",
+          "TT": "5abe2d54fc954bc6911f181aba7872b6bd5bea5cdb1465ba71dba9bb329a259e",
+          "YenBai_001": "f1b93b6339848c6ce47163674109e72a449831783622d12839f42e0438d1cc70"
+        },
+        "amatya_event_table_sha256": "c168d9c82c993cbf1d0413863e53e8bcb061c72d78497c1dc35482c542714349",
+        "note": "re-download differs on the 1st of each month; cause and handling in D15, D17"
+      }
+    },
+    {
+      "gate_id": "G2_REPRODUCES_M14_1",
+      "status": "PASS",
+      "observed": {
+        "reference": "results/m14_1/hydrus_ws/ROSETTA3_Ks1_ET0_2017/Obs_Node.out",
+        "max_abs_diff_daily_theta": {
+          "20": 0.0,
+          "60": 0.0
+        },
+        "tol": 1e-06,
+        "n_days": 214
+      }
+    },
+    {
+      "gate_id": "G3_BALANCE_RAIN",
+      "status": "PASS",
+      "observed": {
+        "n_runs": 459,
+        "n_converged": 450,
+        "max_abs_watbalr_pct_converged": 0.114,
+        "all_obs_complete": true,
+        "max_rain_diff_mm_gpm_daily": 4.990674540295004e-12,
+        "max_rain_diff_mm_id_total": 0.0,
+        "tol_mm": 1e-06,
+        "limit_pct": 1.0
+      }
+    },
+    {
+      "gate_id": "G4_FS_HAND_CASES",
+      "status": "PASS",
+      "observed": {
+        "test": "tests/temporal/test_m14_2_fs.py",
+        "returncode": 0,
+        "summary": "4 passed in 4.29s"
+      }
+    },
+    {
+      "gate_id": "G5_PYTEST",
+      "status": "PASS",
+      "observed": {
+        "returncode": 0,
+        "summary": "199 passed in 8.83s"
+      }
+    }
+  ],
+  "verdict": {
+    "Q14_2a": "BELOW",
+    "Q14_2b": "PARTIAL"
+  }
+}

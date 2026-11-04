@@ -1,0 +1,1135 @@
+{
+  "Q14_2a": {
+    "verdict": "BELOW",
+    "delta_pp": {
+      "median": -0.0035281906521578144,
+      "p10": -0.0035281906521578144,
+      "p90": -0.0035281906521578144,
+      "n": 4
+    },
+    "sim_range_pp": [
+      1.5,
+      7.0
+    ],
+    "crossings": [
+      {
+        "column": "B2p_150",
+        "site": "TT",
+        "year": 2017,
+        "ts_utc": "2017-10-10 22:00:00",
+        "local_date": "2017-10-11",
+        "delta_pp": -0.0035281906521578144
+      },
+      {
+        "column": "B2p_150",
+        "site": "TT",
+        "year": 2018,
+        "ts_utc": "2018-06-25 00:00:00",
+        "local_date": "2018-06-25",
+        "delta_pp": -0.0035281906521578144
+      },
+      {
+        "column": "B2p_150",
+        "site": "TT",
+        "year": 2018,
+        "ts_utc": "2018-08-30 16:00:00",
+        "local_date": "2018-08-30",
+        "delta_pp": -0.0035281906521578144
+      },
+      {
+        "column": "B2p_150",
+        "site": "TT",
+        "year": 2022,
+        "ts_utc": "2022-08-26 00:00:00",
+        "local_date": "2022-08-26",
+        "delta_pp": -0.0035281906521578144
+      }
+    ],
+    "rule": "plan section 5; crossings in local 1 May - 31 Oct; FS up to the SATURATED stop (D16)"
+  },
+  "Q14_2b": {
+    "verdict": "PARTIAL",
+    "events": {
+      "MCC": "MISS",
+      "TT": "HIT"
+    },
+    "other_day_rate": 0.0015527950310559005,
+    "n_other_days": 4,
+    "n_season_days": 2576,
+    "limit": 0.02
+  },
+  "main_config": {
+    "soil": "ROSETTA3_Ks1",
+    "column": "B2p_150",
+    "z_cm": 150,
+    "et": 0.0,
+    "c_kpa": 5.0,
+    "phi_deg": 30.0,
+    "beta_q": 50
+  },
+  "per_column": {
+    "B2p_150": {
+      "column": "B2p_150",
+      "Q14_2a": {
+        "verdict": "BELOW",
+        "delta_pp": {
+          "median": -0.0035281906521578144,
+          "p10": -0.0035281906521578144,
+          "p90": -0.0035281906521578144,
+          "n": 4
+        },
+        "sim_range_pp": [
+          1.5,
+          7.0
+        ],
+        "crossings": [
+          {
+            "column": "B2p_150",
+            "site": "TT",
+            "year": 2017,
+            "ts_utc": "2017-10-10 22:00:00",
+            "local_date": "2017-10-11",
+            "delta_pp": -0.0035281906521578144
+          },
+          {
+            "column": "B2p_150",
+            "site": "TT",
+            "year": 2018,
+            "ts_utc": "2018-06-25 00:00:00",
+            "local_date": "2018-06-25",
+            "delta_pp": -0.0035281906521578144
+          },
+          {
+            "column": "B2p_150",
+            "site": "TT",
+            "year": 2018,
+            "ts_utc": "2018-08-30 16:00:00",
+            "local_date": "2018-08-30",
+            "delta_pp": -0.0035281906521578144
+          },
+          {
+            "column": "B2p_150",
+            "site": "TT",
+            "year": 2022,
+            "ts_utc": "2022-08-26 00:00:00",
+            "local_date": "2022-08-26",
+            "delta_pp": -0.0035281906521578144
+          }
+        ]
+      },
+      "Q14_2b": {
+        "verdict": "PARTIAL",
+        "events": {
+          "MCC": "MISS",
+          "TT": "HIT"
+        },
+        "other_day_rate": 0.0015527950310559005,
+        "n_other_days": 4,
+        "n_season_days": 2576,
+        "limit": 0.02
+      },
+      "season_status": {
+        "MCC": {
+          "OK": 7
+        },
+        "TT": {
+          "OK": 7
+        }
+      },
+      "saturated_seasons": [],
+      "fs_saturated_to_surface": {
+        "MCC": 1.0090892921394505,
+        "TT": 0.6631865855734784
+      }
+    },
+    "B2_150": {
+      "column": "B2_150",
+      "Q14_2a": {
+        "verdict": "BELOW",
+        "delta_pp": {
+          "median": -0.0035281906521578144,
+          "p10": -0.0035281906521578144,
+          "p90": 0.006471809347841084,
+          "n": 9
+        },
+        "sim_range_pp": [
+          1.5,
+          7.0
+        ],
+        "crossings": [
+          {
+            "column": "B2_150",
+            "site": "TT",
+            "year": 2017,
+            "ts_utc": "2017-06-23 18:00:00",
+            "local_date": "2017-06-24",
+            "delta_pp": -0.0035281906521578144
+          },
+          {
+            "column": "B2_150",
+            "site": "TT",
+            "year": 2018,
+            "ts_utc": "2018-05-30 17:00:00",
+            "local_date": "2018-05-31",
+            "delta_pp": -0.0035281906521578144
+          },
+          {
+            "column": "B2_150",
+            "site": "TT",
+            "year": 2019,
+            "ts_utc": "2019-06-01 02:00:00",
+            "local_date": "2019-06-01",
+            "delta_pp": -0.0035281906521578144
+          },
+          {
+            "column": "B2_150",
+            "site": "TT",
+            "year": 2020,
+            "ts_utc": "2020-07-11 06:00:00",
+            "local_date": "2020-07-11",
+            "delta_pp": -0.0035281906521578144
+          },
+          {
+            "column": "B2_150",
+            "site": "TT",
+            "year": 2021,
+            "ts_utc": "2021-06-09 06:00:00",
+            "local_date": "2021-06-09",
+            "delta_pp": 0.006471809347841084
+          },
+          {
+            "column": "B2_150",
+            "site": "TT",
+            "year": 2022,
+            "ts_utc": "2022-05-22 03:00:00",
+            "local_date": "2022-05-22",
+            "delta_pp": -0.0035281906521578144
+          },
+          {
+            "column": "B2_150",
+            "site": "TT",
+            "year": 2023,
+            "ts_utc": "2023-06-05 00:00:00",
+            "local_date": "2023-06-05",
+            "delta_pp": -0.0035281906521578144
+          },
+          {
+            "column": "B2_150",
+            "site": "TT",
+            "year": 2023,
+            "ts_utc": "2023-06-08 16:00:00",
+            "local_date": "2023-06-08",
+            "delta_pp": -0.0035281906521578144
+          },
+          {
+            "column": "B2_150",
+            "site": "TT",
+            "year": 2023,
+            "ts_utc": "2023-06-12 05:00:00",
+            "local_date": "2023-06-12",
+            "delta_pp": 0.006471809347841084
+          }
+        ]
+      },
+      "Q14_2b": {
+        "verdict": "SATURATED",
+        "events": {
+          "MCC": "SATURATED",
+          "TT": "SATURATED"
+        },
+        "other_day_rate": 0.029668411867364748,
+        "n_other_days": 17,
+        "n_season_days": 573,
+        "limit": 0.02
+      },
+      "season_status": {
+        "MCC": {
+          "SATURATED": 7
+        },
+        "TT": {
+          "SATURATED": 7
+        }
+      },
+      "saturated_seasons": [
+        {
+          "site": "MCC",
+          "year": 2017.0,
+          "sat_start_time_day": 87.25
+        },
+        {
+          "site": "MCC",
+          "year": 2018.0,
+          "sat_start_time_day": 64.1667
+        },
+        {
+          "site": "MCC",
+          "year": 2019.0,
+          "sat_start_time_day": 61.25
+        },
+        {
+          "site": "MCC",
+          "year": 2020.0,
+          "sat_start_time_day": 66.625
+        },
+        {
+          "site": "MCC",
+          "year": 2021.0,
+          "sat_start_time_day": 71.6667
+        },
+        {
+          "site": "MCC",
+          "year": 2022.0,
+          "sat_start_time_day": 49.4167
+        },
+        {
+          "site": "MCC",
+          "year": 2023.0,
+          "sat_start_time_day": 78.3333
+        },
+        {
+          "site": "TT",
+          "year": 2017.0,
+          "sat_start_time_day": 87.1667
+        },
+        {
+          "site": "TT",
+          "year": 2018.0,
+          "sat_start_time_day": 62.0417
+        },
+        {
+          "site": "TT",
+          "year": 2019.0,
+          "sat_start_time_day": 61.2083
+        },
+        {
+          "site": "TT",
+          "year": 2020.0,
+          "sat_start_time_day": 101.375
+        },
+        {
+          "site": "TT",
+          "year": 2021.0,
+          "sat_start_time_day": 69.5833
+        },
+        {
+          "site": "TT",
+          "year": 2022.0,
+          "sat_start_time_day": 51.6667
+        },
+        {
+          "site": "TT",
+          "year": 2023.0,
+          "sat_start_time_day": 72.5417
+        }
+      ],
+      "fs_saturated_to_surface": {
+        "MCC": 1.0090892921394505,
+        "TT": 0.6631865855734784
+      }
+    }
+  },
+  "beta_main_deg": {
+    "MCC": 22.0,
+    "TT": 30.0
+  },
+  "descriptive": {
+    "q14_2b_class_counts_et0": {
+      "MISSED": 479,
+      "SATURATED": 108,
+      "PARTIAL": 43,
+      "UNSPECIFIC": 18
+    },
+    "consistent_region_et0": {
+      "n_cells": 0,
+      "n_cells_total": 648,
+      "soil": {},
+      "column": {},
+      "z_cm": {},
+      "c_kpa": {},
+      "phi_deg": {},
+      "beta_q": {}
+    },
+    "et_sensitivity": [
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_150",
+        "z_cm": 150,
+        "et_mm_day": 2.39,
+        "c_kpa": 5.0,
+        "phi_deg": 30.0,
+        "beta_q": 50,
+        "beta_MCC_deg": 22.0,
+        "beta_TT_deg": 30.0,
+        "event_MCC": "MISS",
+        "event_TT": "MISS",
+        "n_other_days_fs_lt_1": 1,
+        "n_season_days": 2576,
+        "other_day_rate": 0.00038819875776397513,
+        "class_q14_2b": "MISSED",
+        "n_crossings": 1,
+        "delta_median_pp": -0.0035281906521578144,
+        "fs_saturated_to_surface_MCC": 1.0090892921394505,
+        "fs_saturated_to_surface_TT": 0.6631865855734784
+      }
+    ],
+    "delta_all_grid_et0": {
+      "median": 1.4632359046739207,
+      "p10": -0.0035281906521578144,
+      "p90": 6.2351471809347805,
+      "n": 170
+    },
+    "id_ratio": [
+      {
+        "column": "B1",
+        "init": "dry",
+        "beta_site": "MCC",
+        "D_h": 1,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "dry",
+        "beta_site": "MCC",
+        "D_h": 6,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "dry",
+        "beta_site": "MCC",
+        "D_h": 24,
+        "I_lower_mmh": 20,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "dry",
+        "beta_site": "MCC",
+        "D_h": 72,
+        "I_lower_mmh": 5,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "dry",
+        "beta_site": "TT",
+        "D_h": 1,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "dry",
+        "beta_site": "TT",
+        "D_h": 6,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "dry",
+        "beta_site": "TT",
+        "D_h": 24,
+        "I_lower_mmh": 20,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "dry",
+        "beta_site": "TT",
+        "D_h": 72,
+        "I_lower_mmh": 5,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "wet",
+        "beta_site": "MCC",
+        "D_h": 1,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "wet",
+        "beta_site": "MCC",
+        "D_h": 6,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "wet",
+        "beta_site": "MCC",
+        "D_h": 24,
+        "I_lower_mmh": 20,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "wet",
+        "beta_site": "MCC",
+        "D_h": 72,
+        "I_lower_mmh": 5,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "wet",
+        "beta_site": "TT",
+        "D_h": 1,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "wet",
+        "beta_site": "TT",
+        "D_h": 6,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "wet",
+        "beta_site": "TT",
+        "D_h": 24,
+        "I_lower_mmh": 20,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B1",
+        "init": "wet",
+        "beta_site": "TT",
+        "D_h": 72,
+        "I_lower_mmh": 5,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "dry",
+        "beta_site": "MCC",
+        "D_h": 1,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "dry",
+        "beta_site": "MCC",
+        "D_h": 6,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "dry",
+        "beta_site": "MCC",
+        "D_h": 24,
+        "I_lower_mmh": 5,
+        "I_threshold_mmh": NaN,
+        "status": "UNRESOLVED",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "dry",
+        "beta_site": "MCC",
+        "D_h": 72,
+        "I_lower_mmh": 5,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "dry",
+        "beta_site": "TT",
+        "D_h": 1,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "dry",
+        "beta_site": "TT",
+        "D_h": 6,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "dry",
+        "beta_site": "TT",
+        "D_h": 24,
+        "I_lower_mmh": 5,
+        "I_threshold_mmh": NaN,
+        "status": "UNRESOLVED",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "dry",
+        "beta_site": "TT",
+        "D_h": 72,
+        "I_lower_mmh": 2,
+        "I_threshold_mmh": 5.0,
+        "status": "RESOLVED",
+        "ratio_threshold_caine": 1.7884692367508972,
+        "ratio_threshold_guzzetti": 14.920164861857124
+      },
+      {
+        "column": "B2_150",
+        "init": "wet",
+        "beta_site": "MCC",
+        "D_h": 1,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "wet",
+        "beta_site": "MCC",
+        "D_h": 6,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "wet",
+        "beta_site": "MCC",
+        "D_h": 24,
+        "I_lower_mmh": 20,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "wet",
+        "beta_site": "MCC",
+        "D_h": 72,
+        "I_lower_mmh": 5,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "wet",
+        "beta_site": "TT",
+        "D_h": 1,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2_150",
+        "init": "wet",
+        "beta_site": "TT",
+        "D_h": 6,
+        "I_lower_mmh": 10,
+        "I_threshold_mmh": 20.0,
+        "status": "RESOLVED",
+        "ratio_threshold_caine": 2.7143183308964587,
+        "ratio_threshold_guzzetti": 19.998336191131816
+      },
+      {
+        "column": "B2_150",
+        "init": "wet",
+        "beta_site": "TT",
+        "D_h": 24,
+        "I_lower_mmh": 2,
+        "I_threshold_mmh": 5.0,
+        "status": "RESOLVED",
+        "ratio_threshold_caine": 1.165209951198557,
+        "ratio_threshold_guzzetti": 9.201110998062
+      },
+      {
+        "column": "B2_150",
+        "init": "wet",
+        "beta_site": "TT",
+        "D_h": 72,
+        "I_lower_mmh": 1,
+        "I_threshold_mmh": 2.0,
+        "status": "RESOLVED",
+        "ratio_threshold_caine": 0.7153876947003589,
+        "ratio_threshold_guzzetti": 5.9680659447428495
+      },
+      {
+        "column": "B2p_150",
+        "init": "dry",
+        "beta_site": "MCC",
+        "D_h": 1,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2p_150",
+        "init": "dry",
+        "beta_site": "MCC",
+        "D_h": 6,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2p_150",
+        "init": "dry",
+        "beta_site": "MCC",
+        "D_h": 24,
+        "I_lower_mmh": 20,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2p_150",
+        "init": "dry",
+        "beta_site": "MCC",
+        "D_h": 72,
+        "I_lower_mmh": 5,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2p_150",
+        "init": "dry",
+        "beta_site": "TT",
+        "D_h": 1,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2p_150",
+        "init": "dry",
+        "beta_site": "TT",
+        "D_h": 6,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2p_150",
+        "init": "dry",
+        "beta_site": "TT",
+        "D_h": 24,
+        "I_lower_mmh": 10,
+        "I_threshold_mmh": 20.0,
+        "status": "RESOLVED",
+        "ratio_threshold_caine": 4.660839804794228,
+        "ratio_threshold_guzzetti": 36.804443992248
+      },
+      {
+        "column": "B2p_150",
+        "init": "dry",
+        "beta_site": "TT",
+        "D_h": 72,
+        "I_lower_mmh": 2,
+        "I_threshold_mmh": 5.0,
+        "status": "RESOLVED",
+        "ratio_threshold_caine": 1.7884692367508972,
+        "ratio_threshold_guzzetti": 14.920164861857124
+      },
+      {
+        "column": "B2p_150",
+        "init": "wet",
+        "beta_site": "MCC",
+        "D_h": 1,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2p_150",
+        "init": "wet",
+        "beta_site": "MCC",
+        "D_h": 6,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2p_150",
+        "init": "wet",
+        "beta_site": "MCC",
+        "D_h": 24,
+        "I_lower_mmh": 20,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2p_150",
+        "init": "wet",
+        "beta_site": "MCC",
+        "D_h": 72,
+        "I_lower_mmh": 5,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2p_150",
+        "init": "wet",
+        "beta_site": "TT",
+        "D_h": 1,
+        "I_lower_mmh": 100,
+        "I_threshold_mmh": NaN,
+        "status": "NO_FAILURE",
+        "ratio_threshold_caine": NaN,
+        "ratio_threshold_guzzetti": NaN
+      },
+      {
+        "column": "B2p_150",
+        "init": "wet",
+        "beta_site": "TT",
+        "D_h": 6,
+        "I_lower_mmh": 10,
+        "I_threshold_mmh": 20.0,
+        "status": "RESOLVED",
+        "ratio_threshold_caine": 2.7143183308964587,
+        "ratio_threshold_guzzetti": 19.998336191131816
+      },
+      {
+        "column": "B2p_150",
+        "init": "wet",
+        "beta_site": "TT",
+        "D_h": 24,
+        "I_lower_mmh": 2,
+        "I_threshold_mmh": 5.0,
+        "status": "RESOLVED",
+        "ratio_threshold_caine": 1.165209951198557,
+        "ratio_threshold_guzzetti": 9.201110998062
+      },
+      {
+        "column": "B2p_150",
+        "init": "wet",
+        "beta_site": "TT",
+        "D_h": 72,
+        "I_lower_mmh": 2,
+        "I_threshold_mmh": 5.0,
+        "status": "RESOLVED",
+        "ratio_threshold_caine": 1.7884692367508972,
+        "ratio_threshold_guzzetti": 14.920164861857124
+      }
+    ],
+    "w1": {
+      "n_episodes": 4,
+      "status_counts": {
+        "NOT_ON": 4
+      },
+      "lead_h": {
+        "median": null,
+        "p10": null,
+        "p90": null,
+        "n": 0
+      }
+    },
+    "run_status": [
+      {
+        "exp": "G2",
+        "soil": "ROSETTA3_Ks1",
+        "column": "M14_1_150",
+        "et": 0.0,
+        "status": "OK",
+        "n": 1
+      },
+      {
+        "exp": "R_ET",
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_150",
+        "et": 2.39,
+        "status": "OK",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B1",
+        "et": 0.0,
+        "status": "OK",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2_150",
+        "et": 0.0,
+        "status": "SATURATED",
+        "n": 13
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2_150",
+        "et": 0.0,
+        "status": "ERROR_MSG",
+        "n": 1
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2_300",
+        "et": 0.0,
+        "status": "SATURATED",
+        "n": 11
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2_300",
+        "et": 0.0,
+        "status": "ERROR_MSG",
+        "n": 2
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2_300",
+        "et": 0.0,
+        "status": "RC_-1",
+        "n": 1
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2p_150",
+        "et": 0.0,
+        "status": "OK",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2p_300",
+        "et": 0.0,
+        "status": "OK",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "ROSETTA3_Ks1",
+        "column": "B1",
+        "et": 0.0,
+        "status": "OK",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2_150",
+        "et": 0.0,
+        "status": "SATURATED",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2_300",
+        "et": 0.0,
+        "status": "SATURATED",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_150",
+        "et": 0.0,
+        "status": "OK",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_300",
+        "et": 0.0,
+        "status": "OK",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "ROSETTA3_Ks10",
+        "column": "B1",
+        "et": 0.0,
+        "status": "OK",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "ROSETTA3_Ks10",
+        "column": "B2_150",
+        "et": 0.0,
+        "status": "OK",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "ROSETTA3_Ks10",
+        "column": "B2_300",
+        "et": 0.0,
+        "status": "OK",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "ROSETTA3_Ks10",
+        "column": "B2p_150",
+        "et": 0.0,
+        "status": "OK",
+        "n": 14
+      },
+      {
+        "exp": "R_GPM",
+        "soil": "ROSETTA3_Ks10",
+        "column": "B2p_300",
+        "et": 0.0,
+        "status": "OK",
+        "n": 14
+      },
+      {
+        "exp": "R_ID",
+        "soil": "ROSETTA3_Ks1",
+        "column": "B1",
+        "et": 0.0,
+        "status": "OK",
+        "n": 78
+      },
+      {
+        "exp": "R_ID",
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2_150",
+        "et": 0.0,
+        "status": "OK",
+        "n": 69
+      },
+      {
+        "exp": "R_ID",
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2_150",
+        "et": 0.0,
+        "status": "ERROR_MSG",
+        "n": 5
+      },
+      {
+        "exp": "R_ID",
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2_150",
+        "et": 0.0,
+        "status": "SATURATED",
+        "n": 4
+      },
+      {
+        "exp": "R_ID",
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_150",
+        "et": 0.0,
+        "status": "OK",
+        "n": 74
+      },
+      {
+        "exp": "R_ID",
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_150",
+        "et": 0.0,
+        "status": "SATURATED",
+        "n": 4
+      }
+    ]
+  },
+  "statement": "FS < 1 l\u00e0 c\u1ee7a m\u00f4 h\u00ecnh v\u1edbi \u0111\u1ea5t v\u00e0 tham s\u1ed1 gi\u1ea3 \u0111\u1ecbnh, kh\u00f4ng ph\u1ea3i d\u1ef1 b\u00e1o s\u1ea1t l\u1edf."
+}
