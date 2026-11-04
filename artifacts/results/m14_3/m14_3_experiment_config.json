@@ -1,0 +1,205 @@
+{
+  "stage": "official",
+  "plan_commit": "d373556",
+  "deviations_commit": "2203e5d",
+  "m14_2_inputs": {
+    "m14_2_hydrus_obs.parquet": "fbe5bc81dc210a469ab7971ec515a712c6d5deab1c3733fbd15f0f5bc739a8ae",
+    "m14_2_fs_hourly.parquet": "1fb244d84af40bea301d77f18b0bf8924af38f596dc31fdff6ff0a27874a6f60",
+    "m14_2_events.csv": "6d4261390a47db2bd78d4c5e03d9bbb9c5b41a91620821acde5f303382d0840b",
+    "m14_2_w1_lead.csv": "f8f7816186605dcdc1e6eb8f6e528fff08b8e7b3ee5586f635a9e30d3d6934e1",
+    "m14_2_run_status.csv": "eac865c36dc9c2058ed02ae86fa9186f74824f664509bd92b07692f1614b65a5",
+    "m14_2_sites.csv": "6b5676afc52ce8f818af3d6e11afb765cb8b7a27c1fcf7eb58b2c54f0d43207e"
+  },
+  "m14_2_main": {
+    "soil": "ROSETTA3_Ks1",
+    "column": "B2p_150",
+    "z_cm": 150,
+    "et": 0.0,
+    "c_kpa": 5.0,
+    "phi_deg": 30.0,
+    "beta_q": 50
+  },
+  "runs": {
+    "order": "soil, column, site, year",
+    "soils": [
+      "ROSETTA3_Ks1",
+      "ROSETTA3_Ks10",
+      "CARSEL_PARRISH_CL_Ks10"
+    ],
+    "columns": [
+      "B1",
+      "B2_150",
+      "B2_300",
+      "B2p_150",
+      "B2p_300"
+    ],
+    "sites": [
+      "MCC",
+      "TT"
+    ],
+    "years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "n": 210,
+    "n_usable": 206,
+    "domain_columns": [
+      "B1",
+      "B2p_150",
+      "B2p_300"
+    ],
+    "descriptive_columns": [
+      "B2_150",
+      "B2_300"
+    ],
+    "not_usable": [
+      {
+        "r": 164,
+        "name": "TT_CARSEL_PARRISH_CL_Ks10_B2_150_ET0_2020",
+        "status": "ERROR_MSG"
+      },
+      {
+        "r": 170,
+        "name": "MCC_CARSEL_PARRISH_CL_Ks10_B2_300_ET0_2019",
+        "status": "ERROR_MSG"
+      },
+      {
+        "r": 174,
+        "name": "MCC_CARSEL_PARRISH_CL_Ks10_B2_300_ET0_2023",
+        "status": "ERROR_MSG"
+      },
+      {
+        "r": 179,
+        "name": "TT_CARSEL_PARRISH_CL_Ks10_B2_300_ET0_2021",
+        "status": "RC_-1"
+      }
+    ]
+  },
+  "nodes": {
+    "K": 5,
+    "seed": "140000 + 10 r + k",
+    "sample_params_i": "24 + k",
+    "branch": "C",
+    "site_params": "YenBai_001",
+    "Dv": 0,
+    "dev": null,
+    "theta": "HYDRUS theta x 100 at 20/40/60 cm, each hourly value repeated over 6 bins",
+    "rain_mm_bins": "GPM day / 144 over its UTC day (MCC: YenBai_001 file, m14_2 D17)",
+    "local_h": "src.iot.simulator.hydrology.local_hour, bin 0 = 1 April 00:00 UTC",
+    "draws": "sensor.draw on the full season (5136 h x 6), apply up to the HYDRUS stop"
+  },
+  "grid": {
+    "c_kpa": [
+      2.0,
+      5.0,
+      10.0
+    ],
+    "phi_deg": [
+      25.0,
+      30.0,
+      35.0
+    ],
+    "beta_q": [
+      25,
+      50,
+      75
+    ],
+    "slip_cm": {
+      "B1": [
+        100,
+        150,
+        200,
+        300
+      ],
+      "B2_150": [
+        150
+      ],
+      "B2_300": [
+        300
+      ],
+      "B2p_150": [
+        150
+      ],
+      "B2p_300": [
+        300
+      ]
+    },
+    "beta_deg": {
+      "MCC": {
+        "beta_p25_deg": 17.0,
+        "beta_p50_deg": 22.0,
+        "beta_p75_deg": 28.0
+      },
+      "TT": {
+        "beta_p25_deg": 24.0,
+        "beta_p50_deg": 30.0,
+        "beta_p75_deg": 35.0
+      }
+    }
+  },
+  "truth": {
+    "crossing": "m14_2 crossings (FS >= 1 -> < 1, both hours in local 1 May - 31 Oct)",
+    "merge": "< 24 hourly values with FS >= 1 since the previous FS < 1 run"
+  },
+  "split": {
+    "SELECT": [
+      2017,
+      2019,
+      2021,
+      2023
+    ],
+    "EVAL": [
+      2018,
+      2020,
+      2022
+    ]
+  },
+  "detectors": {
+    "names": [
+      "W1_rho10",
+      "W1_rho3",
+      "W1_rho5",
+      "WS_k0",
+      "WS_k1",
+      "WS_k2"
+    ],
+    "W1_rho": 10.0,
+    "W1_rho_descriptive": [
+      3.0,
+      5.0
+    ],
+    "WS_kappa": [
+      0,
+      1,
+      2
+    ],
+    "WS_window_bins": [
+      4320,
+      144,
+      144
+    ],
+    "fa_max_per_30d": 1.0
+  },
+  "scoring": {
+    "look_h": 72,
+    "after_h": 24,
+    "days_per": 30.0,
+    "n_boot": 2000,
+    "boot_seed": 17,
+    "q14_3a": [
+      0.2,
+      0.5
+    ],
+    "q14_3b_diff": 0.2
+  },
+  "provenance": {
+    "truth": "SIMULATED",
+    "series": "SIMULATED_SENSOR",
+    "noise_ranges": "THIRD_PARTY_SENSOR"
+  }
+}
