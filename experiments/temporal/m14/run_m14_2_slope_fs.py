@@ -756,7 +756,8 @@ def gate_g3(rows):
 def run_pytest(target):
     r = subprocess.run([sys.executable, "-m", "pytest", target, "-q", "-p", "no:cacheprovider"], capture_output=True,
                        text=True)
-    return r.returncode, (r.stdout.strip().splitlines() or [""])[-1]
+    summary = (r.stdout.strip().splitlines() or [""])[-1]
+    return r.returncode, summary if r.returncode == 0 else f"{summary} | {(r.stdout + r.stderr)[-1500:]}"
 
 
 # ----------------------------------------------------------------------------- main

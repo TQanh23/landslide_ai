@@ -194,6 +194,11 @@ Khi ghi D16 và D17, FS của R-GPM trong cửa sổ sự kiện chưa được 
       - Trạng thái từng sự kiện ghi cạnh lớp.
     - **Song song:** 14 lần chạy cùng lúc (D1 ghi 8). Thứ tự và kết quả không phụ thuộc số luồng.
     - **Kiểm offline** trên `Obs_Node.out` của dev D14 (MCC GPM bản mới, B2(150)): quy tắc cho `SATURATED` từ t = 87,25 ngày (27/6/2017 01:00 UTC), trước lúc bộ giải bắt đầu bò (≈ 97,7 ngày). Lần chạy G2 (150 cm, một lớp) không bị gắn `SATURATED`.
+  - **Kết quả dev bổ sung** (2026-11-04):
+    - MCC 2017, B2′(150), Rosetta Ks × 1, ET 0, mưa MCC = file `YenBai_001` cũ (D17): chạy hết mùa trong 8–12 s, trạng thái `OK`, không `SATURATED`.
+    - G3 PASS: max |WatBalR| 0,001 %; sai số mưa ≤ 5e−12 mm.
+    - Không tính FS.
+    - Dev bổ sung chạy 2 lần. Lần 1, G4 trong script báo "1 error", không lặp lại được: pytest chạy riêng PASS, lần 2 PASS. Script nay ghi phần cuối output của pytest khi gate FAIL.
 - **D17. G1 lệch ở ngày 1 của tháng (D15).**
   - **Kiểm nguyên nhân** (một lần thử, `--check-gpm`, `results/m14_2/m14_2_gpm_check.json`).
     - Lấy 3 ngày lệch nhiều nhất: 2020-02-01, 2017-07-01, 2022-08-01.
