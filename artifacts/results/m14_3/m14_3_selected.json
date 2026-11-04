@@ -1,0 +1,25 @@
+{
+  "kappa": null,
+  "status": "NO_CANDIDATE",
+  "rule": "max SELECT median detection among kappa with median false <= 1.0 / 30 d; ties -> smaller kappa",
+  "candidates": [
+    {
+      "kappa": 0,
+      "detection_median": 0.6,
+      "false_per_30d_median": 1.6997282608695652,
+      "n_cells": 51
+    },
+    {
+      "kappa": 1,
+      "detection_median": 1.0,
+      "false_per_30d_median": 2.8817934782608696,
+      "n_cells": 51
+    },
+    {
+      "kappa": 2,
+      "detection_median": 1.0,
+      "false_per_30d_median": 3.9741847826086953,
+      "n_cells": 51
+    }
+  ]
+}
