@@ -57,3 +57,19 @@ File này được ghi ngày 2026-11-04, sau khi viết code và chạy dev, tr�
     | G3 | PASS: 37 179 cuối ngày, max \|Δ\| = 7,7e−12 mm |
     | G4 | `NOT_APPLICABLE` |
     | G5 | PASS: 199 test |
+
+## Sau lần chạy chính thức (2026-11-04)
+
+- **D7. G4 FAIL do độ phân giải đồng hồ, không do thứ tự.**
+  - Lần chạy chính thức (356 s) cho G1, G2, G3, G5 PASS, G4 FAIL.
+  - **Nguyên nhân:** G4 đòi `t_sel < t_eval` ngặt. Hai lần gọi `time.time()` trả về cùng giá trị 1793789066.956924:
+    - lần 1 ngay sau khi ghi, flush và fsync `m14_4_selected.json`;
+    - lần 2 ngay sau khi đọc lại file.
+    - Trên Windows, `time.time()` có thể trả về cùng giá trị cho hai lần gọi cách nhau dưới 1 ms.
+  - **Bằng chứng thứ tự:**
+    - dòng log 10 ("selected.json written") đứng trước dòng 11 ("EVAL scoring start");
+    - tham số đọc lại từ file bằng tham số đã chọn;
+    - mtime của `m14_4_selected.json` là 10:44:26.9559 UTC, trước mốc bắt đầu EVAL khoảng 1 ms;
+    - lượt EVAL đầu tiên ghi log lúc 10:44:59.
+  - m14_3 dùng cùng phép kiểm và đã PASS, vì hai lần gọi rơi vào hai giá trị đồng hồ khác nhau.
+  - **Chưa chạy lại**, chờ Quynh quyết. Code và kết quả của lần chạy này giữ nguyên trong `results/m14_4/`; `m14_4_gate_result.json` ghi G4 FAIL.
