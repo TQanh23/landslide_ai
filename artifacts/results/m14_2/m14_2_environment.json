@@ -1,0 +1,21 @@
+{
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "phydrus": "0.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.10.8",
+    "pyarrow": "25.0.1"
+  },
+  "hydrus": {
+    "executable": "D:\\HYDRUS-1D\\H1D_CALC.EXE",
+    "sha256": "63bc242cd4140c34acad088816aa43180d12616111ce42d64a825061a1634674",
+    "computational_module_version": "4.14"
+  },
+  "phydrus_version": "0.2.0",
+  "git_head": "0bbd4a04844a918df9c5595e874a44500950867a",
+  "runtime_s": 3759.4
+}

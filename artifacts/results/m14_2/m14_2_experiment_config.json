@@ -1,0 +1,322 @@
+{
+  "stage": "official",
+  "plan_commit": "3c4d4c3",
+  "deviations_commit": "0bbd4a0",
+  "sites": {
+    "MCC": {
+      "district": "Mu Chang Chai",
+      "event_date": "2017-08-02",
+      "n_points": 1171,
+      "n_ambiguous_excluded_upstream": 3,
+      "center_x_utm48n": 405433.9838642265,
+      "center_y_utm48n": 2411620.909186465,
+      "center_lon": 104.08511597797478,
+      "center_lat": 21.80587628321095,
+      "n_slope_used": 1104,
+      "n_slope_lt_10_excluded": 67,
+      "beta_p25_deg": 17.0,
+      "beta_p50_deg": 22.0,
+      "beta_p75_deg": 28.0,
+      "dist_to_YenBai_001_km": 0.6986030799098694,
+      "points_path": "results/lsa2_5/lsa2_5_explore_20170802_positives_features.parquet",
+      "points_sha256": "257ecabd6ca483b4f1009eefb8a08c5009c88ad77d42cab2b674e686cd3458af",
+      "provenance_points": "HISTORICAL_EVENT",
+      "provenance_slope": "HISTORICAL_REMOTE_SENSING"
+    },
+    "TT": {
+      "district": "Tram Tau",
+      "event_date": "2017-10-10",
+      "n_points": 1258,
+      "n_ambiguous_excluded_upstream": 126,
+      "center_x_utm48n": 435226.0100635539,
+      "center_y_utm48n": 2380746.854806266,
+      "center_lon": 104.37452833247312,
+      "center_lat": 21.528293119998544,
+      "n_slope_used": 1232,
+      "n_slope_lt_10_excluded": 26,
+      "beta_p25_deg": 24.0,
+      "beta_p50_deg": 30.0,
+      "beta_p75_deg": 35.0,
+      "dist_to_YenBai_001_km": 43.60032936709171,
+      "points_path": "results/lsa2_3/lsa2_3_dataset_2017-10-10.parquet",
+      "points_sha256": "314d3ca3c488a6fcfab0ec709833944cdb64cdf62199538143f10d8d04e42839",
+      "provenance_points": "HISTORICAL_EVENT",
+      "provenance_slope": "HISTORICAL_REMOTE_SENSING"
+    }
+  },
+  "site_keys_run": [
+    "MCC",
+    "TT"
+  ],
+  "gpm_files": {
+    "MCC": "YenBai_001 frozen files (config/simulator_v1.yaml), D17",
+    "TT": "data/m14_2\\gpm_TT.csv"
+  },
+  "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "soils": {
+    "ROSETTA3_Ks1": {
+      "soil": "ROSETTA3",
+      "ks_scale": 1.0,
+      "thr": 0.1171128539178452,
+      "ths": 0.5188647180934784,
+      "Alfa": 0.0080066235795065,
+      "n": 1.348455705275692,
+      "Ks": 47.76688885162086,
+      "Ks_scaled_cm_day": 47.76688885162086,
+      "l": 0.5,
+      "source": "Rosetta 3, SSC+BD (rosetta-soil, log10 estimates)",
+      "units": "theta v/v; Alfa 1/cm; Ks cm/day",
+      "provenance": "HISTORICAL_REMOTE_SENSING"
+    },
+    "ROSETTA3_Ks10": {
+      "soil": "ROSETTA3",
+      "ks_scale": 10.0,
+      "thr": 0.1171128539178452,
+      "ths": 0.5188647180934784,
+      "Alfa": 0.0080066235795065,
+      "n": 1.348455705275692,
+      "Ks": 47.76688885162086,
+      "Ks_scaled_cm_day": 477.6688885162087,
+      "l": 0.5,
+      "source": "Rosetta 3, SSC+BD (rosetta-soil, log10 estimates)",
+      "units": "theta v/v; Alfa 1/cm; Ks cm/day",
+      "provenance": "HISTORICAL_REMOTE_SENSING"
+    },
+    "CARSEL_PARRISH_CL_Ks10": {
+      "soil": "CARSEL_PARRISH_CL",
+      "ks_scale": 10.0,
+      "thr": 0.095,
+      "ths": 0.41,
+      "Alfa": 0.019,
+      "n": 1.31,
+      "Ks": 6.24,
+      "Ks_scaled_cm_day": 62.400000000000006,
+      "l": 0.5,
+      "source": "Carsel & Parrish (1988) clay loam",
+      "units": "theta v/v; Alfa 1/cm; Ks cm/day",
+      "provenance": "HISTORICAL_REMOTE_SENSING"
+    }
+  },
+  "main": {
+    "soil": "ROSETTA3_Ks1",
+    "column": "B2p_150",
+    "z_cm": 150,
+    "et": 0.0,
+    "c_kpa": 5.0,
+    "phi_deg": 30.0,
+    "beta_q": 50
+  },
+  "verdict_columns": [
+    "B2p_150",
+    "B2_150"
+  ],
+  "columns_soil_base_cm_base_ks_factor": {
+    "B1": [
+      400,
+      0,
+      null
+    ],
+    "B2_150": [
+      150,
+      100,
+      0.01
+    ],
+    "B2_300": [
+      300,
+      100,
+      0.01
+    ],
+    "B2p_150": [
+      150,
+      100,
+      0.1
+    ],
+    "B2p_300": [
+      300,
+      100,
+      0.1
+    ],
+    "M14_1_150": [
+      150,
+      0,
+      null
+    ]
+  },
+  "slip_cm": {
+    "B1": [
+      100,
+      150,
+      200,
+      300
+    ],
+    "B2_150": [
+      150
+    ],
+    "B2_300": [
+      300
+    ],
+    "B2p_150": [
+      150
+    ],
+    "B2p_300": [
+      300
+    ]
+  },
+  "interface_node": "node at z = H in the soil layer",
+  "obs_cm": [
+    20,
+    40,
+    60,
+    100,
+    150,
+    200,
+    300
+  ],
+  "dx_cm": 1.0,
+  "initial": {
+    "R_GPM": "hydrostatic, h = -100 cm at the bottom",
+    "R_ID": {
+      "dry": -300.0,
+      "wet": -50.0
+    }
+  },
+  "spin_start": [
+    4,
+    1
+  ],
+  "season_end": [
+    10,
+    31
+  ],
+  "analysis_local_dates": [
+    [
+      5,
+      1
+    ],
+    [
+      10,
+      31
+    ]
+  ],
+  "top_bc": "3 atmospheric with surface runoff",
+  "bot_bc": "4 free drainage",
+  "hCritS_cm": 0.0,
+  "hCritA_cm": 100000.0,
+  "solver_setting_A": {
+    "maxit": 20,
+    "tolth": 0.0001,
+    "dt": 1e-05,
+    "dtmin": 1e-08
+  },
+  "dtmax_day": 0.041666666666666664,
+  "l": 0.5,
+  "rain": "GPM daily uniform over the UTC day, < R_MIN = 0 (m14_1 D6)",
+  "r_min_mm": 0.1,
+  "et_mm_day": {
+    "main": 0.0,
+    "sensitivity": 2.39
+  },
+  "gamma_d_kN_m3": 10.8891,
+  "gamma_w": 9.81,
+  "c_kpa": [
+    2.0,
+    5.0,
+    10.0
+  ],
+  "phi_deg": [
+    25.0,
+    30.0,
+    35.0
+  ],
+  "beta_q": [
+    25,
+    50,
+    75
+  ],
+  "slope_min_deg": 10.0,
+  "id": {
+    "D_h": [
+      1,
+      3,
+      6,
+      12,
+      24,
+      48,
+      72
+    ],
+    "I_mmh": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "max_mm": 600,
+    "dry_h": 72,
+    "columns": [
+      "B1",
+      "B2_150",
+      "B2p_150"
+    ],
+    "z_cm": 150,
+    "dev_cells": null
+  },
+  "event_window_days": [
+    -2,
+    1
+  ],
+  "local_utc_h": 7,
+  "delta_sim_pp": [
+    1.5,
+    7.0
+  ],
+  "other_day_rate_max": 0.02,
+  "caine": [
+    14.82,
+    -0.39
+  ],
+  "guzzetti": [
+    2.2,
+    -0.44
+  ],
+  "id_report_D_h": [
+    1,
+    6,
+    24,
+    72
+  ],
+  "w1": {
+    "rho": 10.0,
+    "lookback_h": 72,
+    "bins_per_hour": 6
+  },
+  "saturated_rule": {
+    "hours": 24,
+    "poll_s": 15,
+    "rule": "h >= 0 at every soil-layer obs node (D16)"
+  },
+  "hydrus_timeout_s": 3600,
+  "n_workers": 14,
+  "n_runs": {
+    "G2": 1,
+    "R_GPM": 210,
+    "R_ET": 14,
+    "R_ID": 234
+  },
+  "provenance": [
+    "HISTORICAL_REMOTE_SENSING",
+    "HISTORICAL_EVENT",
+    "SIMULATED",
+    "SIMULATED_SENSOR"
+  ]
+}
