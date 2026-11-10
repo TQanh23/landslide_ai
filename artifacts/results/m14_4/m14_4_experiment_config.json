@@ -1,0 +1,117 @@
+{
+  "stage": "official",
+  "plan_commit": "c8c64f3",
+  "deviations_commit": "4683822",
+  "inputs": {
+    "m14_2/m14_2_hydrus_obs.parquet": "fbe5bc81dc210a469ab7971ec515a712c6d5deab1c3733fbd15f0f5bc739a8ae",
+    "m14_2/m14_2_fs_hourly.parquet": "1fb244d84af40bea301d77f18b0bf8924af38f596dc31fdff6ff0a27874a6f60",
+    "m14_2/m14_2_events.csv": "6d4261390a47db2bd78d4c5e03d9bbb9c5b41a91620821acde5f303382d0840b",
+    "m14_2/m14_2_w1_lead.csv": "f8f7816186605dcdc1e6eb8f6e528fff08b8e7b3ee5586f635a9e30d3d6934e1",
+    "m14_2/m14_2_run_status.csv": "eac865c36dc9c2058ed02ae86fa9186f74824f664509bd92b07692f1614b65a5",
+    "m14_2/m14_2_sites.csv": "6b5676afc52ce8f818af3d6e11afb765cb8b7a27c1fcf7eb58b2c54f0d43207e",
+    "m14_3/m14_3_cell_metrics.csv": "0021bc8e3327a2cc90c66fb2ba448e59877d57ead76e446a94328ba595d5ee21",
+    "m14_3/m14_3_environment.json": "62a7957d6c7eb868c73ac3ab414d6e96ad8268d397e00c4081472570dd7578e1",
+    "m14_3/m14_3_episodes.csv": "27b1164be02e84d3baef7cc53c089bd9daef1b1bd2360a92c0ac910d621e9f3d",
+    "m14_3/m14_3_experiment_config.json": "0bbc361a36b5e0b66c804ce43fc6cb196c85d5d750443e34bb0e3a7aa9a5a1d4",
+    "m14_3/m14_3_false_alarms.csv": "f977833313928cd2cf941d03f071fd62cf37d3d45c8c76b9e55faabf11fdf7b1",
+    "m14_3/m14_3_fig_episodes.pdf": "f15df4a69c5de0d2e29e84505a3cbf64b36b7be82ea1664c1df781ee5c180c34",
+    "m14_3/m14_3_fig_episodes.png": "31bbcd05df569d0e13b45b7b1e135be2169b6312010351b33fadac7df755aced",
+    "m14_3/m14_3_gate_result.json": "1999f8368c496fffc38a28972f0fe8f205cebfdd30c7cbb570f44792c5e46fb7",
+    "m14_3/m14_3_report.md": "8a1dd2b5c31c9ea4484901a525483bea5827f35111a93879f3e48619b8d6c7fc",
+    "m14_3/m14_3_run_log.txt": "b49212bedb1f6e7b9bac40015b22088513b33d66a1385ca689908d9146432ca1",
+    "m14_3/m14_3_selected.json": "84232328dd6bc6898bd8ec0f863aa118402698b0c5e362d9f97798fc5d47e04a",
+    "m14_3/m14_3_verdict.json": "1ebbc9253ea57a40c5e8ab46979aab57d4647b476f32db165193827390845bcd"
+  },
+  "m14_3_imported": "run_m14_3_detector_truth.py",
+  "runs": {
+    "n": 210,
+    "n_usable": 206,
+    "as": "m14_3 run_table"
+  },
+  "nodes": {
+    "K": 5,
+    "seed": "140000 + 10 r + k (m14_3)",
+    "dev": null,
+    "deep_channel": "m14_3 run_series with theta_60 replaced by theta_z (same seed, same draws)"
+  },
+  "detectors": {
+    "WS60": [
+      "WS60_k0",
+      "WS60_k1",
+      "WS60_k2"
+    ],
+    "WSz": [
+      "WSz_k0",
+      "WSz_k1",
+      "WSz_k2"
+    ],
+    "WSR": [
+      "WSR_k0_r30",
+      "WSR_k0_r50",
+      "WSR_k0_r80",
+      "WSR_k0_r120",
+      "WSR_k1_r30",
+      "WSR_k1_r50",
+      "WSR_k1_r80",
+      "WSR_k1_r120",
+      "WSR_k2_r30",
+      "WSR_k2_r50",
+      "WSR_k2_r80",
+      "WSR_k2_r120"
+    ],
+    "WP": [
+      "WP_h-20",
+      "WP_h-10",
+      "WP_h0"
+    ]
+  },
+  "kappa": [
+    0,
+    1,
+    2
+  ],
+  "r_mm": [
+    30,
+    50,
+    80,
+    120
+  ],
+  "h_star_cm": [
+    -20,
+    -10,
+    0
+  ],
+  "rain_window_h": 72,
+  "rain": "GPM day / 24 per hour (HYDRUS input, m14_2 D6); MCC YenBai_001 (m14_2 D17), TT data/m14_2",
+  "wsr_score": "min(ws_score + kappa, R72 - r), hold_alarm threshold 0",
+  "wp": "noiseless HYDRUS h(z) >= h*, descriptive",
+  "fallback_if_no_candidate": {
+    "WS60": "WS60_k0",
+    "WSz": "WSz_k0",
+    "WSR": "WSR_k0_r50"
+  },
+  "selection": "SELECT, measured: max median detection among params with median false <= 1.0 / 30 d; ties -> smaller kappa, then larger r",
+  "verdict": {
+    "detection_min": 0.5,
+    "false_max_per_30d": 1.0
+  },
+  "split": {
+    "SELECT": [
+      2017,
+      2019,
+      2021,
+      2023
+    ],
+    "EVAL": [
+      2018,
+      2020,
+      2022
+    ]
+  },
+  "provenance": {
+    "truth": "SIMULATED",
+    "series": "SIMULATED_SENSOR",
+    "rain": "HISTORICAL_REMOTE_SENSING",
+    "noise_ranges": "THIRD_PARTY_SENSOR"
+  }
+}

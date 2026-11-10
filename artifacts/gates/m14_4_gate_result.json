@@ -1,0 +1,115 @@
+{
+  "task": "m14_4",
+  "stage": "official",
+  "overall_status": "FAIL",
+  "plan_commit": "c8c64f3",
+  "deviations_commit": "4683822",
+  "gates": [
+    {
+      "gate_id": "G1_INPUTS_WS60",
+      "status": "PASS",
+      "observed": {
+        "sha256_all_match": true,
+        "n_files": 18,
+        "ws60_vs_m14_3_cell_metrics": {
+          "rows": [
+            23328,
+            23328,
+            23328
+          ],
+          "max_abs_diff": {
+            "n_episodes": 0.0,
+            "n_detected": 0.0,
+            "detection_rate": 1.1102230246251565e-16,
+            "lead_median_h": 7.105427357601002e-15,
+            "n_false_alarms": 0.0,
+            "n_node_season_days": 0.0,
+            "false_per_30d": 8.881784197001252e-16
+          },
+          "nan_pattern_equal": {
+            "n_episodes": true,
+            "n_detected": true,
+            "detection_rate": true,
+            "lead_median_h": true,
+            "n_false_alarms": true,
+            "n_node_season_days": true,
+            "false_per_30d": true
+          }
+        }
+      }
+    },
+    {
+      "gate_id": "G2_DEEP_CHANNEL",
+      "status": "PASS",
+      "observed": {
+        "run": "MCC_ROSETTA3_Ks1_B1_ET0_2017",
+        "z_cm": [
+          100,
+          150,
+          200,
+          300
+        ],
+        "series": [
+          [
+            "noiseless",
+            -1,
+            -1
+          ],
+          [
+            "measured",
+            0,
+            140000
+          ],
+          [
+            "measured",
+            1,
+            140001
+          ]
+        ],
+        "deep_identical_nan_aware": true,
+        "deep_with_theta60_equals_60cm": true
+      }
+    },
+    {
+      "gate_id": "G3_RAIN72",
+      "status": "PASS",
+      "observed": {
+        "n_day_ends": 37179,
+        "max_abs_diff_mm": 7.702283255639486e-12,
+        "tol_mm": 1e-09
+      }
+    },
+    {
+      "gate_id": "G4_PARAMS_BEFORE_EVAL",
+      "status": "FAIL",
+      "observed": {
+        "selected_written_unix": 1793789066.956924,
+        "eval_start_unix": 1793789066.956924,
+        "selected": {
+          "WS60": null,
+          "WSz": null,
+          "WSR": "WSR_k1_r80"
+        },
+        "read_back": {
+          "WS60": null,
+          "WSz": null,
+          "WSR": "WSR_k1_r80"
+        },
+        "log_line_selected": 10,
+        "log_line_eval_start": 11
+      }
+    },
+    {
+      "gate_id": "G5_PYTEST",
+      "status": "PASS",
+      "observed": {
+        "returncode": 0,
+        "summary": "199 passed in 7.29s"
+      }
+    }
+  ],
+  "verdict": {
+    "Q14_4a": "NO_CANDIDATE",
+    "Q14_4b": "PASS"
+  }
+}

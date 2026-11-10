@@ -1,0 +1,61 @@
+{
+  "source": "results/m14_4",
+  "not_mirrored_over_10MB": [
+    "m14_4_cell_metrics.csv",
+    "m14_4_episodes.csv"
+  ],
+  "files": {
+    "m14_4_cell_metrics.csv": {
+      "sha256": "9fa8b62586acfe13a8dbb5567fdf391f36f59d07fa67902fbe7b3586dc749c30",
+      "bytes": 16768914
+    },
+    "m14_4_environment.json": {
+      "sha256": "59b2d37f44d810d49b78e99d93fca4d590d50f3cb8a6b4c8af8f2f5b1c810445",
+      "bytes": 363
+    },
+    "m14_4_episodes.csv": {
+      "sha256": "382d470f165479290f666ce2c9dde751e742236f52db72050e97f466d3532837",
+      "bytes": 39860464
+    },
+    "m14_4_experiment_config.json": {
+      "sha256": "673a4f43210b5ee83a2a4eb33d2f4a2bfa477c8e5b43fc2910bf517e3b378c77",
+      "bytes": 3760
+    },
+    "m14_4_false_alarms.csv": {
+      "sha256": "028b6f7b99c49b5427316ee231929974495ef8354afc7f8bfe8e324498634ed5",
+      "bytes": 3046234
+    },
+    "m14_4_fig_episodes.pdf": {
+      "sha256": "b707a599ca0d2c5f3f1e55821ba0d5683f78970433747211d6223ce3ad8cb576",
+      "bytes": 104396
+    },
+    "m14_4_fig_episodes.png": {
+      "sha256": "b0d38efdf57d73fe862315a0c4cb1bffd12716eacecf60da2f6a121b78118ac1",
+      "bytes": 417722
+    },
+    "m14_4_gate_result.json": {
+      "sha256": "56161ff17d5c564b6a4aa9b15b2ccd4ec5b4db06ea64dcdd923133331f61c1ca",
+      "bytes": 2596
+    },
+    "m14_4_paired.csv": {
+      "sha256": "6d2bcdf62fea78ab0ffc5798bf13b15b1df9188d94a8df88bb68e4287c7fdc85",
+      "bytes": 1841
+    },
+    "m14_4_report.md": {
+      "sha256": "b5cd29e83eef86f4b3c9daa907590aef90e8769f3e1d7b437c77c393d660116a",
+      "bytes": 5351
+    },
+    "m14_4_run_log.txt": {
+      "sha256": "e04d2742e53316f11968125d3c0b7e9365936606eb59563972f0cb36c3aad9b4",
+      "bytes": 3013
+    },
+    "m14_4_selected.json": {
+      "sha256": "88c9719fb1098a145bc10b35c7b77cf944f5f4c2100b184344c82d537774b292",
+      "bytes": 4474
+    },
+    "m14_4_verdict.json": {
+      "sha256": "a38b3bb5c0220a1bb18d42d9d7de05460d88d2d59316ca8fffafba99273d0d4b",
+      "bytes": 64992
+    }
+  }
+}
