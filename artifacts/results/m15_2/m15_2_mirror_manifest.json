@@ -1,0 +1,58 @@
+{
+  "source": "results/m15_2",
+  "not_mirrored_over_10MB": [],
+  "files": {
+    "m15_2_environment.json": {
+      "sha256": "0f563e85f2071e3ddb57878134357eac5277ed7dffcd226ade699fc44d49a929",
+      "bytes": 387
+    },
+    "m15_2_episode_levels.csv": {
+      "sha256": "015809f521474f2885693dbcd5d4e209725c17cac30c2deb4c667f5af5bf7cd7",
+      "bytes": 1821
+    },
+    "m15_2_experiment_config.json": {
+      "sha256": "2a5a54c40c50703871848222d56e04152f4bc85ef030da7e8a35bebf0ae3385b",
+      "bytes": 6998
+    },
+    "m15_2_fig_episodes.pdf": {
+      "sha256": "7a685ba099760c7aa1aeef683c2717f22e12029d217b0a9fe091085063430721",
+      "bytes": 51329
+    },
+    "m15_2_fig_episodes.png": {
+      "sha256": "b02c6fe1a81d8f818d88fff9cdbc16dfa8164c141d537ec8c4bb5fbdb1a3d0a1",
+      "bytes": 274221
+    },
+    "m15_2_fused_timeline.parquet": {
+      "sha256": "20eef60c7ff5f79ee85c385939aaa78e4e1f0c12cd157a9568ec4d9b285c5949",
+      "bytes": 6860418
+    },
+    "m15_2_gate_result.json": {
+      "sha256": "bccc158e6fa96bcd5decf6dc1f8fe74f130d5c1d7c386f99c4bbb64ee01916e4",
+      "bytes": 22618
+    },
+    "m15_2_level_durations.csv": {
+      "sha256": "e81e7566f1765be090c4fc5a4f8b308d5492f02ee0a06f8d0a33fc8915fcbd8e",
+      "bytes": 36990
+    },
+    "m15_2_port_check.csv": {
+      "sha256": "a1f25f008c8f0bb56e9525151e835d2c56661f3ec35d03928c968a1bd87177d8",
+      "bytes": 2793
+    },
+    "m15_2_report.md": {
+      "sha256": "7eaffc9249f2b54bb1661d3ee2723025320574654da17cb9d5061b5dbe72360e",
+      "bytes": 5501
+    },
+    "m15_2_run_log.txt": {
+      "sha256": "3c638fc2ec33089277dad1010b04962ed472715e1bb00c1afbd540e8cc913676",
+      "bytes": 5417
+    },
+    "m15_2_verdict.json": {
+      "sha256": "5be071507c5bc7d96ed310a648698eddbf57e812970dc734801ab072866cdec5",
+      "bytes": 719
+    },
+    "m15_2_wsr_health.csv": {
+      "sha256": "a94260f31478c20c4635512b55f69374d8efaa51d4b994f4e4decb19f3def7fc",
+      "bytes": 1085
+    }
+  }
+}

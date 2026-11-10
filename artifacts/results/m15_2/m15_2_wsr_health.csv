@@ -1,0 +1,9 @@
+case,node_id,n_bins,n_wsr_on,n_wsr_on_health_ok,share_wsr_on_health_ok,n_wsr_on_rain_ok,n_health_ok,rule,qf60_STUCK,qf60_VALID,qf60_MISSING,qf60_OUTLIER,health60_FAILED,health60_VALID,health60_DEGRADED
+A,ALL,25920,997,382,0.3831494483450351,997,10816,wsr (health_ok includes rain_ok),561,382,53,1,608,382,7
+A,S1_9974,8640,462,163,0.3528138528138528,462,3185,wsr (health_ok includes rain_ok),282,163,16,1,298,163,1
+A,S1_9975,8640,308,118,0.38311688311688313,308,3139,wsr (health_ok includes rain_ok),164,118,26,0,188,118,2
+A,S1_9976,8640,227,101,0.44493392070484583,227,4492,wsr (health_ok includes rain_ok),115,101,11,0,122,101,4
+B,ALL,92448,999,352,0.35235235235235235,999,32416,wsr (health_ok includes rain_ok),593,352,53,1,637,352,10
+B,HYD_TT_2017_k0,30816,375,130,0.3466666666666667,375,9215,wsr (health_ok includes rain_ok),211,130,34,0,243,130,2
+B,HYD_TT_2018_k0,30816,283,115,0.40636042402826855,283,10787,wsr (health_ok includes rain_ok),148,115,19,1,160,115,8
+B,HYD_TT_2022_k0,30816,341,107,0.31378299120234604,341,12414,wsr (health_ok includes rain_ok),234,107,0,0,234,107,0

@@ -1,0 +1,136 @@
+{
+  "stage": "official",
+  "plan_commit": "ef3893a",
+  "deviations_commit": "45107b1",
+  "inputs_sha256": {
+    "m14_2/m14_2_hydrus_obs.parquet": "fbe5bc81dc210a469ab7971ec515a712c6d5deab1c3733fbd15f0f5bc739a8ae",
+    "m14_2/m14_2_fs_hourly.parquet": "1fb244d84af40bea301d77f18b0bf8924af38f596dc31fdff6ff0a27874a6f60",
+    "m14_2/m14_2_events.csv": "6d4261390a47db2bd78d4c5e03d9bbb9c5b41a91620821acde5f303382d0840b",
+    "m14_2/m14_2_w1_lead.csv": "f8f7816186605dcdc1e6eb8f6e528fff08b8e7b3ee5586f635a9e30d3d6934e1",
+    "m14_2/m14_2_run_status.csv": "eac865c36dc9c2058ed02ae86fa9186f74824f664509bd92b07692f1614b65a5",
+    "m14_2/m14_2_sites.csv": "6b5676afc52ce8f818af3d6e11afb765cb8b7a27c1fcf7eb58b2c54f0d43207e",
+    "m14_3/m14_3_cell_metrics.csv": "0021bc8e3327a2cc90c66fb2ba448e59877d57ead76e446a94328ba595d5ee21",
+    "m14_3/m14_3_environment.json": "62a7957d6c7eb868c73ac3ab414d6e96ad8268d397e00c4081472570dd7578e1",
+    "m14_3/m14_3_episodes.csv": "27b1164be02e84d3baef7cc53c089bd9daef1b1bd2360a92c0ac910d621e9f3d",
+    "m14_3/m14_3_experiment_config.json": "0bbc361a36b5e0b66c804ce43fc6cb196c85d5d750443e34bb0e3a7aa9a5a1d4",
+    "m14_3/m14_3_false_alarms.csv": "f977833313928cd2cf941d03f071fd62cf37d3d45c8c76b9e55faabf11fdf7b1",
+    "m14_3/m14_3_fig_episodes.pdf": "f15df4a69c5de0d2e29e84505a3cbf64b36b7be82ea1664c1df781ee5c180c34",
+    "m14_3/m14_3_fig_episodes.png": "31bbcd05df569d0e13b45b7b1e135be2169b6312010351b33fadac7df755aced",
+    "m14_3/m14_3_gate_result.json": "1999f8368c496fffc38a28972f0fe8f205cebfdd30c7cbb570f44792c5e46fb7",
+    "m14_3/m14_3_report.md": "8a1dd2b5c31c9ea4484901a525483bea5827f35111a93879f3e48619b8d6c7fc",
+    "m14_3/m14_3_run_log.txt": "b49212bedb1f6e7b9bac40015b22088513b33d66a1385ca689908d9146432ca1",
+    "m14_3/m14_3_selected.json": "84232328dd6bc6898bd8ec0f863aa118402698b0c5e362d9f97798fc5d47e04a",
+    "m14_3/m14_3_verdict.json": "1ebbc9253ea57a40c5e8ab46979aab57d4647b476f32db165193827390845bcd",
+    "m14_4/m14_4_cell_metrics.csv": "9fa8b62586acfe13a8dbb5567fdf391f36f59d07fa67902fbe7b3586dc749c30",
+    "m14_4/m14_4_environment.json": "59b2d37f44d810d49b78e99d93fca4d590d50f3cb8a6b4c8af8f2f5b1c810445",
+    "m14_4/m14_4_episodes.csv": "382d470f165479290f666ce2c9dde751e742236f52db72050e97f466d3532837",
+    "m14_4/m14_4_experiment_config.json": "673a4f43210b5ee83a2a4eb33d2f4a2bfa477c8e5b43fc2910bf517e3b378c77",
+    "m14_4/m14_4_false_alarms.csv": "028b6f7b99c49b5427316ee231929974495ef8354afc7f8bfe8e324498634ed5",
+    "m14_4/m14_4_fig_episodes.pdf": "b707a599ca0d2c5f3f1e55821ba0d5683f78970433747211d6223ce3ad8cb576",
+    "m14_4/m14_4_fig_episodes.png": "b0d38efdf57d73fe862315a0c4cb1bffd12716eacecf60da2f6a121b78118ac1",
+    "m14_4/m14_4_gate_result.json": "56161ff17d5c564b6a4aa9b15b2ccd4ec5b4db06ea64dcdd923133331f61c1ca",
+    "m14_4/m14_4_paired.csv": "6d2bcdf62fea78ab0ffc5798bf13b15b1df9188d94a8df88bb68e4287c7fdc85",
+    "m14_4/m14_4_report.md": "b5cd29e83eef86f4b3c9daa907590aef90e8769f3e1d7b437c77c393d660116a",
+    "m14_4/m14_4_run_log.txt": "e04d2742e53316f11968125d3c0b7e9365936606eb59563972f0cb36c3aad9b4",
+    "m14_4/m14_4_selected.json": "88c9719fb1098a145bc10b35c7b77cf944f5f4c2100b184344c82d537774b292",
+    "m14_4/m14_4_verdict.json": "a38b3bb5c0220a1bb18d42d9d7de05460d88d2d59316ca8fffafba99273d0d4b",
+    "m15_1/m15_1_environment.json": "f87e9b4e919e1e51239110b4f4fba6b7dd308927f5fc3d1febd9c185c6e958bb",
+    "m15_1/m15_1_experiment_config.json": "6a92ec266c19777ef8fd3bc22a560d61b49de72a6a91c6d6530cad54f5cb602d",
+    "m15_1/m15_1_fig_levels.pdf": "c083011d1e43073fa02acbec819ed9777e72de0923bf63ae728b59a9aa6e31b7",
+    "m15_1/m15_1_fig_levels.png": "e973f6e497a346853b7091eb5ed6fc187baaa4799898fb371e6f2f97fcff31a8",
+    "m15_1/m15_1_fig_map.pdf": "4ba38e3028cfa3e8a714e62186e4c455d50e73e8cee12ca30242cc60c92667b6",
+    "m15_1/m15_1_fig_map.png": "cbba4ff3e1cb7d12b03cb4f1e290845afc29145292211e27616ad6744ae0cef6",
+    "m15_1/m15_1_fused_timeline.parquet": "44819cf8a50a00423b5490fc332049ffdaae0ddf7da925e96f98cae33e6d0a7f",
+    "m15_1/m15_1_gate_result.json": "f78e9f9131bfc5ae0ad4aee90d0a68641d759bdaf9094bd7cfad79837a6ad2e0",
+    "m15_1/m15_1_level_durations.csv": "a1152f6112c35b1dbfebae08ba73278d3649be503478603f654737053fd198ca",
+    "m15_1/m15_1_node_health_summary.csv": "76bcda1bd0e175c4631390a55c0ae139322ff83f049d4f24b07497e8b1501ee8",
+    "m15_1/m15_1_node_sites.csv": "2c1a5e43d813d1d3aa6430ad46c88400d462c1e20efcac2d9ec533cd3516b999",
+    "m15_1/m15_1_raster_check.csv": "d735c1fa74a95eccaf1652d2065d13fe5968fd2b2bf060f2078767d1b4f2212f",
+    "m15_1/m15_1_report.md": "d4c63adee02a65c17890f86333802b6e35045555752516c9978c39c46004e4aa",
+    "m15_1/m15_1_run_log.txt": "df2887bf69891eec52a77884bef5a07f51db578c2021bedb97777962345737bd"
+  },
+  "wsr": {
+    "kappa": 1,
+    "r_mm": 80,
+    "rain_provenance": "HISTORICAL_REMOTE_SENSING"
+  },
+  "wsr_config": {
+    "kappa": 1,
+    "r_mm": 80,
+    "rain_window_h": 72,
+    "ws_window": "M(t) = max of valid x~60 in (t - 30 d, t - 24 h], >= 144 valid bins",
+    "source": "artifacts/results/m14_4/m14_4_selected.json",
+    "source_selected": "WSR_k1_r80",
+    "source_sha256": "88c9719fb1098a145bc10b35c7b77cf944f5f4c2100b184344c82d537774b292",
+    "rain_provenance": "HISTORICAL_REMOTE_SENSING"
+  },
+  "w1_w3": {
+    "W1_rho": 10.0,
+    "W3_tau": 0.4
+  },
+  "w1_w3_source": "config/simulator_v1.yaml thresholds.per_site.YenBai_001 (m12_14 VAL)",
+  "rules": [
+    "w1",
+    "wsr"
+  ],
+  "cases": {
+    "A": "S1 (m13_1 simulator, bucket hydrology)",
+    "B": "HYDRUS replay (m14_2 main config, m14_3 node k = 0)"
+  },
+  "sites": [
+    {
+      "site_id": "SITE_HIGH",
+      "class_code": 1,
+      "class": "High",
+      "row": 1769,
+      "col": 671,
+      "lon": 104.08219930946947,
+      "lat": 21.809691308908075
+    },
+    {
+      "site_id": "SITE_MEDIUM",
+      "class_code": 2,
+      "class": "Medium",
+      "row": 1769,
+      "col": 663,
+      "lon": 104.0798775833474,
+      "lat": 21.809678388601714
+    },
+    {
+      "site_id": "SITE_LOW",
+      "class_code": 3,
+      "class": "Low",
+      "row": 1768,
+      "col": 663,
+      "lon": 104.07987585164696,
+      "lat": 21.809949396770968
+    }
+  ],
+  "case_A": {
+    "scenario": "MCC_2017-08-02",
+    "rain": "SimNode.rain_input (GPM, simulator split)"
+  },
+  "case_B": {
+    "config": {
+      "soil": "ROSETTA3_Ks1",
+      "column": "B2p_150",
+      "z_cm": 150,
+      "et": 0.0,
+      "c_kpa": 5.0,
+      "phi_deg": 30.0,
+      "beta_q": 50
+    },
+    "node": "m14_3 run_series k = 0 (seed 140000 + 10 r), Dv = 0",
+    "rain": "hourly HYDRUS rain (GPM day / 24), hour k in bin 6k (D-list)",
+    "truth": "m14_3 truth_cells, main cell; t_FS bin b = 6 (k + 1) - 1",
+    "window": "[b - 432, b]"
+  },
+  "qc_health": "src/iot pipeline m12_6 as is (PLACEHOLDER_UNCALIBRATED)",
+  "fusion": "src/fusion/spatial_temporal/matrix_fusion.py fuse() unchanged",
+  "provenance": {
+    "nodes": "SIMULATED_SENSOR",
+    "rain": "HISTORICAL_REMOTE_SENSING",
+    "map": "HISTORICAL_EVENT",
+    "hydrus": "SIMULATED"
+  }
+}

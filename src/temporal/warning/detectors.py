@@ -1,4 +1,4 @@
-"""Warning detectors W1 and W3 and the alarm episode rule (m13_1).
+"""Warning detectors W1, W3 (m13_1), WS and WSR (m15_2) and the alarm episode rule.
 
 Ported from experiments/iot/m12/run_m12_8_relative_warning.py (compensate, baseline, W1 of rel_scores, episodes),
 run_m12_7_forecast_warning.py (alarm, episode_starts, W3 of scores) and run_m12_3_racd.py (layer0, rule R0).
@@ -6,6 +6,11 @@ W1(t) = x~60(t) - b(t) >= rho: x~ is the 60 cm reading with R0 cells removed and
 b(t) the median of valid x~ in (t - 7 d, t - 24 h] (>= 144 valid bins). W3(t) = |tilt(t) - tilt(t - 24 h)| >= tau.
 An alarm holds the last valid decision (off before the first valid bin); an episode ends after 6 h without alarm.
 Thresholds rho and tau come from config/simulator_v1.yaml (m12_14 VAL, branch C); they are not chosen here.
+WS (m14_3 section 4): score x~60(t) - M(t), M(t) the max of valid x~60 in (t - 30 d, t - 24 h] (>= 144 valid bins).
+WSR (m14_4, ported in m15_2): score min(WS + kappa, R72 - r), alarm hold_alarm(score, 0); R72 = rain_sum, the rain
+(mm per 10-min bin) in (t - 72 h, t], NaN if any of the 432 bins is missing. kappa = 1, r = 80 mm were selected on
+SELECT in m14_4 (m14_4_selected.json, config/warning_config.yaml temporal_detectors.WSR); not chosen here. The m14_3
+and m14_4 scripts keep their own copies; m15_2 G1 and tests/temporal/test_m15_2_wsr.py keep the two equal.
 Experimental prototype: an alarm is a detector output on a simulated or replayed node, not a warning to anyone.
 Pure functions: no file I/O.
 """
@@ -16,6 +21,8 @@ J = 10.0  # jump compensation (m12_8 plan section 3)
 BASE_LAG, BASE_LEN, BASE_MIN = 144, 864, 144  # baseline window (t - 7 d, t - 24 h], >= 144 valid bins (m12_8 D5)
 TILT_LAG = 144  # 24 h
 EP_GAP = 36  # an episode ends after 6 h without alarm
+WS_SPAN, WS_LAG, WS_MIN = 30 * 144, 144, 144  # M(t) window (t - 30 d, t - 24 h], >= 144 valid bins (m14_3)
+RAIN_BINS = 432  # 72 h (m14_4)
 
 
 def layer0(x):
@@ -81,3 +88,23 @@ def episodes(alarm):
     on = np.flatnonzero(a)
     ends = [int(on[np.searchsorted(on, s) - 1]) for s in st[1:]] + ([int(on[-1])] if len(on) else [])
     return list(zip(st.tolist(), ends))
+
+
+def ws_score(x60):
+    """WS on the measured 60 cm soil moisture (m14_3 section 4). Returns (x~60, M, score x~60 - M)."""
+    x60 = np.asarray(x60, dtype=float)
+    xt, _ = compensate(x60, ~layer0(x60))
+    mt = pd.Series(xt).rolling(WS_SPAN - WS_LAG, min_periods=WS_MIN).max().shift(WS_LAG).to_numpy()
+    return xt, mt, xt - mt
+
+
+def rain_sum(rain_mm, window_bins=RAIN_BINS):
+    """Rain (mm) in (t - window, t] on the 10-min grid; NaN if a bin of the window is NaN or the window is not full."""
+    r = pd.Series(np.asarray(rain_mm, dtype=float))
+    return r.rolling(window_bins, min_periods=window_bins).sum().to_numpy()
+
+
+def wsr(x60, rain_mm, kappa, r_mm):
+    """WSR (m14_4): WS and 72 h rain >= r. Returns (score min(ws + kappa, R72 - r), alarm hold_alarm(score, 0))."""
+    s = np.minimum(ws_score(x60)[2] + kappa, rain_sum(rain_mm) - r_mm)
+    return s, hold_alarm(s, 0.0)

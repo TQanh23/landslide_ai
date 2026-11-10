@@ -54,6 +54,9 @@ warning_engine:
       Medium: "W1 on (60 cm soil moisture above the relative threshold)"
       High: "W3 on (tilt), with or without W1"
       UNKNOWN: "60 cm or tilt health not VALID, or the bin MISSING"
+    medium_by_rule:    # m15_2: node_temporal_states(moisture_rule=...); temporal_classes above is the w1 rule
+      w1: "Medium = W1 on (m15_1 default); WSR, if rain is given, is a descriptive column"
+      wsr: "Medium = WSR on (60 cm near its 30-day max and 72 h rain >= r); W1 only a descriptive column; health_ok also needs rain_ok (R72 finite), else UNKNOWN -> NODE_DEGRADED"
     order: ["health not VALID or MISSING -> NODE_DEGRADED", "spatial UNKNOWN -> SPATIAL_UNKNOWN", "matrix",
             "W3 on -> at least WARNING"]
     matrix:
@@ -73,3 +76,17 @@ warning_engine:
     displacement_rate_threshold_mm_per_hr: 5.0
     override_warning_level: "WARNING"
     m15_1_rule: "W3 on -> fused level at least WARNING in every spatial class (W3 tau from config/simulator_v1.yaml)"
+
+# m15_2 (artifacts/decisions/m15_2_plan.md section 1): parameters of the WSR detector of
+# src/temporal/warning/detectors.py, copied from the m14_4 SELECT result; not chosen here. m15_2 G1(d) checks them
+# against the file below.
+temporal_detectors:
+  WSR:
+    kappa: 1               # points of 60 cm soil moisture below its 30-day max
+    r_mm: 80               # 72 h rain threshold
+    rain_window_h: 72      # rain_sum window_bins = 432 ten-minute bins
+    ws_window: "M(t) = max of valid x~60 in (t - 30 d, t - 24 h], >= 144 valid bins"
+    source: "artifacts/results/m14_4/m14_4_selected.json"
+    source_selected: "WSR_k1_r80"
+    source_sha256: "88c9719fb1098a145bc10b35c7b77cf944f5f4c2100b184344c82d537774b292"
+    rain_provenance: "HISTORICAL_REMOTE_SENSING"
