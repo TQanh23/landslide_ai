@@ -1,0 +1,14 @@
+{
+  "Q15_2a": {
+    "G1": "PASS",
+    "G2": "PASS"
+  },
+  "Q15_2b": {
+    "label": "WSR_VISIBLE",
+    "n_episodes": 4,
+    "n_wsr_on": 4,
+    "n_masked": 0,
+    "rule": "masked: WSR on >= 1 bin in [t_FS - 72 h, t_FS] but no bin WSR on and health_ok; WSR_VISIBLE: <= 1 masked among episodes with WSR on; WSR_MASKED: >= 2 masked; WSR_NOT_ON: WSR on in < 2 episodes"
+  },
+  "statement": "M\u1ee9c gh\u00e9p l\u00e0 tr\u1ea1ng th\u00e1i hi\u1ec3n th\u1ecb c\u1ee7a m\u1ed9t prototype; s\u1ef1 th\u1eadt \u1edf \u0111\u00e2y l\u00e0 FS < 1 c\u1ee7a m\u00f4 h\u00ecnh, kh\u00f4ng ph\u1ea3i s\u1ea1t l\u1edf th\u1eadt, v\u00e0 ng\u01b0\u1ee1ng gh\u00e9p ch\u01b0a hi\u1ec7u ch\u1ec9nh v\u1edbi s\u1ef1 ki\u1ec7n th\u1eadt."
+}

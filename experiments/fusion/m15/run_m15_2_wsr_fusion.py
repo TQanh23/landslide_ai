@@ -18,6 +18,7 @@ Run from the repo root:
     python experiments/fusion/m15/run_m15_2_wsr_fusion.py --stage dev --out <scratch dir>  # case A, 1 node, 30 d
     python experiments/fusion/m15/run_m15_2_wsr_fusion.py --stage smoke --out <scratch dir>  # synthetic truth
     python experiments/fusion/m15/run_m15_2_wsr_fusion.py --stage official                 # writes results/m15_2/
+    python experiments/fusion/m15/run_m15_2_wsr_fusion.py --figure                         # redraw only (D8)
     python experiments/fusion/m15/run_m15_2_wsr_fusion.py --mirror                         # after the report
 """
 import argparse
@@ -462,16 +463,41 @@ def figure(items, states, tl, sites, path):
         axl.set_xlim(ax.get_xlim())
         axl.set_xlabel("giờ so với t_FS")
     fig.legend(handles=[Patch(fc=cols[x], label=x) for x in lv_list], loc="lower center", ncol=len(lv_list),
-               frameon=False)
-    fig.text(0.5, 0.012, "wsr_alarm: tím = bật; health_ok: xám = không. Sự thật là FS < 1 của mô hình m14_2, không phải "
+               frameon=False, bbox_to_anchor=(0.5, 0.012))
+    fig.text(0.5, 0.003, "wsr_alarm: tím = bật; health_ok: xám = không. Sự thật là FS < 1 của mô hình m14_2, không phải "
              "sạt lở thật. SIMULATED_SENSOR; mưa GPM.", ha="center", fontsize=6)
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.tight_layout(rect=(0, 0.035, 1, 1))
     for ext in ("png", "pdf"):
         fig.savefig(f"{path}.{ext}", dpi=150)
     plt.close(fig)
 
 
 # ----------------------------------------------------------------------------- main
+def context(sim, th):
+    """m14_4 main() context, the same six inputs (not a function there)."""
+    return {"sim": sim, "rho": float(th["W1_rho"]), "vgd": pd.read_csv(M2.VG).set_index("config").to_dict("index"),
+            "gamma_d": float(pd.read_csv(M1.SOIL).iloc[0]["gamma_kN_m3"]),
+            "site_df": pd.read_csv(os.path.join(M3.M142, "m14_2_sites.csv")).set_index("site"),
+            "gpm": {"TT": M2.load_site_gpm("TT"), "MCC": rain_mod.load_gpm(M3.SITE_YB)}}
+
+
+def refigure():
+    """Layout-only redraw of the episode figure from the official fused timeline (D8): no node, pipeline, detector or
+    level is recomputed; FS comes from m14_3 truth_cells as in the run."""
+    sim = load_simulator_config()
+    items, _ = main_seasons(context(sim, sim["thresholds"]["per_site"][M15.SITE]))
+    tl = pd.read_parquet(os.path.join(OUT, P + "fused_timeline.parquet"))
+    sites = pd.read_csv(M151_SITES)
+    b = tl[(tl["case"] == "B") & (tl["rule"] == "wsr") & (tl["site_id"] == sites["site_id"].iloc[0])]
+    states = {}
+    for it in items:
+        nid = f"HYD_{it['t']['site']}_{it['t']['year']}_k0"
+        it["node"] = types.SimpleNamespace(node_id=nid)
+        states[("wsr", nid)] = b[b["node_id"] == nid].sort_values("timestamp").reset_index(drop=True)
+    figure(items, states, tl, sites, os.path.join(OUT, P + "fig_episodes"))
+    print("figure redrawn from", os.path.join(OUT, P + "fused_timeline.parquet"))
+
+
 def main(stage, out=None):
     global OUT, SMOKE
     SMOKE = stage == "smoke"
@@ -496,12 +522,7 @@ def main(stage, out=None):
     sim = load_simulator_config()
     th = sim["thresholds"]["per_site"][M15.SITE]
     sites = pd.read_csv(M151_SITES)
-    ctx = None
-    if not dev:  # m14_4 main() context, the same six inputs (not a function there)
-        ctx = {"sim": sim, "rho": float(th["W1_rho"]), "vgd": pd.read_csv(M2.VG).set_index("config").to_dict("index"),
-               "gamma_d": float(pd.read_csv(M1.SOIL).iloc[0]["gamma_kN_m3"]),
-               "site_df": pd.read_csv(os.path.join(M3.M142, "m14_2_sites.csv")).set_index("site"),
-               "gpm": {"TT": M2.load_site_gpm("TT"), "MCC": rain_mod.load_gpm(M3.SITE_YB)}}
+    ctx = None if dev else context(sim, th)
     cfg = {"stage": stage, "plan_commit": plan_commit, "deviations_commit": dev_commit,
            "inputs_sha256": {f: v["expected"] for f, v in sha.items()}, "wsr": wsr_p, "wsr_config": obs_d["config"],
            "w1_w3": th, "w1_w3_source": "config/simulator_v1.yaml thresholds.per_site.YenBai_001 (m12_14 VAL)",
@@ -629,9 +650,12 @@ if __name__ == "__main__":
     ap.add_argument("--stage", choices=["dev", "smoke", "official"])
     ap.add_argument("--out", default=None)
     ap.add_argument("--mirror", action="store_true")
+    ap.add_argument("--figure", action="store_true")
     a = ap.parse_args()
     if a.mirror:
         mirror()
+    elif a.figure:
+        refigure()
     elif a.stage in ("dev", "smoke"):
         if not a.out:
             raise SystemExit(f"--stage {a.stage} needs --out outside results/m15_2")

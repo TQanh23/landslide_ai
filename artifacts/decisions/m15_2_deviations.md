@@ -72,3 +72,9 @@ File này được ghi ngày 2026-11-10, sau khi viết code, chạy dev hai l�
     - kết quả gate: G1(a), (b), (d) PASS; G1(c) FAIL như dự kiến (thời điểm giả không có trong m14_4); G2 PASS trên đủ 60 ngày (77 760 dòng); G3, G4, G5 PASS. G1(b): 6/6 chuỗi, 0 ô lệch.
     - Mức ghép quanh các đợt FS < 1 thật không được xem. Bảng đợt và nhãn của lần này là của thời điểm giả, không dùng. Dòng log có in nhãn giả (`WSR_NOT_ON`), nhãn này không mang thông tin về đợt thật.
   - **Code:** nhánh `smoke` vẫn nằm trong script, không chạy ở lần chính thức. Thư mục tạm `results/_m15_2_dev` đã xóa. Thời gian chạy: dev 25 s, kiểm đường code 70 s.
+
+## Sau lần chạy chính thức (2026-11-10)
+
+- **D8. Vẽ lại hình, chỉ bố cục.** Lần chạy chính thức (`45107b1`, 55 s): G1–G5 PASS. Trong `m15_2_fig_episodes.png`, chú thích màu đè lên dòng ghi chú cuối hình.
+  - Thêm `--figure`: vẽ lại hình từ `m15_2_fused_timeline.parquet` của lần chạy chính thức, với FS từ `truth_cells` của m14_3 như lúc chạy. Không sinh lại nút, pipeline, bộ báo hay mức nào.
+  - Chỉ đổi vị trí chú thích và lề dưới. Không chạy lại lần chạy chính thức.
