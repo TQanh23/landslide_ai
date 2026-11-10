@@ -73,3 +73,4 @@ File này được ghi ngày 2026-11-04, sau khi viết code và chạy dev, tr�
     - lượt EVAL đầu tiên ghi log lúc 10:44:59.
   - m14_3 dùng cùng phép kiểm và đã PASS, vì hai lần gọi rơi vào hai giá trị đồng hồ khác nhau.
   - **Chưa chạy lại**, chờ Quynh quyết. Code và kết quả của lần chạy này giữ nguyên trong `results/m14_4/`; `m14_4_gate_result.json` ghi G4 FAIL.
+  - **Quyết định (2026-11-10, Quynh):** giữ lần chạy chính thức, ghi G4 FAIL với D7 làm bằng chứng (như m14_2 G1 / D17). Không sửa phép kiểm G4, không chạy lại.

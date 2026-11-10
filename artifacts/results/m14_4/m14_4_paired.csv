@@ -1,0 +1,11 @@
+comparison,a,b,metric,median_diff,ci95_low,ci95_high,n_cells,params_from
+WSz-WS60,WSz_k0|measured,WS60_k0|measured,detection_rate,-0.29999999999999993,-0.41,-0.2476190476190476,52,"{'WSz_k0': 'fallback (plan section 3)', 'WS60_k0': 'fallback (plan section 3)'}"
+WSz-WS60,WSz_k0|measured,WS60_k0|measured,false_per_30d,0.9510869565217392,0.8749999999999998,0.9673913043478262,52,"{'WSz_k0': 'fallback (plan section 3)', 'WS60_k0': 'fallback (plan section 3)'}"
+WSR-WS60,WSR_k1_r80|measured,WS60_k0|measured,detection_rate,0.040000000000000036,0.0,0.05833333333333335,52,"{'WSR_k1_r80': 'selected', 'WS60_k0': 'fallback (plan section 3)'}"
+WSR-WS60,WSR_k1_r80|measured,WS60_k0|measured,false_per_30d,-1.2255434782608696,-1.3206521739130435,-1.1467391304347827,52,"{'WSR_k1_r80': 'selected', 'WS60_k0': 'fallback (plan section 3)'}"
+WSz-WSR,WSz_k0|measured,WSR_k1_r80|measured,detection_rate,-0.3633333333333333,-0.55,-0.29999999999999993,52,"{'WSz_k0': 'fallback (plan section 3)', 'WSR_k1_r80': 'selected'}"
+WSz-WSR,WSz_k0|measured,WSR_k1_r80|measured,false_per_30d,2.1222826086956523,2.1141304347826084,2.2255434782608696,52,"{'WSz_k0': 'fallback (plan section 3)', 'WSR_k1_r80': 'selected'}"
+WSz noiseless-measured,WSz_k0|noiseless,WSz_k0|measured,detection_rate,0.6,0.5583333333333333,0.8,52,{'WSz_k0': 'fallback (plan section 3)'}
+WSz noiseless-measured,WSz_k0|noiseless,WSz_k0|measured,false_per_30d,-1.5597826086956519,-1.565217391304348,-1.516304347826087,52,{'WSz_k0': 'fallback (plan section 3)'}
+WSR noiseless-measured,WSR_k1_r80|noiseless,WSR_k1_r80|measured,detection_rate,0.14166666666666666,0.0422222222222222,0.1857142857142857,52,{'WSR_k1_r80': 'selected'}
+WSR noiseless-measured,WSR_k1_r80|noiseless,WSR_k1_r80|measured,false_per_30d,0.03804347826086957,0.02173913043478265,0.051630434782608745,52,{'WSR_k1_r80': 'selected'}

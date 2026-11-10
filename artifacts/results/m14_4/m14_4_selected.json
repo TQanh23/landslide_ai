@@ -1,0 +1,183 @@
+{
+  "selected": {
+    "WS60": null,
+    "WSz": null,
+    "WSR": "WSR_k1_r80"
+  },
+  "status": {
+    "WS60": "NO_CANDIDATE",
+    "WSz": "NO_CANDIDATE",
+    "WSR": "SELECTED"
+  },
+  "rule": "SELECT, measured: max median detection among params with median false <= 1.0 / 30 d; ties -> smaller kappa, then larger r",
+  "candidates": {
+    "WS60": [
+      {
+        "detector": "WS60_k0",
+        "kappa": 0,
+        "r_mm": null,
+        "h_star_cm": null,
+        "detection_median": 0.6,
+        "false_per_30d_median": 1.6997282608695652,
+        "n_cells": 51
+      },
+      {
+        "detector": "WS60_k1",
+        "kappa": 1,
+        "r_mm": null,
+        "h_star_cm": null,
+        "detection_median": 1.0,
+        "false_per_30d_median": 2.8817934782608696,
+        "n_cells": 51
+      },
+      {
+        "detector": "WS60_k2",
+        "kappa": 2,
+        "r_mm": null,
+        "h_star_cm": null,
+        "detection_median": 1.0,
+        "false_per_30d_median": 3.9741847826086953,
+        "n_cells": 51
+      }
+    ],
+    "WSz": [
+      {
+        "detector": "WSz_k0",
+        "kappa": 0,
+        "r_mm": null,
+        "h_star_cm": null,
+        "detection_median": 0.3111111111111111,
+        "false_per_30d_median": 2.7717391304347827,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSz_k1",
+        "kappa": 1,
+        "r_mm": null,
+        "h_star_cm": null,
+        "detection_median": 0.4,
+        "false_per_30d_median": 3.7907608695652173,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSz_k2",
+        "kappa": 2,
+        "r_mm": null,
+        "h_star_cm": null,
+        "detection_median": 0.36363636363636365,
+        "false_per_30d_median": 4.752717391304348,
+        "n_cells": 51
+      }
+    ],
+    "WSR": [
+      {
+        "detector": "WSR_k0_r30",
+        "kappa": 0,
+        "r_mm": 30,
+        "h_star_cm": null,
+        "detection_median": 0.6,
+        "false_per_30d_median": 1.0067934782608696,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSR_k0_r50",
+        "kappa": 0,
+        "r_mm": 50,
+        "h_star_cm": null,
+        "detection_median": 0.6,
+        "false_per_30d_median": 0.5951086956521738,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSR_k0_r80",
+        "kappa": 0,
+        "r_mm": 80,
+        "h_star_cm": null,
+        "detection_median": 0.6,
+        "false_per_30d_median": 0.2608695652173913,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSR_k0_r120",
+        "kappa": 0,
+        "r_mm": 120,
+        "h_star_cm": null,
+        "detection_median": 0.0,
+        "false_per_30d_median": 0.024456521739130432,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSR_k1_r30",
+        "kappa": 1,
+        "r_mm": 30,
+        "h_star_cm": null,
+        "detection_median": 1.0,
+        "false_per_30d_median": 1.5692934782608694,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSR_k1_r50",
+        "kappa": 1,
+        "r_mm": 50,
+        "h_star_cm": null,
+        "detection_median": 1.0,
+        "false_per_30d_median": 0.921195652173913,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSR_k1_r80",
+        "kappa": 1,
+        "r_mm": 80,
+        "h_star_cm": null,
+        "detection_median": 1.0,
+        "false_per_30d_median": 0.33016304347826086,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSR_k1_r120",
+        "kappa": 1,
+        "r_mm": 120,
+        "h_star_cm": null,
+        "detection_median": 0.0,
+        "false_per_30d_median": 0.04483695652173913,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSR_k2_r30",
+        "kappa": 2,
+        "r_mm": 30,
+        "h_star_cm": null,
+        "detection_median": 1.0,
+        "false_per_30d_median": 2.123641304347826,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSR_k2_r50",
+        "kappa": 2,
+        "r_mm": 50,
+        "h_star_cm": null,
+        "detection_median": 1.0,
+        "false_per_30d_median": 1.1576086956521738,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSR_k2_r80",
+        "kappa": 2,
+        "r_mm": 80,
+        "h_star_cm": null,
+        "detection_median": 1.0,
+        "false_per_30d_median": 0.4076086956521739,
+        "n_cells": 51
+      },
+      {
+        "detector": "WSR_k2_r120",
+        "kappa": 2,
+        "r_mm": 120,
+        "h_star_cm": null,
+        "detection_median": 0.0,
+        "false_per_30d_median": 0.05298913043478261,
+        "n_cells": 51
+      }
+    ]
+  }
+}
