@@ -1,0 +1,104 @@
+{
+  "milestone": "pwp1_1",
+  "step": "PA-1",
+  "status": "PASS",
+  "E2_stations": {
+    "n": 17,
+    "need": 10,
+    "stations": [
+      "Adjuntas",
+      "Anasco",
+      "Barranquitas",
+      "Cayey",
+      "Ciales",
+      "Lares",
+      "Maricao",
+      "Maunabo",
+      "Mayaguez",
+      "Naguabo",
+      "Naranjito",
+      "Orocovis",
+      "Ponce",
+      "Toro Negro",
+      "Utuado",
+      "Yabucoa",
+      "Yauco"
+    ],
+    "series": 53
+  },
+  "E2b_pits": {
+    "n": 8,
+    "need": 6,
+    "pits": [
+      "SP1",
+      "SP2",
+      "SP3",
+      "SP4",
+      "SP5",
+      "SP6",
+      "SP7",
+      "SP8"
+    ]
+  },
+  "E3": {
+    "train_series": 53,
+    "test_series": 44,
+    "test_stations": [
+      "Adjuntas",
+      "Anasco",
+      "Barranquitas",
+      "Cayey",
+      "Ciales",
+      "Lares",
+      "Maricao",
+      "Maunabo",
+      "Mayaguez",
+      "Naguabo",
+      "Naranjito",
+      "Orocovis",
+      "Ponce",
+      "Utuado",
+      "Yabucoa",
+      "Yauco"
+    ]
+  },
+  "E6": {
+    "series": 13,
+    "units": [
+      "Adjuntas",
+      "Anasco",
+      "Ciales",
+      "Mayaguez",
+      "Naguabo",
+      "Naranjito",
+      "Orocovis",
+      "San Lorenzo",
+      "Sitka",
+      "Utuado",
+      "Yabucoa",
+      "Yauco"
+    ],
+    "n_pos_events_v2": 561
+  },
+  "E2b_n_pos_events_v2": 21,
+  "baro": {
+    "BARO_UNKNOWN": 16,
+    "OK": 12,
+    "BARO_FAIL": 5
+  },
+  "baro_version": {
+    "raw": 29,
+    "compensated": 4
+  },
+  "rain_switch": {
+    "UNRESOLVED": 13,
+    "COEF_ERROR": 1
+  },
+  "plan_pa1_commit_sha": "03199394ad6d2920caa376c6761f6061d451642e",
+  "plan_pa2_commit_sha": "bb3e5fbf55612b4083870b37851e5d63ce131297",
+  "run_commit_sha": "bb3e5fbf55612b4083870b37851e5d63ce131297",
+  "input_hashes_file": "results/pwp1_1/pwp1_1_input_hashes.csv",
+  "blind_rule": "no VWC/rain vs measured-pressure quantity computed; models not run on real data",
+  "provenance": "THIRD_PARTY_SENSOR",
+  "note": "Experimental prototype; not an operational system."
+}

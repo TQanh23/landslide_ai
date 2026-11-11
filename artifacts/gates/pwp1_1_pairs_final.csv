@@ -1,0 +1,122 @@
+pair_id,dataset,station,deployment,vwc_col,target_col,kind,z_v,z_p,dz,dz_unknown,calib_day0,calib_day0_e3,n_days_valid_overlap,frac_suction_in_range,g0_pass,baro_version,baro_flag,rain_corr_classes,roles,e3_test,n_days_valid_after_2024_09_01,n_rain_events,n_events_evaluable,n_pos_events_v2,reason
+D2|Adjuntas|dep01|wc4_80cm|Lvl,D2,Adjuntas,dep01,wc4_80cm,Lvl,positive,80.0,,,True,2022-03-31,,857,,conditional,raw,OK,NATIVE_0254;UNRESOLVED,E6,,,195.0,195.0,35.0,"ok, dz unknown"
+D2|Adjuntas|dep01|wc1_20cm|suction1_20cm,D2,Adjuntas,dep01,wc1_20cm,suction1_20cm,suction,20.0,20.0,0.0,False,2022-04-07,2025-06-20,181,0.5904698433855382,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,42.0,,,,ok
+D2|Adjuntas|dep01|wc2_40cm|suction2_40cm,D2,Adjuntas,dep01,wc2_40cm,suction2_40cm,suction,40.0,40.0,0.0,False,2022-04-01,2025-02-15,201,0.6774476620283314,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,39.0,,,,ok
+D2|Adjuntas|dep01|wc3_60cm|suction3_60cm,D2,Adjuntas,dep01,wc3_60cm,suction3_60cm,suction,60.0,60.0,0.0,False,2022-03-31,2024-12-09,205,0.689180345749032,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,no,28.0,,,,ok
+D2|Anasco|dep01|wc4_100cm|Lvl,D2,Anasco,dep01,wc4_100cm,Lvl,positive,100.0,,,True,2024-07-19,,303,,conditional,raw,OK,NATIVE_0254,E6,,,100.0,100.0,92.0,"ok, dz unknown"
+D2|Anasco|dep01|wc1_25cm|suction1_25cm,D2,Anasco,dep01,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,2024-07-21,2024-09-16,109,0.4169308814204185,yes,,,NATIVE_0254,E2;E3;E4,yes,105.0,,,,ok
+D2|Anasco|dep01|wc2_50cm|suction2_50cm,D2,Anasco,dep01,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,2024-07-19,2024-09-05,130,0.735175564313866,yes,,,NATIVE_0254,E2;E3;E4,yes,121.0,,,,ok
+D2|Anasco|dep01|wc3_75cm|suction3_75cm,D2,Anasco,dep01,wc3_75cm,suction3_75cm,suction,75.0,75.0,0.0,False,2024-07-19,2024-09-05,192,0.5800121254666709,yes,,,NATIVE_0254,E2;E3;E4,yes,179.0,,,,ok
+D2|Barranquitas|dep01|wc4_100cm|Lvl,D2,Barranquitas,dep01,wc4_100cm,Lvl,positive,100.0,,,True,,,687,,conditional,raw,BARO_FAIL,NATIVE_0254;UNRESOLVED,,,,,,,"ok, dz unknown; not E6: BARO_FAIL"
+D2|Barranquitas|dep01|wc1_25cm|suction1_25cm,D2,Barranquitas,dep01,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,2022-02-16,2024-09-01,931,0.23253249598364248,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,187.0,,,,ok
+D2|Barranquitas|dep01|wc2_53cm|suction2_50cm,D2,Barranquitas,dep01,wc2_53cm,suction2_50cm,suction,53.0,50.0,3.0,False,2022-02-16,2024-09-01,720,0.30352621388144174,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,96.0,,,,ok
+D2|Barranquitas|dep01|wc3_82cm|suction3_78cm,D2,Barranquitas,dep01,wc3_82cm,suction3_78cm,suction,82.0,78.0,4.0,False,2022-02-16,2024-09-01,430,0.31945856294473274,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,126.0,,,,ok
+D2|Barranquitas|dep02|wc4_100cm|Lvl,D2,Barranquitas,dep02,wc4_100cm,Lvl,positive,100.0,,,True,,,23,,no,raw,BARO_UNKNOWN,UNRESOLVED,,,,,,,23 valid days < 60
+D2|Barranquitas|dep02|wc4_100cm|Lvl2,D2,Barranquitas,dep02,wc4_100cm,Lvl2,positive,100.0,,,True,,,23,,no,raw,BARO_UNKNOWN,UNRESOLVED,,,,,,,23 valid days < 60
+D2|Barranquitas|dep02|wc1_25cm|suction1_25cm,D2,Barranquitas,dep02,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,,,50,0.21535152574270736,no,,,UNRESOLVED,,,,,,,50 valid days < 60
+D2|Barranquitas|dep02|wc2_53cm|suction2_50cm,D2,Barranquitas,dep02,wc2_53cm,suction2_50cm,suction,53.0,50.0,3.0,False,,,28,0.22450562233423807,no,,,UNRESOLVED,,,,,,,28 valid days < 60
+D2|Barranquitas|dep02|wc3_82cm|suction3_78cm,D2,Barranquitas,dep02,wc3_82cm,suction3_78cm,suction,82.0,78.0,4.0,False,,,15,0.0,no,,,UNRESOLVED,,,,,,,15 valid days < 60; frac_suction_in_range 0.00 < 0.20
+D2|Cayey|dep01|wc4_84cm|waterLevel,D2,Cayey,dep01,wc4_84cm,waterLevel,positive,84.0,,,True,,,826,,conditional,raw,BARO_UNKNOWN,NATIVE_0254;UNRESOLVED,,,,,,,"ok, dz unknown; not E6: BARO_UNKNOWN"
+D2|Cayey|dep01|wc1_21cm|suction1_21cm,D2,Cayey,dep01,wc1_21cm,suction1_21cm,suction,21.0,21.0,0.0,False,2021-12-03,2024-09-01,901,0.3956565553299937,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,219.0,,,,ok
+D2|Cayey|dep01|wc2_42cm|suction2_42cm,D2,Cayey,dep01,wc2_42cm,suction2_42cm,suction,42.0,42.0,0.0,False,2021-12-03,2024-09-27,640,0.47191503674334695,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,130.0,,,,ok
+D2|Cayey|dep01|wc3_63cm|suction3_63cm,D2,Cayey,dep01,wc3_63cm,suction3_63cm,suction,63.0,63.0,0.0,False,2021-12-03,2024-10-08,746,0.5132285020156446,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,198.0,,,,ok
+D2|Ciales|dep01|wc4_90cm|Lvl,D2,Ciales,dep01,wc4_90cm,Lvl,positive,90.0,,,True,2022-02-26,,1006,,conditional,raw,OK,NATIVE_0254;UNRESOLVED,E6,,,159.0,154.0,24.0,"ok, dz unknown"
+D2|Ciales|dep01|wc1_22.5cm|suction1_22.5cm,D2,Ciales,dep01,wc1_22.5cm,suction1_22.5cm,suction,22.5,22.5,0.0,False,2022-03-23,2024-09-17,501,0.3934839488178158,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,100.0,,,,ok
+D2|Ciales|dep01|wc2_45cm|suction2_45cm,D2,Ciales,dep01,wc2_45cm,suction2_45cm,suction,45.0,45.0,0.0,False,2022-03-27,2025-03-10,437,0.49450802562441515,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,96.0,,,,ok
+D2|Ciales|dep01|wc3_67.5cm|suction3_67.5cm,D2,Ciales,dep01,wc3_67.5cm,suction3_67.5cm,suction,67.5,67.5,0.0,False,2022-03-23,2025-01-21,451,0.5744972403730254,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,95.0,,,,ok
+D2|Lares|dep01|wc4_88cm|Lvl,D2,Lares,dep01,wc4_88cm,Lvl,positive,88.0,,,True,,,906,,conditional,compensated,BARO_FAIL,COEF_ERROR;NATIVE_0254,,,,,,,"ok, dz unknown; not E6: BARO_FAIL"
+D2|Lares|dep01|wc1_22cm|suction1_22cm,D2,Lares,dep01,wc1_22cm,suction1_22cm,suction,22.0,22.0,0.0,False,2022-03-19,2025-03-11,379,0.5040558385210337,yes,,,COEF_ERROR;NATIVE_0254,E2;E3;E4,yes,70.0,,,,ok
+D2|Lares|dep01|wc2_44cm|suction2_44cm,D2,Lares,dep01,wc2_44cm,suction2_44cm,suction,44.0,44.0,0.0,False,2022-03-19,2024-10-16,551,0.45598394856243873,yes,,,COEF_ERROR;NATIVE_0254,E2;E3;E4,yes,130.0,,,,ok
+D2|Lares|dep01|wc3_66cm|suction3_66cm,D2,Lares,dep01,wc3_66cm,suction3_66cm,suction,66.0,66.0,0.0,False,2022-03-19,2025-07-09,188,0.23320853003418526,yes,,,COEF_ERROR;NATIVE_0254,E2;E3;E4,no,16.0,,,,ok
+D2|Maricao|dep01|wc4_130cm|waterLevel,D2,Maricao,dep01,wc4_130cm,waterLevel,positive,130.0,,,True,,,1154,,conditional,raw,BARO_UNKNOWN,NATIVE_0254;UNRESOLVED,,,,,,,"ok, dz unknown; not E6: BARO_UNKNOWN"
+D2|Maricao|dep01|wc1_33cm|suction1_33cm,D2,Maricao,dep01,wc1_33cm,suction1_33cm,suction,33.0,33.0,0.0,False,2021-05-12,2024-10-13,626,0.3662525472996038,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,160.0,,,,ok
+D2|Maricao|dep01|wc2_66cm|suction2_66cm,D2,Maricao,dep01,wc2_66cm,suction2_66cm,suction,66.0,66.0,0.0,False,2021-05-12,2024-10-10,481,0.36944650256579126,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,128.0,,,,ok
+D2|Maricao|dep01|wc3_99cm|suction3_99cm,D2,Maricao,dep01,wc3_99cm,suction3_99cm,suction,99.0,99.0,0.0,False,2021-05-12,2024-12-12,495,0.3374257479948537,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,130.0,,,,ok
+D2|Maunabo|dep01|wc4_110cm|Lvl,D2,Maunabo,dep01,wc4_110cm,Lvl,positive,110.0,,,True,,,1005,,conditional,raw,BARO_FAIL,NATIVE_0254;UNRESOLVED,,,,,,,"ok, dz unknown; not E6: BARO_FAIL"
+D2|Maunabo|dep01|wc1_27.5cm|suction1_27.5cm,D2,Maunabo,dep01,wc1_27.5cm,suction1_27.5cm,suction,27.5,27.5,0.0,False,2022-03-17,2024-09-02,899,0.5214525998318011,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,226.0,,,,ok
+D2|Maunabo|dep01|wc2_55cm|suction2_55cm,D2,Maunabo,dep01,wc2_55cm,suction2_55cm,suction,55.0,55.0,0.0,False,2022-03-17,2024-09-01,822,0.5200204360192464,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,184.0,,,,ok
+D2|Maunabo|dep01|wc3_77.5cm|suction3_77.5cm,D2,Maunabo,dep01,wc3_77.5cm,suction3_77.5cm,suction,77.5,77.5,0.0,False,2022-03-17,2024-09-01,751,0.5684291995323332,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,197.0,,,,ok
+D2|Maunabo|dep02|wc4_110cm|Lvl,D2,Maunabo,dep02,wc4_110cm,Lvl,positive,110.0,,,True,,,48,,no,raw,BARO_UNKNOWN,UNRESOLVED,,,,,,,48 valid days < 60
+D2|Maunabo|dep02|wc4_110cm|lvl2,D2,Maunabo,dep02,wc4_110cm,lvl2,positive,110.0,,,True,,,48,,no,raw,BARO_UNKNOWN,UNRESOLVED,,,,,,,48 valid days < 60
+D2|Maunabo|dep02|wc1_27.5cm|suction1_27.5cm,D2,Maunabo,dep02,wc1_27.5cm,suction1_27.5cm,suction,27.5,27.5,0.0,False,,,39,0.2981155390793945,no,,,UNRESOLVED,,,,,,,39 valid days < 60
+D2|Maunabo|dep02|wc2_55cm|suction2_55cm,D2,Maunabo,dep02,wc2_55cm,suction2_55cm,suction,55.0,55.0,0.0,False,,,29,0.2346444487502422,no,,,UNRESOLVED,,,,,,,29 valid days < 60
+D2|Maunabo|dep02|wc3_77.5cm|suction3_77.5cm,D2,Maunabo,dep02,wc3_77.5cm,suction3_77.5cm,suction,77.5,77.5,0.0,False,,,39,0.23115496603041086,no,,,UNRESOLVED,,,,,,,39 valid days < 60
+D2|Mayaguez|dep01|wc4_80cm|Lvl,D2,Mayaguez,dep01,wc4_80cm,Lvl,positive,80.0,,,True,2023-03-25,,547,,conditional,raw,OK,NO_SWITCH_02,E6,,,112.0,109.0,2.0,"ok, dz unknown"
+D2|Mayaguez|dep01|wc1_20cm|suction1_20cm,D2,Mayaguez,dep01,wc1_20cm,suction1_20cm,suction,20.0,20.0,0.0,False,2023-03-25,2024-09-17,650,0.2816391514217337,yes,,,NO_SWITCH_02,E2;E3;E4,yes,300.0,,,,ok
+D2|Mayaguez|dep01|wc2_40cm|suction2_40cm,D2,Mayaguez,dep01,wc2_40cm,suction2_40cm,suction,40.0,40.0,0.0,False,2023-03-25,2024-09-23,570,0.2739465564550102,yes,,,NO_SWITCH_02,E2;E3;E4,yes,255.0,,,,ok
+D2|Mayaguez|dep01|wc3_60cm|suction3_60cm,D2,Mayaguez,dep01,wc3_60cm,suction3_60cm,suction,60.0,60.0,0.0,False,2023-03-25,2024-09-27,327,0.44391919406526087,yes,,,NO_SWITCH_02,E2;E3;E4,yes,133.0,,,,ok
+D2|Naguabo|dep01|wc4_100cm|Lvl,D2,Naguabo,dep01,wc4_100cm,Lvl,positive,100.0,,,True,2022-07-13,,979,,conditional,compensated,OK,NATIVE_0254;UNRESOLVED,E6,,,224.0,221.0,56.0,"ok, dz unknown"
+D2|Naguabo|dep01|wc1_25cm|suction1_25cm,D2,Naguabo,dep01,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,2022-07-13,2024-09-06,340,0.2496954331434592,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,100.0,,,,ok
+D2|Naguabo|dep01|wc2_50cm|suction2_50cm,D2,Naguabo,dep01,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,2022-07-13,2024-09-26,303,0.48484600094264224,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,yes,36.0,,,,ok
+D2|Naguabo|dep01|wc3_75cm|suction3_75cm,D2,Naguabo,dep01,wc3_75cm,suction3_75cm,suction,75.0,75.0,0.0,False,2022-07-13,2024-11-27,198,0.722887001547059,yes,,,NATIVE_0254;UNRESOLVED,E2;E3;E4,no,1.0,,,,ok
+D2|Naranjito|dep01|wc4_88cm|Lvl,D2,Naranjito,dep01,wc4_88cm,Lvl,positive,88.0,,,True,,,1,,no,raw,BARO_UNKNOWN,NO_SWITCH_02,,,,,,,1 valid days < 60
+D2|Naranjito|dep01|wc_22cm|suction1_22cm,D2,Naranjito,dep01,wc_22cm,suction1_22cm,suction,22.0,22.0,0.0,False,,,1,0.289198606271777,no,,,NO_SWITCH_02,,,,,,,1 valid days < 60
+D2|Naranjito|dep01|wc2_44cm|suction2_44cm,D2,Naranjito,dep01,wc2_44cm,suction2_44cm,suction,44.0,44.0,0.0,False,,,1,0.042105263157894736,no,,,NO_SWITCH_02,,,,,,,1 valid days < 60; frac_suction_in_range 0.04 < 0.20
+D2|Naranjito|dep01|wc3_66cm|suction3_66cm,D2,Naranjito,dep01,wc3_66cm,suction3_66cm,suction,66.0,66.0,0.0,False,,,1,0.059233449477351915,no,,,NO_SWITCH_02,,,,,,,1 valid days < 60; frac_suction_in_range 0.06 < 0.20
+D2|Naranjito|dep02|wc4_100cm|Lvl,D2,Naranjito,dep02,wc4_100cm,Lvl,positive,100.0,,,True,2022-08-26,,744,,conditional,compensated,OK,NO_SWITCH_02,E6,,,92.0,83.0,1.0,"ok, dz unknown"
+D2|Naranjito|dep02|wc1_25cm|suction1_25cm,D2,Naranjito,dep02,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,2022-08-26,2024-09-01,953,0.7702094178310748,yes,,,NO_SWITCH_02,E2;E3;E4,yes,335.0,,,,ok
+D2|Naranjito|dep02|wc2_50cm|suction2_50cm,D2,Naranjito,dep02,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,2022-08-26,2024-09-01,739,0.7079151095652775,yes,,,NO_SWITCH_02,E2;E3;E4,yes,257.0,,,,ok
+D2|Naranjito|dep02|wc3_75cm|suction3_75cm,D2,Naranjito,dep02,wc3_75cm,suction3_75cm,suction,75.0,75.0,0.0,False,2022-08-26,2024-09-01,404,0.4169853029035727,yes,,,NO_SWITCH_02,E2;E3;E4,yes,166.0,,,,ok
+D2|Orocovis|dep01|wc4_100cm|Lvl,D2,Orocovis,dep01,wc4_100cm,Lvl,positive,100.0,,,True,2024-04-25,,195,,conditional,raw,OK,NATIVE_0254,E6,,,64.0,64.0,7.0,"ok, dz unknown"
+D2|Orocovis|dep01|wc1_25cm|suction1_25cm,D2,Orocovis,dep01,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,,,47,0.7399079552925707,no,,,NATIVE_0254,,,,,,,47 valid days < 60
+D2|Orocovis|dep01|wc2_50cm|suction2_50cm,D2,Orocovis,dep01,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,2024-07-02,2024-09-02,170,0.48019821296187915,yes,,,NATIVE_0254,E2;E3;E4,yes,130.0,,,,ok
+D2|Orocovis|dep01|wc3_75cm|suction3_75cm,D2,Orocovis,dep01,wc3_75cm,suction3_75cm,suction,75.0,75.0,0.0,False,2024-07-12,2024-09-08,116,0.5156431054461182,yes,,,NATIVE_0254,E2;E3;E4,yes,89.0,,,,ok
+D2|Ponce|dep01|wc4_100cm|Lvl,D2,Ponce,dep01,wc4_100cm,Lvl,positive,100.0,,,True,,,800,,conditional,raw,BARO_FAIL,NO_SWITCH_02,,,,,,,"ok, dz unknown; not E6: BARO_FAIL"
+D2|Ponce|dep01|wc1_25cm|suction1_25cm,D2,Ponce,dep01,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,2023-03-04,2024-09-01,457,0.36731094808126413,yes,,,NO_SWITCH_02,E2;E3;E4,yes,194.0,,,,ok
+D2|Ponce|dep01|wc2_50cm|suction2_50cm,D2,Ponce,dep01,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,2023-03-04,2024-09-01,384,0.4013750284432598,yes,,,NO_SWITCH_02,E2;E3;E4,yes,171.0,,,,ok
+D2|Ponce|dep01|wc3_75cm|suction_75cm,D2,Ponce,dep01,wc3_75cm,suction_75cm,suction,75.0,75.0,0.0,False,2023-03-04,2024-09-01,392,0.3635981504833964,yes,,,NO_SWITCH_02,E2;E3;E4,yes,124.0,,,,ok
+D2|San Lorenzo|dep01|wc4_70cm|Lvl,D2,San Lorenzo,dep01,wc4_70cm,Lvl,positive,70.0,,,True,2022-02-26,,582,,conditional,raw,OK,NATIVE_0254;UNRESOLVED,E6,,,113.0,109.0,105.0,"ok, dz unknown"
+D2|San Lorenzo|dep01|wc1_17.5cm|suction1_17.5cm,D2,San Lorenzo,dep01,wc1_17.5cm,suction1_17.5cm,suction,17.5,17.5,0.0,False,,,18,0.3070458952811894,no,,,NATIVE_0254;UNRESOLVED,,,,,,,18 valid days < 60
+D2|San Lorenzo|dep01|wc2_35cm|suction2_35cm,D2,San Lorenzo,dep01,wc2_35cm,suction2_35cm,suction,35.0,35.0,0.0,False,,,49,0.3848852040816326,no,,,NATIVE_0254;UNRESOLVED,,,,,,,49 valid days < 60
+D2|San Lorenzo|dep01|wc3_52.5cm|suction3_52.5cm,D2,San Lorenzo,dep01,wc3_52.5cm,suction3_52.5cm,suction,52.5,52.5,0.0,False,,,34,0.3740082513487782,no,,,NATIVE_0254;UNRESOLVED,,,,,,,34 valid days < 60
+D2|San Lorenzo|dep02|wc4_70cm|waterLevel,D2,San Lorenzo,dep02,wc4_70cm,waterLevel,positive,70.0,,,True,,,451,,conditional,raw,BARO_UNKNOWN,NATIVE_0254;UNRESOLVED,,,,,,,"ok, dz unknown; not E6: BARO_UNKNOWN"
+D2|San Lorenzo|dep02|wc1_17.5cm|suction1_17.5cm,D2,San Lorenzo,dep02,wc1_17.5cm,suction1_17.5cm,suction,17.5,17.5,0.0,False,,,33,0.4216388225934765,no,,,NATIVE_0254;UNRESOLVED,,,,,,,33 valid days < 60
+D2|San Lorenzo|dep02|wc2_35cm|suction2_35cm,D2,San Lorenzo,dep02,wc2_35cm,suction2_35cm,suction,35.0,35.0,0.0,False,,,42,0.1918847174819871,no,,,NATIVE_0254;UNRESOLVED,,,,,,,42 valid days < 60; frac_suction_in_range 0.19 < 0.20
+D2|San Lorenzo|dep02|wc3_52.5cm|suction3_52.5cm,D2,San Lorenzo,dep02,wc3_52.5cm,suction3_52.5cm,suction,52.5,52.5,0.0,False,,,14,0.4871212121212121,no,,,NATIVE_0254;UNRESOLVED,,,,,,,14 valid days < 60
+D2|Toro Negro|dep01|wc5_100cm|Lvl,D2,Toro Negro,dep01,wc5_100cm,Lvl,positive,100.0,,,True,,,47,,no,raw,BARO_UNKNOWN,NATIVE_0254,,,,,,,47 valid days < 60
+D2|Toro Negro|dep01|nan|suction,D2,Toro Negro,dep01,,suction,suction,,,,True,,,0,,no,,,NATIVE_0254,,,,,,,no VWC column; suction depth unknown; 0 valid days < 60; frac_suction_in_range nan < 0.20
+D2|Toro Negro|dep02|wc4_80cm|waterLevelTempCorr,D2,Toro Negro,dep02,wc4_80cm,waterLevelTempCorr,positive,80.0,,,True,,,44,,no,raw,BARO_UNKNOWN,NATIVE_0254,,,,,,,44 valid days < 60
+D2|Toro Negro|dep02|nan|suction,D2,Toro Negro,dep02,,suction,suction,,,,True,,,0,,no,,,NATIVE_0254,,,,,,,no VWC column; suction depth unknown; 0 valid days < 60; frac_suction_in_range nan < 0.20
+D2|Toro Negro|dep03|wc4_90cm|waterLevelTempCorr,D2,Toro Negro,dep03,wc4_90cm,waterLevelTempCorr,positive,90.0,,,True,,,156,,conditional,raw,BARO_UNKNOWN,NATIVE_0254,,,,,,,"ok, dz unknown; not E6: BARO_UNKNOWN"
+D2|Toro Negro|dep03|nan|suction,D2,Toro Negro,dep03,,suction,suction,,,,True,,,0,,no,,,NATIVE_0254,,,,,,,no VWC column; suction depth unknown; 0 valid days < 60; frac_suction_in_range nan < 0.20
+D2|Toro Negro|dep04|wc5_100cm|waterLevelTempCorr,D2,Toro Negro,dep04,wc5_100cm,waterLevelTempCorr,positive,100.0,,,True,,,718,,conditional,raw,BARO_UNKNOWN,NATIVE_0254,,,,,,,"ok, dz unknown; not E6: BARO_UNKNOWN"
+D2|Toro Negro|dep04|wc5_100cm|suction100,D2,Toro Negro,dep04,wc5_100cm,suction100,suction,100.0,100.0,0.0,False,2022-08-25,,170,0.5874032454520451,yes,,,NATIVE_0254,E2;E3;E4,no,0.0,,,,ok
+D2|Toro Negro|dep04|wc2_50cm|suction50,D2,Toro Negro,dep04,wc2_50cm,suction50,suction,50.0,50.0,0.0,False,2022-08-25,,68,0.4055871343407736,yes,,,NATIVE_0254,E2;E3;E4,no,0.0,,,,ok
+D2|Toro Negro|dep05|wc4_100cm|Lvl,D2,Toro Negro,dep05,wc4_100cm,Lvl,positive,100.0,,,True,,,320,,conditional,raw,BARO_FAIL,NATIVE_0254,,,,,,,"ok, dz unknown; not E6: BARO_FAIL"
+D2|Toro Negro|dep05|wc2_50cm|suction1_50cm,D2,Toro Negro,dep05,wc2_50cm,suction1_50cm,suction,50.0,50.0,0.0,False,,,17,0.2084227467811159,no,,,NATIVE_0254,,,,,,,17 valid days < 60
+D2|Toro Negro|dep05|wc3_75cm|suction2_75cm,D2,Toro Negro,dep05,wc3_75cm,suction2_75cm,suction,75.0,75.0,0.0,False,,,7,0.6707317073170732,no,,,NATIVE_0254,,,,,,,7 valid days < 60
+D2|Toro Negro|dep05|wc4_100cm|suction3_100cm,D2,Toro Negro,dep05,wc4_100cm,suction3_100cm,suction,100.0,100.0,0.0,False,,,36,0.43919821826280625,no,,,NATIVE_0254,,,,,,,36 valid days < 60
+D2|Utuado|dep01|wc4_72cm|lvltempcorr,D2,Utuado,dep01,wc4_72cm,lvltempcorr,positive,72.0,,,True,,,569,,conditional,raw,BARO_UNKNOWN,NATIVE_0254,,,,,,,"ok, dz unknown; not E6: BARO_UNKNOWN"
+D2|Utuado|dep01|wc4_72cm|lvl2tempcorr,D2,Utuado,dep01,wc4_72cm,lvl2tempcorr,positive,72.0,,,True,,,569,,conditional,raw,BARO_UNKNOWN,NATIVE_0254,,,,,,,"ok, dz unknown; not E6: BARO_UNKNOWN"
+D2|Utuado|dep01|wc4_72cm|suction1_72cm,D2,Utuado,dep01,wc4_72cm,suction1_72cm,suction,72.0,72.0,0.0,False,2021-12-05,,446,0.5030322087956516,yes,,,NATIVE_0254,E2;E3;E4,no,0.0,,,,ok
+D2|Utuado|dep02|wc4_72cm|lvltempcorr,D2,Utuado,dep02,wc4_72cm,lvltempcorr,positive,72.0,,,True,,,357,,conditional,raw,BARO_UNKNOWN,NATIVE_0254,,,,,,,"ok, dz unknown; not E6: BARO_UNKNOWN"
+D2|Utuado|dep02|wc4_72cm|lvl2tempcorr,D2,Utuado,dep02,wc4_72cm,lvl2tempcorr,positive,72.0,,,True,,,357,,conditional,raw,BARO_UNKNOWN,NATIVE_0254,,,,,,,"ok, dz unknown; not E6: BARO_UNKNOWN"
+D2|Utuado|dep02|wc4_72cm|suction72cm,D2,Utuado,dep02,wc4_72cm,suction72cm,suction,72.0,72.0,0.0,False,2023-08-04,2024-09-03,365,0.7194754983312969,yes,,,NATIVE_0254,E2;E3;E4,no,12.0,,,,ok
+D2|Utuado|dep02|wc3_57cm|suction57cm,D2,Utuado,dep02,wc3_57cm,suction57cm,suction,57.0,57.0,0.0,False,2023-08-04,,217,0.3026307701764091,yes,,,NATIVE_0254,E2;E3;E4,no,0.0,,,,ok
+D2|Utuado|dep02|wc2_42cm|suction42cm,D2,Utuado,dep02,wc2_42cm,suction42cm,suction,42.0,42.0,0.0,False,2023-08-04,2024-09-04,254,0.4090349613722666,yes,,,NATIVE_0254,E2;E3;E4,no,4.0,,,,ok
+D2|Utuado|dep03|wc4_72cm|Lvl,D2,Utuado,dep03,wc4_72cm,Lvl,positive,72.0,,,True,2024-10-05,,333,,conditional,compensated,OK,NATIVE_0254,E6,,,46.0,46.0,6.0,"ok, dz unknown"
+D2|Utuado|dep03|wc2_42cm|suction1_42cm,D2,Utuado,dep03,wc2_42cm,suction1_42cm,suction,42.0,42.0,0.0,False,2024-10-14,2024-10-14,185,0.7032888888888889,yes,,,NATIVE_0254,E2;E3;E4,yes,185.0,,,,ok
+D2|Utuado|dep03|wc3_57cm|suction2_57cm,D2,Utuado,dep03,wc3_57cm,suction2_57cm,suction,57.0,57.0,0.0,False,2024-10-22,2024-10-22,128,0.5879042161277118,yes,,,NATIVE_0254,E2;E3;E4,yes,128.0,,,,ok
+D2|Utuado|dep03|wc4_72cm|suction3_75cm,D2,Utuado,dep03,wc4_72cm,suction3_75cm,suction,72.0,75.0,3.0,False,2024-10-05,2024-10-05,177,0.7123430962343096,yes,,,NATIVE_0254,E2;E3;E4,yes,177.0,,,,ok
+D2|Yabucoa|dep01|wc4_100cm|Lvl,D2,Yabucoa,dep01,wc4_100cm,Lvl,positive,100.0,,,True,2023-12-07,,593,,conditional,raw,OK,NATIVE_0254,E6,,,84.0,84.0,2.0,"ok, dz unknown"
+D2|Yabucoa|dep01|wc1_25cm|suction1_25cm,D2,Yabucoa,dep01,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,2023-12-07,2024-10-16,240,0.475321197765133,yes,,,NATIVE_0254,E2;E3;E4,yes,138.0,,,,ok
+D2|Yabucoa|dep01|wc2_50cm|suction2_50cm,D2,Yabucoa,dep01,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,2023-12-07,2024-09-19,473,0.6281318179873657,yes,,,NATIVE_0254,E2;E3;E4,yes,291.0,,,,ok
+D2|Yabucoa|dep01|wc3_75cm|suction3_75cm,D2,Yabucoa,dep01,wc3_75cm,suction3_75cm,suction,75.0,75.0,0.0,False,2023-12-07,2024-09-22,354,0.5805984113298234,yes,,,NATIVE_0254,E2;E3;E4,yes,225.0,,,,ok
+D2|Yauco|dep01|wc4_127cm|Lvl,D2,Yauco,dep01,wc4_127cm,Lvl,positive,127.0,,,True,,,15,,no,raw,OK,NO_SWITCH_02,,,,,,,15 valid days < 60
+D2|Yauco|dep01|wc1_32cm|suction1_32cm,D2,Yauco,dep01,wc1_32cm,suction1_32cm,suction,32.0,32.0,0.0,False,,,44,0.29679516953088714,no,,,NO_SWITCH_02,,,,,,,44 valid days < 60
+D2|Yauco|dep01|wc2_64cm|suction2_64cm,D2,Yauco,dep01,wc2_64cm,suction2_64cm,suction,64.0,64.0,0.0,False,,,38,0.7043864140638334,no,,,NO_SWITCH_02,,,,,,,38 valid days < 60
+D2|Yauco|dep01|wc3_95cm|suction3_95cm,D2,Yauco,dep01,wc3_95cm,suction3_95cm,suction,95.0,95.0,0.0,False,,,38,0.992449517120281,no,,,NO_SWITCH_02,,,,,,,38 valid days < 60
+D2|Yauco|dep02|wc4_100cm|Lvl,D2,Yauco,dep02,wc4_100cm,Lvl,positive,100.0,,,True,2023-04-15,,825,,conditional,raw,OK,NO_SWITCH_02,E6,,,113.0,113.0,7.0,"ok, dz unknown"
+D2|Yauco|dep02|wc1_25cm|suction1_25cm,D2,Yauco,dep02,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,2023-04-15,2024-12-06,222,0.46428783294773684,yes,,,NO_SWITCH_02,E2;E3;E4,yes,100.0,,,,ok
+D2|Yauco|dep02|wc2_50cm|suction2_50cm,D2,Yauco,dep02,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,2023-04-15,2024-12-06,152,0.5816313900235177,yes,,,NO_SWITCH_02,E2;E3;E4,yes,67.0,,,,ok
+D2|Yauco|dep02|wc3_75cm|suction3_75cm,D2,Yauco,dep02,wc3_75cm,suction3_75cm,suction,75.0,75.0,0.0,False,2023-04-15,2024-12-08,189,0.526177639046538,yes,,,NO_SWITCH_02,E2;E3;E4,yes,77.0,,,,ok
+D3|SP1|dep01|VWC_50cm|porePressure_63cm_kPa,D3,SP1,dep01,VWC_50cm,porePressure_63cm_kPa,positive,50.0,63.0,13.0,False,2009-12-17,,1001,,yes,,,NA,E2b;E4,,,168.0,152.0,0.0,ok
+D3|SP2|dep01|VWC_50cm|porePressure_70cm_kPa,D3,SP2,dep01,VWC_50cm,porePressure_70cm_kPa,positive,50.0,70.0,20.0,False,2009-12-17,,795,,yes,,,NA,E2b;E4,,,168.0,152.0,0.0,ok
+D3|SP3|dep01|VWC_50cm|porePressure_63cm_kPa,D3,SP3,dep01,VWC_50cm,porePressure_63cm_kPa,positive,50.0,63.0,13.0,False,2009-11-19,,969,,yes,,,NA,E2b;E4,,,168.0,156.0,1.0,ok
+D3|SP4|dep01|VWC_75cm|porePressure_97cm_kPa,D3,SP4,dep01,VWC_75cm,porePressure_97cm_kPa,positive,75.0,97.0,22.0,False,2009-11-19,,132,,yes,,,NA,E2b;E4,,,168.0,154.0,0.0,ok
+D3|SP5|dep01|VWC_50cm|porePressure_59cm_kPa,D3,SP5,dep01,VWC_50cm,porePressure_59cm_kPa,positive,50.0,59.0,9.0,False,2009-12-17,,1003,,yes,,,NA,E2b;E4,,,168.0,152.0,0.0,ok
+D3|SP6|dep01|VWC_50cm|porePressure_61cm_kPa,D3,SP6,dep01,VWC_50cm,porePressure_61cm_kPa,positive,50.0,61.0,11.0,False,2009-11-19,,1026,,yes,,,NA,E2b;E4,,,168.0,156.0,1.0,ok
+D3|SP7|dep01|VWC_50cm|porePressure_63cm_kPa,D3,SP7,dep01,VWC_50cm,porePressure_63cm_kPa,positive,50.0,63.0,13.0,False,2009-12-17,,1003,,yes,,,NA,E2b;E4,,,168.0,152.0,19.0,ok
+D3|SP8|dep01|VWC_50cm|porePressure_64cm_kPa,D3,SP8,dep01,VWC_50cm,porePressure_64cm_kPa,positive,50.0,64.0,14.0,False,2009-11-19,,1016,,yes,,,NA,E2b;E4,,,168.0,156.0,0.0,ok
+D4|SP1|dep01|vwc_sp1_50cm_ccpercc|pwp_sp1_55cm_kPa,D4,SP1,dep01,vwc_sp1_50cm_ccpercc,pwp_sp1_55cm_kPa,positive,50.0,55.0,5.0,False,2019-09-18,,821,,yes,,,NA,E6,,,181.0,154.0,70.0,ok
+D4|SP2|dep01|vwc_sp2_40cm_ccpercc|pwp_sp2_60cm_kPa,D4,SP2,dep01,vwc_sp2_40cm_ccpercc,pwp_sp2_60cm_kPa,positive,40.0,60.0,20.0,False,2019-09-18,,806,,yes,,,NA,E6,,,181.0,154.0,154.0,ok
