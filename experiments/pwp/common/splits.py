@@ -71,3 +71,26 @@ def loso_folds(units):
         train = [x for x in units if x != u]
         folds.append({"test": u, "train": train, "val": next_alpha(u, units) if len(units) > 2 else None})
     return folds
+
+
+RAIN_DEAD_OTHERS_MM = 30.0
+RAIN_DEAD_COVERAGE = 0.8
+
+
+def rain_dead_months(totals, coverage):
+    """A3: a station-month is RAIN_DEAD when the station's total is 0 (with some valid data) and the mean total of the
+    other stations with coverage >= 80% that month is >= 30 mm. totals, coverage: DataFrames (months x stations).
+    Returns rows (station, month, total, coverage, n_others, others_mean_mm)."""
+    rows = []
+    for st in totals.columns:
+        others = [c for c in totals.columns if c != st]
+        for mon in totals.index:
+            cov = coverage.at[mon, st]
+            if not (cov > 0) or totals.at[mon, st] != 0:
+                continue
+            ok = [c for c in others if coverage.at[mon, c] >= RAIN_DEAD_COVERAGE]
+            mean = float(np.mean([totals.at[mon, c] for c in ok])) if ok else np.nan
+            if ok and mean >= RAIN_DEAD_OTHERS_MM:
+                rows.append({"station": st, "month": str(mon), "total_mm": 0.0, "coverage": float(cov),
+                             "n_others": len(ok), "others_mean_mm": mean})
+    return rows

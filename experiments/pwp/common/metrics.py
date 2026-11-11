@@ -1,4 +1,5 @@
-"""Metrics for PA-2: RMSE, skill vs B0, wet-region MAE, positive-event metrics (v2), block bootstrap."""
+"""Metrics for PA-2: RMSE, skill vs B0, wet-region MAE, pF (A1), mask coverage (A2), event metrics (v2, A5),
+block bootstrap."""
 import numpy as np
 
 POS_KPA = 0.5
@@ -61,6 +62,53 @@ def event_metrics(y, p, events, step_h, relative):
         rows.append({"start": a, "captured": cap,
                      "peak_time_err_h": (np.nanargmax(rp) - np.nanargmax(ry)) * step_h if not np.isnan(rp).all() else np.nan,
                      "peak_err_kPa": float(np.nanmax(rp) - np.nanmax(ry)) if not np.isnan(rp).all() else np.nan})
+    return rows
+
+
+def pf(psi_kpa):
+    """A1 sensitivity scale: pF = log10(10.2 * max(-psi, 0.1)), psi in kPa (10.2 cm of water per kPa)."""
+    return np.log10(10.2 * np.maximum(-np.asarray(psi_kpa, float), 0.1))
+
+
+def missing_in_mask(pred, mask):
+    """A2: bins of the common evaluation mask without a prediction. Logged as an error; never dropped per model."""
+    return int((np.asarray(mask, bool) & np.isnan(np.asarray(pred, float))).sum())
+
+
+def _window(y, a, b, step_h):
+    """Window values and the start value (first valid value in the first hour); None if < 80% valid or no start."""
+    w = np.asarray(y[a:b], float)
+    if np.mean(~np.isnan(w)) < 0.8:
+        return None, None
+    k1 = max(1, int(round(1.0 / step_h)))
+    head = w[:k1][~np.isnan(w[:k1])]
+    return (w, head[0]) if len(head) else (w, None)
+
+
+def frac_positive(y, events, step_h, relative):
+    """(n evaluable events, n positive v2 events) of one series."""
+    n_eval = n_pos = 0
+    for a, b in events:
+        w, start = _window(y, a, b, step_h)
+        if w is None or (relative and start is None):
+            continue
+        n_eval += 1
+        n_pos += int((np.nanmax(w) - start if relative else np.nanmax(w)) > POS_KPA)
+    return n_eval, n_pos
+
+
+def event_rise_errors(y, p, events, step_h):
+    """A5 (E6): for every evaluable rain event, rise error = (max - start) predicted - (max - start) observed (kPa)
+    and peak timing error = t(max predicted) - t(max observed) (h)."""
+    rows = []
+    for a, b in events:
+        w, s0 = _window(y, a, b, step_h)
+        q, p0 = _window(p, a, b, step_h)
+        if w is None or q is None or s0 is None or p0 is None:
+            continue
+        rows.append({"start": a, "rise_obs_kPa": float(np.nanmax(w) - s0), "rise_pred_kPa": float(np.nanmax(q) - p0),
+                     "rise_err_kPa": float((np.nanmax(q) - p0) - (np.nanmax(w) - s0)),
+                     "peak_time_err_h": float((np.nanargmax(q) - np.nanargmax(w)) * step_h)})
     return rows
 
 

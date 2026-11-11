@@ -108,18 +108,39 @@ def hourly_means(x, step_h):
 
 def sequences(s: Series, idx):
     """LSTM input for bins idx: (n, 72, 2) hourly means of (VWC, rain) for the 72 hours ending at the bin (oldest
-    first), and (n, 2) static (VWC(t), depth). Rows with any NaN are flagged in the returned mask."""
+    first), and (n, 2) static (VWC(t), depth). Gaps are filled causally (A2: every model must predict on the common
+    mask): an hour without VWC takes the last earlier hourly VWC; hours before the first VWC of the series take that
+    first value (it is <= t whenever VWC(t) is valid); an hour without rain, or before the series start, is 0 mm.
+    Rows still containing NaN (no VWC at or before t, or VWC(t) missing) are flagged False in the returned mask."""
     k = nb(s.step_h, 1)
-    hv, hr = hourly_means(s.vwc, s.step_h), hourly_means(s.rain, s.step_h)
+    hv = pd.Series(hourly_means(s.vwc, s.step_h)).ffill().to_numpy().copy()
+    first = np.flatnonzero(~np.isnan(hv))
+    if len(first):
+        hv[: first[0]] = hv[first[0]]
+    hr = np.nan_to_num(hourly_means(s.rain, s.step_h), nan=0.0)
     idx = np.asarray(idx)
     offs = k * np.arange(SEQ_HOURS - 1, -1, -1)
     pos = idx[:, None] - offs[None, :]
-    ok = (pos >= 0).all(axis=1)
+    before = pos < 0
     pos = np.clip(pos, 0, None)
-    seq = np.stack([hv[pos], hr[pos]], axis=-1)
+    seq = np.stack([hv[pos], np.where(before, 0.0, hr[pos])], axis=-1)
     stat = np.stack([s.vwc[idx], np.full(len(idx), float(s.depth_cm))], axis=-1)
-    ok &= ~np.isnan(seq).any(axis=(1, 2)) & ~np.isnan(stat).any(axis=1)
+    ok = ~np.isnan(seq).any(axis=(1, 2)) & ~np.isnan(stat).any(axis=1)
+    if len(first):
+        ok &= idx >= first[0]
     return seq, stat, ok
+
+
+RAIN_FEATS = ["rain_1h", "rain_6h", "rain_24h", "rain_72h"]
+
+
+def eval_mask(s: Series, after_calib):
+    """A2 common evaluation mask: target valid, VWC valid, every rain feature valid, after the calibration window."""
+    f = series_features(s)
+    m = ~np.isnan(s.target) & ~np.isnan(s.vwc) & np.asarray(after_calib, bool)
+    for c in RAIN_FEATS:
+        m &= f[c].notna().to_numpy()
+    return m
 
 
 def hour_mask(s: Series):

@@ -120,3 +120,101 @@ E2b, E3 và E4 chỉ báo cáo, không quyết định kết luận. Mọi kết
     danh sách chuỗi huấn luyện, danh sách đặc trưng theo thứ tự, cách chọn (không có ngưỡng), và kiểm tra số lượng/tên
     đặc trưng của mô hình (`feature_names_` của B1/B2, kích thước đầu vào của B3, tên tham số của P1) khớp với danh sách.
 16. **Đầu ra PA-2** ở `results/pwp1_2/`, tiền tố `pwp1_2_`. Không có ngưỡng vận hành, không có tuyên bố dự báo sạt lở.
+
+## Bổ sung trước khi chạy (A1–A6)
+
+**Luật mù vẫn giữ nguyên.** Mọi bổ sung ở đây chỉ dựa trên:
+- thống kê của một biến;
+- mưa so với mưa;
+- các mâu thuẫn đã thấy ở PA-1.
+
+Không có bổ sung nào dựa trên quan hệ VWC–áp lực. Chưa chạy mô hình nào trên dữ liệu thật.
+
+### A1. Mục tiêu sức hút cắt ở −100 kPa (duyệt D3 của PA-1)
+
+Chấp nhận cắt ở −100 kPa cho kết quả chính của E2, E3 và E4.
+
+Bỏ phép thử độ nhạy "không cắt, RMSE theo kPa". RMSE theo kPa trên một chuỗi xuống tới −100 000 kPa chỉ đo các ngày khô
+nhất, nên không có ý nghĩa cho bài toán.
+
+Thay bằng độ nhạy trên thang pF:
+- `pF = log10(10,2 · max(−ψ, 0,1))`, với ψ tính bằng kPa và 10,2 là số cm nước trong 1 kPa;
+- dùng mục tiêu không cắt;
+- dự đoán của mô hình cũng đổi sang pF theo cùng công thức.
+
+### A2. Mặt nạ đánh giá chung
+
+Mọi mô hình được đánh giá trên **cùng một tập ô**. Một ô được đánh giá khi thoả cả bốn điều kiện:
+1. mục tiêu hợp lệ;
+2. VWC hợp lệ;
+3. mọi đặc trưng mưa (1, 6, 24, 72 giờ) hợp lệ;
+4. ô nằm sau cửa sổ hiệu chuẩn.
+
+Nếu một mô hình không dự đoán được ở một ô thuộc mặt nạ thì ghi lỗi; không được bỏ ô đó cho riêng mô hình ấy.
+
+### A3. Gauge "chết" (`RAIN_DEAD`)
+
+Gắn cờ `RAIN_DEAD` cho tháng của một trạm D2 khi thoả cả hai điều kiện:
+- tổng mưa của trạm trong tháng bằng 0;
+- trung bình mưa tháng đó của các trạm D2 khác có độ phủ ≥ 80% là ≥ 30 mm.
+
+Toàn bộ mưa của tháng bị gắn cờ đặt NaN.
+
+Ví dụ đã thấy: Utuado 01–03/2025 có 0 mm với độ phủ 100%, trong khi Toro Negro có 57, 76 và 251 mm. Tháng này ảnh hưởng tới
+E2 ở Utuado dep03.
+
+Ghi danh sách các tháng bị gắn cờ vào `results/pwp1_2/pwp1_2_rain_dead.csv`.
+
+### A4. Hệ số gauge của Lares
+
+Bỏ phân loại `COEF_ERROR` của Lares 2022-09. Lý do có hai:
+- Nếu thật sự là lỗi hệ số thì lần đổi ngược ở cùng trạm (2024-05, 0,2 → 0,254) phải cho q ≈ 1,27. Kết quả lại là q = 0,66.
+- Cửa sổ "sau" của lần đổi tháng 08–09/2022 chứa bão Fiona (18/9/2022). Mưa của Fiona phân bố rất không đều giữa các trạm,
+  nên tỉ số giữa trạm và tham chiếu không dùng được.
+
+Thay bằng:
+- **Kết quả chính**: dùng mưa gốc ở mọi trạm, kể cả Lares.
+- **Độ nhạy**: nhân 1,27 cho mọi giai đoạn 0,2 mm, gồm `UNRESOLVED`, `NO_SWITCH_02` và Lares 2022-09 → 2024-04.
+
+Ghi deviation D1 của pwp1_2: "quy tắc phân loại gauge của PA-1 cho kết quả tự mâu thuẫn ở Lares nên bị thay; không liên
+quan tới kết quả mô hình".
+
+### A5. Chỉ số theo đợt
+
+- **E2b**: chỉ số theo đợt dương được báo cáo như một **nghiên cứu trường hợp SP7**, vì SP7 chiếm 19 trên 21 đợt dương.
+  Không gộp các hố, không tính khoảng tin cậy gộp.
+- **E6**: ở đơn vị nào có ≥ 80% số đợt mưa đánh giá được là "dương" thì không báo cáo tỉ lệ bắt được, vì quy tắc không
+  phân biệt được gì. Hiện có Anasco, San Lorenzo và Sitka (SP2 154/154). Thay vào đó, với mọi đơn vị E6, báo cáo theo từng
+  đợt mưa:
+  - sai số độ tăng đỉnh: `(max − đầu đợt)` dự đoán trừ `(max − đầu đợt)` đo, tính bằng kPa;
+  - sai số thời điểm đạt đỉnh, tính bằng giờ.
+
+  Tỉ lệ bắt được chỉ báo cáo cho các đơn vị dưới 80%.
+
+### A6. Bù khí áp ở E6
+
+Giữ nguyên kết quả bù khí áp của PA-1. Không ước lượng hệ số bù riêng trong nghiên cứu này. Thêm chú thích vào báo cáo
+PA-2: "bù 1:1 không hợp với các chuỗi đã được bù một phần trước khi phát hành (r_comp ≈ −0,9 ở đa số đợt); E6 dùng 12 cột
+piezometer có cờ OK và chỉ mang tính khám phá".
+
+### Ghi chú triển khai A1–A6 (không đổi nội dung các mục trên)
+
+- **Thay thế mục B.** A1 thay độ nhạy "mục tiêu không cắt" ở B.1. A4 thay B.13: mưa chính là mưa gốc; độ nhạy ×1,27
+  áp cho mọi giai đoạn `tip_mm = 0,2` trong `results/pwp1_1/pwp1_1_rain_periods.csv`. A2 thay B.7: tập ô đánh giá là
+  mặt nạ A2, không phải giao các ô có dự đoán.
+- **A1, cách chạy độ nhạy pF:** fit lại mọi mô hình trên mục tiêu kPa không cắt (dự đoán chỉ cắt ≤ 0; P1 `lo = None`),
+  rồi đổi cả mục tiêu và dự đoán sang pF bằng `metrics.pf` trước khi tính chỉ số.
+- **A2:** mặt nạ = `features.eval_mask`; số ô thiếu dự đoán của mỗi mô hình = `metrics.missing_in_mask`, ghi vào bảng lỗi
+  của PA-2. Để B3 dự đoán được trên mặt nạ, chuỗi 72 giờ của B3 lấp khoảng trống một cách nhân quả: giờ không có VWC lấy
+  VWC giờ gần nhất trước đó; các giờ trước VWC đầu tiên của chuỗi lấy giá trị đầu tiên đó (≤ t khi VWC(t) hợp lệ); giờ
+  không có mưa, hoặc trước đầu chuỗi, tính 0 mm. Mặt nạ A2 đã yêu cầu mưa 72 h hợp lệ ≥ 90%. Test:
+  `tests/pwp/test_pwp1_2_amendments.py`.
+- **A3:** `splits.rain_dead_months` trên tổng và độ phủ tháng (UTC) của mưa gốc 10 phút; độ phủ = số ô 10 phút hợp lệ /
+  (số ngày × 144). "Tổng bằng 0" chỉ xét tháng mà trạm có ít nhất một ô hợp lệ; trạm không có yêu cầu độ phủ riêng (đúng chữ
+  của A3). Mưa sau A3 và A4 nằm ở `results/pwp1_2/pwp1_2_d2_rain_10min.parquet` (cột `rain_mm`, `rain_mm_x127`,
+  `rain_dead`), dựng lại từ mưa 5 phút sạch của pwp1_0 bằng `experiments/pwp/pwp1_2/prep_pwp1_2_rain.py`, vì tổng 10 phút
+  của pwp1_1 không gỡ được hiệu chỉnh theo từng giá trị của Lares. PA-2 dùng file này thay cho các dòng mưa D2 của
+  `pwp1_1_d2_10min.parquet`.
+- **A5:** ngưỡng 80% xét theo từng chuỗi E6 (cặp × đợt), để khớp danh sách của A5: Anasco 92/100, San Lorenzo 105/109,
+  Sitka SP2 154/154. Sitka SP1 (70/154 = 45%) vẫn báo cáo tỉ lệ bắt được. Hàm: `metrics.frac_positive`,
+  `metrics.event_rise_errors`; E2b SP7 dùng `metrics.event_metrics`.
