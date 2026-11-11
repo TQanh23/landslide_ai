@@ -1,0 +1,188 @@
+dataset,station,deployment,vwc_col,pwp_col,kind,z_v,z_p,dz,dz_unknown,n_days_valid_overlap,n_pos_episodes,n_pos_episodes_abs,frac_suction_in_range,g0_pass,episode_eligible,g0_reason
+D2,Adjuntas,dep01,wc4_80cm,Lvl,positive,80.0,,,True,859,17.0,6.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Adjuntas,dep01,wc1_20cm,suction1_20cm,suction,20.0,20.0,0.0,False,181,,,0.5904196002063881,yes,no,ok
+D2,Adjuntas,dep01,wc2_40cm,suction2_40cm,suction,40.0,40.0,0.0,False,201,,,0.6772814804377436,yes,no,ok
+D2,Adjuntas,dep01,wc3_60cm,suction3_60cm,suction,60.0,60.0,0.0,False,207,,,0.6888175174534914,yes,no,ok
+D2,Anasco,dep01,wc4_100cm,Lvl,positive,100.0,,,True,303,75.0,178.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Anasco,dep01,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,109,,,0.4167084465788849,yes,no,ok
+D2,Anasco,dep01,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,130,,,0.7349111896559438,yes,no,ok
+D2,Anasco,dep01,wc3_75cm,suction3_75cm,suction,75.0,75.0,0.0,False,192,,,0.5797628156082631,yes,no,ok
+D2,Barranquitas,dep01,wc4_100cm,Lvl,positive,100.0,,,True,687,7.0,179.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Barranquitas,dep01,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,931,,,0.2326095844406156,yes,no,ok
+D2,Barranquitas,dep01,wc2_53cm,suction2_50cm,suction,53.0,50.0,3.0,False,721,,,0.30363888423677404,yes,no,ok
+D2,Barranquitas,dep01,wc3_82cm,suction3_78cm,suction,82.0,78.0,4.0,False,430,,,0.3194430531904237,yes,no,ok
+D2,Barranquitas,dep02,wc4_100cm,Lvl,positive,100.0,,,True,23,0.0,28.0,,no,no,23 valid days < 60
+D2,Barranquitas,dep02,wc4_100cm,Lvl2,positive,100.0,,,True,23,0.0,31.0,,no,no,23 valid days < 60
+D2,Barranquitas,dep02,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,50,,,0.21529364332750975,no,no,50 valid days < 60
+D2,Barranquitas,dep02,wc2_53cm,suction2_50cm,suction,53.0,50.0,3.0,False,28,,,0.22422306128376415,no,no,28 valid days < 60
+D2,Barranquitas,dep02,wc3_82cm,suction3_78cm,suction,82.0,78.0,4.0,False,15,,,0.0,no,no,15 valid days < 60; frac_suction_in_range 0.00 < 0.20
+D2,Cayey,dep01,wc4_84cm,waterLevel,positive,84.0,,,True,826,29.0,43.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Cayey,dep01,wc1_21cm,suction1_21cm,suction,21.0,21.0,0.0,False,901,,,0.39569007051815513,yes,no,ok
+D2,Cayey,dep01,wc2_42cm,suction2_42cm,suction,42.0,42.0,0.0,False,640,,,0.47183823154892274,yes,no,ok
+D2,Cayey,dep01,wc3_63cm,suction3_63cm,suction,63.0,63.0,0.0,False,746,,,0.5131621087842286,yes,no,ok
+D2,Ciales,dep01,wc4_90cm,Lvl,positive,90.0,,,True,1011,25.0,14.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Ciales,dep01,wc1_22.5cm,suction1_22.5cm,suction,22.5,22.5,0.0,False,505,,,0.38987168379890885,yes,no,ok
+D2,Ciales,dep01,wc2_45cm,suction2_45cm,suction,45.0,45.0,0.0,False,440,,,0.49427738526049747,yes,no,ok
+D2,Ciales,dep01,wc3_67.5cm,suction3_67.5cm,suction,67.5,67.5,0.0,False,454,,,0.565265376365541,yes,no,ok
+D2,Lares,dep01,wc4_88cm,Lvl,positive,88.0,,,True,1056,6.0,0.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Lares,dep01,wc1_22cm,suction1_22cm,suction,22.0,22.0,0.0,False,379,,,0.5039803254526602,yes,no,ok
+D2,Lares,dep01,wc2_44cm,suction2_44cm,suction,44.0,44.0,0.0,False,551,,,0.45540857448600897,yes,no,ok
+D2,Lares,dep01,wc3_66cm,suction3_66cm,suction,66.0,66.0,0.0,False,188,,,0.23264512994899197,yes,no,ok
+D2,Maricao,dep01,wc4_130cm,waterLevel,positive,130.0,,,True,1155,6.0,53.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Maricao,dep01,wc1_33cm,suction1_33cm,suction,33.0,33.0,0.0,False,626,,,0.3662772666184224,yes,no,ok
+D2,Maricao,dep01,wc2_66cm,suction2_66cm,suction,66.0,66.0,0.0,False,482,,,0.3692914195605224,yes,no,ok
+D2,Maricao,dep01,wc3_99cm,suction3_99cm,suction,99.0,99.0,0.0,False,495,,,0.3375407054702679,yes,no,ok
+D2,Maunabo,dep01,wc4_110cm,Lvl,positive,110.0,,,True,1005,5.0,0.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Maunabo,dep01,wc1_27.5cm,suction1_27.5cm,suction,27.5,27.5,0.0,False,899,,,0.5215637964455878,yes,no,ok
+D2,Maunabo,dep01,wc2_55cm,suction2_55cm,suction,55.0,55.0,0.0,False,826,,,0.5204674798296471,yes,no,ok
+D2,Maunabo,dep01,wc3_77.5cm,suction3_77.5cm,suction,77.5,77.5,0.0,False,751,,,0.5687589211157411,yes,no,ok
+D2,Maunabo,dep02,wc4_110cm,Lvl,positive,110.0,,,True,48,0.0,0.0,,no,no,48 valid days < 60
+D2,Maunabo,dep02,wc4_110cm,lvl2,positive,110.0,,,True,48,0.0,0.0,,no,no,48 valid days < 60
+D2,Maunabo,dep02,wc1_27.5cm,suction1_27.5cm,suction,27.5,27.5,0.0,False,40,,,0.29808582895955543,no,no,40 valid days < 60
+D2,Maunabo,dep02,wc2_55cm,suction2_55cm,suction,55.0,55.0,0.0,False,29,,,0.23587461300309598,no,no,29 valid days < 60
+D2,Maunabo,dep02,wc3_77.5cm,suction3_77.5cm,suction,77.5,77.5,0.0,False,39,,,0.23168764117457244,no,no,39 valid days < 60
+D2,Mayaguez,dep01,wc4_80cm,Lvl,positive,80.0,,,True,547,4.0,4.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Mayaguez,dep01,wc1_20cm,suction1_20cm,suction,20.0,20.0,0.0,False,650,,,0.28184942617299974,yes,no,ok
+D2,Mayaguez,dep01,wc2_40cm,suction2_40cm,suction,40.0,40.0,0.0,False,570,,,0.2739397870754454,yes,no,ok
+D2,Mayaguez,dep01,wc3_60cm,suction3_60cm,suction,60.0,60.0,0.0,False,327,,,0.4436828979252525,yes,no,ok
+D2,Naguabo,dep01,wc4_100cm,Lvl,positive,100.0,,,True,979,43.0,24.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Naguabo,dep01,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,341,,,0.24980083280632737,yes,no,ok
+D2,Naguabo,dep01,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,303,,,0.48446887121700594,yes,no,ok
+D2,Naguabo,dep01,wc3_75cm,suction3_75cm,suction,75.0,75.0,0.0,False,198,,,0.7223772805399183,yes,no,ok
+D2,Naranjito,dep01,wc4_88cm,Lvl,positive,88.0,,,True,1,0.0,1.0,,no,no,1 valid days < 60
+D2,Naranjito,dep01,wc_22cm,suction1_22cm,suction,22.0,22.0,0.0,False,1,,,0.2899305555555556,no,no,1 valid days < 60
+D2,Naranjito,dep01,wc2_44cm,suction2_44cm,suction,44.0,44.0,0.0,False,1,,,0.04529616724738676,no,no,1 valid days < 60; frac_suction_in_range 0.05 < 0.20
+D2,Naranjito,dep01,wc3_66cm,suction3_66cm,suction,66.0,66.0,0.0,False,1,,,0.06076388888888889,no,no,1 valid days < 60; frac_suction_in_range 0.06 < 0.20
+D2,Naranjito,dep02,wc4_100cm,Lvl,positive,100.0,,,True,744,7.0,66.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Naranjito,dep02,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,953,,,0.7702763423949675,yes,no,ok
+D2,Naranjito,dep02,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,740,,,0.7082631127509084,yes,no,ok
+D2,Naranjito,dep02,wc3_75cm,suction3_75cm,suction,75.0,75.0,0.0,False,405,,,0.41695770275514166,yes,no,ok
+D2,Orocovis,dep01,wc4_100cm,Lvl,positive,100.0,,,True,195,4.0,130.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Orocovis,dep01,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,47,,,0.7393414666141939,no,no,47 valid days < 60
+D2,Orocovis,dep01,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,170,,,0.48038928870945724,yes,no,ok
+D2,Orocovis,dep01,wc3_75cm,suction3_75cm,suction,75.0,75.0,0.0,False,116,,,0.5158675859165307,yes,no,ok
+D2,Ponce,dep01,wc4_100cm,Lvl,positive,100.0,,,True,800,3.0,103.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Ponce,dep01,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,458,,,0.36732161615307063,yes,no,ok
+D2,Ponce,dep01,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,384,,,0.4013218255482572,yes,no,ok
+D2,Ponce,dep01,wc3_75cm,suction_75cm,suction,75.0,75.0,0.0,False,392,,,0.3636187367706701,yes,no,ok
+D2,San Lorenzo,dep01,wc4_70cm,Lvl,positive,70.0,,,True,584,176.0,179.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,San Lorenzo,dep01,wc1_17.5cm,suction1_17.5cm,suction,17.5,17.5,0.0,False,18,,,0.30713363460296966,no,no,18 valid days < 60
+D2,San Lorenzo,dep01,wc2_35cm,suction2_35cm,suction,35.0,35.0,0.0,False,49,,,0.38430124635375235,no,no,49 valid days < 60
+D2,San Lorenzo,dep01,wc3_52.5cm,suction3_52.5cm,suction,52.5,52.5,0.0,False,34,,,0.37344628295463544,no,no,34 valid days < 60
+D2,San Lorenzo,dep02,wc4_70cm,waterLevel,positive,70.0,,,True,451,112.0,69.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,San Lorenzo,dep02,wc1_17.5cm,suction1_17.5cm,suction,17.5,17.5,0.0,False,33,,,0.42104009527590314,no,no,33 valid days < 60
+D2,San Lorenzo,dep02,wc2_35cm,suction2_35cm,suction,35.0,35.0,0.0,False,42,,,0.19509748605103128,no,no,42 valid days < 60; frac_suction_in_range 0.20 < 0.20
+D2,San Lorenzo,dep02,wc3_52.5cm,suction3_52.5cm,suction,52.5,52.5,0.0,False,14,,,0.4870485914161467,no,no,14 valid days < 60
+D2,Toro Negro,dep01,wc5_100cm,Lvl,positive,100.0,,,True,47,3.0,1.0,,no,no,47 valid days < 60
+D2,Toro Negro,dep01,,suction,suction,,,,True,0,,,0.0,no,no,suction depth unknown; suction depth unknown; 0 valid days < 60; frac_suction_in_range 0.00 < 0.20
+D2,Toro Negro,dep02,wc4_80cm,waterLevelTempCorr,positive,80.0,,,True,44,8.0,0.0,,no,no,44 valid days < 60; deepest wc5_100cm has no valid value
+D2,Toro Negro,dep02,,suction,suction,,,,True,0,,,0.0,no,no,suction depth unknown; suction depth unknown; 0 valid days < 60; frac_suction_in_range 0.00 < 0.20
+D2,Toro Negro,dep03,wc4_90cm,waterLevelTempCorr,positive,90.0,,,True,156,20.0,0.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata); deepest wc5_100cm has no valid value"
+D2,Toro Negro,dep03,,suction,suction,,,,True,0,,,0.0,no,no,suction depth unknown; suction depth unknown; 0 valid days < 60; frac_suction_in_range 0.00 < 0.20
+D2,Toro Negro,dep04,wc5_100cm,waterLevelTempCorr,positive,100.0,,,True,718,43.0,0.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Toro Negro,dep04,wc5_100cm,suction100,suction,100.0,100.0,0.0,False,170,,,0.5875527633258074,yes,no,ok
+D2,Toro Negro,dep04,wc2_50cm,suction50,suction,50.0,50.0,0.0,False,68,,,0.4049412577747063,yes,no,ok
+D2,Toro Negro,dep05,wc4_100cm,Lvl,positive,100.0,,,True,320,69.0,61.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Toro Negro,dep05,wc2_50cm,suction1_50cm,suction,50.0,50.0,0.0,False,17,,,0.20890136327185244,no,no,17 valid days < 60
+D2,Toro Negro,dep05,wc3_75cm,suction2_75cm,suction,75.0,75.0,0.0,False,7,,,0.6708475864690232,no,no,7 valid days < 60
+D2,Toro Negro,dep05,wc4_100cm,suction3_100cm,suction,100.0,100.0,0.0,False,36,,,0.4321644674491507,no,no,36 valid days < 60
+D2,Utuado,dep01,wc4_72cm,lvltempcorr,positive,72.0,,,True,569,8.0,1.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Utuado,dep01,wc4_72cm,lvl2tempcorr,positive,72.0,,,True,569,5.0,2.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Utuado,dep01,wc4_72cm,suction1_72cm,suction,72.0,72.0,0.0,False,446,,,0.5030127471014004,yes,no,ok
+D2,Utuado,dep02,wc4_72cm,lvltempcorr,positive,72.0,,,True,360,6.0,47.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Utuado,dep02,wc4_72cm,lvl2tempcorr,positive,72.0,,,True,360,4.0,53.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Utuado,dep02,wc4_72cm,suction72cm,suction,72.0,72.0,0.0,False,365,,,0.7195886814469078,yes,no,ok
+D2,Utuado,dep02,wc3_57cm,suction57cm,suction,57.0,57.0,0.0,False,217,,,0.3025913580436552,yes,no,ok
+D2,Utuado,dep02,wc2_42cm,suction42cm,suction,42.0,42.0,0.0,False,254,,,0.4091135197402869,yes,no,ok
+D2,Utuado,dep03,wc4_72cm,Lvl,positive,72.0,,,True,333,2.0,1.0,,conditional,no,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Utuado,dep03,wc2_42cm,suction1_42cm,suction,42.0,42.0,0.0,False,185,,,0.703474011550422,yes,no,ok
+D2,Utuado,dep03,wc3_57cm,suction2_57cm,suction,57.0,57.0,0.0,False,128,,,0.5877166078822267,yes,no,ok
+D2,Utuado,dep03,wc4_72cm,suction3_75cm,suction,72.0,75.0,3.0,False,177,,,0.7124518365055086,yes,no,ok
+D2,Yabucoa,dep01,wc4_100cm,Lvl,positive,100.0,,,True,593,3.0,11.0,,conditional,yes,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Yabucoa,dep01,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,240,,,0.4754473467708762,yes,no,ok
+D2,Yabucoa,dep01,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,473,,,0.6285154161468544,yes,no,ok
+D2,Yabucoa,dep01,wc3_75cm,suction3_75cm,suction,75.0,75.0,0.0,False,354,,,0.5804913824715805,yes,no,ok
+D2,Yauco,dep01,wc4_127cm,Lvl,positive,127.0,,,True,15,0.0,0.0,,no,no,15 valid days < 60
+D2,Yauco,dep01,wc1_32cm,suction1_32cm,suction,32.0,32.0,0.0,False,44,,,0.29690402476780187,no,no,44 valid days < 60
+D2,Yauco,dep01,wc2_64cm,suction2_64cm,suction,64.0,64.0,0.0,False,38,,,0.7045725985326736,no,no,38 valid days < 60
+D2,Yauco,dep01,wc3_95cm,suction3_95cm,suction,95.0,95.0,0.0,False,38,,,0.9927173817671318,no,no,38 valid days < 60
+D2,Yauco,dep02,wc4_100cm,Lvl,positive,100.0,,,True,825,1.0,1.0,,conditional,no,"ok, dz unknown (piezometer depth not in metadata)"
+D2,Yauco,dep02,wc1_25cm,suction1_25cm,suction,25.0,25.0,0.0,False,222,,,0.4641814274068035,yes,no,ok
+D2,Yauco,dep02,wc2_50cm,suction2_50cm,suction,50.0,50.0,0.0,False,152,,,0.5816499010554089,yes,no,ok
+D2,Yauco,dep02,wc3_75cm,suction3_75cm,suction,75.0,75.0,0.0,False,189,,,0.52607786129627,yes,no,ok
+D3,SP1,dep01,VWC_20cm,porePressure_63cm_kPa,positive,20.0,63.0,43.0,False,763,141.0,1.0,,no,no,dz 43 > 30 cm
+D3,SP1,dep01,VWC_20cm,porePressure_113cm_kPa,positive,20.0,113.0,93.0,False,820,170.0,1.0,,no,no,dz 93 > 30 cm
+D3,SP1,dep01,VWC_20cm,porePressure_244cm_kPa,positive,20.0,244.0,224.0,False,996,63.0,0.0,,no,no,dz 224 > 30 cm
+D3,SP1,dep01,VWC_50cm,porePressure_63cm_kPa,positive,50.0,63.0,13.0,False,763,141.0,1.0,,yes,yes,ok
+D3,SP1,dep01,VWC_50cm,porePressure_113cm_kPa,positive,50.0,113.0,63.0,False,820,170.0,1.0,,no,no,dz 63 > 30 cm
+D3,SP1,dep01,VWC_50cm,porePressure_244cm_kPa,positive,50.0,244.0,194.0,False,996,63.0,0.0,,no,no,dz 194 > 30 cm
+D3,SP1,dep01,VWC_93cm,porePressure_63cm_kPa,positive,93.0,63.0,30.0,False,763,141.0,1.0,,yes,yes,ok
+D3,SP1,dep01,VWC_93cm,porePressure_113cm_kPa,positive,93.0,113.0,20.0,False,820,170.0,1.0,,yes,yes,ok
+D3,SP1,dep01,VWC_93cm,porePressure_244cm_kPa,positive,93.0,244.0,151.0,False,996,63.0,0.0,,no,no,dz 151 > 30 cm
+D3,SP2,dep01,VWC_20cm,porePressure_70cm_kPa,positive,20.0,70.0,50.0,False,275,135.0,0.0,,no,no,dz 50 > 30 cm
+D3,SP2,dep01,VWC_20cm,porePressure_126cm_kPa,positive,20.0,126.0,106.0,False,304,119.0,2.0,,no,no,dz 106 > 30 cm
+D3,SP2,dep01,VWC_20cm,porePressure_283cm_kPa,positive,20.0,283.0,263.0,False,346,63.0,0.0,,no,no,dz 263 > 30 cm
+D3,SP2,dep01,VWC_50cm,porePressure_70cm_kPa,positive,50.0,70.0,20.0,False,651,135.0,0.0,,yes,yes,ok
+D3,SP2,dep01,VWC_50cm,porePressure_126cm_kPa,positive,50.0,126.0,76.0,False,705,119.0,2.0,,no,no,dz 76 > 30 cm
+D3,SP2,dep01,VWC_50cm,porePressure_283cm_kPa,positive,50.0,283.0,233.0,False,788,63.0,0.0,,no,no,dz 233 > 30 cm
+D3,SP2,dep01,VWC_125cm,porePressure_70cm_kPa,positive,125.0,70.0,55.0,False,596,135.0,0.0,,no,no,dz 55 > 30 cm
+D3,SP2,dep01,VWC_125cm,porePressure_126cm_kPa,positive,125.0,126.0,1.0,False,655,119.0,2.0,,yes,yes,ok
+D3,SP2,dep01,VWC_125cm,porePressure_283cm_kPa,positive,125.0,283.0,158.0,False,739,63.0,0.0,,no,no,dz 158 > 30 cm
+D3,SP3,dep01,VWC_20cm,porePressure_63cm_kPa,positive,20.0,63.0,43.0,False,861,198.0,1.0,,no,no,dz 43 > 30 cm
+D3,SP3,dep01,VWC_20cm,porePressure_133cm_kPa,positive,20.0,133.0,113.0,False,970,136.0,1.0,,no,no,dz 113 > 30 cm
+D3,SP3,dep01,VWC_20cm,porePressure_209cm_kPa,positive,20.0,209.0,189.0,False,1000,466.0,39.0,,no,no,dz 189 > 30 cm
+D3,SP3,dep01,VWC_50cm,porePressure_63cm_kPa,positive,50.0,63.0,13.0,False,842,198.0,1.0,,yes,yes,ok
+D3,SP3,dep01,VWC_50cm,porePressure_133cm_kPa,positive,50.0,133.0,83.0,False,944,136.0,1.0,,no,no,dz 83 > 30 cm
+D3,SP3,dep01,VWC_50cm,porePressure_209cm_kPa,positive,50.0,209.0,159.0,False,968,466.0,39.0,,no,no,dz 159 > 30 cm
+D3,SP3,dep01,VWC_94cm,porePressure_63cm_kPa,positive,94.0,63.0,31.0,False,832,198.0,1.0,,no,no,dz 31 > 30 cm
+D3,SP3,dep01,VWC_94cm,porePressure_133cm_kPa,positive,94.0,133.0,39.0,False,933,136.0,1.0,,no,no,dz 39 > 30 cm
+D3,SP3,dep01,VWC_94cm,porePressure_209cm_kPa,positive,94.0,209.0,115.0,False,956,466.0,39.0,,no,no,dz 115 > 30 cm
+D3,SP4,dep01,VWC_20cm,porePressure_61cm_kPa,positive,20.0,61.0,41.0,False,0,0.0,0.0,,no,no,dz 41 > 30 cm; 0 valid days < 60
+D3,SP4,dep01,VWC_20cm,porePressure_97cm_kPa,positive,20.0,97.0,77.0,False,786,128.0,0.0,,no,no,dz 77 > 30 cm
+D3,SP4,dep01,VWC_20cm,porePressure_220cm_kPa,positive,20.0,220.0,200.0,False,883,25.0,0.0,,no,no,dz 200 > 30 cm
+D3,SP4,dep01,VWC_50cm,porePressure_61cm_kPa,positive,50.0,61.0,11.0,False,0,0.0,0.0,,no,no,0 valid days < 60
+D3,SP4,dep01,VWC_50cm,porePressure_97cm_kPa,positive,50.0,97.0,47.0,False,751,128.0,0.0,,no,no,dz 47 > 30 cm
+D3,SP4,dep01,VWC_50cm,porePressure_220cm_kPa,positive,50.0,220.0,170.0,False,845,25.0,0.0,,no,no,dz 170 > 30 cm
+D3,SP4,dep01,VWC_75cm,porePressure_61cm_kPa,positive,75.0,61.0,14.0,False,0,0.0,0.0,,no,no,0 valid days < 60
+D3,SP4,dep01,VWC_75cm,porePressure_97cm_kPa,positive,75.0,97.0,22.0,False,93,128.0,0.0,,yes,yes,ok
+D3,SP4,dep01,VWC_75cm,porePressure_220cm_kPa,positive,75.0,220.0,145.0,False,109,25.0,0.0,,no,no,dz 145 > 30 cm
+D3,SP5,dep01,VWC_20cm,porePressure_59cm_kPa,positive,20.0,59.0,39.0,False,796,136.0,1.0,,no,no,dz 39 > 30 cm
+D3,SP5,dep01,VWC_20cm,porePressure_129cm_kPa,positive,20.0,129.0,109.0,False,805,106.0,1.0,,no,no,dz 109 > 30 cm
+D3,SP5,dep01,VWC_20cm,porePressure_247cm_kPa,positive,20.0,247.0,227.0,False,1000,63.0,8.0,,no,no,dz 227 > 30 cm
+D3,SP5,dep01,VWC_50cm,porePressure_59cm_kPa,positive,50.0,59.0,9.0,False,796,136.0,1.0,,yes,yes,ok
+D3,SP5,dep01,VWC_50cm,porePressure_129cm_kPa,positive,50.0,129.0,79.0,False,805,106.0,1.0,,no,no,dz 79 > 30 cm
+D3,SP5,dep01,VWC_50cm,porePressure_247cm_kPa,positive,50.0,247.0,197.0,False,1000,63.0,8.0,,no,no,dz 197 > 30 cm
+D3,SP5,dep01,VWC_160cm,porePressure_59cm_kPa,positive,160.0,59.0,101.0,False,796,136.0,1.0,,no,no,dz 101 > 30 cm
+D3,SP5,dep01,VWC_160cm,porePressure_129cm_kPa,positive,160.0,129.0,31.0,False,805,106.0,1.0,,no,no,dz 31 > 30 cm
+D3,SP5,dep01,VWC_160cm,porePressure_247cm_kPa,positive,160.0,247.0,87.0,False,1000,63.0,8.0,,no,no,dz 87 > 30 cm
+D3,SP6,dep01,VWC_20cm,porePressure_61cm_kPa,positive,20.0,61.0,41.0,False,778,142.0,1.0,,no,no,dz 41 > 30 cm
+D3,SP6,dep01,VWC_20cm,porePressure_122cm_kPa,positive,20.0,122.0,102.0,False,813,112.0,3.0,,no,no,dz 102 > 30 cm
+D3,SP6,dep01,VWC_20cm,porePressure_244cm_kPa,positive,20.0,244.0,224.0,False,1004,88.0,70.0,,no,no,dz 224 > 30 cm
+D3,SP6,dep01,VWC_50cm,porePressure_61cm_kPa,positive,50.0,61.0,11.0,False,782,142.0,1.0,,yes,yes,ok
+D3,SP6,dep01,VWC_50cm,porePressure_122cm_kPa,positive,50.0,122.0,72.0,False,820,112.0,3.0,,no,no,dz 72 > 30 cm
+D3,SP6,dep01,VWC_50cm,porePressure_244cm_kPa,positive,50.0,244.0,194.0,False,1021,88.0,70.0,,no,no,dz 194 > 30 cm
+D3,SP6,dep01,VWC_90cm,porePressure_61cm_kPa,positive,90.0,61.0,29.0,False,765,142.0,1.0,,yes,yes,ok
+D3,SP6,dep01,VWC_90cm,porePressure_122cm_kPa,positive,90.0,122.0,32.0,False,795,112.0,3.0,,no,no,dz 32 > 30 cm
+D3,SP6,dep01,VWC_90cm,porePressure_244cm_kPa,positive,90.0,244.0,154.0,False,973,88.0,70.0,,no,no,dz 154 > 30 cm
+D3,SP7,dep01,VWC_20cm,porePressure_63cm_kPa,positive,20.0,63.0,43.0,False,778,142.0,22.0,,no,no,dz 43 > 30 cm
+D3,SP7,dep01,VWC_20cm,porePressure_119cm_kPa,positive,20.0,119.0,99.0,False,796,409.0,180.0,,no,no,dz 99 > 30 cm
+D3,SP7,dep01,VWC_20cm,porePressure_247cm_kPa,positive,20.0,247.0,227.0,False,938,21.0,3.0,,no,no,dz 227 > 30 cm
+D3,SP7,dep01,VWC_50cm,porePressure_63cm_kPa,positive,50.0,63.0,13.0,False,778,142.0,22.0,,yes,yes,ok
+D3,SP7,dep01,VWC_50cm,porePressure_119cm_kPa,positive,50.0,119.0,69.0,False,796,409.0,180.0,,no,no,dz 69 > 30 cm
+D3,SP7,dep01,VWC_50cm,porePressure_247cm_kPa,positive,50.0,247.0,197.0,False,982,21.0,3.0,,no,no,dz 197 > 30 cm
+D3,SP7,dep01,VWC_80cm,porePressure_63cm_kPa,positive,80.0,63.0,17.0,False,778,142.0,22.0,,yes,yes,ok
+D3,SP7,dep01,VWC_80cm,porePressure_119cm_kPa,positive,80.0,119.0,39.0,False,796,409.0,180.0,,no,no,dz 39 > 30 cm
+D3,SP7,dep01,VWC_80cm,porePressure_247cm_kPa,positive,80.0,247.0,167.0,False,982,21.0,3.0,,no,no,dz 167 > 30 cm
+D3,SP8,dep01,VWC_20cm,porePressure_64cm_kPa,positive,20.0,64.0,44.0,False,907,155.0,0.0,,no,no,dz 44 > 30 cm
+D3,SP8,dep01,VWC_20cm,porePressure_96cm_kPa,positive,20.0,96.0,76.0,False,981,294.0,1.0,,no,no,dz 76 > 30 cm
+D3,SP8,dep01,VWC_20cm,porePressure_129cm_kPa,positive,20.0,129.0,109.0,False,1016,69.0,2.0,,no,no,dz 109 > 30 cm
+D3,SP8,dep01,VWC_50cm,porePressure_64cm_kPa,positive,50.0,64.0,14.0,False,897,155.0,0.0,,yes,yes,ok
+D3,SP8,dep01,VWC_50cm,porePressure_96cm_kPa,positive,50.0,96.0,46.0,False,971,294.0,1.0,,no,no,dz 46 > 30 cm
+D3,SP8,dep01,VWC_50cm,porePressure_129cm_kPa,positive,50.0,129.0,79.0,False,1006,69.0,2.0,,no,no,dz 79 > 30 cm
+D3,SP8,dep01,VWC_80cm,porePressure_64cm_kPa,positive,80.0,64.0,16.0,False,905,155.0,0.0,,yes,yes,ok
+D3,SP8,dep01,VWC_80cm,porePressure_96cm_kPa,positive,80.0,96.0,16.0,False,979,294.0,1.0,,yes,yes,ok
+D3,SP8,dep01,VWC_80cm,porePressure_129cm_kPa,positive,80.0,129.0,49.0,False,1016,69.0,2.0,,no,no,dz 49 > 30 cm
+D4,SP1,dep01,vwc_sp1_25cm_ccpercc,pwp_sp1_55cm_kPa,positive,25.0,55.0,30.0,False,57,10.0,10.0,,no,no,57 valid days < 60
+D4,SP1,dep01,vwc_sp1_50cm_ccpercc,pwp_sp1_55cm_kPa,positive,50.0,55.0,5.0,False,57,10.0,10.0,,no,no,57 valid days < 60
+D4,SP2,dep01,vwc_sp2_20cm_ccpercc,pwp_sp2_60cm_kPa,positive,20.0,60.0,40.0,False,44,16.0,3.0,,no,no,dz 40 > 30 cm; 44 valid days < 60
+D4,SP2,dep01,vwc_sp2_40cm_ccpercc,pwp_sp2_60cm_kPa,positive,40.0,60.0,20.0,False,42,16.0,3.0,,no,no,42 valid days < 60

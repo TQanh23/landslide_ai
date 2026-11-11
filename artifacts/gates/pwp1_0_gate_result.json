@@ -1,0 +1,136 @@
+{
+  "milestone": "pwp1_0",
+  "step": "PA-0",
+  "status": "PASS",
+  "condition_a_d2_piezometer_stations_ge5": {
+    "met": true,
+    "n": 18,
+    "stations": [
+      "Adjuntas",
+      "Anasco",
+      "Barranquitas",
+      "Cayey",
+      "Ciales",
+      "Lares",
+      "Maricao",
+      "Maunabo",
+      "Mayaguez",
+      "Naguabo",
+      "Naranjito",
+      "Orocovis",
+      "Ponce",
+      "San Lorenzo",
+      "Toro Negro",
+      "Utuado",
+      "Yabucoa",
+      "Yauco"
+    ]
+  },
+  "condition_b_episode_eligible_ge3": {
+    "met": true,
+    "n": 38
+  },
+  "per_dataset": {
+    "D2": {
+      "pairs": 111,
+      "g0_yes": 53,
+      "g0_conditional": 25,
+      "episode_eligible": 23,
+      "stations_with_g0_pair": [
+        "Adjuntas",
+        "Anasco",
+        "Barranquitas",
+        "Cayey",
+        "Ciales",
+        "Lares",
+        "Maricao",
+        "Maunabo",
+        "Mayaguez",
+        "Naguabo",
+        "Naranjito",
+        "Orocovis",
+        "Ponce",
+        "San Lorenzo",
+        "Toro Negro",
+        "Utuado",
+        "Yabucoa",
+        "Yauco"
+      ],
+      "stations_episode_eligible": [
+        "Adjuntas",
+        "Anasco",
+        "Barranquitas",
+        "Cayey",
+        "Ciales",
+        "Lares",
+        "Maricao",
+        "Maunabo",
+        "Mayaguez",
+        "Naguabo",
+        "Naranjito",
+        "Orocovis",
+        "Ponce",
+        "San Lorenzo",
+        "Toro Negro",
+        "Utuado",
+        "Yabucoa"
+      ]
+    },
+    "D3": {
+      "pairs": 72,
+      "g0_yes": 15,
+      "g0_conditional": 0,
+      "episode_eligible": 15,
+      "stations_with_g0_pair": [
+        "SP1",
+        "SP2",
+        "SP3",
+        "SP4",
+        "SP5",
+        "SP6",
+        "SP7",
+        "SP8"
+      ],
+      "stations_episode_eligible": [
+        "SP1",
+        "SP2",
+        "SP3",
+        "SP4",
+        "SP5",
+        "SP6",
+        "SP7",
+        "SP8"
+      ]
+    },
+    "D4": {
+      "pairs": 4,
+      "g0_yes": 0,
+      "g0_conditional": 0,
+      "episode_eligible": 0,
+      "stations_with_g0_pair": [],
+      "stations_episode_eligible": []
+    }
+  },
+  "d2_suction_pairs_g0": 53,
+  "plan_commit_sha": "113f7549bf48e1fe3f8734f026d9424bec54c19b",
+  "run_commit_sha": "113f7549bf48e1fe3f8734f026d9424bec54c19b",
+  "input_hashes_file": "results/pwp1_0/pwp1_0_input_hashes.csv",
+  "d2_timezone": {
+    "conclusion": "AST (UTC-4); UTC = recorded + 4 h",
+    "offset_h": 4,
+    "median_peak_hour": 13.0
+  },
+  "thresholds": {
+    "episode_kPa": 0.5,
+    "episode_min_duration": "30 min (D3: 1 h)",
+    "episode_merge_gap": "6 h",
+    "baseline": "30-day centred rolling median",
+    "g0_dz_cm": 30.0,
+    "g0_valid_days": 60,
+    "valid_day_fraction": 0.8,
+    "suction_in_range_frac": 0.2
+  },
+  "provenance": "THIRD_PARTY_SENSOR",
+  "long_table_rows": 74516718,
+  "note": "Data audit only. No model, no VWC-PWP relation computed. Not an operational system."
+}
