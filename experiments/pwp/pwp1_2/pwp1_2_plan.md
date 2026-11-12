@@ -218,3 +218,57 @@ piezometer có cờ OK và chỉ mang tính khám phá".
 - **A5:** ngưỡng 80% xét theo từng chuỗi E6 (cặp × đợt), để khớp danh sách của A5: Anasco 92/100, San Lorenzo 105/109,
   Sitka SP2 154/154. Sitka SP1 (70/154 = 45%) vẫn báo cáo tỉ lệ bắt được. Hàm: `metrics.frac_positive`,
   `metrics.event_rise_errors`; E2b SP7 dùng `metrics.event_metrics`.
+
+## Bổ sung A7–A8 (trước khi chạy)
+
+### A7. Offset khi huấn luyện phải như nhau cho mọi mô hình
+
+Mục B.6 cho P1 một offset b_i riêng cho mỗi chuỗi huấn luyện, nhưng B1–B3 không có. Như vậy P1 được lợi khi so với các
+đường cơ sở, vì chênh lệch mức nền giữa các chuỗi bị P1 hấp thụ, còn B1–B3 phải coi nó là nhiễu. Cách sửa:
+- **B1**: hồi quy hiệu ứng cố định. Trừ trung bình theo chuỗi khỏi cả VWC lẫn mục tiêu, rồi fit hệ số góc chung.
+- **B2 và B3**: huấn luyện trên mục tiêu đã trừ trung bình của chính chuỗi đó (trung bình trên các mẫu huấn luyện của
+  chuỗi). Đặc trưng đầu vào giữ nguyên.
+- **P1**: giữ b_i như B.6.
+
+Khi kiểm tra, mọi mô hình vẫn cộng offset b của cửa sổ hiệu chuẩn như B.6. Riêng với C = 0, b = 0 không còn hợp lệ cho
+B1–B3 (đầu ra quanh 0). Thay bằng b = trung bình mục tiêu của toàn tập huấn luyện, giống B0.
+
+### A8. Hàm mất mát của P1
+
+Đổi `loss="soft_l1"` thành `loss="linear"` (bình phương tối thiểu thường). Lý do:
+- B1–B3 đều tối ưu bình phương sai số, và tiêu chí đánh giá là RMSE. Nếu P1 tối ưu một loss khác thì P1 bị thiệt trên
+  chính tiêu chí đó.
+- Sau A1, mục tiêu đã bị chặn trong [−100; 0], nên không còn ngoại lai cực đoan cần một loss bền vững.
+
+Giữ nguyên `x_scale="jac"` và `max_nfev=500`. Nếu `least_squares` dừng ở `max_nfev` ở fold nào thì ghi vào bảng lỗi;
+không tăng `max_nfev` sau khi đã xem kết quả.
+
+### Ghi chú triển khai A7–A8 và các chi tiết chạy (chốt trước khi chạy, không đổi nội dung các mục trên)
+
+- **A7, B1:** `models.B1` fit hệ số góc chung không có hệ số chặn trên (VWC − trung bình chuỗi, mục tiêu − trung bình
+  chuỗi), dùng các mẫu giờ tròn có cả VWC và mục tiêu. Đầu ra thô = hệ số góc · (VWC − trung bình VWC gộp của tập huấn
+  luyện), nên quanh 0. **B2, B3:** trung bình trừ đi tính trên chính các mẫu huấn luyện của mô hình đó trong chuỗi; mẫu
+  kiểm định của B3 cũng trừ trung bình theo chuỗi. **Offset:** `models.calibrate(..., b_empty)`; b_empty = `B0.mean_`
+  của fold cho B1–B3 khi C = 0 hoặc cửa sổ hiệu chuẩn không có ô nào; b_empty = 0 cho B0 và P1. Test:
+  `tests/pwp/test_pwp1_2_a7_a8.py`.
+- **A8:** `least_squares(loss="linear", x_scale="jac", max_nfev=500)`; `status == 0` (dừng ở `max_nfev`) ghi vào
+  `pwp1_2_errors.csv`.
+- **Độ sâu (đặc trưng `depth_cm`)** = độ sâu cảm biến VWC của cặp (`z_v`), vì độ sâu piezometer D2 không biết.
+- **Tập ô đánh giá** = mặt nạ A2 ∩ các ô mà mọi mô hình (mọi seed B3) đều có dự đoán; số ô thiếu theo từng mô hình ghi
+  vào bảng lỗi, ô thiếu bị bỏ cho mọi mô hình cùng lúc (A2: không bỏ riêng cho một mô hình).
+- **E3:** "huấn luyện trên dữ liệu trước 2024-09-01" = đặt mục tiêu NaN từ mốc đó (đặc trưng nhân quả nên trùng với cắt
+  chuỗi). B3: mẫu trong [2024-06-01, 2024-09-01) là kiểm định và bị loại khỏi huấn luyện của B3.
+- **E4:** mục tiêu chỉ giữ ô ≤ 0 kPa ở cả huấn luyện và kiểm tra (D2 sau khi cắt −100); dự đoán cắt vào [−100; 0]; ngày
+  0 của cửa sổ hiệu chuẩn lấy từ chuỗi tương ứng của E2/E2b trong `pwp1_1_splits.json`; MAE vùng ướt theo bộ kiểm tra
+  (D2: > −10 kPa, D3: > −2 kPa).
+- **Độ nhạy** chạy trên E2: C ∈ {0, 3, 30} dùng lại mô hình của E2 C = 14 (C không ảnh hưởng tới huấn luyện), chỉ hiệu
+  chuẩn lại; mưa ×1,27, 6 trạm và pF fit lại mọi mô hình. pF: vùng ướt = mục tiêu kPa > −10.
+- **B3, trần 6 giờ:** lượt 1 chạy mọi phép thử với seed 17 và đo tổng thời gian fit + dự đoán của B3 (T17). Nếu 3 · T17
+  ≤ 6 giờ thì chạy thêm seed 29 và 41 cho mọi fold; nếu không thì chỉ dùng seed 17 và ghi deviation. Quyết định chỉ dựa
+  trên thời gian chạy.
+- **Chỉ số theo đợt:** mục tiêu và dự đoán chỉ lấy trên tập ô đánh giá. Ngưỡng 80% của A5 tính trên toàn chuỗi mục tiêu
+  đo (như số đếm của PA-1). E6 chỉ có chỉ số theo đợt, không có dòng trong `pwp1_2_metrics.csv`.
+- **Bootstrap:** dòng gộp: khối = đơn vị kiểm tra; dòng theo trạm/hố: khối = đoạn giữa hai lần bắt đầu đợt mưa (theo
+  đợt triển khai). CI trong `pwp1_2_metrics.csv` là CI của SS; B3 = trung bình ba seed trong mỗi lần rút.
+- **Model artifact:** không lưu file mô hình; mỗi fold ghi một manifest JSON (B.15) gồm tham số P1/B1, đặc trưng, chuỗi
+  huấn luyện, SHA256 parquet, và kết quả kiểm tra tên/số đặc trưng.
