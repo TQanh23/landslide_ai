@@ -28,6 +28,7 @@ from experiments.pwp.common import splits as SP  # noqa: E402
 
 OUT = Path("results/pwp1_2")
 PRED, MAN, SCORE = OUT / "preds", OUT / "manifests", OUT / "scores"
+CK = PRED / "ckpt"  # per-fold predictions; a crashed run resumes at the first unfinished fold (models are deterministic)
 P11 = Path("results/pwp1_1")
 PARQ = {"D2": P11 / "pwp1_1_d2_10min.parquet", "D3": P11 / "pwp1_1_d3_1h.parquet", "D4": P11 / "pwp1_1_d4_10min.parquet"}
 RAIN = OUT / "pwp1_2_d2_rain_10min.parquet"
@@ -244,8 +245,14 @@ def fit_config(cfg, hashes):
     for k in [k for k in _SER if k[1] == "rain_mm_x127" and cfg != "S_rain127"]:
         del _SER[k]
     for fold in folds:
+        ck = CK / f"{cfg}__{fold['name']}.parquet"
+        if ck.exists() and (MAN / f"{cfg}__{fold['name']}.json").exists():
+            frames.append(pd.read_parquet(ck))
+            log(cfg, fold["name"], "resumed from checkpoint")
+            continue
         log(cfg, fold["name"], "fit: train", len(fold["train"]), "series, test", len(fold["tests"]))
         tests = fold["tests"]
+        n0 = len(frames)
         b0 = MD.B0().fit(fold["train"])
         b1 = MD.B1().fit(fold["train"])
         b2 = MD.B2().fit(fold["train"])
@@ -275,11 +282,14 @@ def fit_config(cfg, hashes):
             f["b0_mean"] = b0.mean_
             f["B0"], f["B1"], f["B2"], f["P1"], f["B3_17"] = b0.predict(s), b1.predict(s), b2.predict(s), p1.predict(s), b3p[i]
             frames.append(f)
+        pd.concat(frames[n0:], ignore_index=True).to_parquet(ck, compression="zstd")
         del b0, b1, b2, p1, b3p
         free()
         log(cfg, fold["name"], f"P1 {man['models']['P1']['params']} nfev {man['models']['P1']['nfev']}; "
             f"B3 {b3i['seconds']:.0f}s {b3i['epochs']} ep")
     pd.concat(frames, ignore_index=True).to_parquet(PRED / f"{cfg}.parquet", compression="zstd")
+    for f in CK.glob(f"{cfg}__*.parquet"):
+        f.unlink()
 
 
 def fit_config_b3(cfg, seed):
@@ -287,14 +297,20 @@ def fit_config_b3(cfg, seed):
     folds = CFG[cfg]["folds"]()
     _GRID.clear()
     for fold in folds:
+        ck, mf = CK / f"{cfg}__b3_s{seed}__{fold['name']}.parquet", MAN / f"{cfg}__{fold['name']}__b3_s{seed}.json"
+        if ck.exists() and mf.exists():
+            frames.append(pd.read_parquet(ck))
+            continue
         preds, info = fit_b3(seed, fold, fold["tests"])
-        write_json({"config": cfg, "fold": fold["name"], "provenance": PROV, f"B3_s{seed}": info},
-                   MAN / f"{cfg}__{fold['name']}__b3_s{seed}.json")
-        for (s, _), p in zip(fold["tests"], preds):
-            frames.append(pd.DataFrame({"sid": s.sid, "t": s.t, f"B3_{seed}": p}))
+        write_json({"config": cfg, "fold": fold["name"], "provenance": PROV, f"B3_s{seed}": info}, mf)
+        frames.append(pd.concat([pd.DataFrame({"sid": s.sid, "t": s.t, f"B3_{seed}": p})
+                                 for (s, _), p in zip(fold["tests"], preds)], ignore_index=True))
+        frames[-1].to_parquet(ck, compression="zstd")
         free()
         log(cfg, fold["name"], f"B3 s{seed} {info['seconds']:.0f}s")
     pd.concat(frames, ignore_index=True).to_parquet(PRED / f"{cfg}__b3_s{seed}.parquet", compression="zstd")
+    for f in CK.glob(f"{cfg}__b3_s{seed}__*.parquet"):
+        f.unlink()
 
 
 def b3_seconds(seed=17):
@@ -737,7 +753,7 @@ def main():
     ap.add_argument("--force", nargs="*", default=[], help="configs to refit (after a code fix)")
     a = ap.parse_args()
     t0 = dt.datetime.now(dt.timezone.utc).isoformat()
-    for d in (PRED, MAN, SCORE):
+    for d in (PRED, MAN, SCORE, CK):
         d.mkdir(parents=True, exist_ok=True)
     run_sha = git("rev-parse", "HEAD")
     if git("status", "--porcelain", "experiments/pwp", "tests/pwp"):
@@ -745,7 +761,7 @@ def main():
     hashes = check_inputs()
     for cfg in ORDER:  # pass 1: every config, B3 seed 17
         if cfg in a.force:
-            for p in list(PRED.glob(f"{cfg}*.parquet")) + list(MAN.glob(f"{cfg}__*.json")) + list(SCORE.glob(f"{cfg}__*.pkl")):
+            for p in list(PRED.glob(f"{cfg}*.parquet")) + list(MAN.glob(f"{cfg}__*.json")) + list(SCORE.glob(f"{cfg}__*.pkl")) + list(CK.glob(f"{cfg}__*")):
                 p.unlink()
         if not (PRED / f"{cfg}.parquet").exists():
             fit_config(cfg, hashes)
