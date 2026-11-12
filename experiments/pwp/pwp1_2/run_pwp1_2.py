@@ -47,7 +47,16 @@ ORDER = ["E2", "E2b", "E3", "E4_D2toD3", "E4_D3toD2", "E6", "S_rain127", "S_baro
 
 
 def log(*a):
-    print(dt.datetime.now().strftime("%H:%M:%S"), *a, flush=True)
+    import psutil
+    rss = f"[rss {psutil.Process().memory_info().rss / 2**30:.1f} GB, avail {psutil.virtual_memory().available / 2**30:.1f} GB]"
+    print(dt.datetime.now().strftime("%H:%M:%S"), *a, rss, flush=True)
+
+
+def free():
+    import gc
+    import torch
+    gc.collect()
+    torch.cuda.empty_cache()
 
 
 def sha256(p):
@@ -251,7 +260,10 @@ def fit_config(cfg, hashes):
             f["b0_mean"] = b0.mean_
             f["B0"], f["B1"], f["B2"], f["P1"], f["B3_17"] = b0.predict(s), b1.predict(s), b2.predict(s), p1.predict(s), b3p[i]
             frames.append(f)
-        log(cfg, fold["name"], f"P1 {p1.params_} nfev {p1.res_.nfev}; B3 {b3i['seconds']:.0f}s {b3i['epochs']} ep")
+        del b0, b1, b2, p1, b3p
+        free()
+        log(cfg, fold["name"], f"P1 {man['models']['P1']['params']} nfev {man['models']['P1']['nfev']}; "
+            f"B3 {b3i['seconds']:.0f}s {b3i['epochs']} ep")
     pd.concat(frames, ignore_index=True).to_parquet(PRED / f"{cfg}.parquet", compression="zstd")
 
 
@@ -265,6 +277,7 @@ def fit_config_b3(cfg, seed):
                    MAN / f"{cfg}__{fold['name']}__b3_s{seed}.json")
         for (s, _), p in zip(fold["tests"], preds):
             frames.append(pd.DataFrame({"sid": s.sid, "t": s.t, f"B3_{seed}": p}))
+        free()
         log(cfg, fold["name"], f"B3 s{seed} {info['seconds']:.0f}s")
     pd.concat(frames, ignore_index=True).to_parquet(PRED / f"{cfg}__b3_s{seed}.parquet", compression="zstd")
 
