@@ -204,7 +204,22 @@ def b3_checks(m):
             "ok": m.net_.lstm.input_size == 2 and m.net_.head.in_features == m.hidden + 2}
 
 
-def fit_b3(seed, fold, tests):
+def fit_b3(seed, fold, tests, tries=3):
+    """B3 is deterministic (fixed seeds, cudnn.deterministic), so a refit after a transient CUDA OOM (GPU shared with
+    other apps) gives the same result as an uninterrupted run."""
+    import torch
+    for k in range(tries):
+        try:
+            return _fit_b3(seed, fold, tests)
+        except torch.OutOfMemoryError:
+            if k == tries - 1:
+                raise
+            log(f"CUDA OOM in B3 s{seed} fold {fold['name']}; retry {k + 1}")
+            free()
+            time.sleep(30)
+
+
+def _fit_b3(seed, fold, tests):
     t0 = time.time()
     m = MD.B3(seed=seed).fit(fold["b3_train"], val=fold["b3_val"])
     preds = [m.predict(s) for s, _ in tests]
