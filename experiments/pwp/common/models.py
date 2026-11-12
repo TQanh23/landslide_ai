@@ -104,7 +104,7 @@ class B3:
             idx = np.flatnonzero(F.hour_mask(s) & ~np.isnan(s.target))
             seq, stat, ok = F.sequences(s, idx)
             y = s.target[idx][ok]
-            S.append(seq[ok]); Z.append(stat[ok]); Y.append(y - y.mean() if len(y) else y)  # A7: per-series demean
+            S.append(seq[ok].astype(np.float32)); Z.append(stat[ok]); Y.append(y - y.mean() if len(y) else y)  # A7: demean
         return np.concatenate(S), np.concatenate(Z), np.concatenate(Y)
 
     def _net(self):
@@ -132,8 +132,8 @@ class B3:
         torch.backends.cudnn.benchmark = False
         dev = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
         seq, stat, y = self._samples(train)
-        self.mu_ = (seq.reshape(-1, 2).mean(0), stat.mean(0), y.mean())
-        self.sd_ = (seq.reshape(-1, 2).std(0) + 1e-9, stat.std(0) + 1e-9, y.std() + 1e-9)
+        self.mu_ = (seq.reshape(-1, 2).mean(0, dtype=np.float64), stat.mean(0), y.mean())  # float64 statistics
+        self.sd_ = (seq.reshape(-1, 2).std(0, dtype=np.float64) + 1e-9, stat.std(0) + 1e-9, y.std() + 1e-9)
         tens = lambda a: torch.tensor(a, dtype=torch.float32, device=dev)
         Xs, Xz, Y = tens(self._norm_seq(seq)), tens(self._norm_stat(stat)), tens((y - self.mu_[2]) / self.sd_[2])
         if val:
@@ -173,8 +173,8 @@ class B3:
         self.fit_seconds_ = time.time() - t0
         return self
 
-    def _norm_seq(self, a):
-        return (a - self.mu_[0]) / self.sd_[0]
+    def _norm_seq(self, a):  # float32: a float64 copy of ~500k x 72 x 2 training sequences exhausted host memory
+        return (a.astype(np.float32, copy=False) - self.mu_[0].astype(np.float32)) / self.sd_[0].astype(np.float32)
 
     def _norm_stat(self, a):
         return (a - self.mu_[1]) / self.sd_[1]

@@ -215,7 +215,11 @@ def test_frame(cfg, fold, s, day0):
 def fit_config(cfg, hashes):
     P = CFG[cfg]
     frames = []
-    for fold in P["folds"]():
+    folds = P["folds"]()
+    _GRID.clear()  # raw wide grids are no longer needed once the series exist (host memory)
+    for k in [k for k in _SER if k[1] == "rain_mm_x127" and cfg != "S_rain127"]:
+        del _SER[k]
+    for fold in folds:
         log(cfg, fold["name"], "fit: train", len(fold["train"]), "series, test", len(fold["tests"]))
         tests = fold["tests"]
         b0 = MD.B0().fit(fold["train"])
@@ -253,7 +257,9 @@ def fit_config(cfg, hashes):
 
 def fit_config_b3(cfg, seed):
     frames = []
-    for fold in CFG[cfg]["folds"]():
+    folds = CFG[cfg]["folds"]()
+    _GRID.clear()
+    for fold in folds:
         preds, info = fit_b3(seed, fold, fold["tests"])
         write_json({"config": cfg, "fold": fold["name"], "provenance": PROV, f"B3_s{seed}": info},
                    MAN / f"{cfg}__{fold['name']}__b3_s{seed}.json")
