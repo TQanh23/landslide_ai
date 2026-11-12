@@ -388,13 +388,16 @@ def score_cells(y, P, cells, wet, block, label):
 
 def event_blocks(df, cells):
     """Block id per row: (deployment, number of rain-event starts <= row) within each series (B.11)."""
-    blk = np.empty(len(df), dtype=object)
+    # integer ids (unit-deployment code * 1e6 + k): 7M Python strings exhausted RAM; same equality, same factorize codes
+    blk = np.empty(len(df), dtype=np.int64)
+    ud = {}
     for sid, idx in df.groupby("sid", sort=False).indices.items():
         ds = df.dataset.iat[idx[0]]
         starts = np.array([a for a, _ in SP.rain_events(df.rain.to_numpy(float)[idx], STEP_H[ds])], dtype=int)
         k = np.searchsorted(starts, np.arange(len(idx)), side="right")
-        dep = sid.split("|")[2]
-        blk[idx] = [f"{df.unit.iat[idx[0]]}|{dep}|{x}" for x in k]
+        g = ud.setdefault((df.unit.iat[idx[0]], sid.split("|")[2]), len(ud))
+        assert k.max() < 10**6
+        blk[idx] = g * 10**6 + k
     return blk
 
 
@@ -501,27 +504,15 @@ def score_all():
     for cfg, C, sens in plan:
         if not (PRED / f"{cfg}.parquet").exists():
             continue
-        log("score", cfg, sens)
-        m, d, e, (df, y, P, cells) = score_config(cfg, C, sens)
-        if cfg.startswith("E4"):
-            m["experiment"] = d["experiment"] = cfg
+        m, d, e, r = cached(cfg, sens, lambda: score_one(cfg, C, sens))
         met.append(m), err.append(e)
         if sens == "main" and cfg in ("E2", "E2b", "E3", "E4_D2toD3", "E4_D3toD2"):
             dif.append(d)
-        if cfg == "E2b":
-            ev += events_e2b(df, y, P, cells)
-    if (PRED / "E6.parquet").exists():
-        log("score E6 events")
-        df = load_preds("E6")
-        y, P, ev6, _ = calibrated(df, C_MAIN, CFG["E6"]["lo"], CFG["E6"]["hi"])
-        cells = ev6 & np.all([~np.isnan(p) for p in P.values()], axis=0)
-        for fold, idx in df.groupby("fold", sort=False).indices.items():
-            for c, p in P.items():
-                err.append(pd.DataFrame([{"config": "E6", "sensitivity": "main", "fold": fold, "model": c,
-                                          "kind": "missing_in_mask", "value": M.missing_in_mask(p[idx], ev6[idx]),
-                                          "n_mask": int(ev6[idx].sum())}]))
-        r, units = events_e6(df, y, P, cells)
         ev += r
+    if (PRED / "E6.parquet").exists():
+        r, units, e = cached("E6", "main", score_e6)
+        ev += r
+        err += e
     if met:
         write_csv(pd.concat(met, ignore_index=True), "pwp1_2_metrics.csv")
     if dif:
@@ -534,6 +525,40 @@ def score_all():
         write_csv(pd.DataFrame(units), "pwp1_2_e6_units.csv")
     write_csv(pd.concat(err + [fit_errors()], ignore_index=True), "pwp1_2_errors.csv")
     write_csv(p1_params(), "pwp1_2_p1_params.csv")
+
+
+def cached(cfg, sens, fn):
+    """Score once per (config, sensitivity, number of B3 seed files); scores depend only on the prediction files."""
+    n = 1 + sum((PRED / f"{cfg}__b3_s{s}.parquet").exists() for s in SEEDS[1:])
+    p = SCORE / f"{cfg}__{sens}__b3x{n}.pkl"
+    if p.exists():
+        return pd.read_pickle(p)
+    log("score", cfg, sens, f"b3 seeds {n}")
+    r = fn()
+    pd.to_pickle(r, p)
+    free()
+    return r
+
+
+def score_one(cfg, C, sens):
+    m, d, e, (df, y, P, cells) = score_config(cfg, C, sens)
+    if cfg.startswith("E4"):
+        m["experiment"] = d["experiment"] = cfg
+    return m, d, e, events_e2b(df, y, P, cells) if cfg == "E2b" else []
+
+
+def score_e6():
+    err = []
+    df = load_preds("E6")
+    y, P, ev6, _ = calibrated(df, C_MAIN, CFG["E6"]["lo"], CFG["E6"]["hi"])
+    cells = ev6 & np.all([~np.isnan(p) for p in P.values()], axis=0)
+    for fold, idx in df.groupby("fold", sort=False).indices.items():
+        for c, p in P.items():
+            err.append(pd.DataFrame([{"config": "E6", "sensitivity": "main", "fold": fold, "model": c,
+                                      "kind": "missing_in_mask", "value": M.missing_in_mask(p[idx], ev6[idx]),
+                                      "n_mask": int(ev6[idx].sum())}]))
+    r, units = events_e6(df, y, P, cells)
+    return r, units, err
 
 
 def manifests():
@@ -705,7 +730,7 @@ def main():
     hashes = check_inputs()
     for cfg in ORDER:  # pass 1: every config, B3 seed 17
         if cfg in a.force:
-            for p in list(PRED.glob(f"{cfg}*.parquet")) + list(MAN.glob(f"{cfg}__*.json")):
+            for p in list(PRED.glob(f"{cfg}*.parquet")) + list(MAN.glob(f"{cfg}__*.json")) + list(SCORE.glob(f"{cfg}__*.pkl")):
                 p.unlink()
         if not (PRED / f"{cfg}.parquet").exists():
             fit_config(cfg, hashes)
