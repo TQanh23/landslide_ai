@@ -156,7 +156,9 @@ class B3:
                 continue
             net.eval()
             with torch.no_grad():
-                vl = float(torch.sqrt(torch.mean((net(Vs, Vz) - Vy) ** 2)))
+                sse = sum(float(torch.sum((net(Vs[i:i + 4096], Vz[i:i + 4096]) - Vy[i:i + 4096]) ** 2))
+                          for i in range(0, len(Vy), 4096))  # chunked: the whole set at once exceeds GPU memory
+                vl = float(np.sqrt(sse / len(Vy)))
             self.history_.append(vl)
             if vl < best - 1e-6:
                 best, bad = vl, 0
@@ -177,7 +179,7 @@ class B3:
     def _norm_stat(self, a):
         return (a - self.mu_[1]) / self.sd_[1]
 
-    def predict(self, s, chunk=65536):
+    def predict(self, s, chunk=4096):  # 65536 sequences per call needed ~11 GiB of cuDNN memory on a 4 GiB GPU
         import torch
         out = np.full(len(s), np.nan)
         idx = np.arange(len(s))
