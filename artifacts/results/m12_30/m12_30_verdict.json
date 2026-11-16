@@ -1,0 +1,115 @@
+{
+  "question": "Q30",
+  "method": "exact",
+  "sensor_group": "soil_moisture",
+  "verdict": "PARTIAL",
+  "final_pair": {
+    "W_h": 24,
+    "c": 1.0,
+    "method": "exact"
+  },
+  "directions": {
+    "A": {
+      "selected": "NO_CANDIDATE",
+      "pass": false
+    },
+    "B": {
+      "selected": {
+        "W_h": 24,
+        "c": 1.0,
+        "FS": 0.005623648161499639,
+        "R24": 1.0
+      },
+      "eval": {
+        "eval_same_node_test": {
+          "FS": 0.003298350824587706,
+          "R24": 0.864996114996115,
+          "pass": true
+        },
+        "eval_other_node_full": {
+          "FS": 0.015590200445434299,
+          "R24": 0.923882783882784,
+          "pass": true
+        }
+      },
+      "pass": true
+    }
+  },
+  "temperature_descriptive": {
+    "A": {
+      "selected": {
+        "W_h": 6,
+        "c": 1.0,
+        "FS": 0.009931719428926133,
+        "R24": 1.0
+      },
+      "eval": {
+        "eval_same_node_test": {
+          "FS": 0.0054585152838427945,
+          "R24": 1.0,
+          "pass": true
+        },
+        "eval_other_node_full": {
+          "FS": 0.013440226361707145,
+          "R24": 0.9666666666666667,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "B": {
+      "selected": {
+        "W_h": 6,
+        "c": 1.0,
+        "FS": 0.006329113924050633,
+        "R24": 1.0
+      },
+      "eval": {
+        "eval_same_node_test": {
+          "FS": 0.02244788882950294,
+          "R24": 0.9259259259259259,
+          "pass": false
+        },
+        "eval_other_node_full": {
+          "FS": 0.008310249307479225,
+          "R24": 0.9444444444444443,
+          "pass": true
+        }
+      },
+      "pass": false
+    }
+  },
+  "latency_median_h_d24_final_pair": [
+    {
+      "direction": "A",
+      "set": "selection",
+      "latency_median_h_d24": 23.0
+    },
+    {
+      "direction": "B",
+      "set": "selection",
+      "latency_median_h_d24": 22.833333333333332
+    },
+    {
+      "direction": "A",
+      "set": "eval_same_node_test",
+      "latency_median_h_d24": 22.916666666666664
+    },
+    {
+      "direction": "A",
+      "set": "eval_other_node_full",
+      "latency_median_h_d24": 23.166666666666668
+    },
+    {
+      "direction": "B",
+      "set": "eval_same_node_test",
+      "latency_median_h_d24": 23.5
+    },
+    {
+      "direction": "B",
+      "set": "eval_other_node_full",
+      "latency_median_h_d24": 22.833333333333332
+    }
+  ],
+  "rule": "m12_28 sections 4-5 unchanged; STUCK = rolling max == min of the non-NaN values (m12_30 section 1)"
+}

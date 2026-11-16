@@ -1,0 +1,13 @@
+2026-11-16T07:33:32.580+00:00 m12_30 start; stage official; plan commit 82c569a; deviations commit 524f703; src/tests uncommitted changes: none
+2026-11-16T07:33:32.611+00:00 G1 PASS: 10/10 files
+2026-11-16T07:33:33.546+00:00 G4 PASS: {"n_differ_exact": 0, "n_differ_default_vs_variance": 0, "n_differ_default_vs_m12_28_rule": 0, "n_exact_equal_windows": 43804, "n_exact_equal_not_flagged_exact": 0, "n_exact_equal_not_flagged_variance": 18791}
+2026-11-16T07:33:34.737+00:00 G2 PASS: {"events_equal": true, "values_equal_nan_aware": true, "n_copies": 40, "n_events": 2215, "equals_m12_28_events_placed": true}
+2026-11-16T07:33:38.218+00:00 SELECTED written results/m12_30\m12_30_selected.json: {"A:soil_moisture": "NO_CANDIDATE", "A:temperature": {"W_h": 6, "c": 1.0, "FS": 0.009931719428926133, "R24": 1.0}, "B:soil_moisture": {"W_h": 24, "c": 1.0, "FS": 0.005623648161499639, "R24": 1.0}, "B:temperature": {"W_h": 6, "c": 1.0, "FS": 0.006329113924050633, "R24": 1.0}}
+2026-11-16T07:33:38.218+00:00 A1 start (m15_2 value_60, rule wsr, exact)
+2026-11-16T07:33:38.916+00:00 A1 done: 84 rows; exact W1h c1 covers every m15_2 STUCK label (6 nodes)
+2026-11-16T07:33:38.916+00:00 evaluation start
+2026-11-16T07:33:53.702+00:00 G3 FAIL
+2026-11-16T07:33:53.731+00:00 Q30: PARTIAL; final {'W_h': 24, 'c': 1.0, 'method': 'exact'}; per direction {"A": ["NO_CANDIDATE", false], "B": [{"W_h": 24, "c": 1.0, "FS": 0.005623648161499639, "R24": 1.0}, true]}
+2026-11-16T07:34:05.044+00:00 G5 PASS: {"rows_m12_28": 144, "rows_matched": 144, "max_abs_diff": {"FS": 9.974659986866641e-17, "R24": 8.326672684688674e-17}, "nan_pattern_equal": true, "reference": "artifacts/results/m12_28/m12_28_grid_metrics.csv", "a1_rows": 84, "a1_counts_equal": true}
+2026-11-16T07:34:43.506+00:00 G6 PASS: {"pytest_returncode": 0, "pytest_summary": "237 passed in 35.84s", "protected_changed_vs_main": "none", "placeholder_unchanged": true}
+2026-11-16T07:34:43.695+00:00 m12_30 done: [('G1_SHA256', 'PASS'), ('G2_INJECTION_REPRODUCIBLE', 'PASS'), ('G3_SELECTION_BEFORE_EVALUATION_AND_A1', 'FAIL'), ('G4_RULE_EQUALS_SRC', 'PASS'), ('G5_REPRODUCES_M12_28', 'PASS'), ('G6_TESTS_PLACEHOLDER', 'PASS')]; overall FAIL; in 71 s

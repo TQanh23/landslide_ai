@@ -106,3 +106,21 @@ def test_run_pipeline_thresholds_none_is_placeholder():
     va = a["qc_health"]["quality_flag"] == "STUCK"
     ex = c["qc_health"]["quality_flag"] == "STUCK"
     assert not (va & ~ex).any()
+
+
+def test_calibrated_m12_30_dict_keys():
+    from src.iot.quality.thresholds import CALIBRATED_THIRD_PARTY_M12_30 as cal
+    assert cal["stuck_window"] == pd.Timedelta(hours=24)
+    assert cal["stuck_min_coverage"] == 1.0 and cal["stuck_method"] == "exact"
+    assert cal["status"] == "CALIBRATED_THIRD_PARTY_M12_30"
+    assert PLACEHOLDER_UNCALIBRATED["stuck_window"] == pd.Timedelta(minutes=60)
+    assert PLACEHOLDER_UNCALIBRATED["status"] == "PLACEHOLDER_UNCALIBRATED"
+    for k in ("sensor_limits", "roc_reference_period", "health_failed_duration"):
+        assert cal[k] == PLACEHOLDER_UNCALIBRATED[k]
+    assert cal["sensor_limits"] is not PLACEHOLDER_UNCALIBRATED["sensor_limits"]
+    # apply_qc reads W, c and method from the dict: a 24 h exact-constant run is STUCK only at its last bin
+    v = np.r_[np.arange(10) * 0.01, np.full(144, 0.5)]
+    q = apply_qc(make_stream(v, SP, sensor="soil_moisture"), SP, thresholds=cal)["quality_flag"].to_numpy()
+    assert q[-1] == "STUCK" and not (q[:-1] == "STUCK").any()
+    ref = check_stuck_sensor(series(v), SP, pd.Timedelta(hours=24), min_coverage=1.0, method="exact").to_numpy()
+    assert np.array_equal(q == "STUCK", ref)

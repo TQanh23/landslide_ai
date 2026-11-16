@@ -1,0 +1,85 @@
+pair,W_h,c,scope,case,n_bins,n_wsr_on,n_wsr_on_stuck,share_wsr_on_stuck,rule,source,provenance
+W1h_c1,1,1.0,case_A_all_bins,A,25920,997,561,0.5626880641925778,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c1,1,1.0,case_B_all_bins,B,92448,999,593,0.5935935935935935,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c1,1,1.0,episode HYD_TT_2017_k0 t_FS 2017-10-10 22:00:00,B,433,54,25,0.46296296296296297,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c1,1,1.0,episode HYD_TT_2018_k0 t_FS 2018-06-25 00:00:00,B,433,50,35,0.7,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c1,1,1.0,episode HYD_TT_2018_k0 t_FS 2018-08-30 16:00:00,B,433,11,1,0.09090909090909091,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c1,1,1.0,episode HYD_TT_2022_k0 t_FS 2022-08-26 00:00:00,B,433,48,29,0.6041666666666666,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c1,1,1.0,case_B_4_episode_windows,B,1732,163,90,0.5521472392638037,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c0.5,1,0.5,case_A_all_bins,A,25920,997,622,0.6238716148445336,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c0.5,1,0.5,case_B_all_bins,B,92448,999,618,0.6186186186186187,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c0.5,1,0.5,episode HYD_TT_2017_k0 t_FS 2017-10-10 22:00:00,B,433,54,25,0.46296296296296297,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c0.5,1,0.5,episode HYD_TT_2018_k0 t_FS 2018-06-25 00:00:00,B,433,50,35,0.7,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c0.5,1,0.5,episode HYD_TT_2018_k0 t_FS 2018-08-30 16:00:00,B,433,11,1,0.09090909090909091,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c0.5,1,0.5,episode HYD_TT_2022_k0 t_FS 2022-08-26 00:00:00,B,433,48,29,0.6041666666666666,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W1h_c0.5,1,0.5,case_B_4_episode_windows,B,1732,163,90,0.5521472392638037,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c1,2,1.0,case_A_all_bins,A,25920,997,328,0.32898696088264795,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c1,2,1.0,case_B_all_bins,B,92448,999,394,0.3943943943943944,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c1,2,1.0,episode HYD_TT_2017_k0 t_FS 2017-10-10 22:00:00,B,433,54,19,0.35185185185185186,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c1,2,1.0,episode HYD_TT_2018_k0 t_FS 2018-06-25 00:00:00,B,433,50,18,0.36,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c1,2,1.0,episode HYD_TT_2018_k0 t_FS 2018-08-30 16:00:00,B,433,11,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c1,2,1.0,episode HYD_TT_2022_k0 t_FS 2022-08-26 00:00:00,B,433,48,11,0.22916666666666666,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c1,2,1.0,case_B_4_episode_windows,B,1732,163,48,0.294478527607362,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c0.5,2,0.5,case_A_all_bins,A,25920,997,442,0.44332998996990974,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c0.5,2,0.5,case_B_all_bins,B,92448,999,433,0.43343343343343343,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c0.5,2,0.5,episode HYD_TT_2017_k0 t_FS 2017-10-10 22:00:00,B,433,54,19,0.35185185185185186,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c0.5,2,0.5,episode HYD_TT_2018_k0 t_FS 2018-06-25 00:00:00,B,433,50,18,0.36,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c0.5,2,0.5,episode HYD_TT_2018_k0 t_FS 2018-08-30 16:00:00,B,433,11,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c0.5,2,0.5,episode HYD_TT_2022_k0 t_FS 2022-08-26 00:00:00,B,433,48,11,0.22916666666666666,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W2h_c0.5,2,0.5,case_B_4_episode_windows,B,1732,163,48,0.294478527607362,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c1,3,1.0,case_A_all_bins,A,25920,997,192,0.19257773319959878,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c1,3,1.0,case_B_all_bins,B,92448,999,256,0.25625625625625625,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c1,3,1.0,episode HYD_TT_2017_k0 t_FS 2017-10-10 22:00:00,B,433,54,11,0.2037037037037037,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c1,3,1.0,episode HYD_TT_2018_k0 t_FS 2018-06-25 00:00:00,B,433,50,11,0.22,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c1,3,1.0,episode HYD_TT_2018_k0 t_FS 2018-08-30 16:00:00,B,433,11,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c1,3,1.0,episode HYD_TT_2022_k0 t_FS 2022-08-26 00:00:00,B,433,48,4,0.08333333333333333,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c1,3,1.0,case_B_4_episode_windows,B,1732,163,26,0.15950920245398773,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c0.5,3,0.5,case_A_all_bins,A,25920,997,310,0.31093279839518556,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c0.5,3,0.5,case_B_all_bins,B,92448,999,299,0.2992992992992993,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c0.5,3,0.5,episode HYD_TT_2017_k0 t_FS 2017-10-10 22:00:00,B,433,54,13,0.24074074074074073,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c0.5,3,0.5,episode HYD_TT_2018_k0 t_FS 2018-06-25 00:00:00,B,433,50,11,0.22,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c0.5,3,0.5,episode HYD_TT_2018_k0 t_FS 2018-08-30 16:00:00,B,433,11,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c0.5,3,0.5,episode HYD_TT_2022_k0 t_FS 2022-08-26 00:00:00,B,433,48,4,0.08333333333333333,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W3h_c0.5,3,0.5,case_B_4_episode_windows,B,1732,163,28,0.17177914110429449,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c1,6,1.0,case_A_all_bins,A,25920,997,56,0.05616850551654965,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c1,6,1.0,case_B_all_bins,B,92448,999,55,0.055055055055055056,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c1,6,1.0,episode HYD_TT_2017_k0 t_FS 2017-10-10 22:00:00,B,433,54,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c1,6,1.0,episode HYD_TT_2018_k0 t_FS 2018-06-25 00:00:00,B,433,50,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c1,6,1.0,episode HYD_TT_2018_k0 t_FS 2018-08-30 16:00:00,B,433,11,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c1,6,1.0,episode HYD_TT_2022_k0 t_FS 2022-08-26 00:00:00,B,433,48,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c1,6,1.0,case_B_4_episode_windows,B,1732,163,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c0.5,6,0.5,case_A_all_bins,A,25920,997,94,0.09428284854563691,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c0.5,6,0.5,case_B_all_bins,B,92448,999,61,0.06106106106106106,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c0.5,6,0.5,episode HYD_TT_2017_k0 t_FS 2017-10-10 22:00:00,B,433,54,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c0.5,6,0.5,episode HYD_TT_2018_k0 t_FS 2018-06-25 00:00:00,B,433,50,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c0.5,6,0.5,episode HYD_TT_2018_k0 t_FS 2018-08-30 16:00:00,B,433,11,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c0.5,6,0.5,episode HYD_TT_2022_k0 t_FS 2022-08-26 00:00:00,B,433,48,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W6h_c0.5,6,0.5,case_B_4_episode_windows,B,1732,163,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c1,12,1.0,case_A_all_bins,A,25920,997,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c1,12,1.0,case_B_all_bins,B,92448,999,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c1,12,1.0,episode HYD_TT_2017_k0 t_FS 2017-10-10 22:00:00,B,433,54,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c1,12,1.0,episode HYD_TT_2018_k0 t_FS 2018-06-25 00:00:00,B,433,50,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c1,12,1.0,episode HYD_TT_2018_k0 t_FS 2018-08-30 16:00:00,B,433,11,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c1,12,1.0,episode HYD_TT_2022_k0 t_FS 2022-08-26 00:00:00,B,433,48,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c1,12,1.0,case_B_4_episode_windows,B,1732,163,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c0.5,12,0.5,case_A_all_bins,A,25920,997,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c0.5,12,0.5,case_B_all_bins,B,92448,999,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c0.5,12,0.5,episode HYD_TT_2017_k0 t_FS 2017-10-10 22:00:00,B,433,54,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c0.5,12,0.5,episode HYD_TT_2018_k0 t_FS 2018-06-25 00:00:00,B,433,50,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c0.5,12,0.5,episode HYD_TT_2018_k0 t_FS 2018-08-30 16:00:00,B,433,11,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c0.5,12,0.5,episode HYD_TT_2022_k0 t_FS 2022-08-26 00:00:00,B,433,48,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W12h_c0.5,12,0.5,case_B_4_episode_windows,B,1732,163,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c1,24,1.0,case_A_all_bins,A,25920,997,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c1,24,1.0,case_B_all_bins,B,92448,999,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c1,24,1.0,episode HYD_TT_2017_k0 t_FS 2017-10-10 22:00:00,B,433,54,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c1,24,1.0,episode HYD_TT_2018_k0 t_FS 2018-06-25 00:00:00,B,433,50,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c1,24,1.0,episode HYD_TT_2018_k0 t_FS 2018-08-30 16:00:00,B,433,11,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c1,24,1.0,episode HYD_TT_2022_k0 t_FS 2022-08-26 00:00:00,B,433,48,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c1,24,1.0,case_B_4_episode_windows,B,1732,163,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c0.5,24,0.5,case_A_all_bins,A,25920,997,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c0.5,24,0.5,case_B_all_bins,B,92448,999,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c0.5,24,0.5,episode HYD_TT_2017_k0 t_FS 2017-10-10 22:00:00,B,433,54,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c0.5,24,0.5,episode HYD_TT_2018_k0 t_FS 2018-06-25 00:00:00,B,433,50,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c0.5,24,0.5,episode HYD_TT_2018_k0 t_FS 2018-08-30 16:00:00,B,433,11,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c0.5,24,0.5,episode HYD_TT_2022_k0 t_FS 2022-08-26 00:00:00,B,433,48,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR
+W24h_c0.5,24,0.5,case_B_4_episode_windows,B,1732,163,0,0.0,wsr,artifacts/results/m15_2/m15_2_fused_timeline.parquet,SIMULATED_SENSOR

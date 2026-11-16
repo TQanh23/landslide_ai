@@ -87,3 +87,15 @@ Plan: `artifacts/decisions/m12_30_plan.md` (`82c569a`). Base: `main` tại `1040
   - G3 giữ `status` gốc FAIL và thêm `status_original_run` (FAIL), cùng `recheck_D6` (trạng thái, số dòng, nguồn);
   - cấp trên cùng thêm `overall_status_original_run` (FAIL) và `overall_status_after_D6`.
   - Không xóa kết quả FAIL gốc. Bản gate gốc trước khi kiểm lại được giữ trong scratch.
+
+## D7. Plan mục 3 sau verdict `PARTIAL` (2026-11-16)
+
+- **Dict mới:** `CALIBRATED_THIRD_PARTY_M12_30` được thêm vào `thresholds.py`; dict cũ không sửa. Nội dung:
+  - `stuck_window` 24 h, `stuck_min_coverage` 1,0, `stuck_method` `exact`;
+  - `status`, `source` và `valid_for`: dict chỉ có căn cứ từ chiều B (Node2), vì chiều A là `NO_CANDIDATE`; chỉ hợp lệ cho cảm biến điện dung 1 % của Pukrongta;
+  - các giá trị còn lại sao chép sâu từ placeholder.
+- **Test:** thêm `test_calibrated_m12_30_dict_keys`, kiểm dict có đúng W, c, `method`, các khóa còn lại bằng placeholder, và `apply_qc` đọc đúng các khóa này.
+- **Chạy hai stage, mỗi stage 1 lần:**
+  - `--stage s1`: lượt placeholder trùng `m15_1_level_durations.csv`;
+  - `--stage m15_2`: lượt placeholder trùng `m15_2_wsr_health.csv` và `m15_2_episode_levels.csv`.
+  - Nhãn trong cột `thresholds` của CSV đã đổi thành `CALIBRATED_THIRD_PARTY_M12_30` (D1). Dòng in ra màn hình của hàm m12_28 vẫn ghi `M12_28`, vì đó là chuỗi in sẵn trong hàm.
