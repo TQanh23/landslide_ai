@@ -76,3 +76,14 @@ Plan: `artifacts/decisions/m12_30_plan.md` (`82c569a`). Base: `main` tại `1040
 - **Hai hướng để Quynh chọn:**
   1. Giữ lần chạy này như m14_4 D7: ghi G3 là FAIL do đồng hồ, lấy thứ tự trong log làm bằng chứng, rồi làm tiếp plan mục 3.
   2. Sửa G3 cho so theo thứ tự thực thi (một bộ đếm tăng dần, hoặc `time.perf_counter_ns()`), không đổi gì khác, rồi chạy chính thức lần 2. Pipeline tất định (G2, G5), nên kết quả phải trùng lần 1.
+- **Quynh chọn hướng 1** (2026-11-16): giữ lần chạy chính thức 1, không chạy lại.
+
+## D6. Kiểm lại G3 theo thứ tự thực thi, không chạy lại (như m14_4 D8)
+
+- **Code:** `mark(name)` của script cấp một số thứ tự tăng dần cho mỗi mốc (`selected_written`, `a1_start`, `evaluation_start`), kèm `perf_counter_ns` và `time.time()` để tham khảo, và ghi `MARK <số> <tên>` vào log. G3 so bằng số thứ tự, không so bằng đồng hồ nữa. Không có thay đổi nào khác.
+- **Kiểm tra code:** chạy dev 1 lần (ra scratch) để kiểm đường code của `mark`, G3 PASS. Không chạy lại pipeline chính thức.
+- **Áp lên lần chạy chính thức 1** (`--stage recheck_g3`): log được ghi theo đúng thứ tự thực thi, nên số dòng của `SELECTED written`, `A1 start` và `evaluation start` trong `m12_30_run_log.txt` được dùng làm số thứ tự.
+- **Ghi kết quả vào `m12_30_gate_result.json`:**
+  - G3 giữ `status` gốc FAIL và thêm `status_original_run` (FAIL), cùng `recheck_D6` (trạng thái, số dòng, nguồn);
+  - cấp trên cùng thêm `overall_status_original_run` (FAIL) và `overall_status_after_D6`.
+  - Không xóa kết quả FAIL gốc. Bản gate gốc trước khi kiểm lại được giữ trong scratch.

@@ -14,6 +14,7 @@ prototype; no operational claim.
 Run from the repo root:
     python experiments/iot/m12/run_m12_30_stuck_exact.py --stage dev --out <scratch dir>  # seed 17, W 1/6 h, Node1 TRAIN
     python experiments/iot/m12/run_m12_30_stuck_exact.py --stage official                 # writes results/m12_30/
+    python experiments/iot/m12/run_m12_30_stuck_exact.py --stage recheck_g3               # D6 on official run 1
     python experiments/iot/m12/run_m12_30_stuck_exact.py --stage s1                       # only with a calibrated dict
     python experiments/iot/m12/run_m12_30_stuck_exact.py --stage m15_2                    # only with a calibrated dict
     python experiments/iot/m12/run_m12_30_stuck_exact.py --mirror                         # after the report
@@ -216,6 +217,45 @@ def a1_shares(prs, fn):
 
 
 # ----------------------------------------------------------------------------- gates
+SEQ = []
+
+
+def mark(name):
+    """D6: G3 compares execution order (a counter), not time.time(), whose ~15 ms resolution on Windows made
+    selected_written == a1_start in official run 1 (D5). perf_counter_ns is kept for information."""
+    m = {"seq": len(SEQ), "name": name, "perf_counter_ns": time.perf_counter_ns(), "unix": time.time()}
+    SEQ.append(m)
+    log(f"MARK {m['seq']} {name}")
+    return m
+
+
+G3_LOG_MARKS = {"selected_written": "SELECTED written", "a1_start": "A1 start", "evaluation_start": "evaluation start"}
+
+
+def recheck_g3():
+    """D6 applied to official run 1 (D5) without re-running anything: the order of its run log lines (the log is
+    appended in execution order) is the sequence. The original G3 result is kept; the recheck is added beside it."""
+    lines = open(os.path.join(OUT, P + "run_log.txt"), encoding="utf-8").read().splitlines()
+    seq = {k: next(i + 1 for i, l in enumerate(lines) if v in l) for k, v in G3_LOG_MARKS.items()}
+    ok = seq["selected_written"] < seq["a1_start"] and seq["selected_written"] < seq["evaluation_start"]
+    path = os.path.join(OUT, P + "gate_result.json")
+    gr = json.load(open(path, encoding="utf-8"))
+    g3 = next(g for g in gr["gates"] if g["gate_id"].startswith("G3"))
+    if "recheck_D6" in g3:
+        raise SystemExit("G3 already rechecked")
+    g3["status_original_run"] = g3["status"]
+    g3["recheck_D6"] = {"status": "PASS" if ok else "FAIL", "log_line_numbers": seq,
+                        "source": os.path.join(OUT, P + "run_log.txt"),
+                        "rule": "line number of 'SELECTED written' < 'A1 start' and < 'evaluation start' (D6); "
+                                "original status kept (time.time() equal, D5)"}
+    others = all(g["status"] in ("PASS", "NOT_APPLICABLE") for g in gr["gates"] if g is not g3)
+    gr["overall_status_original_run"] = gr["overall_status"]
+    gr["overall_status_after_D6"] = "PASS" if others and ok else "FAIL"
+    m28.write_text(path, jdump(gr, indent=2) + "\n")
+    print(f"G3 recheck (D6): {g3['recheck_D6']['status']} {seq}; original {g3['status_original_run']}; "
+          f"overall after D6 {gr['overall_status_after_D6']}")
+
+
 def gate_g1():
     ok, rows = m28.gate_g1()
     for f in ("m12_28_selected.json", "m12_28_grid_metrics.csv", "m12_28_events_placed.csv",
@@ -349,20 +389,20 @@ def main(stage, out=None, g5_ref=None):
                                     "rule": "FS <= 1 % on TRAIN, then max R24 (mean over seeds 17, 29), ties smaller W "
                                             "then c = 1.0 (m12_28 section 4)",
                                     "written_utc": datetime.now(timezone.utc).isoformat()}, indent=2) + "\n")
-    t_sel = time.time()
+    t_sel = mark("selected_written")
     log(f"SELECTED written {sel_path}: {jdump(selected)}")
 
     # ---- A1, evaluation (after the selection file)
     t_a1 = t_eval = None
     if not dev:
-        t_a1 = time.time()
+        t_a1 = mark("a1_start")
         log("A1 start (m15_2 value_60, rule wsr, exact)")
         a1, sup = a1_shares(prs, exact_rule)
         if not all(sup):
             raise SystemExit(f"A1: exact misses m15_2 STUCK labels at W1h c1: {sup}")
         m28.write_csv(a1, "m15_2_stuck_on_wsr.csv")
         log(f"A1 done: {len(a1)} rows; exact W1h c1 covers every m15_2 STUCK label ({len(sup)} nodes)")
-        t_eval = time.time()
+        t_eval = mark("evaluation_start")
         log("evaluation start")
         with rule(exact_rule):
             eval_rows, hdf = evaluation_rows(nodes, copies, ev, flags, prs, health=True)
@@ -374,9 +414,11 @@ def main(stage, out=None, g5_ref=None):
                           for d, g, w, c in zip(gm["direction"], gm["sensor_group"], gm["W_h"], gm["c"])]
     gm = gm.assign(method="exact", provenance=f"{m28.PROV_RAW} (FS, original grid); {m28.PROV_INJ} (R, injected copies)")
     m28.write_csv(gm, "grid_metrics.csv")
-    ok3 = dev or (t_sel < t_a1 and t_sel < t_eval)
+    ok3 = dev or (t_sel["seq"] < t_a1["seq"] and t_sel["seq"] < t_eval["seq"])  # D6: execution order, not clock
     gates.append({"gate_id": "G3_SELECTION_BEFORE_EVALUATION_AND_A1", "status": "PASS" if ok3 else "FAIL",
-                  "observed": {"selected_written_unix": t_sel, "a1_start_unix": t_a1, "evaluation_start_unix": t_eval}})
+                  "observed": {"selected_written": t_sel, "a1_start": t_a1, "evaluation_start": t_eval,
+                               "rule": "sequence number of selected.json written (fsynced) < A1 start and < "
+                                       "evaluation start (D6)"}})
     log(f"G3 {gates[-1]['status']}")
 
     verdict = None
@@ -480,7 +522,7 @@ def mirror():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["dev", "dev_dict", "official", "s1", "m15_2"])
+    ap.add_argument("--stage", choices=["dev", "dev_dict", "official", "recheck_g3", "s1", "m15_2"])
     ap.add_argument("--out", default=None)
     ap.add_argument("--mirror", action="store_true")
     ap.add_argument("--g5-ref", default=None)
@@ -493,6 +535,8 @@ if __name__ == "__main__":
         main("dev", a.out, a.g5_ref) if a.stage == "dev" else dev_dict_check(a.out)
     elif a.stage == "official":
         main("official")
+    elif a.stage == "recheck_g3":
+        recheck_g3()
     elif a.stage in ("s1", "m15_2"):
         cal = getattr(thresholds_mod, DICT_NAME, None)
         if cal is None:
