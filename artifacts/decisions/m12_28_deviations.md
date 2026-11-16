@@ -80,3 +80,8 @@ Plan: `artifacts/decisions/m12_28_plan.md` (`6a3ce7d`) và addendum `m12_28_plan
 - `check_stuck_sensor(..., min_coverage=1.0)`: số mẫu cần có = max(2, ⌈c · ⌈W / chu kỳ⌉⌉). Với c = 1,0, kết quả chỉ khác code cũ khi ⌈W / chu kỳ⌉ = 1. Khi đó phương sai của 1 mẫu là NaN, nên mask vẫn không đổi.
 - `apply_qc` đọc `thresholds.get("stuck_min_coverage", 1.0)`. `apply_qc_v2` đi qua `apply_qc`, và `v2_thresholds` sao chép sâu nên giữ khóa này.
 - `CALIBRATED_THIRD_PARTY_M12_28` là bản sao sâu của placeholder, thay `stuck_window`, thêm `stuck_min_coverage`, `status`, `source` và `valid_for`. Dict placeholder không đổi.
+
+## Sau lần chạy chính thức (2026-11-16)
+
+- Chạy chính thức 1 lần (`eecab98`, 61 s): G1–G5 PASS, Q28 `NOT_CALIBRATED`. Không sửa code hay deviation nào sau khi xem kết quả, không chạy lại.
+- Vì verdict là `NOT_CALIBRATED`, các mục D6 (A2, S1) và D7 (sửa `src/`) không được thực hiện: `src/` không đổi, không có `CALIBRATED_THIRD_PARTY_M12_28`, không có `m12_28_s1_fusion.csv`, `m12_28_m15_2_rerun.csv`, `m12_28_m15_2_episodes.csv`. Code của hai stage `s1`, `m15_2` vẫn nằm trong script, chưa từng chạy.

@@ -1,0 +1,604 @@
+{
+  "task": "m12_28",
+  "stage": "official",
+  "overall_status": "PASS",
+  "plan_commit": "6a3ce7d",
+  "deviations_commit": "eecab98",
+  "gates": [
+    {
+      "gate_id": "G1_SHA256",
+      "status": "PASS",
+      "observed": [
+        {
+          "file": "Processed_Node1.csv",
+          "observed": "3745f1001e43964e5c647a549e5ad88600800c19d38734bc3829c07901a0091c",
+          "expected": "3745f1001e43964e5c647a549e5ad88600800c19d38734bc3829c07901a0091c",
+          "pass": true
+        },
+        {
+          "file": "Processed_Node2.csv",
+          "observed": "db04ec1d0055d5898624c54d921b5f0fe6f518e546844fc7919f1b72d6ec4b43",
+          "expected": "db04ec1d0055d5898624c54d921b5f0fe6f518e546844fc7919f1b72d6ec4b43",
+          "pass": true
+        },
+        {
+          "file": "Node1_Detected_Anomalies.csv",
+          "observed": "e03f69517baa7fc715fe095f7e04be5b4f9e731386e8f87f286524ab226ae855",
+          "expected": "e03f69517baa7fc715fe095f7e04be5b4f9e731386e8f87f286524ab226ae855",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "gate_id": "G2_INJECTION_REPRODUCIBLE",
+      "status": "PASS",
+      "observed": {
+        "events_equal": true,
+        "values_equal_nan_aware": true,
+        "n_copies": 40,
+        "n_events": 2215
+      }
+    },
+    {
+      "gate_id": "G3_SELECTION_BEFORE_EVALUATION",
+      "status": "PASS",
+      "observed": {
+        "selected_written_unix": 1794812349.5688617,
+        "a1_start_unix": 1794812349.569861,
+        "evaluation_start_unix": 1794812350.0230966,
+        "rule": "selected.json written and fsynced before the first evaluation metric and A1"
+      }
+    },
+    {
+      "gate_id": "G4_TESTS_PLACEHOLDER",
+      "status": "PASS",
+      "observed": {
+        "pytest_returncode": 0,
+        "pytest_summary": "230 passed in 43.84s",
+        "placeholder_unchanged": true
+      }
+    },
+    {
+      "gate_id": "G5_RULE_EQUALS_CHECK_STUCK_SENSOR",
+      "status": "PASS",
+      "observed": {
+        "n_compared": 198408,
+        "n_differ": 0,
+        "rows": [
+          {
+            "node": "Node1",
+            "W_h": 1,
+            "sensor": "Soil20cm",
+            "n_bins": 3526,
+            "n_ref": 1271,
+            "n_rule": 1271,
+            "n_differ": 0,
+            "n_exact_equal_windows": 1705,
+            "n_exact_equal_not_flagged_float_residue": 434
+          },
+          {
+            "node": "Node1",
+            "W_h": 1,
+            "sensor": "Soil40cm",
+            "n_bins": 3526,
+            "n_ref": 1162,
+            "n_rule": 1162,
+            "n_differ": 0,
+            "n_exact_equal_windows": 1323,
+            "n_exact_equal_not_flagged_float_residue": 161
+          },
+          {
+            "node": "Node1",
+            "W_h": 1,
+            "sensor": "Soil60cm",
+            "n_bins": 3526,
+            "n_ref": 850,
+            "n_rule": 850,
+            "n_differ": 0,
+            "n_exact_equal_windows": 1276,
+            "n_exact_equal_not_flagged_float_residue": 426
+          },
+          {
+            "node": "Node1",
+            "W_h": 1,
+            "sensor": "Temperature",
+            "n_bins": 3526,
+            "n_ref": 738,
+            "n_rule": 738,
+            "n_differ": 0,
+            "n_exact_equal_windows": 919,
+            "n_exact_equal_not_flagged_float_residue": 181
+          },
+          {
+            "node": "Node1",
+            "W_h": 2,
+            "sensor": "Soil20cm",
+            "n_bins": 3526,
+            "n_ref": 786,
+            "n_rule": 786,
+            "n_differ": 0,
+            "n_exact_equal_windows": 1463,
+            "n_exact_equal_not_flagged_float_residue": 677
+          },
+          {
+            "node": "Node1",
+            "W_h": 2,
+            "sensor": "Soil40cm",
+            "n_bins": 3526,
+            "n_ref": 651,
+            "n_rule": 651,
+            "n_differ": 0,
+            "n_exact_equal_windows": 845,
+            "n_exact_equal_not_flagged_float_residue": 194
+          },
+          {
+            "node": "Node1",
+            "W_h": 2,
+            "sensor": "Soil60cm",
+            "n_bins": 3526,
+            "n_ref": 372,
+            "n_rule": 372,
+            "n_differ": 0,
+            "n_exact_equal_windows": 849,
+            "n_exact_equal_not_flagged_float_residue": 477
+          },
+          {
+            "node": "Node1",
+            "W_h": 2,
+            "sensor": "Temperature",
+            "n_bins": 3526,
+            "n_ref": 286,
+            "n_rule": 286,
+            "n_differ": 0,
+            "n_exact_equal_windows": 443,
+            "n_exact_equal_not_flagged_float_residue": 157
+          },
+          {
+            "node": "Node1",
+            "W_h": 3,
+            "sensor": "Soil20cm",
+            "n_bins": 3526,
+            "n_ref": 627,
+            "n_rule": 627,
+            "n_differ": 0,
+            "n_exact_equal_windows": 1316,
+            "n_exact_equal_not_flagged_float_residue": 689
+          },
+          {
+            "node": "Node1",
+            "W_h": 3,
+            "sensor": "Soil40cm",
+            "n_bins": 3526,
+            "n_ref": 85,
+            "n_rule": 85,
+            "n_differ": 0,
+            "n_exact_equal_windows": 582,
+            "n_exact_equal_not_flagged_float_residue": 497
+          },
+          {
+            "node": "Node1",
+            "W_h": 3,
+            "sensor": "Soil60cm",
+            "n_bins": 3526,
+            "n_ref": 249,
+            "n_rule": 249,
+            "n_differ": 0,
+            "n_exact_equal_windows": 640,
+            "n_exact_equal_not_flagged_float_residue": 391
+          },
+          {
+            "node": "Node1",
+            "W_h": 3,
+            "sensor": "Temperature",
+            "n_bins": 3526,
+            "n_ref": 126,
+            "n_rule": 126,
+            "n_differ": 0,
+            "n_exact_equal_windows": 217,
+            "n_exact_equal_not_flagged_float_residue": 91
+          },
+          {
+            "node": "Node1",
+            "W_h": 6,
+            "sensor": "Soil20cm",
+            "n_bins": 3526,
+            "n_ref": 673,
+            "n_rule": 673,
+            "n_differ": 0,
+            "n_exact_equal_windows": 1026,
+            "n_exact_equal_not_flagged_float_residue": 353
+          },
+          {
+            "node": "Node1",
+            "W_h": 6,
+            "sensor": "Soil40cm",
+            "n_bins": 3526,
+            "n_ref": 16,
+            "n_rule": 16,
+            "n_differ": 0,
+            "n_exact_equal_windows": 210,
+            "n_exact_equal_not_flagged_float_residue": 194
+          },
+          {
+            "node": "Node1",
+            "W_h": 6,
+            "sensor": "Soil60cm",
+            "n_bins": 3526,
+            "n_ref": 210,
+            "n_rule": 210,
+            "n_differ": 0,
+            "n_exact_equal_windows": 320,
+            "n_exact_equal_not_flagged_float_residue": 110
+          },
+          {
+            "node": "Node1",
+            "W_h": 6,
+            "sensor": "Temperature",
+            "n_bins": 3526,
+            "n_ref": 5,
+            "n_rule": 5,
+            "n_differ": 0,
+            "n_exact_equal_windows": 21,
+            "n_exact_equal_not_flagged_float_residue": 16
+          },
+          {
+            "node": "Node1",
+            "W_h": 12,
+            "sensor": "Soil20cm",
+            "n_bins": 3526,
+            "n_ref": 791,
+            "n_rule": 791,
+            "n_differ": 0,
+            "n_exact_equal_windows": 791,
+            "n_exact_equal_not_flagged_float_residue": 0
+          },
+          {
+            "node": "Node1",
+            "W_h": 12,
+            "sensor": "Soil40cm",
+            "n_bins": 3526,
+            "n_ref": 0,
+            "n_rule": 0,
+            "n_differ": 0,
+            "n_exact_equal_windows": 14,
+            "n_exact_equal_not_flagged_float_residue": 14
+          },
+          {
+            "node": "Node1",
+            "W_h": 12,
+            "sensor": "Soil60cm",
+            "n_bins": 3526,
+            "n_ref": 105,
+            "n_rule": 105,
+            "n_differ": 0,
+            "n_exact_equal_windows": 120,
+            "n_exact_equal_not_flagged_float_residue": 15
+          },
+          {
+            "node": "Node1",
+            "W_h": 12,
+            "sensor": "Temperature",
+            "n_bins": 3526,
+            "n_ref": 0,
+            "n_rule": 0,
+            "n_differ": 0,
+            "n_exact_equal_windows": 0,
+            "n_exact_equal_not_flagged_float_residue": 0
+          },
+          {
+            "node": "Node1",
+            "W_h": 24,
+            "sensor": "Soil20cm",
+            "n_bins": 3526,
+            "n_ref": 0,
+            "n_rule": 0,
+            "n_differ": 0,
+            "n_exact_equal_windows": 610,
+            "n_exact_equal_not_flagged_float_residue": 610
+          },
+          {
+            "node": "Node1",
+            "W_h": 24,
+            "sensor": "Soil40cm",
+            "n_bins": 3526,
+            "n_ref": 0,
+            "n_rule": 0,
+            "n_differ": 0,
+            "n_exact_equal_windows": 0,
+            "n_exact_equal_not_flagged_float_residue": 0
+          },
+          {
+            "node": "Node1",
+            "W_h": 24,
+            "sensor": "Soil60cm",
+            "n_bins": 3526,
+            "n_ref": 33,
+            "n_rule": 33,
+            "n_differ": 0,
+            "n_exact_equal_windows": 33,
+            "n_exact_equal_not_flagged_float_residue": 0
+          },
+          {
+            "node": "Node1",
+            "W_h": 24,
+            "sensor": "Temperature",
+            "n_bins": 3526,
+            "n_ref": 0,
+            "n_rule": 0,
+            "n_differ": 0,
+            "n_exact_equal_windows": 0,
+            "n_exact_equal_not_flagged_float_residue": 0
+          },
+          {
+            "node": "Node2",
+            "W_h": 1,
+            "sensor": "Soil20cm",
+            "n_bins": 4741,
+            "n_ref": 567,
+            "n_rule": 567,
+            "n_differ": 0,
+            "n_exact_equal_windows": 859,
+            "n_exact_equal_not_flagged_float_residue": 292
+          },
+          {
+            "node": "Node2",
+            "W_h": 1,
+            "sensor": "Soil40cm",
+            "n_bins": 4741,
+            "n_ref": 3165,
+            "n_rule": 3165,
+            "n_differ": 0,
+            "n_exact_equal_windows": 3183,
+            "n_exact_equal_not_flagged_float_residue": 18
+          },
+          {
+            "node": "Node2",
+            "W_h": 1,
+            "sensor": "Soil60cm",
+            "n_bins": 4741,
+            "n_ref": 1809,
+            "n_rule": 1809,
+            "n_differ": 0,
+            "n_exact_equal_windows": 3423,
+            "n_exact_equal_not_flagged_float_residue": 1614
+          },
+          {
+            "node": "Node2",
+            "W_h": 1,
+            "sensor": "Temperature",
+            "n_bins": 4741,
+            "n_ref": 647,
+            "n_rule": 647,
+            "n_differ": 0,
+            "n_exact_equal_windows": 1445,
+            "n_exact_equal_not_flagged_float_residue": 798
+          },
+          {
+            "node": "Node2",
+            "W_h": 2,
+            "sensor": "Soil20cm",
+            "n_bins": 4741,
+            "n_ref": 116,
+            "n_rule": 116,
+            "n_differ": 0,
+            "n_exact_equal_windows": 385,
+            "n_exact_equal_not_flagged_float_residue": 269
+          },
+          {
+            "node": "Node2",
+            "W_h": 2,
+            "sensor": "Soil40cm",
+            "n_bins": 4741,
+            "n_ref": 1229,
+            "n_rule": 1229,
+            "n_differ": 0,
+            "n_exact_equal_windows": 2699,
+            "n_exact_equal_not_flagged_float_residue": 1470
+          },
+          {
+            "node": "Node2",
+            "W_h": 2,
+            "sensor": "Soil60cm",
+            "n_bins": 4741,
+            "n_ref": 1335,
+            "n_rule": 1335,
+            "n_differ": 0,
+            "n_exact_equal_windows": 2899,
+            "n_exact_equal_not_flagged_float_residue": 1564
+          },
+          {
+            "node": "Node2",
+            "W_h": 2,
+            "sensor": "Temperature",
+            "n_bins": 4741,
+            "n_ref": 163,
+            "n_rule": 163,
+            "n_differ": 0,
+            "n_exact_equal_windows": 736,
+            "n_exact_equal_not_flagged_float_residue": 573
+          },
+          {
+            "node": "Node2",
+            "W_h": 3,
+            "sensor": "Soil20cm",
+            "n_bins": 4741,
+            "n_ref": 125,
+            "n_rule": 125,
+            "n_differ": 0,
+            "n_exact_equal_windows": 240,
+            "n_exact_equal_not_flagged_float_residue": 115
+          },
+          {
+            "node": "Node2",
+            "W_h": 3,
+            "sensor": "Soil40cm",
+            "n_bins": 4741,
+            "n_ref": 1031,
+            "n_rule": 1031,
+            "n_differ": 0,
+            "n_exact_equal_windows": 2401,
+            "n_exact_equal_not_flagged_float_residue": 1370
+          },
+          {
+            "node": "Node2",
+            "W_h": 3,
+            "sensor": "Soil60cm",
+            "n_bins": 4741,
+            "n_ref": 0,
+            "n_rule": 0,
+            "n_differ": 0,
+            "n_exact_equal_windows": 2549,
+            "n_exact_equal_not_flagged_float_residue": 2549
+          },
+          {
+            "node": "Node2",
+            "W_h": 3,
+            "sensor": "Temperature",
+            "n_bins": 4741,
+            "n_ref": 292,
+            "n_rule": 292,
+            "n_differ": 0,
+            "n_exact_equal_windows": 402,
+            "n_exact_equal_not_flagged_float_residue": 110
+          },
+          {
+            "node": "Node2",
+            "W_h": 6,
+            "sensor": "Soil20cm",
+            "n_bins": 4741,
+            "n_ref": 57,
+            "n_rule": 57,
+            "n_differ": 0,
+            "n_exact_equal_windows": 103,
+            "n_exact_equal_not_flagged_float_residue": 46
+          },
+          {
+            "node": "Node2",
+            "W_h": 6,
+            "sensor": "Soil40cm",
+            "n_bins": 4741,
+            "n_ref": 1913,
+            "n_rule": 1913,
+            "n_differ": 0,
+            "n_exact_equal_windows": 1926,
+            "n_exact_equal_not_flagged_float_residue": 13
+          },
+          {
+            "node": "Node2",
+            "W_h": 6,
+            "sensor": "Soil60cm",
+            "n_bins": 4741,
+            "n_ref": 784,
+            "n_rule": 784,
+            "n_differ": 0,
+            "n_exact_equal_windows": 1867,
+            "n_exact_equal_not_flagged_float_residue": 1083
+          },
+          {
+            "node": "Node2",
+            "W_h": 6,
+            "sensor": "Temperature",
+            "n_bins": 4741,
+            "n_ref": 33,
+            "n_rule": 33,
+            "n_differ": 0,
+            "n_exact_equal_windows": 57,
+            "n_exact_equal_not_flagged_float_residue": 24
+          },
+          {
+            "node": "Node2",
+            "W_h": 12,
+            "sensor": "Soil20cm",
+            "n_bins": 4741,
+            "n_ref": 12,
+            "n_rule": 12,
+            "n_differ": 0,
+            "n_exact_equal_windows": 22,
+            "n_exact_equal_not_flagged_float_residue": 10
+          },
+          {
+            "node": "Node2",
+            "W_h": 12,
+            "sensor": "Soil40cm",
+            "n_bins": 4741,
+            "n_ref": 1462,
+            "n_rule": 1462,
+            "n_differ": 0,
+            "n_exact_equal_windows": 1503,
+            "n_exact_equal_not_flagged_float_residue": 41
+          },
+          {
+            "node": "Node2",
+            "W_h": 12,
+            "sensor": "Soil60cm",
+            "n_bins": 4741,
+            "n_ref": 976,
+            "n_rule": 976,
+            "n_differ": 0,
+            "n_exact_equal_windows": 1053,
+            "n_exact_equal_not_flagged_float_residue": 77
+          },
+          {
+            "node": "Node2",
+            "W_h": 12,
+            "sensor": "Temperature",
+            "n_bins": 4741,
+            "n_ref": 0,
+            "n_rule": 0,
+            "n_differ": 0,
+            "n_exact_equal_windows": 0,
+            "n_exact_equal_not_flagged_float_residue": 0
+          },
+          {
+            "node": "Node2",
+            "W_h": 24,
+            "sensor": "Soil20cm",
+            "n_bins": 4741,
+            "n_ref": 0,
+            "n_rule": 0,
+            "n_differ": 0,
+            "n_exact_equal_windows": 0,
+            "n_exact_equal_not_flagged_float_residue": 0
+          },
+          {
+            "node": "Node2",
+            "W_h": 24,
+            "sensor": "Soil40cm",
+            "n_bins": 4741,
+            "n_ref": 0,
+            "n_rule": 0,
+            "n_differ": 0,
+            "n_exact_equal_windows": 1068,
+            "n_exact_equal_not_flagged_float_residue": 1068
+          },
+          {
+            "node": "Node2",
+            "W_h": 24,
+            "sensor": "Soil60cm",
+            "n_bins": 4741,
+            "n_ref": 261,
+            "n_rule": 261,
+            "n_differ": 0,
+            "n_exact_equal_windows": 261,
+            "n_exact_equal_not_flagged_float_residue": 0
+          },
+          {
+            "node": "Node2",
+            "W_h": 24,
+            "sensor": "Temperature",
+            "n_bins": 4741,
+            "n_ref": 0,
+            "n_rule": 0,
+            "n_differ": 0,
+            "n_exact_equal_windows": 0,
+            "n_exact_equal_not_flagged_float_residue": 0
+          }
+        ]
+      }
+    }
+  ],
+  "verdict": {
+    "verdict": "NOT_CALIBRATED",
+    "final_pair": null
+  }
+}
