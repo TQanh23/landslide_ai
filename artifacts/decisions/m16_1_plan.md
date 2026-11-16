@@ -36,7 +36,7 @@ Kết quả mới duy nhất: mức ghép của `TT_2017` tại vị trí Trạm
 - G2: `MCC_S1`, QC placeholder, cả hai quy tắc, trùng `m15_2_fused_timeline.parquet` ca A trên mọi cột chung (NaN-aware).
 - G3: `MCC_S1` và nút `TT_2017` với dict m12_30 tái lập tỷ lệ `health_ok`, `NODE_DEGRADED` và nhãn QC 60 cm của `m12_30_m15_2_rerun.csv` và `m12_30_s1_fusion.csv` (chỉ phần không phụ thuộc vị trí với `TT_2017`).
 - G4: `TT_2017`: t_FS = 2017-10-10 22:00 UTC; alarm WSR trước pipeline trùng m15_2 G1(b); phát hiện và lead trùng `m14_4_episodes.csv`.
-- G5: `PUKRONGTA`, QC placeholder, cờ QC và health trùng đầu ra m12_6 (`artifacts/results/m12_6/`) trên các cột chung.
+- G5: `PUKRONGTA`, QC placeholder: số ô theo cờ QC và theo health của từng node × sensor trùng `m12_6_qc_summary.csv` và `m12_6_health_summary.csv` (m12_6 chỉ mirror bảng tổng hợp).
 - G6: ở mọi kịch bản có ghép, cùng chuỗi nút thì mức ở lớp 1 ≥ lớp 2 ≥ lớp 3 (trừ `NODE_DEGRADED`), như G4 của m15_2; 3 vị trí `TT_2017` đúng lớp và trong miền.
 - G7: mọi dòng có `provenance` hợp lệ theo invariant 4; không dòng nào trộn nhãn. `pytest tests/` và smoke test PASS.
 - Mọi kiểm thứ tự trong log dùng bộ đếm tăng dần, không dùng `time.time()` (bài học m14_4 D7, m12_30 D5).
