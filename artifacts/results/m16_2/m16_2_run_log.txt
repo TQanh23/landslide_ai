@@ -1,0 +1,24 @@
+2026-11-16T11:14:09+00:00 m16_2 start; stage official; plan 0dbf6bc; deviations 791aee4; uncommitted: none
+2026-11-16T11:14:11+00:00 m16_1 pack SHA256: 13 files match m16_1_mirror_manifest.json (D:\landslide_ai\artifacts\results\m16_1)
+2026-11-16T11:14:11+00:00 MARK 0 server start (port 65183)
+2026-11-16T11:14:20+00:00 page cold_start (first open of the app, not gated): 5.40 s
+2026-11-16T11:14:20+00:00 MARK 1 cold start done
+2026-11-16T11:14:27+00:00 page map: 2.80 s
+2026-11-16T11:14:34+00:00 page node: 3.27 s
+2026-11-16T11:14:42+00:00 page replay: 3.37 s
+2026-11-16T11:14:47+00:00 page about: 1.69 s
+2026-11-16T11:14:55+00:00 page replay_step6_low: 3.25 s
+2026-11-16T11:15:01+00:00 page map_mcc_s1: 1.84 s
+2026-11-16T11:15:09+00:00 page node_mcc_s1: 3.39 s
+2026-11-16T11:15:17+00:00 page node_pukrongta: 4.04 s
+2026-11-16T11:15:23+00:00 page map_placeholder: 2.23 s
+2026-11-16T11:15:23+00:00 MARK 2 server stopped
+2026-11-16T11:15:23+00:00 MARK 3 pytest start
+2026-11-16T11:19:13+00:00 pytest run 1: rc 0, completed True, 355 passed in 226.04s (0:03:46)
+2026-11-16T11:19:15+00:00 G4_SCREENSHOTS PASS
+2026-11-16T11:19:15+00:00 G5_PAGE_TIME PASS
+2026-11-16T11:19:15+00:00 G1_APPTEST_ALL_PAGES PASS
+2026-11-16T11:19:15+00:00 G2_BANNER_PROVENANCE_WORDS PASS
+2026-11-16T11:19:15+00:00 G3_REPLAY_NUMBERS PASS
+2026-11-16T11:19:15+00:00 G6_PYTEST_SMOKE PASS
+2026-11-16T11:19:15+00:00 m16_2 done: [('G1_APPTEST_ALL_PAGES', 'PASS'), ('G2_BANNER_PROVENANCE_WORDS', 'PASS'), ('G3_REPLAY_NUMBERS', 'PASS'), ('G4_SCREENSHOTS', 'PASS'), ('G5_PAGE_TIME', 'PASS'), ('G6_PYTEST_SMOKE', 'PASS')]; overall PASS
