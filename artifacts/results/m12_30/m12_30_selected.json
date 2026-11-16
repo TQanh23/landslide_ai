@@ -1,0 +1,27 @@
+{
+  "stage": "official",
+  "method": "exact",
+  "selected": {
+    "A:soil_moisture": "NO_CANDIDATE",
+    "A:temperature": {
+      "W_h": 6,
+      "c": 1.0,
+      "FS": 0.009931719428926133,
+      "R24": 1.0
+    },
+    "B:soil_moisture": {
+      "W_h": 24,
+      "c": 1.0,
+      "FS": 0.005623648161499639,
+      "R24": 1.0
+    },
+    "B:temperature": {
+      "W_h": 6,
+      "c": 1.0,
+      "FS": 0.006329113924050633,
+      "R24": 1.0
+    }
+  },
+  "rule": "FS <= 1 % on TRAIN, then max R24 (mean over seeds 17, 29), ties smaller W then c = 1.0 (m12_28 section 4)",
+  "written_utc": "2026-11-16T07:33:38.215052+00:00"
+}

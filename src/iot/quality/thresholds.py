@@ -8,6 +8,8 @@ measurements, and are to be calibrated in a later step.
 Durations replace the M11 sample counts (m12_1 deviations D1-D3); at a 10-minute
 sampling period they reproduce M11 exactly.
 """
+import copy
+
 import pandas as pd
 
 PLACEHOLDER_UNCALIBRATED = {
@@ -27,4 +29,19 @@ PLACEHOLDER_UNCALIBRATED = {
     "stuck_window": pd.Timedelta(minutes=60),
     # M11: 3 consecutive MISSING/OUTLIER -> FAILED (3 x 10 min). D3.
     "health_failed_duration": pd.Timedelta(minutes=30),
+}
+
+# m12_30 (pre-registered, invariant 6): Q30 PARTIAL, only direction B passed (selected on Node2 TRAIN; evaluated on
+# Node2 TEST and all of Node1); direction A had NO_CANDIDATE. Optional, never the default. Everything except the
+# three STUCK keys is copied from PLACEHOLDER_UNCALIBRATED.
+CALIBRATED_THIRD_PARTY_M12_30 = {
+    **{k: copy.deepcopy(v) for k, v in PLACEHOLDER_UNCALIBRATED.items() if k not in ("status", "source")},
+    "status": "CALIBRATED_THIRD_PARTY_M12_30",
+    "source": "m12_30 (artifacts/results/m12_30/m12_30_verdict.json): STUCK grid re-run with exact equality; "
+              "verdict PARTIAL, pair from direction B only",
+    "valid_for": "Pukrongta LoRaWAN capacitive soil moisture at 1 % resolution (THIRD_PARTY_SENSOR, dry season); "
+                 "lab nodes must be recalibrated; other thresholds are still PLACEHOLDER_UNCALIBRATED",
+    "stuck_window": pd.Timedelta(hours=24),
+    "stuck_min_coverage": 1.0,
+    "stuck_method": "exact",
 }
