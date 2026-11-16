@@ -1,0 +1,286 @@
+{
+  "stage": "official",
+  "plan_commit": "20c0931",
+  "deviations_commit": "f0a50ae",
+  "inputs_sha256": {
+    "m14_2/m14_2_hydrus_obs.parquet": "fbe5bc81dc210a469ab7971ec515a712c6d5deab1c3733fbd15f0f5bc739a8ae",
+    "m14_2/m14_2_fs_hourly.parquet": "1fb244d84af40bea301d77f18b0bf8924af38f596dc31fdff6ff0a27874a6f60",
+    "m14_2/m14_2_events.csv": "6d4261390a47db2bd78d4c5e03d9bbb9c5b41a91620821acde5f303382d0840b",
+    "m14_2/m14_2_w1_lead.csv": "f8f7816186605dcdc1e6eb8f6e528fff08b8e7b3ee5586f635a9e30d3d6934e1",
+    "m14_2/m14_2_run_status.csv": "eac865c36dc9c2058ed02ae86fa9186f74824f664509bd92b07692f1614b65a5",
+    "m14_2/m14_2_sites.csv": "6b5676afc52ce8f818af3d6e11afb765cb8b7a27c1fcf7eb58b2c54f0d43207e",
+    "m14_3/m14_3_cell_metrics.csv": "0021bc8e3327a2cc90c66fb2ba448e59877d57ead76e446a94328ba595d5ee21",
+    "m14_3/m14_3_environment.json": "62a7957d6c7eb868c73ac3ab414d6e96ad8268d397e00c4081472570dd7578e1",
+    "m14_3/m14_3_episodes.csv": "27b1164be02e84d3baef7cc53c089bd9daef1b1bd2360a92c0ac910d621e9f3d",
+    "m14_3/m14_3_experiment_config.json": "0bbc361a36b5e0b66c804ce43fc6cb196c85d5d750443e34bb0e3a7aa9a5a1d4",
+    "m14_3/m14_3_false_alarms.csv": "f977833313928cd2cf941d03f071fd62cf37d3d45c8c76b9e55faabf11fdf7b1",
+    "m14_3/m14_3_fig_episodes.pdf": "f15df4a69c5de0d2e29e84505a3cbf64b36b7be82ea1664c1df781ee5c180c34",
+    "m14_3/m14_3_fig_episodes.png": "31bbcd05df569d0e13b45b7b1e135be2169b6312010351b33fadac7df755aced",
+    "m14_3/m14_3_gate_result.json": "1999f8368c496fffc38a28972f0fe8f205cebfdd30c7cbb570f44792c5e46fb7",
+    "m14_3/m14_3_report.md": "8a1dd2b5c31c9ea4484901a525483bea5827f35111a93879f3e48619b8d6c7fc",
+    "m14_3/m14_3_run_log.txt": "b49212bedb1f6e7b9bac40015b22088513b33d66a1385ca689908d9146432ca1",
+    "m14_3/m14_3_selected.json": "84232328dd6bc6898bd8ec0f863aa118402698b0c5e362d9f97798fc5d47e04a",
+    "m14_3/m14_3_verdict.json": "1ebbc9253ea57a40c5e8ab46979aab57d4647b476f32db165193827390845bcd",
+    "m14_4/m14_4_cell_metrics.csv": "9fa8b62586acfe13a8dbb5567fdf391f36f59d07fa67902fbe7b3586dc749c30",
+    "m14_4/m14_4_environment.json": "59b2d37f44d810d49b78e99d93fca4d590d50f3cb8a6b4c8af8f2f5b1c810445",
+    "m14_4/m14_4_episodes.csv": "382d470f165479290f666ce2c9dde751e742236f52db72050e97f466d3532837",
+    "m14_4/m14_4_experiment_config.json": "673a4f43210b5ee83a2a4eb33d2f4a2bfa477c8e5b43fc2910bf517e3b378c77",
+    "m14_4/m14_4_false_alarms.csv": "028b6f7b99c49b5427316ee231929974495ef8354afc7f8bfe8e324498634ed5",
+    "m14_4/m14_4_fig_episodes.pdf": "b707a599ca0d2c5f3f1e55821ba0d5683f78970433747211d6223ce3ad8cb576",
+    "m14_4/m14_4_fig_episodes.png": "b0d38efdf57d73fe862315a0c4cb1bffd12716eacecf60da2f6a121b78118ac1",
+    "m14_4/m14_4_gate_result.json": "56161ff17d5c564b6a4aa9b15b2ccd4ec5b4db06ea64dcdd923133331f61c1ca",
+    "m14_4/m14_4_paired.csv": "6d2bcdf62fea78ab0ffc5798bf13b15b1df9188d94a8df88bb68e4287c7fdc85",
+    "m14_4/m14_4_report.md": "b5cd29e83eef86f4b3c9daa907590aef90e8769f3e1d7b437c77c393d660116a",
+    "m14_4/m14_4_run_log.txt": "e04d2742e53316f11968125d3c0b7e9365936606eb59563972f0cb36c3aad9b4",
+    "m14_4/m14_4_selected.json": "88c9719fb1098a145bc10b35c7b77cf944f5f4c2100b184344c82d537774b292",
+    "m14_4/m14_4_verdict.json": "a38b3bb5c0220a1bb18d42d9d7de05460d88d2d59316ca8fffafba99273d0d4b",
+    "m15_1/m15_1_environment.json": "f87e9b4e919e1e51239110b4f4fba6b7dd308927f5fc3d1febd9c185c6e958bb",
+    "m15_1/m15_1_experiment_config.json": "6a92ec266c19777ef8fd3bc22a560d61b49de72a6a91c6d6530cad54f5cb602d",
+    "m15_1/m15_1_fig_levels.pdf": "c083011d1e43073fa02acbec819ed9777e72de0923bf63ae728b59a9aa6e31b7",
+    "m15_1/m15_1_fig_levels.png": "e973f6e497a346853b7091eb5ed6fc187baaa4799898fb371e6f2f97fcff31a8",
+    "m15_1/m15_1_fig_map.pdf": "4ba38e3028cfa3e8a714e62186e4c455d50e73e8cee12ca30242cc60c92667b6",
+    "m15_1/m15_1_fig_map.png": "cbba4ff3e1cb7d12b03cb4f1e290845afc29145292211e27616ad6744ae0cef6",
+    "m15_1/m15_1_fused_timeline.parquet": "44819cf8a50a00423b5490fc332049ffdaae0ddf7da925e96f98cae33e6d0a7f",
+    "m15_1/m15_1_gate_result.json": "f78e9f9131bfc5ae0ad4aee90d0a68641d759bdaf9094bd7cfad79837a6ad2e0",
+    "m15_1/m15_1_level_durations.csv": "a1152f6112c35b1dbfebae08ba73278d3649be503478603f654737053fd198ca",
+    "m15_1/m15_1_node_health_summary.csv": "76bcda1bd0e175c4631390a55c0ae139322ff83f049d4f24b07497e8b1501ee8",
+    "m15_1/m15_1_node_sites.csv": "2c1a5e43d813d1d3aa6430ad46c88400d462c1e20efcac2d9ec533cd3516b999",
+    "m15_1/m15_1_raster_check.csv": "d735c1fa74a95eccaf1652d2065d13fe5968fd2b2bf060f2078767d1b4f2212f",
+    "m15_1/m15_1_report.md": "d4c63adee02a65c17890f86333802b6e35045555752516c9978c39c46004e4aa",
+    "m15_1/m15_1_run_log.txt": "df2887bf69891eec52a77884bef5a07f51db578c2021bedb97777962345737bd",
+    "m15_2/m15_2_environment.json": "0f563e85f2071e3ddb57878134357eac5277ed7dffcd226ade699fc44d49a929",
+    "m15_2/m15_2_episode_levels.csv": "015809f521474f2885693dbcd5d4e209725c17cac30c2deb4c667f5af5bf7cd7",
+    "m15_2/m15_2_experiment_config.json": "2a5a54c40c50703871848222d56e04152f4bc85ef030da7e8a35bebf0ae3385b",
+    "m15_2/m15_2_fig_episodes.pdf": "7a685ba099760c7aa1aeef683c2717f22e12029d217b0a9fe091085063430721",
+    "m15_2/m15_2_fig_episodes.png": "b02c6fe1a81d8f818d88fff9cdbc16dfa8164c141d537ec8c4bb5fbdb1a3d0a1",
+    "m15_2/m15_2_fused_timeline.parquet": "20eef60c7ff5f79ee85c385939aaa78e4e1f0c12cd157a9568ec4d9b285c5949",
+    "m15_2/m15_2_gate_result.json": "bccc158e6fa96bcd5decf6dc1f8fe74f130d5c1d7c386f99c4bbb64ee01916e4",
+    "m15_2/m15_2_level_durations.csv": "e81e7566f1765be090c4fc5a4f8b308d5492f02ee0a06f8d0a33fc8915fcbd8e",
+    "m15_2/m15_2_port_check.csv": "a1f25f008c8f0bb56e9525151e835d2c56661f3ec35d03928c968a1bd87177d8",
+    "m15_2/m15_2_report.md": "7eaffc9249f2b54bb1661d3ee2723025320574654da17cb9d5061b5dbe72360e",
+    "m15_2/m15_2_run_log.txt": "3c638fc2ec33089277dad1010b04962ed472715e1bb00c1afbd540e8cc913676",
+    "m15_2/m15_2_verdict.json": "5be071507c5bc7d96ed310a648698eddbf57e812970dc734801ab072866cdec5",
+    "m15_2/m15_2_wsr_health.csv": "a94260f31478c20c4635512b55f69374d8efaa51d4b994f4e4decb19f3def7fc",
+    "m12_30/m12_30_environment.json": "e8b7d95be8474368de7edf40c03ae3f27a9987b4cf4f65d0e709160082557f34",
+    "m12_30/m12_30_events_placed.csv": "1c4df65fc77491c4e6a8e79c328a27e5f302de78c9b224beaa7f508bc2de9d43",
+    "m12_30/m12_30_experiment_config.json": "e7cdbb057dd2c646446a532d201a5eff82e73dd1aeb19f3defa4beb86f3dfd3c",
+    "m12_30/m12_30_gate_result.json": "83501e76b9696c2758ab397959a283faf125f2152caed52b6bad9838c5eb1ca8",
+    "m12_30/m12_30_grid_metrics.csv": "8b12392057c1a50d6b26f172297c0fe19ce1bedfdbd680b8627de2ab4b614e73",
+    "m12_30/m12_30_m15_2_episodes.csv": "374f218ca9a16d8a48222ac10fee1f32f67a5364b823ad564c8bbe46141b4ea6",
+    "m12_30/m12_30_m15_2_rerun.csv": "702a647a4c434a783169ee8c6df0fd72739c0e3348fc4968dff8a19b10fbcb75",
+    "m12_30/m12_30_m15_2_stuck_on_wsr.csv": "6a1f48a5dfd7c507f1f5271ae5c6d18acb9e0bfe88a550b824c19c259f844d61",
+    "m12_30/m12_30_report.md": "ec3d9dd9f678f776ebb01d1d7218917fa5322dd1169aa51f428fa06a75ab955f",
+    "m12_30/m12_30_run_log.txt": "fb4a6dbcb77762abf000fae8349310b4f051afc294e7960cbba65a7c4c1fadcc",
+    "m12_30/m12_30_s1_fusion.csv": "1fcedb176d5a7a821f3be32f3a2a2d26184155f5cdd6add1b3c696a63983c1d2",
+    "m12_30/m12_30_selected.json": "372e46b29ac2695f10359204a5f62e03bc4fa148116732b216da5890c430ef37",
+    "m12_30/m12_30_verdict.json": "11a51444d722c9bfa20fc414796cc9fa0b8642016896e494e9c8ce57f4de20c1",
+    "m12_6/m12_6_environment.json": "8787338dfa5a41d1ba881ac99195dac23fe54ffa1631738821b8e0ef0dc1e568",
+    "m12_6/m12_6_experiment_config.json": "71231eb3003697c440e23d5278c6eef53c65d13a8b388ee905dd00b1af3079ca",
+    "m12_6/m12_6_feature_coverage.csv": "468570a1b1a6b3324387d287669fa7de6f76506b17cd82d1f061825584627309",
+    "m12_6/m12_6_grid_equivalence.csv": "ba7c2498b53375f94d4e6108e19dd7214a75fb024058b653b39fd1b2fedddc1d",
+    "m12_6/m12_6_health_summary.csv": "d0ec674c6a56e3b39f05764cc155d1460403b350414628ee14552d932c656e82",
+    "m12_6/m12_6_qc_summary.csv": "3e10072b0853bee0056e6981d313098a2f284c0c3164dd16297f92370a53947e",
+    "m12_6/m12_6_quarantine.csv": "b99a34da23623f6dccac5b9563ae623d9052d5126fbb108060326b4bb429e18d",
+    "m12_6/m12_6_report.md": "e31554eb0c01c7a725f832261fef07408ca5c1c62c14e4d8e6ef29e177c88428",
+    "m12_6/m12_6_roundtrip.csv": "59b22e41c921064a04f1821eb5f4cd5bc60afbfbb6d17f0e408246f455041b50",
+    "m12_6/m12_6_run_log.txt": "24c6eef79131c5aea3691eecab712294b43e52ceee3fe32c7ec4db990995b418",
+    "m12_6/m12_6_stage_counts.csv": "81e2575fd0a62480441116a244da99c43070cc36fb763f62fdf61530f1638835",
+    "pukrongta/Processed_Node1.csv": "3745f1001e43964e5c647a549e5ad88600800c19d38734bc3829c07901a0091c",
+    "pukrongta/Processed_Node2.csv": "db04ec1d0055d5898624c54d921b5f0fe6f518e546844fc7919f1b72d6ec4b43",
+    "lsa2_8/lsa2_8_classes_yenbai.tif": "21384092e2af3497a28c6134f4c438b35ec33527436a9fdf696087d4d349829f",
+    "lsa2_8/lsa2_8_outside_domain_yenbai.tif": "d9960fbd90109cde03dfd214a1982dcea9485a219bdffc034902bb8b5e004add"
+  },
+  "recorded_without_manifest": {
+    "data/m14_2/gpm_TT.csv": "5abe2d54fc954bc6911f181aba7872b6bd5bea5cdb1465ba71dba9bb329a259e"
+  },
+  "scenarios": [
+    "TT_2017",
+    "MCC_S1",
+    "PUKRONGTA"
+  ],
+  "qc_thresholds": {
+    "PLACEHOLDER_UNCALIBRATED": null,
+    "CALIBRATED_THIRD_PARTY_M12_30": {
+      "sensor_limits": {
+        "soil_moisture": {
+          "min": 0,
+          "max": 1.0,
+          "max_roc": 0.5
+        },
+        "temperature": {
+          "min": -10,
+          "max": 60,
+          "max_roc": 10.0
+        },
+        "pressure": {
+          "min": 800,
+          "max": 1100,
+          "max_roc": 20.0
+        },
+        "ground_displacement": {
+          "min": -100,
+          "max": 1000,
+          "max_roc": 50.0
+        },
+        "tilt": {
+          "min": -90,
+          "max": 90,
+          "max_roc": 10.0
+        }
+      },
+      "roc_reference_period": "0 days 00:10:00",
+      "stuck_window": "1 days 00:00:00",
+      "health_failed_duration": "0 days 00:30:00",
+      "status": "CALIBRATED_THIRD_PARTY_M12_30",
+      "source": "m12_30 (artifacts/results/m12_30/m12_30_verdict.json): STUCK grid re-run with exact equality; verdict PARTIAL, pair from direction B only",
+      "valid_for": "Pukrongta LoRaWAN capacitive soil moisture at 1 % resolution (THIRD_PARTY_SENSOR, dry season); lab nodes must be recalibrated; other thresholds are still PLACEHOLDER_UNCALIBRATED",
+      "stuck_min_coverage": 1.0,
+      "stuck_method": "exact"
+    }
+  },
+  "rules": [
+    "w1",
+    "wsr"
+  ],
+  "wsr": {
+    "kappa": 1,
+    "r_mm": 80,
+    "rain_provenance": "HISTORICAL_REMOTE_SENSING"
+  },
+  "w1_w3": {
+    "W1_rho": 10.0,
+    "W3_tau": 0.4
+  },
+  "w1_w3_source": "config/simulator_v1.yaml thresholds.per_site.YenBai_001",
+  "sites": {
+    "MCC_S1": [
+      {
+        "site_id": "SITE_HIGH",
+        "row": 1769,
+        "col": 671,
+        "x": 405135.0,
+        "y": 2412045.0,
+        "lon": 104.08219930946947,
+        "lat": 21.809691308908075,
+        "distance_km": 0.2298950268556094,
+        "class_code": 1,
+        "class": "High",
+        "outside_training_domain": false,
+        "crs": "EPSG:32648",
+        "gpm_lon": 104.08,
+        "gpm_lat": 21.81,
+        "provenance": "HISTORICAL_EVENT"
+      },
+      {
+        "site_id": "SITE_MEDIUM",
+        "row": 1769,
+        "col": 663,
+        "x": 404895.0,
+        "y": 2412045.0,
+        "lon": 104.0798775833474,
+        "lat": 21.809678388601714,
+        "distance_km": 0.0377830738287691,
+        "class_code": 2,
+        "class": "Medium",
+        "outside_training_domain": false,
+        "crs": "EPSG:32648",
+        "gpm_lon": 104.08,
+        "gpm_lat": 21.81,
+        "provenance": "HISTORICAL_EVENT"
+      },
+      {
+        "site_id": "SITE_LOW",
+        "row": 1768,
+        "col": 663,
+        "x": 404895.0,
+        "y": 2412075.0,
+        "lon": 104.07987585164696,
+        "lat": 21.809949396770968,
+        "distance_km": 0.0140023880477271,
+        "class_code": 3,
+        "class": "Low",
+        "outside_training_domain": false,
+        "crs": "EPSG:32648",
+        "gpm_lon": 104.08,
+        "gpm_lat": 21.81,
+        "provenance": "HISTORICAL_EVENT"
+      }
+    ],
+    "TT_2017": [
+      {
+        "site_id": "TT_SITE_HIGH",
+        "row": 2812,
+        "col": 1674,
+        "x": 435225.0,
+        "y": 2380755.0,
+        "lon": 104.37451826444413,
+        "lat": 21.528366671532023,
+        "distance_km": 0.008573008932354884,
+        "class_code": 1,
+        "class": "High",
+        "outside_training_domain": false,
+        "crs": "EPSG:32648",
+        "centre_lon": 104.37453,
+        "centre_lat": 21.52829,
+        "provenance": "HISTORICAL_EVENT"
+      },
+      {
+        "site_id": "TT_SITE_MEDIUM",
+        "row": 2812,
+        "col": 1676,
+        "x": 435285.0,
+        "y": 2380755.0,
+        "lon": 104.37509761152832,
+        "lat": 21.52836884216612,
+        "distance_km": 0.05942837308547058,
+        "class_code": 2,
+        "class": "Medium",
+        "outside_training_domain": false,
+        "crs": "EPSG:32648",
+        "centre_lon": 104.37453,
+        "centre_lat": 21.52829,
+        "provenance": "HISTORICAL_EVENT"
+      },
+      {
+        "site_id": "TT_SITE_LOW",
+        "row": 2814,
+        "col": 1674,
+        "x": 435225.0,
+        "y": 2380695.0,
+        "lon": 104.37452058537595,
+        "lat": 21.5278245990232,
+        "distance_km": 0.051522324747677255,
+        "class_code": 3,
+        "class": "Low",
+        "outside_training_domain": false,
+        "crs": "EPSG:32648",
+        "centre_lon": 104.37453,
+        "centre_lat": 21.52829,
+        "provenance": "HISTORICAL_EVENT"
+      }
+    ]
+  },
+  "tt_centre": [
+    104.37453,
+    21.52829
+  ],
+  "t_fs_expected": "2017-10-10 22:00:00",
+  "map": {
+    "downscale_factor": 4,
+    "alpha": {
+      "in_domain": 200,
+      "outside_domain": 90
+    },
+    "crs": "EPSG:4326",
+    "resampling": "nearest"
+  },
+  "dev": null,
+  "provenance": {
+    "node": "SIMULATED_SENSOR",
+    "pukrongta": "THIRD_PARTY_SENSOR",
+    "rain": "HISTORICAL_REMOTE_SENSING",
+    "map": "HISTORICAL_EVENT",
+    "model": "SIMULATED"
+  },
+  "statement": "M\u1ee9c gh\u00e9p l\u00e0 tr\u1ea1ng th\u00e1i hi\u1ec3n th\u1ecb c\u1ee7a m\u1ed9t prototype; s\u1ef1 th\u1eadt \u1edf \u0111\u00e2y l\u00e0 FS < 1 c\u1ee7a m\u00f4 h\u00ecnh, kh\u00f4ng ph\u1ea3i s\u1ea1t l\u1edf th\u1eadt."
+}

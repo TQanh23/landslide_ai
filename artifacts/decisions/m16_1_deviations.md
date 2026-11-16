@@ -61,3 +61,10 @@ File này được ghi ngày 2026-11-16, sau khi viết code, chạy dev 3 lần
   - **Sửa:** phần dựng dữ liệu tách thành `build()`; pytest và smoke chạy sau khi `build()` trả về và `gc.collect()` (có `mark`). pytest chạy với `-X faulthandler` và ghi 25 dòng cuối stderr nếu hỏng. Không chạy lại test để "lấy PASS"; một lần chạy mỗi lượt.
   - **Kiểm đường code 2:** G1–G7 PASS; timeline 697 366 dòng, 5,5 MB. **Dev 3** (code sau khi sửa): G1, G2, G7 PASS.
   - Kiểm đường code chạy đúng chuỗi của lần chính thức, nên đã thấy cùng các số (code tất định). m16_1 không có verdict; report chỉ dùng lần chạy chính thức.
+
+## Sau lần chạy chính thức (2026-11-16)
+
+- **D12. Lần chạy chính thức và nguyên nhân crash pytest.** Lần chạy chính thức (`f0a50ae`, 100 s): G1–G7 PASS, 238 test và smoke test PASS trong G7.
+  - Ở bước 4, một lần `pytest tests/` chạy độc lập (không có tiến trình cha nặng) cũng dừng giữa chừng: đầu ra chỉ có dấu chấm, không có dòng tổng kết. Chạy lại với `-X faulthandler`: 238 PASS.
+  - Vậy nhận định ở D11 ("lỗi gắn với tiến trình cha đang giữ nhiều dữ liệu") không đúng: pytest đôi khi crash trên máy này, kể cả khi chạy riêng. Nguyên nhân chưa rõ, không do code m16_1 (lần crash ở D11 xảy ra ở test thứ 8, thuần Python).
+  - Cách tách `build()` và chạy test sau `gc.collect()` vẫn giữ; nó vô hại. Kết quả chính thức không đổi, không chạy lại.

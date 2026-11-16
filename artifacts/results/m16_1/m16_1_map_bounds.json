@@ -1,0 +1,55 @@
+{
+  "crs": "EPSG:4326",
+  "bounds_folium": [
+    [
+      21.32160925132172,
+      103.88356934011621
+    ],
+    [
+      22.291838806897772,
+      105.1011566054375
+    ]
+  ],
+  "west": 103.88356934011621,
+  "south": 21.32160925132172,
+  "east": 105.1011566054375,
+  "north": 22.291838806897772,
+  "width_px": 1078,
+  "height_px": 859,
+  "pixel_deg": [
+    0.0011294872591106546,
+    0.0011294872591106546
+  ],
+  "downscale_factor": 4,
+  "resampling": "nearest",
+  "source_crs": "EPSG:32648",
+  "source_shape": [
+    3565,
+    4180
+  ],
+  "sources": {
+    "lsa2_8_classes_yenbai.tif": "21384092e2af3497a28c6134f4c438b35ec33527436a9fdf696087d4d349829f",
+    "lsa2_8_outside_domain_yenbai.tif": "d9960fbd90109cde03dfd214a1982dcea9485a219bdffc034902bb8b5e004add"
+  },
+  "class_colors": {
+    "High": {
+      "level": "WATCH",
+      "color": "#E67E22"
+    },
+    "Medium": {
+      "level": "ADVISORY",
+      "color": "#F1C40F"
+    },
+    "Low": {
+      "level": "NORMAL",
+      "color": "#2ECC71"
+    }
+  },
+  "alpha": {
+    "in_domain": 200,
+    "outside_domain": 90
+  },
+  "class_0": "transparent (masked or outside the province)",
+  "provenance": "HISTORICAL_EVENT",
+  "note": "relative susceptibility inside the province (lsa2_8), not a hazard map"
+}
