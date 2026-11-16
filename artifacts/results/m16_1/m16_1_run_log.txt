@@ -1,0 +1,23 @@
+2026-11-16T10:18:01+00:00 m16_1 start; stage official; plan commit 20c0931; deviations commit f0a50ae; src/config/experiments/tests uncommitted changes: none
+2026-11-16T10:18:01+00:00 inputs SHA256: 84/84 match
+2026-11-16T10:18:05+00:00 TT_2017 sites: [{"site_id": "TT_SITE_HIGH", "row": 2812, "col": 1674, "lon": 104.37451826444413, "lat": 21.528366671532023, "distance_km": 0.008573008932354884}, {"site_id": "TT_SITE_MEDIUM", "row": 2812, "col": 1676, "lon": 104.37509761152832, "lat": 21.52836884216612, "distance_km": 0.05942837308547058}, {"site_id": "TT_SITE_LOW", "row": 2814, "col": 1674, "lon": 104.37452058537595, "lat": 21.5278245990232, "distance_km": 0.051522324747677255}]
+2026-11-16T10:18:05+00:00 MARK 0 experiment config written
+2026-11-16T10:18:05+00:00 MARK 1 nodes start
+2026-11-16T10:18:06+00:00 MCC_S1 nodes ['S1_9974', 'S1_9975', 'S1_9976']; equal to m13_1 S1: {'S1_9974': True, 'S1_9975': True, 'S1_9976': True}
+2026-11-16T10:18:09+00:00 TT_2017 node HYD_TT_2017_k0; t_FS ['2017-10-10 22:00:00']
+2026-11-16T10:18:09+00:00 G1 PASS
+2026-11-16T10:18:23+00:00 part TT_2017 | PLACEHOLDER_UNCALIBRATED: 184896 rows -> results/m16_1\_parts\TT_2017__PLACEHOLDER_UNCALIBRATED.parquet
+2026-11-16T10:18:37+00:00 part TT_2017 | CALIBRATED_THIRD_PARTY_M12_30: 184896 rows -> results/m16_1\_parts\TT_2017__CALIBRATED_THIRD_PARTY_M12_30.parquet
+2026-11-16T10:18:44+00:00 G2 PASS: {"rows_m15_2": 155520, "rows_m16_1": 155520, "columns_differ": [], "scope": "3 S1 nodes x 3 sites x 60 d x 2 rules"}
+2026-11-16T10:18:44+00:00 part MCC_S1 | PLACEHOLDER_UNCALIBRATED: 155520 rows -> results/m16_1\_parts\MCC_S1__PLACEHOLDER_UNCALIBRATED.parquet
+2026-11-16T10:18:49+00:00 part MCC_S1 | CALIBRATED_THIRD_PARTY_M12_30: 155520 rows -> results/m16_1\_parts\MCC_S1__CALIBRATED_THIRD_PARTY_M12_30.parquet
+2026-11-16T10:18:52+00:00 part PUKRONGTA | PLACEHOLDER_UNCALIBRATED: 8267 rows -> results/m16_1\_parts\PUKRONGTA__PLACEHOLDER_UNCALIBRATED.parquet
+2026-11-16T10:18:56+00:00 part PUKRONGTA | CALIBRATED_THIRD_PARTY_M12_30: 8267 rows -> results/m16_1\_parts\PUKRONGTA__CALIBRATED_THIRD_PARTY_M12_30.parquet
+2026-11-16T10:18:58+00:00 timeline: 697366 rows, 5.5 MB
+2026-11-16T10:18:58+00:00 G3 PASS
+2026-11-16T10:18:58+00:00 G4 PASS: {"t_fs_utc": ["2017-10-10 22:00:00"], "expected": "2017-10-10 22:00:00", "g1b_pre_pipeline": [{"item": "HYD_TT_2017_k0|noiseless", "pass_vs_m14_4": true, "n_alarm_src": 648, "n_alarm_m15_2": 648}, {"item": "HYD_TT_2017_k0|measured", "pass_vs_m14_4": true, "n_alarm_src": 375, "n_alarm_m15_2": 375}], "g1c_m14_4_episodes": [{"check": "G1c_detection_lead_vs_m14_4_episodes", "item": "TT_ROSETTA3_Ks1_B2p_150_ET0_2017|2017-10-10 22:00:00", "detected_src": true, "lead_h_src": 8.833333333333334, "detected_m14_4": true, "lead_h_m14_4": 8.833333333333334, "pass": true}]}
+2026-11-16T10:18:58+00:00 G5 PASS: qc rows 67, health rows 78
+2026-11-16T10:18:59+00:00 G6 PASS
+2026-11-16T10:19:00+00:00 MARK 2 data built, memory released; tests start
+2026-11-16T10:19:40+00:00 G7 PASS: {"provenance_valid": true, "one_provenance_per_scenario_node": true, "scenario_provenance": true, "rain_provenance_valid": true, "spatial_provenance_valid": true, "pukrongta_no_rain_no_site": true, "pipeline_provenance_equals_rows": true}; 238 passed in 35.41s; smoke rc 0
+2026-11-16T10:19:40+00:00 m16_1 done: [('G1_INPUTS', 'PASS'), ('G2_MCC_S1_EQUALS_M15_2_CASE_A', 'PASS'), ('G3_M12_30_DICT_REPRODUCED', 'PASS'), ('G4_TT_2017_TRUTH_AND_WSR', 'PASS'), ('G5_PUKRONGTA_EQUALS_M12_6', 'PASS'), ('G6_CLASS_ORDER', 'PASS'), ('G7_PROVENANCE_TESTS', 'PASS')]; overall PASS; in 99 s

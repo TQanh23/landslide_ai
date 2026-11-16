@@ -1,0 +1,161 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.08219930946947,
+          21.809691308908075
+        ]
+      },
+      "properties": {
+        "scenario": "MCC_S1",
+        "site_id": "SITE_HIGH",
+        "spatial_class": "High",
+        "class_code": 1,
+        "outside_training_domain": false,
+        "row": 1769,
+        "col": 671,
+        "distance_km": 0.2298950268556094,
+        "node_ids": [
+          "S1_9974",
+          "S1_9975",
+          "S1_9976"
+        ],
+        "node_provenance": "SIMULATED_SENSOR",
+        "spatial_provenance": "HISTORICAL_EVENT"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.0798775833474,
+          21.809678388601714
+        ]
+      },
+      "properties": {
+        "scenario": "MCC_S1",
+        "site_id": "SITE_MEDIUM",
+        "spatial_class": "Medium",
+        "class_code": 2,
+        "outside_training_domain": false,
+        "row": 1769,
+        "col": 663,
+        "distance_km": 0.0377830738287691,
+        "node_ids": [
+          "S1_9974",
+          "S1_9975",
+          "S1_9976"
+        ],
+        "node_provenance": "SIMULATED_SENSOR",
+        "spatial_provenance": "HISTORICAL_EVENT"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.07987585164696,
+          21.809949396770968
+        ]
+      },
+      "properties": {
+        "scenario": "MCC_S1",
+        "site_id": "SITE_LOW",
+        "spatial_class": "Low",
+        "class_code": 3,
+        "outside_training_domain": false,
+        "row": 1768,
+        "col": 663,
+        "distance_km": 0.0140023880477271,
+        "node_ids": [
+          "S1_9974",
+          "S1_9975",
+          "S1_9976"
+        ],
+        "node_provenance": "SIMULATED_SENSOR",
+        "spatial_provenance": "HISTORICAL_EVENT"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.37451826444413,
+          21.528366671532023
+        ]
+      },
+      "properties": {
+        "scenario": "TT_2017",
+        "site_id": "TT_SITE_HIGH",
+        "spatial_class": "High",
+        "class_code": 1,
+        "outside_training_domain": false,
+        "row": 2812,
+        "col": 1674,
+        "distance_km": 0.008573008932354884,
+        "node_ids": [
+          "HYD_TT_2017_k0"
+        ],
+        "node_provenance": "SIMULATED_SENSOR",
+        "spatial_provenance": "HISTORICAL_EVENT"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.37509761152832,
+          21.52836884216612
+        ]
+      },
+      "properties": {
+        "scenario": "TT_2017",
+        "site_id": "TT_SITE_MEDIUM",
+        "spatial_class": "Medium",
+        "class_code": 2,
+        "outside_training_domain": false,
+        "row": 2812,
+        "col": 1676,
+        "distance_km": 0.05942837308547058,
+        "node_ids": [
+          "HYD_TT_2017_k0"
+        ],
+        "node_provenance": "SIMULATED_SENSOR",
+        "spatial_provenance": "HISTORICAL_EVENT"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.37452058537595,
+          21.5278245990232
+        ]
+      },
+      "properties": {
+        "scenario": "TT_2017",
+        "site_id": "TT_SITE_LOW",
+        "spatial_class": "Low",
+        "class_code": 3,
+        "outside_training_domain": false,
+        "row": 2814,
+        "col": 1674,
+        "distance_km": 0.051522324747677255,
+        "node_ids": [
+          "HYD_TT_2017_k0"
+        ],
+        "node_provenance": "SIMULATED_SENSOR",
+        "spatial_provenance": "HISTORICAL_EVENT"
+      }
+    }
+  ]
+}
