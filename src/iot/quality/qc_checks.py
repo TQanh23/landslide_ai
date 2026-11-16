@@ -5,6 +5,7 @@ Contract: results/m11_6/m11_6_qc_contract.json (precedence MISSING > OUTLIER > S
 Sample-count rules are expressed as durations (m12_1 deviations D1, D2).
 Pure functions: no file I/O, no paths.
 """
+import math
 from typing import Optional, Sequence
 
 import numpy as np
@@ -65,19 +66,30 @@ def _check_period(sampling_period) -> pd.Timedelta:
     return sp
 
 
-def check_stuck_sensor(series: pd.Series, sampling_period, stuck_window: Optional[pd.Timedelta] = None) -> pd.Series:
+STUCK_METHODS = ("variance", "exact")
+
+
+def check_stuck_sensor(series: pd.Series, sampling_period, stuck_window: Optional[pd.Timedelta] = None,
+                       min_coverage: float = 1.0, method: str = "variance") -> pd.Series:
     """STUCK mask for one stream (M11: rolling(6, min_periods=6).var() == 0; D1).
 
     series: float values indexed by a sorted, unique DatetimeIndex.
-    The window is (t - stuck_window, t]. It must be fully covered: at least
-    ceil(stuck_window / sampling_period) non-NaN samples, so a NaN or a timestamp
-    gap inside the window blocks STUCK. Variance (ddof=1) must be exactly 0.
+    The window is (t - stuck_window, t] and needs at least max(2, ceil(min_coverage * ceil(stuck_window /
+    sampling_period))) non-NaN samples; with the default min_coverage = 1.0 it must be fully covered, so a NaN or a
+    timestamp gap inside the window blocks STUCK. x(t) must not be NaN.
+    method "variance" (default, M11): rolling variance (ddof=1) exactly 0; pandas leaves float residue on some
+    constant windows, so they are not flagged (m12_28 D2). method "exact" (m12_30): rolling max == rolling min.
     """
+    if method not in STUCK_METHODS:
+        raise ValueError(f"method must be one of {STUCK_METHODS}, got {method!r}")
     sp = _check_period(sampling_period)
     window = pd.Timedelta(stuck_window if stuck_window is not None else PLACEHOLDER_UNCALIBRATED["stuck_window"])
-    n_required = -(-window.value // sp.value)  # ceil
-    var = series.rolling(window, min_periods=n_required).var()
-    return pd.Series((var.to_numpy() == 0) & series.notna().to_numpy(), index=series.index)
+    n_window = -(-window.value // sp.value)  # ceil
+    # max(2, .): one sample has NaN variance, so with min_coverage = 1.0 the variance mask is unchanged.
+    n_required = max(2, math.ceil(min_coverage * n_window - 1e-9))
+    r = series.rolling(window, min_periods=n_required)
+    hit = (r.var() == 0) if method == "variance" else (r.max() == r.min())
+    return pd.Series(hit.to_numpy() & series.notna().to_numpy(), index=series.index)
 
 
 def resolve_quality_state(missing, range_out, roc_out, stuck):
@@ -107,7 +119,9 @@ def _qc_one_stream(ts: pd.Series, values: pd.Series, limits: dict, sp: pd.Timede
     factor = dt / pd.Timedelta(thresholds["roc_reference_period"]).to_timedelta64()
     with np.errstate(invalid="ignore"):
         roc_out = step > limits["max_roc"] * factor
-    stuck = check_stuck_sensor(pd.Series(v, index=pd.DatetimeIndex(ts)), sp, thresholds["stuck_window"]).to_numpy()
+    stuck = check_stuck_sensor(pd.Series(v, index=pd.DatetimeIndex(ts)), sp, thresholds["stuck_window"],
+                               min_coverage=thresholds.get("stuck_min_coverage", 1.0),
+                               method=thresholds.get("stuck_method", "variance")).to_numpy()
     return resolve_quality_state(missing, range_out, roc_out, stuck)
 
 

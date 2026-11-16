@@ -16,8 +16,12 @@ from src.iot.quality.qc_v2 import apply_qc_v2, v2_thresholds
 
 
 def run_pipeline(envelopes: Iterable[dict], contract: dict, registry: dict, provenance: str, transmission: str,
-                 sampling_period: Optional[str] = None, feature_sensors=FEATURE_SENSORS) -> dict:
-    """Returns {packets, quarantine, grid, long, qc_health, features, stage_counts}."""
+                 sampling_period: Optional[str] = None, feature_sensors=FEATURE_SENSORS,
+                 thresholds: Optional[dict] = None) -> dict:
+    """Returns {packets, quarantine, grid, long, qc_health, features, stage_counts}.
+
+    thresholds: base QC/health threshold dict (keyed by qc_profile, like PLACEHOLDER_UNCALIBRATED); None = placeholder.
+    """
     sp = pd.Timedelta(sampling_period if sampling_period is not None else contract["sampling"]["default_sampling_period"])
     sensors = sensor_names(contract)
     envelopes = list(envelopes)
@@ -25,7 +29,7 @@ def run_pipeline(envelopes: Iterable[dict], contract: dict, registry: dict, prov
     grid = to_sampling_grid(packets, sp, sensors)
     long = to_long(grid, contract, sensors)
     validate_long_v2(long, contract)
-    th = v2_thresholds(contract)
+    th = v2_thresholds(contract, thresholds)
     qc = apply_qc_v2(long, contract, sp, thresholds=th)
     qc_health = evaluate_node_health(qc, sp, thresholds=th)
     features = build_features(qc_health, sp, feature_sensors)
