@@ -1,0 +1,84 @@
+{
+  "stage": "official",
+  "pairs": [
+    "W1h_c1",
+    "W1h_c0.5",
+    "W2h_c1",
+    "W2h_c0.5",
+    "W3h_c1",
+    "W3h_c0.5",
+    "W6h_c1",
+    "W6h_c0.5",
+    "W12h_c1",
+    "W12h_c0.5",
+    "W24h_c1",
+    "W24h_c0.5"
+  ],
+  "d_h": [
+    6,
+    12,
+    24,
+    48
+  ],
+  "n_events_max": 20,
+  "gap_bins": 36,
+  "seeds_selection": [
+    17,
+    29
+  ],
+  "seeds_evaluation": [
+    41,
+    53,
+    67
+  ],
+  "directions": {
+    "A": [
+      "Node1",
+      "Node2"
+    ],
+    "B": [
+      "Node2",
+      "Node1"
+    ]
+  },
+  "fs_select": 0.01,
+  "fs_eval": 0.02,
+  "r24_eval": 0.8,
+  "sensors": [
+    "Soil20cm",
+    "Soil40cm",
+    "Soil60cm",
+    "Temperature"
+  ],
+  "groups": {
+    "soil_moisture": [
+      "Soil20cm",
+      "Soil40cm",
+      "Soil60cm"
+    ],
+    "temperature": [
+      "Temperature"
+    ]
+  },
+  "split": "artifacts/results/m12_3/m12_3_split.csv",
+  "labels_grid_units": "run_m12_2_pukrongta_qc_eval.py",
+  "inputs": {
+    "Node1": [
+      "Processed_Node1.csv",
+      "3745f1001e43964e5c647a549e5ad88600800c19d38734bc3829c07901a0091c"
+    ],
+    "Node2": [
+      "Processed_Node2.csv",
+      "db04ec1d0055d5898624c54d921b5f0fe6f518e546844fc7919f1b72d6ec4b43"
+    ],
+    "P0": [
+      "Node1_Detected_Anomalies.csv",
+      "e03f69517baa7fc715fe095f7e04be5b4f9e731386e8f87f286524ab226ae855"
+    ]
+  },
+  "placeholder_stuck_window": "0 days 01:00:00",
+  "provenance": {
+    "original": "THIRD_PARTY_SENSOR",
+    "injected": "SIMULATED_SENSOR"
+  }
+}
