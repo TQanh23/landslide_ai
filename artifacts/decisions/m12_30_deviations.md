@@ -60,3 +60,19 @@ Plan: `artifacts/decisions/m12_30_plan.md` (`82c569a`). Base: `main` tại `1040
 - **Kiểm đường code `s1` và `m15_2`** (`--stage dev_dict`): dict giả (W 6 h, c 1,0, `exact`, `status` `DUMMY_DEV_M12_30`). Mỗi stage chạy 1 lần: `s1` 17 s, `m15_2` 72 s.
   - Lượt placeholder của mỗi stage trùng bảng m15_1 và m15_2 (nếu không thì đã dừng).
   - Stdout bị nuốt; các CSV của lượt dict giả bị xóa mà không đọc.
+
+## D5. Lần chạy chính thức 1: G3 FAIL do độ phân giải đồng hồ (2026-11-16, ghi sau lần chạy)
+
+- **Lần chạy:** `524f703`, 71 s. G1, G2, G4, G5, G6 PASS; G3 FAIL. Theo prompt, khi một gate FAIL thì phải dừng và báo Quynh trước khi chạy lại. Chưa chạy lại, chưa viết report, chưa sửa `src/` theo plan mục 3.
+- **Nguyên nhân:** G3 kiểm `t_sel < t_a1` bằng `time.time()`. Hai mốc này được lấy liền nhau và bằng nhau đến từng chữ số (`1794814418.2183063`), vì đồng hồ Windows có độ phân giải khoảng 15,6 ms. `t_sel < t_eval` thì đúng (hơn 0,7 s). Hiện tượng này giống m14_4 D7.
+- **Thứ tự thật vẫn đúng:**
+  - code chạy tuần tự: `write_text` ghi `m12_30_selected.json` (flush, fsync) xong rồi mới lấy `t_sel`, sau đó mới tới A1;
+  - log ghi `SELECTED written` ở dòng 5, `A1 start` ở dòng 6, `evaluation start` ở dòng 8.
+- **Đã thấy trong log** (vì log in ra lúc chạy):
+  - cặp chọn: A độ ẩm `NO_CANDIDATE`; B độ ẩm (24 h; 1,0);
+  - Q30 `PARTIAL`, cặp cuối (24 h; 1,0, `exact`);
+  - G5: 144/144 dòng trùng m12_28 (lệch tối đa 1,0e−16), A1 84/84 dòng;
+  - G4: 43.804 cửa sổ hằng số, `exact` gắn cờ cả 43.804, `variance` bỏ sót 18.791.
+- **Hai hướng để Quynh chọn:**
+  1. Giữ lần chạy này như m14_4 D7: ghi G3 là FAIL do đồng hồ, lấy thứ tự trong log làm bằng chứng, rồi làm tiếp plan mục 3.
+  2. Sửa G3 cho so theo thứ tự thực thi (một bộ đếm tăng dần, hoặc `time.perf_counter_ns()`), không đổi gì khác, rồi chạy chính thức lần 2. Pipeline tất định (G2, G5), nên kết quả phải trùng lần 1.
