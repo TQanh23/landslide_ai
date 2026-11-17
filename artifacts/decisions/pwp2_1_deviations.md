@@ -57,3 +57,20 @@ Các điểm kế hoạch chưa nói rõ, chốt như sau trong `experiments/pwp
   P1-S theo các quy tắc khác, oracle, E2b, cờ mù và độ bao áp lực dương đều không dùng giá trị này.
 - **Sửa (commit chạy lại, xem bên dưới):** chuỗi không có ô hợp lệ thì không tính vào trung vị (mean của tập rỗng không xác
   định). Thêm assert b_tn không NaN. Ô NaN trên tập ô đánh giá giờ làm dừng chương trình thay vì bị thay bằng −100.
+- **Lần chạy 2 (chính thức):** commit `0539a33`, 11:56–12:00 ngày 17/11/2026, mã thoát 0, `pwp2_1_errors.csv` rỗng,
+  không có cảnh báo. Mọi kết quả trong báo cáo lấy từ lần chạy này.
+- **Số trước → sau (E2, RMSE gộp kPa / SS):** P1-K shrink(7,1) 68,18 / −0,27 → 32,93 / 0,39; shrink(7,3) 68,18 → 30,73;
+  shrink(7,10) 68,18 → 29,59; shrink(14,1) 68,18 / −0,34 → 31,34 / 0,38; shrink(14,3) 68,18 → 28,47; shrink(14,10)
+  68,18 → 27,39 / 0,46. MAE vùng ướt 96,15 → 12,35–20,83.
+- **Không đổi:** mọi hàng khác của `pwp2_1_candidates.csv` giống hệt từng số. `pwp2_1_paired_diff.csv`,
+  `pwp2_1_blind_flag.csv` và `pwp2_1_positive_coverage.csv` giống hệt từng byte. `pwp2_1_windows.csv` chỉ khác ở hai cột
+  `b_tn_P1` và `b_P1_K`. Ứng viên được chọn (B1 · W-split(0,03) · K) và s_b = 0,90 không đổi. Kiểm tra tái lập giống hệt.
+
+## Ghi nhận (không phải deviation)
+
+- Chuỗi bị loại (< 30 ngày ô đánh giá): chỉ có `D2|Toro Negro|dep04|wc2_50cm|suction50` (0 ô; không có dự đoán P1).
+  E2 còn 52 chuỗi, 2 940 310 ô; E2b đủ 8 hố, 156 439 ô.
+- Dự đoán thô dùng lại đúng như PA-2. Hệ số góc B1 trong manifest tái tạo dự đoán đã lưu với sai khác 0. P1 tính lại từ S
+  sai khác ≤ 1,7e-12, cùng mẫu NaN.
+- Độ bao áp lực dương dùng ngưỡng tuyệt đối 0,5 kPa (ghi chú 9). Với Mayaguez (100% ô dương) và Orocovis (77%), mực
+  Lvl có nền > 0,5 kPa, nên con số độ bao không đọc được như áp lực dương thật (A5 dùng mức tăng).

@@ -1,0 +1,183 @@
+{
+  "milestone": "pwp2_1",
+  "analysis_type": "EXPLORATORY_DEV",
+  "provenance": "THIRD_PARTY_SENSOR",
+  "selected": {
+    "model": "B1",
+    "rule": "W-split(0.03)",
+    "calib": "K",
+    "RMSE_E2": 31.28181918872714,
+    "days_median_E2": 14.0
+  },
+  "s_b": 0.9,
+  "s_b_rule": "smallest s_b with flag-on time <= 20 % on E2",
+  "s_b_values": [
+    {
+      "s_b": 0.9,
+      "frac_time_flag_on": 0.018855494828776558
+    },
+    {
+      "s_b": 0.95,
+      "frac_time_flag_on": 0.00999180358533624
+    },
+    {
+      "s_b": 0.98,
+      "frac_time_flag_on": 0.006443878366566791
+    }
+  ],
+  "selection_steps": {
+    "step1_n_eligible": 22,
+    "step1_n_excluded_days_gt_30": 12,
+    "step1_excluded": [
+      {
+        "rule": "W-fix(60)",
+        "calib": "K",
+        "days_median": 60.0
+      },
+      {
+        "rule": "W-fix(60)",
+        "calib": "K2",
+        "days_median": 60.0
+      },
+      {
+        "rule": "W-fix(90)",
+        "calib": "K",
+        "days_median": 90.0
+      },
+      {
+        "rule": "W-fix(90)",
+        "calib": "K2",
+        "days_median": 90.0
+      },
+      {
+        "rule": "W-range(0.05)",
+        "calib": "K",
+        "days_median": 32.0
+      },
+      {
+        "rule": "W-range(0.05)",
+        "calib": "K2",
+        "days_median": 32.0
+      },
+      {
+        "rule": "W-range(0.08)",
+        "calib": "K",
+        "days_median": 54.0
+      },
+      {
+        "rule": "W-range(0.08)",
+        "calib": "K2",
+        "days_median": 54.0
+      },
+      {
+        "rule": "W-event(2)",
+        "calib": "K",
+        "days_median": 55.0
+      },
+      {
+        "rule": "W-event(2)",
+        "calib": "K2",
+        "days_median": 55.0
+      },
+      {
+        "rule": "W-event(3)",
+        "calib": "K",
+        "days_median": 90.0
+      },
+      {
+        "rule": "W-event(3)",
+        "calib": "K2",
+        "days_median": 90.0
+      }
+    ],
+    "step2_best": {
+      "rule": "W-event(1)",
+      "calib": "K",
+      "RMSE": 30.903100006121633,
+      "days_median": 17.0
+    },
+    "step2_next": {
+      "rule": "W-split(0.03)",
+      "calib": "K",
+      "RMSE": 31.28181918872714,
+      "days_median": 14.0
+    },
+    "step3_gap_kPa": 0.37871918260550785,
+    "step3_outcome": "gap < 1 kPa: fewer median tensiometer days",
+    "ranking_top10": [
+      {
+        "rule": "W-event(1)",
+        "calib": "K",
+        "RMSE": 30.903100006121633,
+        "days_median": 17.0
+      },
+      {
+        "rule": "W-split(0.03)",
+        "calib": "K",
+        "RMSE": 31.28181918872714,
+        "days_median": 14.0
+      },
+      {
+        "rule": "W-fix(30)",
+        "calib": "K",
+        "RMSE": 31.303891662693186,
+        "days_median": 30.0
+      },
+      {
+        "rule": "W-event(1)",
+        "calib": "K2",
+        "RMSE": 32.00310995891798,
+        "days_median": 17.0
+      },
+      {
+        "rule": "W-fix(30)",
+        "calib": "K2",
+        "RMSE": 32.03011164474941,
+        "days_median": 30.0
+      },
+      {
+        "rule": "W-fix(14)",
+        "calib": "K",
+        "RMSE": 32.438923318686975,
+        "days_median": 14.0
+      },
+      {
+        "rule": "W-split(0.05)",
+        "calib": "K",
+        "RMSE": 32.524086072694494,
+        "days_median": 14.0
+      },
+      {
+        "rule": "W-range(0.03)",
+        "calib": "K",
+        "RMSE": 33.068264579619324,
+        "days_median": 15.0
+      },
+      {
+        "rule": "W-split(0.03)",
+        "calib": "K2",
+        "RMSE": 33.70240887952771,
+        "days_median": 14.0
+      },
+      {
+        "rule": "W-range(0.03)",
+        "calib": "K2",
+        "RMSE": 34.09495397977303,
+        "days_median": 15.0
+      }
+    ]
+  },
+  "excluded_series": [
+    {
+      "experiment": "E2",
+      "sid": "D2|Toro Negro|dep04|wc2_50cm|suction50",
+      "n_eval_cells": 0
+    }
+  ],
+  "day0": "first bin with valid target and valid VWC (deviation D2)",
+  "eval_cells": "A2 mask, t >= day0 + 90 d, P1 prediction present; same cells for every candidate",
+  "series_exclusion": "< 30 days of evaluation cells (4 320 bins D2, 720 bins D3)",
+  "plan_commit_sha": "775da48829f2988305e19cad459a901830dd67f3",
+  "run_commit_sha": "0539a3392a68ab579bc4cbe9508af93a20669f52",
+  "note": "Selected and evaluated on the same data: numbers are optimistic. Confirmation only from pwp2_2. Experimental prototype; no landslide forecast or warning claim."
+}
