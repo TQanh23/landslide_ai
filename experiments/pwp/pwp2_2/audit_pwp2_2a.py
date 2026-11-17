@@ -62,7 +62,7 @@ def files_table():
         r = {"file": p.name, "bytes": p.stat().st_size, "sha256": A0.sha256(p), "n_rows": np.nan, "columns": "",
              "used_for": ""}
         if p.suffix == ".csv":
-            head = pd.read_csv(p, nrows=0).columns.tolist()
+            head = pd.read_csv(p, nrows=0, encoding="latin-1").columns.tolist()
             with open(p, "rb") as f:
                 r["n_rows"] = sum(1 for _ in f) - 1
             r["columns"] = "|".join(head)
@@ -80,7 +80,7 @@ def readme_text():
 
 
 def load_main():
-    df = pd.read_csv(MAIN)
+    df = pd.read_csv(MAIN, encoding="latin-1")  # headers carry latin-1 "³"
     ts = A0.datenum_to_utc(df.pop("timestamp_utc"))
     assert A0.datenum_to_utc([732989.40625])[0] == pd.Timestamp("2006-11-08 09:45", tz="UTC")  # readme example
     raw_t = pd.DatetimeIndex(ts)
