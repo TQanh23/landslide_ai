@@ -27,3 +27,14 @@ luận là về khả năng tổng quát theo thời gian ở một sườn ôn 
 9. **Hình chuỗi thời gian:** năm thủy văn đầu tiên có ô đánh giá của chuỗi được chọn.
 10. **Độ bao áp lực dương:** mỗi dòng là một cặp có tensiometer (S phụ thuộc VWC của cặp), kèm cột `tensiometer`. Giá trị
     là số đo sau QC, trước khi cắt; tính trên toàn chuỗi từ ngày 0.
+
+## D1. Lỗi code ở lần chạy 1: hoán đổi RMSE oracle và P1-shrink trong gate (sửa, chạy lại toàn bộ)
+
+- **Lần chạy 1:** commit `0cafaa1`, 14:22–14:36 ngày 17/11/2026, mã thoát 0. Kết quả lưu ở `results/pwp2_2/run1_bug/`.
+- **Lỗi:** `rs, rf, ro, rp = (... for c in MAIN)` lấy theo thứ tự MAIN (W-split, W-fix(14), P1-shrink, ORACLE). Kết quả
+  là `ro` nhận RMSE của P1-shrink và `rp` nhận RMSE của oracle.
+- **Ảnh hưởng:** chỉ trong `pwp2_2_gate_result.json`.
+  - Bị sai: `H-B.RMSE_oracle`, `H-B.ratio` và `H-P.RMSE_P1_shrink`. Kiểm tra H-B và vế đầu của H-P cũng dùng giá trị sai.
+  - Không bị ảnh hưởng: `pwp2_2_metrics.csv`, `pwp2_2_paired_diff.csv` (gọi ứng viên theo tên), H-A, H-C, cùng `dRMSE` và CI
+    của H-P.
+- **Sửa:** lấy từng giá trị theo tên ứng viên (commit chạy lại, xem bên dưới).

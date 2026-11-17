@@ -438,7 +438,9 @@ def main():
     write_csv(pd.DataFrame(errs, columns=["kind", "sid", "candidate", "value"]), "pwp2_2_errors.csv")
     P = met[met.scope == "pooled"].set_index("candidate")
     D = dif[dif.scope == "pooled"].set_index("comparison")
-    rs, rf, ro, rp = (float(P.at[c, "RMSE"]) for c in MAIN)
+    # D1: run 1 unpacked MAIN (W-split, W-fix, P1-shrink, ORACLE) into (rs, rf, ro, rp), swapping oracle and P1
+    rs, rf = float(P.at["B1|W-split(0.03)|K", "RMSE"]), float(P.at["B1|W-fix(14)|K", "RMSE"])
+    rp, ro = float(P.at["P1|shrink(14,10)|K", "RMSE"]), float(P.at["B1|ORACLE|K", "RMSE"])
     da, dp = D.loc["B1|W-split(0.03)|K - B1|W-fix(14)|K"], D.loc["P1|shrink(14,10)|K - B1|W-fix(14)|K"]
     days = float(P.at["B1|W-split(0.03)|K", "days_median"])
     HA = bool(rs < rf and da["ci_97.5"] < 0)
