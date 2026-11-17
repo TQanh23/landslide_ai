@@ -45,3 +45,15 @@ Các điểm kế hoạch chưa nói rõ, chốt như sau trong `experiments/pwp
    PA-2 (A5, v2) dùng mức tăng so với đầu đợt cho D2. Tính trên các ô có mục tiêu và S hợp lệ; số ô dương có S NaN ghi
    riêng. Đơn vị = từng chuỗi: 11 cột piezometer D2 và 2 chuỗi Sitka của E6 (12 đơn vị = 11 trạm D2 + Sitka), cùng các hố
    D3 có ô dương (luôn có SP7).
+
+## D3. Lỗi code ở lần chạy 1: offset tiên nghiệm của P1 là NaN (sửa, chạy lại toàn bộ)
+
+- **Lần chạy 1:** commit `85a48a0`, 11:51–11:54 ngày 17/11/2026, mã thoát 0. Kết quả lưu ở `results/pwp2_1/run1_bug/`.
+- **Lỗi:** chuỗi `D2|Toro Negro|dep04|wc2_50cm|suction50` không có ô nào có dự đoán P1, vì S luôn NaN (θ_s − θ_r < 0,01).
+  Chuỗi này là chuỗi huấn luyện ở 16/17 fold E2. `b_prior` lấy trung bình trên tập rỗng (NaN), nên trung vị b_tn của P1 là
+  NaN ở 16 fold đó. Code chấm điểm lại thay ô NaN bằng −100 kPa và chỉ ghi vào `pwp2_1_errors.csv` (306 hàng = 51 chuỗi ×
+  6 ứng viên).
+- **Ảnh hưởng:** chỉ 6 ứng viên P1-K shrink trên E2 (chỉ báo cáo, không tham gia chọn). B1 (cả b_tn của B1), B0, P1-K và
+  P1-S theo các quy tắc khác, oracle, E2b, cờ mù và độ bao áp lực dương đều không dùng giá trị này.
+- **Sửa (commit chạy lại, xem bên dưới):** chuỗi không có ô hợp lệ thì không tính vào trung vị (mean của tập rỗng không xác
+  định). Thêm assert b_tn không NaN. Ô NaN trên tập ô đánh giá giờ làm dừng chương trình thay vì bị thay bằng −100.

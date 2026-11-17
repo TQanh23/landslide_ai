@@ -193,7 +193,8 @@ def pass1(cfg):
 
 def b_prior(cfg, store):
     """3.2 shrink: b_tn per fold = median over the fold's training series of mean(y - yhat) over the whole series
-    (bins with valid y and yhat), yhat = the fold's B1 (manifest slope) or P1 (PA-2 parameters); no refit."""
+    (bins with valid y and yhat), yhat = the fold's B1 (manifest slope) or P1 (PA-2 parameters); no refit. A training
+    series without any such bin has no mean and is left out (D3: Toro Negro 50 cm has no P1 prediction)."""
     pk, _ = p1_params(cfg)
     lo, hi = LIM[cfg]
     out = {}
@@ -205,11 +206,15 @@ def b_prior(cfg, store):
             d = store[sid]
             y, v = d["y"].astype(float), d["vwc"].astype(float)
             m = ~np.isnan(y) & ~np.isnan(v)
-            vb.append(float(np.mean(y[m] - b1["slope"] * (v[m] - b1["vwc_mean"]))))
+            if m.any():
+                vb.append(float(np.mean(y[m] - b1["slope"] * (v[m] - b1["vwc_mean"]))))
             p = p1_raw(d["S"].astype(float), pk[fold], d["step_h"], lo, hi)
             m = ~np.isnan(y) & ~np.isnan(p)
-            vp.append(float(np.mean(y[m] - p[m])))
-        out[fold] = {"B1": float(np.median(vb)), "P1": float(np.median(vp)), "n_train": len(vb)}
+            if m.any():
+                vp.append(float(np.mean(y[m] - p[m])))
+        out[fold] = {"B1": float(np.median(vb)), "P1": float(np.median(vp)), "n_train": len(man["train_series"]),
+                     "n_used_B1": len(vb), "n_used_P1": len(vp)}
+        assert not np.isnan([out[fold]["B1"], out[fold]["P1"]]).any(), (cfg, fold, out[fold])
     return out
 
 
@@ -280,10 +285,8 @@ def score_series(cfg, sl, d, prm_s, btn):
 
     def put(c, u):
         u = MD.clip_pred(u, lo, hi)[cells]
-        if np.isnan(u).any():
-            errs.append({"experiment": cfg, "sid": base["sid"], "candidate": "|".join(c), "kind": "nan_in_eval_cells",
-                         "value": int(np.isnan(u).sum())})
-            u = np.where(np.isnan(u), lo, u)  # never happens on the A2 + P1 cell set; logged if it does
+        # D3: run 1 filled NaN with lo and hid a NaN prior; a NaN on the common cells is now fatal
+        assert not np.isnan(u).any(), (cfg, base["sid"], c, int(np.isnan(u).sum()))
         acc.add(c, u - yc, wet, on)
 
     for (fam, p), rl in zip(RULES, RLAB):
