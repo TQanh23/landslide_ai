@@ -100,3 +100,77 @@ Loại USGS Puerto Rico sau bão Maria (10.5066/P9548YK2), vì nó dùng cùng t
 - **Phép chia** giữ nguyên: bỏ một chuỗi. Khi bỏ chuỗi i, loại khỏi tập huấn luyện mọi chuỗi dùng chung cảm biến VWC hoặc cảm biến sức hút với chuỗi i, để tránh rò rỉ qua cảm biến dùng chung.
 - **Nhánh thời gian.** Nếu có ≥ 6 chuỗi đạt G0 nhưng < 3 đơn vị độc lập, CI tính bằng bootstrap khối theo **năm thủy văn** (1/10 → 30/9), thay cho khối trạm. Điều kiện: ≥ 4 năm thủy văn mà ít nhất một nửa số chuỗi G0 có ≥ 90 ngày cùng có mặt VWC và sức hút trong tập ô đánh giá. Kết quả khi đó kiểm tra **khả năng tổng quát theo thời gian ở một sườn**, không phải chuyển giao giữa các vị trí. Báo cáo phải ghi rõ điều này cạnh mọi kết luận H-A, H-B, H-C và H-P.
 - **Cả hai loại cảm biến sức hút đều hợp lệ:** tensiometer (t) và MPS. Mục tiêu cắt vào [−100; 0] như A1. Giá trị MPS ở đáy dải đo (−9 kPa) giữ nguyên, không coi là thiếu. Báo cáo thêm kết quả theo từng loại cảm biến, nhưng không xét giả thuyết riêng cho từng loại.
+
+### Bổ sung A3 (17/11/2026): chi tiết triển khai trên Portland, trước khi chạy
+
+Các mục A3 chỉ dựa trên data card của pwp2_2a (metadata và thống kê một biến). Không có mô hình nào chạy trên Portland trước
+commit chứa mục này.
+
+#### 1.1 Lưới, thời gian, mưa
+
+- Dùng lưới gốc 15 phút, không đổi sang 10 phút. Độ dài cửa sổ tính theo ngày nên không bị ảnh hưởng.
+- Thời gian theo UTC, đổi từ datenum như pwp2_2a.
+- Mưa = `rg_2`. Ô nào `rg_2` NaN mà `rg_1` hợp lệ thì lấy `rg_1`; cả hai NaN thì mưa NaN. Lý do: `rg_2` phủ cả giai đoạn và thiếu 8,6%, còn `rg_1` dừng ngày 2014-01-29. Cả hai cùng bậc 0,254 mm.
+- Đặc trưng mưa dùng cho mặt nạ A2 (1, 6, 24, 72 h, ≥ 90% ô hợp lệ) tính trên lưới 15 phút.
+
+#### 1.2 QC
+
+- **VWC:**
+  - ô < 0,01 hoặc ≥ 0,59 m³/m³ → NaN (đáy và trần sensor theo data card);
+  - ô có |Δ| > 0,15 so với ô trước → NaN (quy tắc spike của PA-0);
+  - **không** bỏ đoạn kẹt. VWC sâu có thể đứng yên lâu trong mùa ướt, và bỏ đi sẽ mất gần 750 ngày của vwc8. Báo cáo kết quả theo từng VWC để thấy ảnh hưởng.
+- **Tensiometer:** giữ trong [−100; 10], ngoài khoảng đó → NaN.
+- **MPS:** giữ trong [−500; −9], ngoài khoảng đó → NaN. Đáy thực tế khoảng −9,2 đến −10 kPa và được giữ nguyên (A2).
+- **Mục tiêu:** cắt vào [−100; 0] (A1) cho cả hai loại cảm biến.
+- Dự đoán của mọi mô hình cắt vào [−100; 0].
+- Không có QC nào khác.
+
+#### 1.3 Chuỗi, ngày 0, tập ô đánh giá
+
+- **Chuỗi:** 47 cặp G0 trong `pwp2_2a_pairs.csv`.
+- **Ngày 0** = ô đầu tiên có cả mục tiêu và VWC hợp lệ, như D2 của pwp2_1.
+- **Tập ô đánh giá chung** = mặt nạ A2 (mục tiêu, VWC, mưa 1–72 h hợp lệ) sau ngày 0 + 90 ngày, và có dự đoán P1 (S hợp lệ). Ô thiếu P1 bị bỏ cho mọi mô hình, như PA-2.
+- Chuỗi có dưới 30 ngày ô đánh giá (2 880 ô 15 phút) bị loại.
+
+#### 1.4 Phép chia và mô hình
+
+- **Phép chia chính:** bỏ một chuỗi, với quy tắc loại rò rỉ của A2. Khi bỏ chuỗi i, tập huấn luyện bỏ mọi chuỗi dùng chung cảm biến VWC hoặc cảm biến sức hút với i. Nếu tập huấn luyện còn dưới 5 chuỗi thì ghi lỗi và bỏ fold đó cho mọi mô hình.
+- **B1:** hiệu ứng cố định trên VWC (A7), fit trên các chuỗi huấn luyện, mẫu ở giờ tròn.
+- **P1:** M6.1 với a = 0, như A1 của `pwp2_2_plan.md` (loss linear, offset b_i riêng cho từng chuỗi huấn luyện, cắt miền trong hàm phần dư, mẫu ở giờ tròn). S tính nhân quả từ ngày 0 như B.2 của pwp1_2.
+- **B0:** trung bình mục tiêu trong cửa sổ của cùng quy tắc.
+- **Phép chia phụ (chỉ báo cáo):** B1 với hệ số góc fit trên toàn bộ 53 chuỗi E2 của D2, dùng cùng code A7, không fit lại trên Portland.
+
+#### 1.5 Ứng viên và chỉ số
+
+**Ứng viên:**
+- B1 · W-split(0,03) · K (quy trình chính đã chốt);
+- B1 · W-fix(14) · K (tham chiếu);
+- P1 · shrink(14,10) · K (H-P, theo A1);
+- oracle B1-K (tham số ước lượng trên tập ô đánh giá);
+- B0 với từng quy tắc.
+
+**Chỉ số:** RMSE gộp trên mọi chuỗi (trọng số theo ô), MAE vùng ướt (> −10 kPa), SS so với B0 cùng quy tắc, và trung vị số ngày tensiometer.
+
+**Bootstrap (A2):** khối là năm thủy văn (1/10 → 30/9). Dùng mọi năm thủy văn có ô đánh giá. 1 000 lần rút, seed 17, ghép cặp, cùng một lần rút cho mọi ứng viên.
+
+#### 1.6 Giả thuyết và kết luận (không đổi so với kế hoạch)
+
+- **H-A:** RMSE(B1 · W-split) < RMSE(B1 · W-fix(14)), và cận trên CI 97,5% của hiệu nhỏ hơn 0.
+- **H-B:** RMSE(B1 · W-split) ≤ 1,25 × RMSE(oracle B1-K).
+- **H-C:** trung vị số ngày tensiometer ≤ 30.
+- **H-P (A1):** RMSE(P1 · shrink(14,10)) < RMSE(B1 · W-fix(14)), và cận trên CI 97,5% của hiệu nhỏ hơn 0.
+
+Kết luận chính:
+- `PROTOCOL_CONFIRMED` nếu cả H-A, H-B và H-C đạt;
+- `PROTOCOL_PARTIAL` nếu H-A đạt nhưng H-B hoặc H-C không đạt;
+- `PROTOCOL_NOT_CONFIRMED` nếu H-A không đạt.
+
+Kết luận phụ: `P1_SHRINK_CONFIRMED` hoặc `P1_SHRINK_NOT_CONFIRMED`.
+
+**Chỉ báo cáo, không xét:**
+- kết quả tách theo loại cảm biến (tensiometer, MPS);
+- kết quả với một chuỗi cho mỗi cảm biến sức hút (11 chuỗi; chọn cặp có Δz nhỏ nhất, nếu hòa thì lấy VWC nông hơn);
+- phép chia phụ với hệ số góc từ D2;
+- độ bao áp lực dương của cờ mù: với s_b = 0,90, tính phần trăm ô tensiometer > 0,5 kPa (giá trị trước khi cắt) rơi vào lúc S ≥ 0,90, theo từng tensiometer. Đây chỉ là mô tả, không phải H-D.
+
+**Mọi kết luận ở đây là về khả năng tổng quát theo thời gian ở một sườn ôn đới, không phải chuyển giao giữa các vị trí.**

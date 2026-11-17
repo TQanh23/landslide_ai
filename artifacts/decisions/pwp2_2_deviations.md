@@ -1,0 +1,29 @@
+# pwp2_2: deviations
+
+Xác nhận trên USGS Portland West Hills (doi 10.5066/F7KK98XK). `THIRD_PARTY_SENSOR`. G0 = `PASS_TEMPORAL`. **Mọi kết
+luận là về khả năng tổng quát theo thời gian ở một sườn ôn đới, không phải chuyển giao giữa các vị trí.** Kế hoạch:
+`pwp2_2_plan.md` (A1/A2 `66211de`, A3 trong commit chứa code).
+
+## Ghi chú triển khai (chốt trước khi chạy, không đổi nội dung A1–A3)
+
+1. **A3 trong kế hoạch:** ngoài các mục 1.1–1.6 chép nguyên, mình thêm một câu dẫn ("chỉ dựa trên data card") và câu
+   "tổng quát theo thời gian ở một sườn". Cả hai lấy từ chính đề bài.
+2. **QC spike của VWC** tính trên giá trị thô, như `spike_mask` của PA-0. Ô ngay sau một ô bị loại vì ngoài dải cũng có thể
+   bị loại.
+3. **S tính từ ngày 0:** mỗi chuỗi được cắt từ ngày 0, nên min/max 14 ngày đầu và phân vị mở rộng (B.2) đều bắt đầu từ ngày
+   0. Đặc trưng mưa của mặt nạ A2 cũng tính trên chuỗi đã cắt; ô đánh giá ở sau ngày 90 nên không thiếu lịch sử mưa.
+4. **Huấn luyện ở giờ tròn:** B1 và P1 fit trên các ô giờ tròn của chuỗi huấn luyện, như PA-2. P1 có a = 0 nên ψ tính theo
+   từng điểm, và fit trên bản lấy mẫu theo giờ cho đúng phần dư như trên lưới đầy đủ. B0 = trung bình mục tiêu ở giờ tròn
+   (đúng như `models.B0`), dùng làm offset khi cửa sổ rỗng.
+5. **b_tn của P1-shrink** dùng dự đoán P1 của fold trên toàn bộ chuỗi huấn luyện (lưới 15 phút, từ ngày 0). Chuỗi không có
+   ô hợp lệ không tính vào trung vị (A1).
+6. **Hệ số góc D2 (phép chia phụ):** cùng ước lượng với `models.B1` (A7: không hệ số chặn, VWC và mục tiêu trừ trung bình
+   từng chuỗi), cộng dồn từng chuỗi để tiết kiệm bộ nhớ. Code kiểm với manifest PA-2 fold Adjuntas (50 chuỗi), sai khác
+   tương đối < 1e-6.
+7. **Số ngày tensiometer:** W-split lấy theo từng chuỗi (14 hoặc 7). W-fix(14) và P1 shrink(14,10) luôn là 14. Oracle không
+   có số ngày.
+8. **Phạm vi báo cáo trong `pwp2_2_metrics.csv`:** gộp; theo loại cảm biến; một chuỗi cho mỗi cảm biến sức hút; theo từng
+   VWC (A3 1.2); theo từng chuỗi. Mỗi phạm vi bootstrap theo khối năm thủy văn của chính nó.
+9. **Hình chuỗi thời gian:** năm thủy văn đầu tiên có ô đánh giá của chuỗi được chọn.
+10. **Độ bao áp lực dương:** mỗi dòng là một cặp có tensiometer (S phụ thuộc VWC của cặp), kèm cột `tensiometer`. Giá trị
+    là số đo sau QC, trước khi cắt; tính trên toàn chuỗi từ ngày 0.
