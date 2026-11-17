@@ -38,3 +38,19 @@ luận là về khả năng tổng quát theo thời gian ở một sườn ôn 
   - Không bị ảnh hưởng: `pwp2_2_metrics.csv`, `pwp2_2_paired_diff.csv` (gọi ứng viên theo tên), H-A, H-C, cùng `dRMSE` và CI
     của H-P.
 - **Sửa:** lấy từng giá trị theo tên ứng viên (commit chạy lại, xem bên dưới).
+- **Lần chạy 2 (chính thức):** commit `c0cdbdd`, 14:36–14:50 ngày 17/11/2026, mã thoát 0, không có cảnh báo,
+  `pwp2_2_errors.csv` rỗng.
+- **Số trước → sau (gate):**
+  - `H-B.RMSE_oracle`: 30,08 → 25,61; `H-B.ratio`: 1,000 → 1,174 (vẫn ≤ 1,25, đạt).
+  - `H-P.RMSE_P1_shrink`: 25,61 → 30,08 (vẫn < 30,38, nhưng cận trên CI +1,20 > 0, không đạt).
+  - Kết luận không đổi: `PROTOCOL_CONFIRMED`, `P1_SHRINK_NOT_CONFIRMED`.
+- **Không đổi từng byte:** `pwp2_2_metrics.csv`, `pwp2_2_paired_diff.csv`, `pwp2_2_windows.csv`, `pwp2_2_errors.csv`,
+  `pwp2_2_positive_coverage.csv`, `pwp2_2_qc.csv`. `pwp2_2_p1_params.csv` chỉ khác ở cột thời gian fit `p1_seconds`.
+
+## Ghi nhận (không phải deviation)
+
+- **P1:** n chạm cận trên 4,0 (cận của PA-2, giữ nguyên theo A1) ở 46/47 fold. α nằm trong 0,017–0,023 và không chạm cận.
+  Không fold nào dừng ở max_nfev.
+- Không fold nào bị bỏ (tập huấn luyện 34–43 chuỗi); không chuỗi nào bị loại vì < 30 ngày.
+- QC đặt NaN 711 ô của vwc9 và ≤ 47 ô ở mỗi VWC khác; không ô tensiometer hay MPS nào bị đặt NaN.
+- Năm thủy văn có ô đánh giá: 10 khối với gộp và tensiometer (WY2008–2017), 8 khối với MPS.

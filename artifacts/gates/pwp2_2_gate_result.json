@@ -1,0 +1,68 @@
+{
+  "milestone": "pwp2_2",
+  "dataset": "USGS Portland West Hills 2006-2017 (doi 10.5066/F7KK98XK)",
+  "scope": "TEMPORAL_SINGLE_SLOPE",
+  "scope_note": "temporal generalisation on one temperate slope, not transfer between sites",
+  "conclusion": "PROTOCOL_CONFIRMED",
+  "secondary_conclusion": "P1_SHRINK_NOT_CONFIRMED",
+  "H-A": {
+    "rule": "RMSE(W-split) < RMSE(W-fix 14) and ci_97.5 < 0",
+    "RMSE_W_split": 30.069903283005406,
+    "RMSE_W_fix14": 30.38183984167219,
+    "dRMSE": -0.31193655866678327,
+    "ci_2.5": -0.5558057918150385,
+    "ci_97.5": -0.076254168037135,
+    "pass": true,
+    "note": "temporal generalisation on one temperate slope, not transfer between sites"
+  },
+  "H-B": {
+    "rule": "RMSE(W-split) <= 1.25 RMSE(oracle B1-K)",
+    "RMSE_oracle": 25.612240728570587,
+    "ratio": 1.174044223684899,
+    "pass": true,
+    "note": "temporal generalisation on one temperate slope, not transfer between sites"
+  },
+  "H-C": {
+    "rule": "median tensiometer days <= 30",
+    "days_median": 14.0,
+    "pass": true,
+    "note": "temporal generalisation on one temperate slope, not transfer between sites"
+  },
+  "H-P": {
+    "rule": "RMSE(P1 shrink(14,10)) < RMSE(W-fix 14) and ci_97.5 < 0",
+    "RMSE_P1_shrink": 30.083656012536007,
+    "dRMSE": -0.2981838291361818,
+    "ci_2.5": -1.3039226532297987,
+    "ci_97.5": 1.2026430710783382,
+    "pass": false,
+    "note": "temporal generalisation on one temperate slope, not transfer between sites"
+  },
+  "n_series_scored": 47,
+  "n_series": 47,
+  "n_suction_sensors": 11,
+  "n_wy_blocks": 10,
+  "n_cells": 10413054,
+  "folds_skipped": [],
+  "series_excluded": [],
+  "d2_slope_secondary": {
+    "slope": 640.4631692785211,
+    "vwc_mean": 0.25016807051267276,
+    "n_series": 53,
+    "check": {
+      "fold": "Adjuntas",
+      "slope_manifest": 641.9221748422684,
+      "slope_streaming": 641.922174842278,
+      "vwc_mean_manifest": 0.24463954879445346,
+      "vwc_mean_streaming": 0.2446395487944534,
+      "pass": true
+    }
+  },
+  "commit_sha": {
+    "a1_a2": "66211debc5db5ccc4600ca884e147ccd1df5621b",
+    "audit_pwp2_2a": "032b23c",
+    "a3": "0cafaa10d41a0ba8881bf87d1726c56155e4ab1d",
+    "run": "c0cdbddd965202bd9bf0b9d58b249a8dff73b9d6"
+  },
+  "provenance": "THIRD_PARTY_SENSOR",
+  "note": "Experimental prototype; no landslide forecast or warning claim."
+}
