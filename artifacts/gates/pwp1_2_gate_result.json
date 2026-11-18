@@ -1,0 +1,61 @@
+{
+  "milestone": "pwp1_2",
+  "step": "PA-2",
+  "experiment": "E2",
+  "C_days": 14,
+  "verdict": "NOT_VALUABLE",
+  "conditions": {
+    "1a_SS_P1_ci_2.5_gt_0": {
+      "SS_P1": 0.2305961752654433,
+      "ci_2.5": 0.123709024500083,
+      "ci_97.5": 0.3409277983151081,
+      "pass": true
+    },
+    "1b_RMSE_P1_lt_B1": {
+      "RMSE_P1": 39.07389107902219,
+      "RMSE_B1": 31.560450706345076,
+      "pass": false
+    },
+    "2_RMSE_P1_le_1.10_min_B2_B3": {
+      "RMSE_B2": 40.11377798156326,
+      "RMSE_B3": 42.49190962580747,
+      "ratio": 0.9740765653382483,
+      "pass": true
+    }
+  },
+  "rmse_kpa": {
+    "B0": 50.78463327434411,
+    "B1": 31.560450706345076,
+    "B2": 40.11377798156326,
+    "B3": 42.49190962580747,
+    "P1": 39.07389107902219
+  },
+  "n_cells": 3211927,
+  "n_b3_seeds": 3,
+  "b3": {
+    "seed17_total_s": 2096.774872779846,
+    "projected_3_seeds_s": 6290.324618339539,
+    "cap_s": 21600,
+    "seeds_used": [
+      17,
+      29,
+      41
+    ],
+    "total_s_all_seeds": 7547.303455114365
+  },
+  "figures": {
+    "ts_median_station": "Mayaguez",
+    "ts_median_series": "D2|Mayaguez|dep01|wc1_20cm|suction1_20cm",
+    "ts_median_depth_cm": 20.0,
+    "e2b_sp7_window_start": "2011-12-27 21:00:00+00:00",
+    "e2b_sp7_window_n_pos": 7
+  },
+  "plan_commit_shas": {
+    "pa2_plan": "bb3e5fbf55612b4083870b37851e5d63ce131297",
+    "amendments_a1_a6": "efd01f8f59af39531b821b60df24436b1320d951",
+    "amendments_a7_a8": "7e8bfe39b90e873e50d5b3708b3f5f3d0f905f86"
+  },
+  "run_commit_sha": "ea405b245d64c98a00c126ca14b516183d140cdc",
+  "provenance": "THIRD_PARTY_SENSOR",
+  "note": "P1 in E2 is a Van Genuchten curve with an offset (a = 0). Experimental prototype; not an operational system; no landslide forecast or warning claim."
+}

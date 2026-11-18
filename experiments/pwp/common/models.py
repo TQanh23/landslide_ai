@@ -15,20 +15,23 @@ from . import features as F
 G = 9.81
 
 
-def calibrate(pred, target, calib_mask):
-    """pred + mean(target - pred) over the calibration window (offset 0 if the window is empty or C = 0)."""
+def calibrate(pred, target, calib_mask, b_empty=0.0):
+    """pred + mean(target - pred) over the calibration window. Empty window (or C = 0): offset b_empty, which is 0
+    for B0 and P1 and the training-target mean for B1-B3 (A7: their raw output is centred on 0)."""
     m = np.asarray(calib_mask) & ~np.isnan(target) & ~np.isnan(pred)
-    b = float(np.mean(target[m] - pred[m])) if m.any() else 0.0
+    b = float(np.mean(target[m] - pred[m])) if m.any() else float(b_empty)
     return pred + b, b
 
 
-def _train_xy(train, cols=None):
+def _train_xy(train, cols=None, demean=False):
+    """Whole-hour samples with a valid target. demean: subtract each series' mean target over its samples (A7)."""
     X, y = [], []
     for s in train:
         f = F.series_features(s)
         m = F.hour_mask(s) & ~np.isnan(s.target)
+        ys = s.target[m]
         X.append(f.loc[m, cols or F.FEATURES].to_numpy(float))
-        y.append(s.target[m])
+        y.append(ys - ys.mean() if demean and len(ys) else ys)
     return np.vstack(X), np.concatenate(y)
 
 
@@ -45,13 +48,21 @@ class B0:
 
 
 class B1:
+    """A7: fixed-effects regression. VWC and target are demeaned per training series, one common slope is fitted.
+    Raw output = slope * (VWC - pooled training VWC mean), centred on 0; the calibration offset sets the level."""
     name = "B1"
 
     def fit(self, train, val=None):
         from sklearn.linear_model import LinearRegression
-        X, y = _train_xy(train, ["vwc"])
-        ok = ~np.isnan(X).any(axis=1)
-        self.lr_ = LinearRegression().fit(X[ok], y[ok])
+        V, Y = [], []
+        for s in train:
+            m = F.hour_mask(s) & ~np.isnan(s.target) & ~np.isnan(s.vwc)
+            if m.any():
+                V.append(s.vwc[m]); Y.append(s.target[m])
+        self.vwc_mean_ = float(np.concatenate(V).mean())
+        X = [v - v.mean() for v in V]
+        y = [t - t.mean() for t in Y]
+        self.lr_ = LinearRegression(fit_intercept=False).fit(np.concatenate(X)[:, None], np.concatenate(y))
         self.feature_names_ = ["vwc"]
         return self
 
@@ -59,7 +70,7 @@ class B1:
         v = np.asarray(s.vwc, float)
         out = np.full(len(v), np.nan)
         ok = ~np.isnan(v)
-        out[ok] = self.lr_.predict(v[ok, None])
+        out[ok] = self.lr_.predict(v[ok, None] - self.vwc_mean_)
         return out
 
 
@@ -69,7 +80,7 @@ class B2:
 
     def fit(self, train, val=None):
         from sklearn.ensemble import HistGradientBoostingRegressor
-        X, y = _train_xy(train)
+        X, y = _train_xy(train, demean=True)  # A7
         self.gbr_ = HistGradientBoostingRegressor(**self.PARAMS).fit(X, y)
         self.feature_names_ = list(F.FEATURES)
         return self
@@ -92,7 +103,8 @@ class B3:
         for s in series_list:
             idx = np.flatnonzero(F.hour_mask(s) & ~np.isnan(s.target))
             seq, stat, ok = F.sequences(s, idx)
-            S.append(seq[ok]); Z.append(stat[ok]); Y.append(s.target[idx][ok])
+            y = s.target[idx][ok]
+            S.append(seq[ok].astype(np.float32)); Z.append(stat[ok]); Y.append(y - y.mean() if len(y) else y)  # A7: demean
         return np.concatenate(S), np.concatenate(Z), np.concatenate(Y)
 
     def _net(self):
@@ -120,8 +132,8 @@ class B3:
         torch.backends.cudnn.benchmark = False
         dev = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
         seq, stat, y = self._samples(train)
-        self.mu_ = (seq.reshape(-1, 2).mean(0), stat.mean(0), y.mean())
-        self.sd_ = (seq.reshape(-1, 2).std(0) + 1e-9, stat.std(0) + 1e-9, y.std() + 1e-9)
+        self.mu_ = (seq.reshape(-1, 2).mean(0, dtype=np.float64), stat.mean(0), y.mean())  # float64 statistics
+        self.sd_ = (seq.reshape(-1, 2).std(0, dtype=np.float64) + 1e-9, stat.std(0) + 1e-9, y.std() + 1e-9)
         tens = lambda a: torch.tensor(a, dtype=torch.float32, device=dev)
         Xs, Xz, Y = tens(self._norm_seq(seq)), tens(self._norm_stat(stat)), tens((y - self.mu_[2]) / self.sd_[2])
         if val:
@@ -144,7 +156,9 @@ class B3:
                 continue
             net.eval()
             with torch.no_grad():
-                vl = float(torch.sqrt(torch.mean((net(Vs, Vz) - Vy) ** 2)))
+                sse = sum(float(torch.sum((net(Vs[i:i + 4096], Vz[i:i + 4096]) - Vy[i:i + 4096]) ** 2))
+                          for i in range(0, len(Vy), 4096))  # chunked: the whole set at once exceeds GPU memory
+                vl = float(np.sqrt(sse / len(Vy)))
             self.history_.append(vl)
             if vl < best - 1e-6:
                 best, bad = vl, 0
@@ -159,13 +173,13 @@ class B3:
         self.fit_seconds_ = time.time() - t0
         return self
 
-    def _norm_seq(self, a):
-        return (a - self.mu_[0]) / self.sd_[0]
+    def _norm_seq(self, a):  # float32: a float64 copy of ~500k x 72 x 2 training sequences exhausted host memory
+        return (a.astype(np.float32, copy=False) - self.mu_[0].astype(np.float32)) / self.sd_[0].astype(np.float32)
 
     def _norm_stat(self, a):
         return (a - self.mu_[1]) / self.sd_[1]
 
-    def predict(self, s, chunk=65536):
+    def predict(self, s, chunk=4096):  # 65536 sequences per call needed ~11 GiB of cuDNN memory on a 4 GiB GPU
         import torch
         out = np.full(len(s), np.nan)
         idx = np.arange(len(s))
@@ -240,8 +254,9 @@ class P1:
         lb = [self.LB[k] for k in self.names]
         ub = [self.UB[k] for k in self.names]
         ub = [u - 1e-9 if k == "s_star" else u for k, u in zip(self.names, ub)]  # 1 - S* > 0
-        self.res_ = least_squares(self._resid, x0, bounds=(lb, ub), loss="soft_l1", f_scale=1.0,
+        self.res_ = least_squares(self._resid, x0, bounds=(lb, ub), loss="linear",  # A8
                                   x_scale="jac", max_nfev=500, args=(data,))
+        self.hit_max_nfev_ = self.res_.status == 0  # logged, never raised after seeing results (A8)
         self.params_ = self._full(self.res_.x)
         return self
 

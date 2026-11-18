@@ -1,0 +1,46 @@
+{
+  "milestone": "pwp1_3",
+  "step": "PA-3",
+  "analysis_type": "EXPLORATORY_POST_HOC",
+  "pa2_verdict_unchanged": "NOT_VALUABLE",
+  "experiment": "E2",
+  "C_days": 14,
+  "outcome": "M6_2_DROP",
+  "H1": {
+    "rule": "RMSE(P1-S) < RMSE(P1-K) and ci_97.5(P1-S - P1-K) < 0",
+    "RMSE_P1_S": 38.608275707221175,
+    "RMSE_P1_K": 39.073891079022154,
+    "dRMSE": -0.465615371800979,
+    "ci_2.5": -3.23376390887565,
+    "ci_97.5": 2.285428128456233,
+    "pass": false
+  },
+  "H2": {
+    "rule": "RMSE(P1-S) <= 1.05 * RMSE(B1*)",
+    "B1_star": "B1-K",
+    "RMSE_P1_S": 38.608275707221175,
+    "RMSE_B1_star": 31.56045070634506,
+    "RMSE_B1_K": 31.56045070634506,
+    "RMSE_B1_F": 41.10416014082114,
+    "ratio": 1.223311924992858,
+    "pass": false
+  },
+  "rmse_kpa": {
+    "B0-K": 50.78463327434407,
+    "P1-K": 39.073891079022154,
+    "P1-F": 43.55787519605183,
+    "P1-S": 38.608275707221175,
+    "B1-K": 31.56045070634506,
+    "B1-F": 41.10416014082114,
+    "B2-K": 40.113777981563274,
+    "B2-F": 47.20020407060592
+  },
+  "P1_F_better_than_P1_S": false,
+  "note_F": "If P1-F beats P1-S it is only recorded; M6.2 is not switched to F (plan section 3).",
+  "n_cells": 3211927,
+  "plan_commit_sha": "3695e3528aa318ce6ca2b4709b3b81554f1e5551",
+  "run_commit_sha": "15c19de7b1941790b2962b00c3657ef3df5c8dcf",
+  "pa2_run_commit_sha": "ea405b2",
+  "provenance": "THIRD_PARTY_SENSOR",
+  "note": "Post hoc analysis on the same 17 stations after seeing PA-2; any good result may be overfitting to design choices. Experimental prototype; not an operational system; no landslide forecast or warning claim."
+}
