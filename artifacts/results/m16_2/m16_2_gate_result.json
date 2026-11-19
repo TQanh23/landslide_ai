@@ -1,0 +1,232 @@
+{
+  "task": "m16_2",
+  "stage": "official",
+  "overall_status": "PASS",
+  "plan_commit": "0dbf6bc",
+  "deviations_commit": "791aee4",
+  "m16_1_pack": {
+    "dir": "D:\\landslide_ai\\artifacts\\results\\m16_1",
+    "sha256_checked": 13
+  },
+  "gates": [
+    {
+      "gate_id": "G1_APPTEST_ALL_PAGES",
+      "status": "PASS",
+      "observed": {
+        "n_tests": 80,
+        "n_pass": 80,
+        "failed": [],
+        "source": "tests/dashboard/test_app.py"
+      }
+    },
+    {
+      "gate_id": "G2_BANNER_PROVENANCE_WORDS",
+      "status": "PASS",
+      "observed": {
+        "n_tests": 18,
+        "n_pass": 18,
+        "failed": [],
+        "source": "tests/dashboard/test_app.py"
+      }
+    },
+    {
+      "gate_id": "G3_REPLAY_NUMBERS",
+      "status": "PASS",
+      "observed": {
+        "n_tests": 9,
+        "n_pass": 9,
+        "failed": [],
+        "source": "tests/dashboard/test_app.py"
+      }
+    },
+    {
+      "gate_id": "G4_SCREENSHOTS",
+      "status": "PASS",
+      "observed": {
+        "files": [
+          "m16_2_01_map.png",
+          "m16_2_01_map_full.png",
+          "m16_2_02_node.png",
+          "m16_2_02_node_full.png",
+          "m16_2_03_replay.png",
+          "m16_2_03_replay_full.png",
+          "m16_2_04_about.png",
+          "m16_2_04_about_full.png",
+          "m16_2_05_replay_step6_low.png",
+          "m16_2_05_replay_step6_low_full.png",
+          "m16_2_06_map_mcc_s1.png",
+          "m16_2_06_map_mcc_s1_full.png",
+          "m16_2_07_node_mcc_s1.png",
+          "m16_2_07_node_mcc_s1_full.png",
+          "m16_2_08_node_pukrongta.png",
+          "m16_2_08_node_pukrongta_full.png",
+          "m16_2_09_map_placeholder.png",
+          "m16_2_09_map_placeholder_full.png"
+        ],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "device_scale_factor": 2,
+        "browser": "chromium",
+        "order": {
+          "server_start": 0,
+          "cold_start_done": 1,
+          "server_stop": 2
+        },
+        "requests_leaving_localhost": []
+      }
+    },
+    {
+      "gate_id": "G5_PAGE_TIME",
+      "status": "PASS",
+      "observed": {
+        "limit_s": 5.0,
+        "pages": [
+          {
+            "order": 1,
+            "page": "map",
+            "url": "/",
+            "seconds_to_chart": 2.8,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 2,
+            "page": "node",
+            "url": "/nut",
+            "seconds_to_chart": 3.27,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 3,
+            "page": "replay",
+            "url": "/phat-lai",
+            "seconds_to_chart": 3.37,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 4,
+            "page": "about",
+            "url": "/he-thong",
+            "seconds_to_chart": 1.69,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          }
+        ],
+        "extra_pages": [
+          {
+            "order": 0,
+            "page": "cold_start",
+            "url": "/he-thong",
+            "seconds_to_chart": 5.4,
+            "timed_gate": false,
+            "cold_cache": true,
+            "limit_s": 5.0,
+            "pass": false
+          },
+          {
+            "order": 5,
+            "page": "replay_step6_low",
+            "url": "/phat-lai?step=5",
+            "seconds_to_chart": 3.25,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 6,
+            "page": "map_mcc_s1",
+            "url": "/?scenario=MCC_S1",
+            "seconds_to_chart": 1.84,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 7,
+            "page": "node_mcc_s1",
+            "url": "/nut?scenario=MCC_S1",
+            "seconds_to_chart": 3.39,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 8,
+            "page": "node_pukrongta",
+            "url": "/nut?scenario=PUKRONGTA",
+            "seconds_to_chart": 4.04,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 9,
+            "page": "map_placeholder",
+            "url": "/?qc=PLACEHOLDER_UNCALIBRATED",
+            "seconds_to_chart": 2.23,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          }
+        ],
+        "cold_start": [
+          {
+            "order": 0,
+            "page": "cold_start",
+            "url": "/he-thong",
+            "seconds_to_chart": 5.4,
+            "timed_gate": false,
+            "cold_cache": true,
+            "limit_s": 5.0,
+            "pass": false
+          }
+        ],
+        "rule": "seconds from goto until the page's chart is visible and the app is idle, after one untimed first open of the app (about page: Streamlit boot and imports, no data slice of the timed pages); every timed page still reads its own data slice cold"
+      }
+    },
+    {
+      "gate_id": "G6_PYTEST_SMOKE",
+      "status": "PASS",
+      "observed": {
+        "pytest_runs": [
+          {
+            "run": 1,
+            "returncode": 0,
+            "completed": true,
+            "summary": "355 passed in 226.04s (0:03:46)",
+            "failed": [],
+            "stderr_tail": []
+          }
+        ],
+        "n_tests": 355,
+        "n_pass": 355,
+        "smoke_returncode": 0,
+        "smoke_tail": [
+          "",
+          "ALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!"
+        ],
+        "order": {
+          "screens_done": 2,
+          "pytest_start": 3
+        }
+      }
+    }
+  ]
+}

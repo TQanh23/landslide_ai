@@ -1,0 +1,11 @@
+order,page,url,seconds_to_chart,timed_gate,cold_cache,limit_s,pass
+0,cold_start,/he-thong,5.4,False,True,5.0,False
+1,map,/,2.8,True,False,5.0,True
+2,node,/nut,3.27,True,False,5.0,True
+3,replay,/phat-lai,3.37,True,False,5.0,True
+4,about,/he-thong,1.69,True,False,5.0,True
+5,replay_step6_low,/phat-lai?step=5,3.25,False,False,5.0,True
+6,map_mcc_s1,/?scenario=MCC_S1,1.84,False,False,5.0,True
+7,node_mcc_s1,/nut?scenario=MCC_S1,3.39,False,False,5.0,True
+8,node_pukrongta,/nut?scenario=PUKRONGTA,4.04,False,False,5.0,True
+9,map_placeholder,/?qc=PLACEHOLDER_UNCALIBRATED,2.23,False,False,5.0,True

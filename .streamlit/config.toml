@@ -1,0 +1,12 @@
+# m16_2 test dashboard: local only, no usage statistics sent anywhere.
+[server]
+address = "localhost"
+headless = true
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
+
+[client]
+toolbarMode = "viewer"  # no Deploy button: local prototype, no public deployment

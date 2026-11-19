@@ -47,7 +47,9 @@ def test_imports():
     print("  src.fusion: PASS")
     
     # Dashboard
-    from src.dashboard.app import get_system_status
+    # m16_2: app.py is now the Streamlit entry point (runs on import); check the pure data module instead
+    from src.dashboard.data import pack_dir, verify
+    assert len(verify(str(pack_dir()))) == 13, "m16_1 pack SHA256 check failed"
     print("  src.dashboard: PASS")
     
     # Functional check: models/lsa/v1 manifest integrity (legacy daily model, not LSA)
