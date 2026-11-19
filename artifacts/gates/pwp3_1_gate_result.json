@@ -1,0 +1,44 @@
+{
+  "milestone": "pwp3_1",
+  "analysis_type": "EXPLORATORY_DEV",
+  "plan_commit": "1aa55cea46dbb54945b0fbab98a0b1e3be413b66",
+  "reproduction": [
+    {
+      "check": "B1_WFIX14_K_pa2_cells",
+      "reference": 31.560450706345076,
+      "rerun": 31.560450706345076,
+      "rel_diff": 0.0,
+      "pass": true
+    },
+    {
+      "check": "B1_WFIX14_K_common_cells_day90",
+      "reference": 32.438923318686975,
+      "rerun": 32.43892331868697,
+      "rel_diff": 2.1904017244332532e-16,
+      "pass": true
+    },
+    {
+      "check": "n_common_cells",
+      "reference": 2940310,
+      "rerun": 2940310,
+      "rel_diff": 0.0,
+      "pass": true
+    }
+  ],
+  "reproduction_pass": true,
+  "G_sim": {
+    "rule": "A-K k=14: RMSE(noise off) < 5.0 kPa and RMSE(full noise) > RMSE(noise off)",
+    "rmse_noise_off": 7.027809621250418,
+    "rmse_full": 6.423155174038634,
+    "check1_pass": false,
+    "check2_pass": false,
+    "eval_cells": "hold-out columns, hours >= day 90 every 24 h (code check, D-gsim)",
+    "pass": false
+  },
+  "G_dev": {
+    "pass": null,
+    "note": "not run: the runner stops at a failed G-sim (plan section 3)"
+  },
+  "conclusion": "STOPPED_AT_G_SIM",
+  "decision": "G-sim failed with no code defect found (deviation D11, results/pwp3_1/pwp3_1_gsim_diagnosis.csv). The plan allows code fixes only, not design changes; Quynh decided on 2026-11-19 to stop and report. No D2/D3/D4 development run, no model frozen, no pwp3_2_plan written. Mukilteo and BALT1 stay unopened."
+}

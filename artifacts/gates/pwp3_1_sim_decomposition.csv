@@ -1,0 +1,10 @@
+subset,scenario,RMSE_kPa,n_cells,provenance,note
+holdout,clean,7.027809621250418,741690,SIMULATED_SENSOR,"mechanism only, not evidence"
+holdout,+offset,7.0433620301244595,741690,SIMULATED_SENSOR,"mechanism only, not evidence"
+holdout,+gain,7.037956997238614,741690,SIMULATED_SENSOR,"mechanism only, not evidence"
+holdout,+noise,7.18367660185757,741690,SIMULATED_SENSOR,"mechanism only, not evidence"
+holdout,+drift,7.038845701335653,741690,SIMULATED_SENSOR,"mechanism only, not evidence"
+holdout,+psi_sensor,6.271494908977553,738745,SIMULATED_SENSOR,"mechanism only, not evidence"
+holdout,full,6.423155174038634,738745,SIMULATED_SENSOR,"mechanism only, not evidence"
+holdout hysteresis columns with twin,clean,7.181574564281975,168840,SIMULATED_SENSOR,"mechanism only, not evidence"
+holdout hysteresis columns with twin,"clean, twin without hysteresis",6.613439078049134,168840,SIMULATED_SENSOR,"mechanism only, not evidence"
