@@ -82,7 +82,7 @@ Lần chạy đang diễn ra vẫn dùng code đã nạp từ lúc 16:00. Thay �
 - **Tập ô.** D2 có 2 940 310 ô chung (pwp3_0). Bỏ 151 217 ô trong các cửa sổ quay lại của R(7, 3, 60), còn 2 789 093 ô. Với D3 và D4 là 156 439 → 148 986 và 209 398 → 198 670.
   - Một chuỗi D2 (Toro Negro dep04, 50 cm) bị loại vì không còn ô nào. Còn lại 52 chuỗi trên 17 trạm.
 - **D4 (Sitka, chỉ báo cáo)** gần như hằng số: B0 = B1 = NoSim = 0,12 kPa. Nhánh định kỳ ở đây làm RMSE tăng nhẹ (0,21 kPa), vì offset được ước lượng từ 3 ngày.
-- **D3: NoSim cho đúng RMSE của B0 ở mọi k.** Tức là đầu ra của NoSim trên D3 gần như hằng số. Đây chỉ là báo cáo, không ảnh hưởng tới cổng nào.
+- **D3/D4: NoSim trùng B0 trong lần chạy đầu.** Đây là lỗi chuẩn hóa, đã sửa ở D10.
 
 ## D9. Đóng băng khi chỉ nhánh định kỳ qua (bước 5)
 
@@ -93,3 +93,46 @@ G-dev-R đạt, nên nhánh định kỳ đi tới kiểm định (A1.4). Vì v�
 - cộng các giá trị đã chốt: nhánh đi tiếp là nhánh định kỳ, giao thức chính R(7, 3, 60), đối thủ B1 W-fix(14), không có biến thể và λ, không có SHA256 trọng số.
 
 H5 không áp dụng, vì nhánh AI đã dừng.
+
+## D10. Sửa lỗi chuẩn hóa NoSim trên D3/D4 (chỉ báo cáo; sửa sau khi đã thấy kết quả)
+
+**Nguyên nhân.** NoSim cho D3/D4 học trên toàn bộ D2. Đầu vào `sensor_mps` bằng 1 ở mọi chuỗi D2, nên sd = 0 trên tập huấn luyện. `set_norm` của pwp3_1 cộng 1e-6 rồi chia, nên trên D3/D4 (cờ = 0) giá trị chuẩn hóa là z = −1e6. GRU bão hòa, và đầu ra là hằng số −48,48 kPa trên mọi chuỗi (sd = 0, `pwp3_1b_nosim_d3_check.csv`). Sau khi hiệu chỉnh offset, một đầu ra hằng số thành đúng B0, nên RMSE của NoSim trùng B0 ở mọi k.
+
+**Tính chất của lần sửa.** Lỗi được sửa sau khi đã thấy kết quả. Nó chỉ chạm phần chỉ báo cáo (bảng phụ D3/D4); không cổng nào dùng NoSim trên D3/D4.
+
+**Cách sửa.**
+- Wrapper riêng của pwp3_1b, `run_pwp3_1b.train_nosim_keep`. `models_sim2real.py` và `results/pwp3_1/` không bị sửa.
+- Trước khi chuẩn hóa, bỏ mọi kênh đầu vào có sd < 1e-8 trên mẫu chuẩn hóa của tập huấn luyện. Mẫu này là mẫu `set_norm` dùng: 20 000 cửa sổ, seed 17.
+- Cùng pool, cùng seed và cùng `fit` như `P31.train_real`. Kênh bị bỏ: `sensor_mps`.
+- **Không đặt sd = 1**, vì khi đó cờ trên D3/D4 thành z = −1, một giá trị không có trong tập huấn luyện. Mạng vẫn phải ngoại suy, chỉ là nhẹ hơn. Bỏ kênh là đúng với thông tin thật sự có trong tập huấn luyện: một đầu vào hằng số không mang thông tin.
+
+**Kiểm tra** (`experiments/pwp/pwp3_1b/fix_d10_nosim.py`, kết quả ở `results/pwp3_1b/d10/`):
+- Áp quy tắc này cho 17 fold D2: không fold nào bỏ kênh nào (`pwp3_1b_d10_fold_check.csv`). Bảng 1 vì vậy không đổi.
+- Chỉ NoSim được huấn luyện lại, và chỉ các khóa NoSim được chấm lại; mọi khóa khác lấy nguyên từ `d34.pkl` cũ. B0, B1 và B1-R chấm lại bằng đúng số cũ (rtol 1e-12).
+- Đầu ra NoSim sau khi sửa có sd > 0 ở cả 10 chuỗi D3/D4: 17,4–26,6 kPa (`pwp3_1b_d10_nosim_sd.csv`).
+- SHA256 trước và sau trùng nhau (`sha256_after.json`) cho:
+  - `pwp3_1b_gate_result.json`;
+  - các hàng D2 của `pwp3_1b_dev_metrics.csv` (Bảng 1 và Bảng 2);
+  - `pwp3_1b_protocol_cost.csv`.
+
+  Chỉ 20/135 hàng của metrics đổi, đều là NoSim và NoSim-R trên D3/D4.
+
+**Phạm vi ảnh hưởng:**
+
+| chỗ | bị ảnh hưởng |
+|---|---|
+| NoSim và NoSim-R (NoSim chạy giao thức định kỳ) trên D3/D4 | **có** |
+| NoSim trên 17 fold D2 | không (tập huấn luyện có cả D3/D4, cờ thay đổi) |
+| A-K, A-RK | không (chuẩn hóa lấy từ mô phỏng) |
+| G-sim, G-dev-R, Bảng 1, Bảng 2 | không |
+
+**Số cũ và số mới** (RMSE kPa):
+
+| bộ | mô hình | k = 2 | k = 7 | k = 14 | oracle | R(7,3,60) | R(7,3,30) |
+|---|---|---|---|---|---|---|---|
+| D3 | NoSim cũ | 20,09 | 19,88 | 19,51 | 16,62 | 16,48 | 11,01 |
+| D3 | **NoSim mới** | **22,12** | **24,10** | **23,64** | **16,77** | **18,53** | **16,38** |
+| D4 | NoSim cũ | 0,12 | 0,12 | 0,12 | 0,12 | 0,21 | 0,23 |
+| D4 | **NoSim mới** | **3,06** | **12,84** | **20,28** | **16,71** | **16,59** | **15,72** |
+
+**Đọc kết quả.** Sau khi sửa, NoSim trên D3/D4 kém B0 và B1: D3 k = 7 là 24,10 so với 19,88 (B0) và 14,84 (B1). Mạng giờ phản ứng với VWC và mưa của một miền nó chưa thấy (cảm biến khác, khí hậu khác). Số cũ chỉ "tốt" vì đầu ra là hằng số. Ở D4, mục tiêu gần như hằng số (B0 = 0,12 kPa), nên một đầu ra thay đổi theo thời gian chỉ làm sai số tăng.

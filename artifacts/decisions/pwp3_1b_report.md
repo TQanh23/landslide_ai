@@ -49,10 +49,14 @@ Cùng tập ô với Bảng 1. Mục ngày cắm tensiometer ghi "năm đầu / 
 
 ## Bảng phụ: D3 và D4 (chỉ báo cáo)
 
-| bộ | B1 k = 7 | B1 k = 14 | B1-R(7, 3, 60) | B1-R(7, 3, 30) |
-|---|---|---|---|---|
-| D3 (8 chuỗi) | 14,84 | 14,85 | 13,82 | 9,44 |
-| D4 (Sitka, 2 chuỗi, mục tiêu gần như hằng số) | 0,12 | 0,12 | 0,21 | 0,23 |
+| bộ | mô hình | k = 7 | k = 14 | R(7, 3, 60) | R(7, 3, 30) |
+|---|---|---|---|---|---|
+| D3 (8 chuỗi) | B1 | 14,84 | 14,85 | 13,82 | 9,44 |
+| D3 | NoSim (sửa lỗi D10) | 24,10 | 23,64 | 18,53 | 16,38 |
+| D4 (Sitka, 2 chuỗi, mục tiêu gần như hằng số) | B1 | 0,12 | 0,12 | 0,21 | 0,23 |
+| D4 | NoSim (sửa lỗi D10) | 12,84 | 20,28 | 16,59 | 15,72 |
+
+Sửa lỗi D10: lần chạy đầu, NoSim trên D3/D4 cho đầu ra hằng số vì cờ cảm biến không đổi trong tập huấn luyện D2, nên trùng B0. Số trên là số sau khi bỏ kênh đó. Bảng 1, Bảng 2 và các cổng không đổi (SHA256 kiểm trước và sau).
 
 ## Giới hạn
 

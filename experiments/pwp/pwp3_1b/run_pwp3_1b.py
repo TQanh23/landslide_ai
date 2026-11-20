@@ -366,6 +366,74 @@ def slope_of(raw_b1, vwc):
     return float(g), float(vmean)
 
 
+SD_MIN = 1e-8  # D10: an input with sd below this on the training set is dropped (constant during training)
+
+
+def norm_sample(bank, sid, t):
+    """The sub-sample models_sim2real.set_norm uses for its statistics (same generator, seed 17)."""
+    import torch
+    if len(sid) > 20000:
+        i = torch.randperm(len(sid), generator=torch.Generator().manual_seed(17))[:20000].to(sid.device)
+        sid, t = sid[i], t[i]
+    return bank.x(sid, t)
+
+
+def constant_inputs(bank, sid, t, n_in):
+    """Indices of the first n_in inputs whose sd on the normalisation sample is < SD_MIN."""
+    import torch
+    with torch.no_grad():
+        x, _ = norm_sample(bank, sid, t)
+        sd = x[:, -1, :n_in].double().std(0)
+    return [i for i in range(n_in) if float(sd[i]) < SD_MIN]
+
+
+def make_keep_net(keep):
+    """models_sim2real.make_net on the kept input channels only (D10): same GRU(32) and head, the dropped channels are
+    never seen. Buffers mu/sd over the kept channels; `keep` is saved with the state."""
+    import torch
+    import torch.nn as nn
+
+    class KeepNet(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.gru = nn.GRU(len(keep), A.HIDDEN, num_layers=1, batch_first=True)
+            self.head = nn.Linear(A.HIDDEN, 1)
+            self.register_buffer("keep", torch.tensor(keep, dtype=torch.long))
+            for b in ("mu", "sd"):
+                self.register_buffer(b, torch.zeros(len(keep)))
+            self.register_buffer("ymu", torch.zeros(()))
+            self.register_buffer("ysd", torch.ones(()))
+
+        def forward(self, x):
+            _, h = self.gru((x[..., self.keep] - self.mu) / self.sd)
+            return self.head(h[-1]).squeeze(1)
+
+    return KeepNet()
+
+
+def train_nosim_keep(bank, idx, train, val, tag, n_in=len(A.FEATS)):
+    """NoSim as P31.train_real (same pools, seeds, fit), but inputs constant on the training set are dropped (D10)."""
+    import torch
+    s, t = P31.pool_of(bank, idx, train)
+    vs, vt = P31.pool_of(bank, idx, val, cap=50_000)
+    drop = constant_inputs(bank, s, t, n_in)
+    keep = [i for i in range(n_in) if i not in drop]
+    log(f"NoSim {tag}: inputs dropped (sd < {SD_MIN} on the training set): {[A.FEATS[i] for i in drop]}")
+    nets = []
+    for seed in A.SEEDS:
+        torch.manual_seed(seed)
+        net = make_keep_net(keep).to(bank.dev)
+        with torch.no_grad():
+            x, y = norm_sample(bank, s, t)
+            last = x[:, -1, keep].double()
+            net.mu.copy_(last.mean(0).float())
+            net.sd.copy_((last.std(0) + 1e-6).float())
+            net.ymu.copy_(y.double().mean().float())
+            net.ysd.copy_((y.double().std() + 1e-6).float())
+        nets.append(A.fit(net, A.Pool(bank, s, t), (vs, vt), A.MAX_EPOCHS, A.LR, A.REAL_EPOCH, seed, log=log, tag=f"NoSim {tag}")[0])
+    return nets, [A.FEATS[i] for i in drop]
+
+
 def train_nosim_r(rb, idx, train, val, tag):
     import torch
     s, t = P31.pool_of(rb, idx, train)
@@ -533,7 +601,8 @@ def run_d34(bank, idx, vr, info, sim, zinfo, cand):
     d2 = [p for p, ds, _ in ser if ds == "D2"]
     val = [p for p, ds, u in ser if ds == "D2" and u == "Adjuntas"]
     tr = [p for p in d2 if p not in val]
-    nos, ark = P31.train_real(bank, idx, tr, val, d2, sim["A-K"], "allD2")
+    _, ark = P31.train_real(bank, idx, tr, val, d2, sim["A-K"], "allD2")
+    nos, _ = train_nosim_keep(bank, idx, tr, val, "allD2")  # D10: sensor_mps is 1 on every D2 series
     fn = {"NoSim": nos, "A-RK": ark}
     if "A-R" in cand:
         yv, vv = bank.y.cpu().numpy(), vr.cpu().numpy()

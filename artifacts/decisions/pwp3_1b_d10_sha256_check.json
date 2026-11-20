@@ -1,0 +1,22 @@
+{
+  "gate_result_json": {
+    "before": "ad7e5217d304a02564771df4311c246d31f76f3044554e75850f643d8db72752",
+    "after": "ad7e5217d304a02564771df4311c246d31f76f3044554e75850f643d8db72752",
+    "identical": true
+  },
+  "dev_metrics_D2_rows (Bang 1 + Bang 2)": {
+    "before": "799197774b94ea159f38184423cf6df1671d01a49d4a2cd4ad6e9a0abef9b280",
+    "after": "799197774b94ea159f38184423cf6df1671d01a49d4a2cd4ad6e9a0abef9b280",
+    "identical": true
+  },
+  "protocol_cost_csv": {
+    "before": "449a93fe6d8eda1d897881fc30ac4f169aa3d5286c5d2870caef4feef7637dd7",
+    "after": "449a93fe6d8eda1d897881fc30ac4f169aa3d5286c5d2870caef4feef7637dd7",
+    "identical": true
+  },
+  "d34_pkl": {
+    "before": "d46c094a5637b6178a6d6b71ca3af60f21710ce13a5343706fea3695fd661782",
+    "after": "4661b896f145563c166fe7301acd2a51c00f6e66c0ce9ebaf28cee94f3dedbce",
+    "identical": false
+  }
+}

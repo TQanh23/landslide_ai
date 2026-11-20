@@ -1,8 +1,8 @@
 {
   "milestone": "pwp3_1b",
   "analysis_type": "EXPLORATORY_DEV",
-  "started_utc": "2026-11-20T07:30:35.629736+00:00",
-  "finished_utc": "2026-11-20T08:08:50.549880+00:00",
+  "started_utc": "2026-11-20T08:31:44.554714+00:00",
+  "finished_utc": "2026-11-20T08:34:58.909295+00:00",
   "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
   "platform": "Windows-11-10.0.26300-SP0",
   "packages": {
@@ -28,7 +28,7 @@
   "amendment_commit": "971b5c4",
   "amendment_sha256_lf": "e97a4b5f9f999d022209a3a2d41491e89d4600b4c838dc408fa724e25fa6ffad",
   "amendment_sha256_working_copy": "63de980eced923894b9e38d20b962f2f1c66053200220ffc153e3e1151226666",
-  "run_commit": "971b5c4870221583b18c05b054e7714ffcea3dbe",
+  "run_commit": "5e5d017aeacc5b5d3a827212d6279596d6d878b4",
   "input_sha256": {
     "results/pwp1_1/pwp1_1_d2_10min.parquet": {
       "sha256": "e0bb4c29797236e55a3a46e0786f63490235c69d400e98329cac3d64d965fc4c",
