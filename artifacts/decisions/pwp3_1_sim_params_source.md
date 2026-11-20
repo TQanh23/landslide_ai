@@ -66,3 +66,15 @@ sửa.
 - AR(1) của `src/iot/simulator/sensor.ar1` được lấy mẫu theo giờ: φ^6, giữ nguyên độ lệch chuẩn dừng.
 - Glitch theo giờ với xác suất 1 − (1 − p)^6, độ lớn 3 + Exp(excess), dài 1 giờ.
 - Đơn vị "soil %" của Pukrongta được đổi thành m³/m³ bằng cách nhân 0,01.
+
+## Đối chiếu 19/11/2026
+
+Chép nguyên A1.6 của `experiments/pwp/pwp3_0/pwp3_0_amendment_A1.md` (`971b5c4`); không đổi số nào trong bảng trên.
+
+- **Bảng Carsel & Parrish: đã xong (19/11/2026).** Cả 12 hàng đã được đối chiếu với các bảng 2–5 của bài gốc (bản PDF Quynh tải lên) và đều khớp:
+  - θs lấy từ Bảng 2, θr từ Bảng 3;
+  - Ks (cm/h, nhân 24) và α lấy từ Bảng 4;
+  - n lấy từ Bảng 5.
+
+  Việc "đối chiếu trước khi đóng băng" coi như đóng. Ghi kết quả này vào `pwp3_1_sim_params_source.md`.
+- `pwp3_2_plan.md` chép nguyên mục 6–7 của plan, cộng A1.1–A1.5 và các giá trị đã chốt.
