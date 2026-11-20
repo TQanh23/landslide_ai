@@ -1,0 +1,53 @@
+{
+  "milestone": "pwp3_4",
+  "question": "direction of B1-R(7,3,60) vs B1 W-fix(14) on a third slope (not an H4 test)",
+  "plan": "experiments/pwp/pwp3_4/pwp3_4_plan.md",
+  "plan_commit": "1c18f70 + A1 d6de7d8",
+  "plan_sha256_lf": "74d573760a2dff426ee7519a5787a2db9e03f324f935fc614b224a225f16af2a",
+  "raw_sha256": {
+    "BALT1-nov2010-sep2016-soil-moisture-and-suction.csv": "4c5a23bc0c716c1d7e302e203aac53f8a64ba1e69f65ae28937af8f31aa5cf6e"
+  },
+  "duplicate_timestamps_dropped": 59,
+  "sign_check_share_below_0": {
+    "S1": 1.0,
+    "S2": 1.0,
+    "S3": 1.0,
+    "S4": 1.0,
+    "S5": 1.0,
+    "S6": 1.0,
+    "S7": 1.0,
+    "S8": 1.0,
+    "S9": 1.0,
+    "S10": 1.0,
+    "S11": 1.0,
+    "S12": 1.0
+  },
+  "n_candidate_pairs": 12,
+  "n_g0_pass": 12,
+  "n_series_used": 12,
+  "excluded": [],
+  "n_minus": 10,
+  "n_minus_needed": 8,
+  "rmse_B1_R_main": 20.16297999126463,
+  "rmse_B1_wfix14": 35.78968108722475,
+  "delta_pooled_kPa": -15.626701095960119,
+  "delta_by_series_kPa": {
+    "BALT1|array1|S1|M1": -2.3701284165780763,
+    "BALT1|array1|S2|M2": -27.14200279211641,
+    "BALT1|array1|S3|M3": -23.024820122486947,
+    "BALT1|array1|S4|M4": -19.669307683177127,
+    "BALT1|array2|S5|M5": -7.152753736717216,
+    "BALT1|array2|S6|M6": -2.2954334615504735,
+    "BALT1|array2|S7|M7": -20.23540228390198,
+    "BALT1|array2|S8|M8": -20.479442657735596,
+    "BALT1|array3|S9|M9": 7.598256347435296,
+    "BALT1|array3|S10|M10": 3.998455867046477,
+    "BALT1|array3|S11|M11": -5.533249772916449,
+    "BALT1|array3|S12|M12": -4.922603709898752
+  },
+  "ci95": null,
+  "ci_note": "no CI or p-value: 1 unit, 12 dependent series (plan 1)",
+  "rule": "REPLICATED_DIRECTION: n >= 6, n_minus >= ceil(2n/3) and pooled delta <= -2 kPa; NOT_REPLICATED otherwise; INSUFFICIENT if n < 6 (plan 1)",
+  "conclusion": "REPLICATED_DIRECTION",
+  "provenance": "THIRD_PARTY_SENSOR"
+}
