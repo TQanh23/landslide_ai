@@ -82,3 +82,11 @@ Sau khi thấy số, không đổi giao thức, đối thủ, bộ lọc, QC, ng
 - Lỗi code phát hiện được trước khi có RMSE thì sửa và ghi lại, như D5 của pwp3_2.
 - Lỗi phát hiện sau khi có RMSE thì sửa, ghi cả số cũ lẫn số mới, và không đổi giao thức.
 - Mọi điểm plan không ghi được đưa vào `artifacts/decisions/pwp3_4_deviations.md`. Điểm nào viết sau khi đã có số thì được đánh dấu.
+
+## A1. Bổ sung về dấu của mục tiêu (20/11/2026, trước mọi G0 và RMSE)
+- **Phép kiểm dấu ở mục 2 đã kích hoạt DỪNG.** Ở cả 12 cột S1–S12, tỉ lệ giá trị thô hợp lệ nhỏ hơn 0 là 1,0. Dữ liệu vì vậy đã theo quy ước áp lực âm (kPa), dù tiêu đề ghi "soil suction".
+- **Đây là lỗi của plan, không phải của dữ liệu.** Plan đã đọc chữ "suction" là một đại lượng dương. Decagon MPS-1 xuất thế nước dưới dạng số âm.
+- Ngoài tỉ lệ này, chưa có số nào được tính: chưa tính G0, chưa tính RMSE.
+- **Quynh quyết định (20/11/2026):** mục tiêu = **giá trị cột như đã ghi**, không đổi dấu.
+- **Phép kiểm thay thế:** DỪNG nếu quá nửa số giá trị thô hợp lệ của một cột S lớn hơn 0.
+- **Không đổi gì khác:** QC [−500; −9] kPa áp trên giá trị như đã ghi; mọi phần còn lại của plan giữ nguyên.
