@@ -2,7 +2,7 @@
 
 **G-sim mới không có biến thể nào qua: A-Z rớt ở (b), A-R qua (c) nhưng rớt ở (d). Nhánh AI kết luận `SIM2REAL_STOPPED_SIM`: G-dev không chạy, không chọn biến thể, không chọn λ. G-dev-R đạt: B1-R(7, 3, 60) 26,36 kPa so với B1 W-fix(14) 32,47 kPa trên D2. Nhánh định kỳ đi tới kiểm định với giao thức R(7, 3, 60). Tất cả là khám phá trên dữ liệu phát triển.** A1 được viết sau khi thấy G-sim không đạt trên mô phỏng; chưa thấy dữ liệu thật.
 
-Plan `experiments/pwp/pwp3_0/pwp3_0_plan.md` (`1aa55ce`) và bổ sung A1 (`971b5c4`). Deviation ở `results/pwp3_1b/pwp3_1b_deviations.md` (D0–D9). Đây là nguyên mẫu nghiên cứu, không có tuyên bố dự báo, cảnh báo hay triển khai. Tái lập B1 W-fix(14) K trên D2: 31,56 kPa (tập ô PA-2) và 32,44 kPa (tập ô chung), sai khác ≤ 2,2e-16: đạt.
+Plan `experiments/pwp/pwp3_0/pwp3_0_plan.md` (`1aa55ce`) và bổ sung A1 (`971b5c4`). Deviation ở `artifacts/decisions/pwp3_1b_deviations.md` (D0–D10). Đây là nguyên mẫu nghiên cứu, không có tuyên bố dự báo, cảnh báo hay triển khai. Tái lập B1 W-fix(14) K trên D2: 31,56 kPa (tập ô PA-2) và 32,44 kPa (tập ô chung), sai khác ≤ 2,2e-16: đạt.
 
 ## G-sim mới (mô phỏng, `SIMULATED_SENSOR`, kiểm code)
 
@@ -57,6 +57,8 @@ Cùng tập ô với Bảng 1. Mục ngày cắm tensiometer ghi "năm đầu / 
 | D4 | NoSim (sửa lỗi D10) | 12,84 | 20,28 | 16,59 | 15,72 |
 
 Sửa lỗi D10: lần chạy đầu, NoSim trên D3/D4 cho đầu ra hằng số vì cờ cảm biến không đổi trong tập huấn luyện D2, nên trùng B0. Số trên là số sau khi bỏ kênh đó. Bảng 1, Bảng 2 và các cổng không đổi (SHA256 kiểm trước và sau).
+
+Với D4 NoSim, RMSE thấp ở k = 2 (3,06) không phải kỹ năng (D10.1). Mục tiêu D4 gần như luôn bằng 0 kPa. Offset 2 ngày (+53 và +76 kPa) đẩy 85–100 % dự đoán lên trên 0, và phép cắt về [−100; 0] kéo chúng về đúng 0. Oracle tối ưu offset trước khi cắt, nên sau khi cắt có thể kém hơn.
 
 ## Giới hạn
 

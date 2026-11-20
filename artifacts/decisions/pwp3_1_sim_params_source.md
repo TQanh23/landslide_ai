@@ -30,6 +30,7 @@ characteristics. *Water Resources Research* 24(5), 755–769. Bảng giá trị 
   - chương 7 của EPA 3MRA chỉ nêu tên nguồn, không có bảng số;
   - trang medfate (rdrr.io) không có bảng;
   - bản cài HYDRUS-1D trên máy chỉ có các file chạy tính toán, không có danh mục đất của GUI.
+- **Cập nhật 19/11/2026:** đã đối chiếu cả 12 hàng, tất cả khớp; xem mục Đối chiếu 19/11.
 - Các số trên là bảng chuẩn như được chép trong danh mục đất của HYDRUS-1D. Quynh nên đối chiếu với Bảng 3 của bài
   gốc (hoặc danh mục đất trong GUI HYDRUS-1D) trước pwp3_2, và ghi lại kết quả.
 

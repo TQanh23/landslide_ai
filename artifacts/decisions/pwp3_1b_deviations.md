@@ -136,3 +136,39 @@ H5 không áp dụng, vì nhánh AI đã dừng.
 | D4 | **NoSim mới** | **3,06** | **12,84** | **20,28** | **16,71** | **16,59** | **15,72** |
 
 **Đọc kết quả.** Sau khi sửa, NoSim trên D3/D4 kém B0 và B1: D3 k = 7 là 24,10 so với 19,88 (B0) và 14,84 (B1). Mạng giờ phản ứng với VWC và mưa của một miền nó chưa thấy (cảm biến khác, khí hậu khác). Số cũ chỉ "tốt" vì đầu ra là hằng số. Ở D4, mục tiêu gần như hằng số (B0 = 0,12 kPa), nên một đầu ra thay đổi theo thời gian chỉ làm sai số tăng.
+
+### D10.1 Kiểm D4 NoSim: RMSE ở k = 2 thấp hơn oracle (không phải lỗi)
+
+**Câu hỏi.** Sau D10, NoSim trên D4 có RMSE 3,06 kPa ở k = 2, trong khi oracle là 16,71, và RMSE tăng theo k. Nếu oracle là offset tối ưu trên chính các ô đánh giá, thì không k nào được tốt hơn nó.
+
+**Kiểm tra** (`experiments/pwp/pwp3_1b/diag_d4_oracle.py`, kết quả ở `pwp3_1b_d10_1_oracle_check.csv`): NoSim được huấn luyện lại như `fix_d10_nosim.py`, cùng seed, cho kết quả trùng.
+- **Tập ô.** Mọi k và oracle được chấm trên cùng một tập ô của từng chuỗi (cùng hash mặt nạ): D4 SP1 có 99 337 ô, SP2 có 99 333 ô.
+- **Cửa sổ.** Cửa sổ k ngày bắt đầu ở ngày 0 (SP1: 2019-09-18 00:50; SP2: 00:30). Số giờ có mục tiêu là 48, 168 và 336 (SP2 với B1: 47,7, 167,7 và 320,3, vì B1 thiếu vài giờ VWC).
+- **Oracle** được định nghĩa theo từng chuỗi, như mô tả trong code `score()`: offset = trung bình(y − dự đoán thô) trên các ô đánh giá của chuỗi đó, rồi cắt về [−100; 0] như mọi dự đoán (plan mục 4).
+
+**Số theo từng chuỗi** (NoSim, RMSE kPa):
+
+| chuỗi | k | offset | RMSE trước cắt | RMSE sau cắt | tỉ lệ dự đoán > 0 |
+|---|---|---|---|---|---|
+| D4 SP1 | 2 | +52,6 | 35,48 | **4,33** | 85 % |
+| D4 SP1 | 7 | +27,3 | 20,96 | 14,93 | 65 % |
+| D4 SP1 | 14 | +14,8 | 22,48 | 21,67 | 49 % |
+| D4 SP1 | oracle | +23,7 | **20,65** | 16,76 | 62 % |
+| D4 SP2 | 2 | +76,4 | 56,51 | **0,21** | 99,7 % |
+| D4 SP2 | 7 | +37,3 | 24,43 | 10,34 | 76 % |
+| D4 SP2 | 14 | +19,6 | 20,72 | 18,79 | 58 % |
+| D4 SP2 | oracle | +23,7 | **20,31** | 16,66 | 63 % |
+
+Mục tiêu D4 trên các ô đánh giá có trung bình −0,03 và −0,02 kPa, sd 0,02 và 0,17 kPa; ở SP2, 98 % ô bằng đúng 0. Đầu ra thô của NoSim có sd khoảng 20 kPa.
+
+**Giải thích.** Trước khi cắt, oracle ≤ mọi k ở cả hai chuỗi, đúng như định nghĩa. Thứ tự đảo lại chỉ vì phép cắt:
+- Ở k = 2, offset lớn (+53 và +76 kPa) đẩy gần hết dự đoán lên trên 0.
+- Phép cắt kéo chúng về đúng 0, tức đúng giá trị mục tiêu.
+- Oracle chọn offset tối ưu cho sai số **trước khi cắt**. Offset đó đặt khoảng 40 % dự đoán dưới 0, và những dự đoán này không được cắt cứu.
+
+RMSE gộp 3,06 = √((4,33² · 99 337 + 0,21² · 99 333) / 198 670). Như vậy RMSE thấp của NoSim trên D4 ở k nhỏ là hiệu ứng của phép cắt với mục tiêu luôn bằng 0, không phải kỹ năng của mô hình.
+
+**Phép thử cùng loại** cho D3 NoSim (8 chuỗi), D3 B1 (8 chuỗi) và D4 B1 (2 chuỗi): oracle ≤ mọi k cả trước lẫn sau khi cắt, trên mọi chuỗi. Riêng D4 B1, oracle là 0,017 và 0,172 kPa, so với 0,020–0,027 và 0,173 kPa ở các k.
+
+**Kết luận.** Không có lỗi code, không chấm lại gì, và không file kết quả nào đổi. Hàng D4 NoSim được giữ trong bảng phụ, kèm chú thích về phép cắt.
+
