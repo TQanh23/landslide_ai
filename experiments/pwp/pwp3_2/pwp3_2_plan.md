@@ -190,3 +190,27 @@ Sửa hội tụ cho đất mịn (pwp3_1c) chỉ làm nếu Quynh yêu cầu, b
   - `ar.py` (LF): `15f9c1540bc98c8fd6d31c092447904049dda2a1936f6484d3988723bd855e8b`
   - gate pwp3_1b: `artifacts/gates/pwp3_1b_gate_result.json` (`ad7e5217d304a02564771df4311c246d31f76f3044554e75850f643d8db72752`).
 - **Thứ tự** vẫn như mục 6: Mukilteo trước, rồi BALT1. Chỉ mở sau commit này.
+
+## D. Bổ sung trước khi tải dữ liệu (20/11/2026)
+
+Bổ sung này được viết và commit **trước** khi tải hay mở bất kỳ file nào của Mukilteo. Các mục A–C ở trên giữ nguyên; chỗ nào thay mục 6 hoặc 7.4 thì được ghi rõ ngay tại đó. Các lựa chọn dưới đây do Quynh quyết định ngày 20/11/2026, khi có ba chỗ mâu thuẫn giữa bản nháp bổ sung và mục 6.
+
+1. **Chuỗi hợp lệ và đơn vị bootstrap.** Giữ nguyên mục 6.
+   - Một chuỗi hợp lệ khi đạt G0: VWC và lực hút cách nhau ≤ 30 cm theo chiều sâu trong cùng hố, có mưa, ≥ 120 ngày đo đồng thời, và ≥ 30 ngày mục tiêu trong [−100; 0]. Ghép cặp theo quy tắc của D3/D4 trong pwp1_1.
+   - Đơn vị độc lập theo A2 của pwp2_2: các hố cách nhau ≥ 10 m là đơn vị riêng. Bootstrap theo khối đơn vị, 1 000 lần, seed 17.
+   - Nếu < 3 đơn vị mà có ≥ 4 năm thủy văn: bootstrap theo khối năm thủy văn.
+   - Nếu < 6 chuỗi đạt G0, **hoặc** < 3 đơn vị và < 4 năm thủy văn (không có cách bootstrap hợp lệ): không tính CI, kết luận `DESCRIPTIVE_ONLY`. Khi đó chỉ báo Δ theo từng chuỗi, và không tuyên bố H4 đạt hay không đạt.
+   - Không bootstrap theo chuỗi, vì các độ sâu trong cùng một hố không độc lập.
+2. **Kết luận có thể có:** `H4_CONFIRMED`, `H4_NOT_CONFIRMED`, `DESCRIPTIVE_ONLY`.
+   - `H4_CONFIRMED` khi Δ = RMSE(B1-R(7, 3, 60)) − RMSE(B1 W-fix(14)) ≤ −2 kPa **và** cận trên CI 95 % < 0.
+   - `H4_NOT_CONFIRMED` khi có CI hợp lệ nhưng điều kiện trên không đạt.
+3. **Độ dài chuỗi.** R(7, 3, 60) cần ít nhất 90 ngày trước khi bắt đầu đánh giá. Chuỗi ngắn hơn 90 + 30 ngày (tính từ ngày 0 tới ô cuối có mục tiêu) bị loại, và lý do được ghi lại. Quy tắc loại chuỗi dưới 30 ngày ô (D5 của pwp3_1b) vẫn áp dụng.
+4. **Oracle.** Báo cáo RMSE oracle, chỉ để tham khảo. Oracle tối ưu offset trước khi cắt về [−100; 0], nên không phải cận dưới thật khi mục tiêu gần 0 (D10.1 của pwp3_1b).
+5. **Không có vòng hai.** Không đổi giao thức, đối thủ, bộ lọc hay đơn vị bootstrap sau khi thấy số.
+6. **Không dùng bộ khác.** Nếu Mukilteo không có mục tiêu áp lực hoặc lực hút, hoặc không ghép cặp được: dừng và báo lại. Điều này **thay** thứ tự "rồi BALT1" của mục 6 và phương án Portland `_SEEN_SITE` của mục 7.4. BALT1 vẫn để dành, chưa mở. Nếu kết luận là `DESCRIPTIVE_ONLY`, cũng không chuyển sang bộ khác.
+7. **Cách tính** (đúng như pwp3_1b, D5):
+   - B1: hệ số góc A7 fit trên toàn bộ D2; offset hiệu chuẩn tại chỗ.
+   - Tập ô là các ô sau ngày 0 + 90 trong mặt nạ A2 của pwp1_2, trừ các cửa sổ quay lại của R(7, 3, 60).
+   - Cửa sổ quay lại ở ngày 0 + jT. Offset được thay từ lúc cửa sổ gần nhất kết thúc.
+   - Mọi dự đoán cắt về [−100; 0].
+   - Code: `experiments/pwp/pwp3_1b/ar.py`.
