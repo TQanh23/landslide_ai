@@ -1,0 +1,6 @@
+pair_id,site_unit,cluster,vwc_col,target_col,z_vwc_cm,z_target_cm,dz_cm,rain_col,rain_bins_valid,n_tens_raw_valid,n_tens_outside_range,n_vwc_outside_range,co_present_days,target_in_range_days,g0_pass
+Mukilteo|LS|LS3|vwc_LS3b_115cm|swp_LS3a_134cm_kPa,LS,LS3,vwc_LS3b_115cm,swp_LS3a_134cm_kPa,115.0,134.0,19.0,precip_LS_mm,37510,37507,15446,2925,222,166,True
+Mukilteo|LS|LS4|vwc_LS4b_115cm|swp_LS4a_139cm_kPa,LS,LS4,vwc_LS4b_115cm,swp_LS4a_139cm_kPa,115.0,139.0,24.0,precip_LS_mm,37510,37510,4941,12,334,221,True
+Mukilteo|VH|VH2|vwc_VH2_110cm|swp_VH2_122cm_kPa,VH,VH2,vwc_VH2_110cm,swp_VH2_122cm_kPa,110.0,122.0,12.0,precip_VH_mm,37815,34829,5268,1,307,225,True
+Mukilteo|VH|VH3|vwc_VH3_100cm|swp_VH3_122cm_kPa,VH,VH3,vwc_VH3_100cm,swp_VH3_122cm_kPa,100.0,122.0,22.0,precip_VH_mm,37815,34826,5726,1,301,292,True
+Mukilteo|VH|VH4|vwc_VH4_130cm|swp_VH4_122cm_kPa,VH,VH4,vwc_VH4_130cm,swp_VH4_122cm_kPa,130.0,122.0,8.0,precip_VH_mm,37815,34825,6093,0,297,287,True

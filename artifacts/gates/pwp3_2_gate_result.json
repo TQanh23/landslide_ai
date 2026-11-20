@@ -1,0 +1,42 @@
+{
+  "milestone": "pwp3_2",
+  "hypothesis": "H4",
+  "plan": "experiments/pwp/pwp3_2/pwp3_2_plan.md",
+  "plan_sha256_lf": "2bb60306796046719db3dcbba7c6d1c07efadf8d7b0709beab693ebf51b0b59e",
+  "plan_amendment_commit": "34bb21b",
+  "raw_sha256": {
+    "20150711_20160809.csv": "41a0bad23662ffc9fd151ec1bf55a13f9a03491ddaa7edd8a2886f3589be9a0f"
+  },
+  "duplicate_timestamps_dropped": 0,
+  "n_candidate_pairs": 5,
+  "n_g0_pass": 5,
+  "n_series_used": 5,
+  "units": [
+    "LS",
+    "VH"
+  ],
+  "water_years_A2": {
+    "2016": [
+      144,
+      274,
+      284,
+      282,
+      280
+    ]
+  },
+  "excluded": [],
+  "rmse_B1_R_main": 12.987163791593764,
+  "rmse_B1_wfix14": 26.25075901907384,
+  "delta_pooled_kPa": -13.263595227480076,
+  "delta_by_series_kPa": {
+    "Mukilteo|LS|LS3|vwc_LS3b_115cm|swp_LS3a_134cm_kPa": -0.4854478519801546,
+    "Mukilteo|LS|LS4|vwc_LS4b_115cm|swp_LS4a_139cm_kPa": -23.840853093071452,
+    "Mukilteo|VH|VH2|vwc_VH2_110cm|swp_VH2_122cm_kPa": -25.919100495379276,
+    "Mukilteo|VH|VH3|vwc_VH3_100cm|swp_VH3_122cm_kPa": 1.4988443758881225,
+    "Mukilteo|VH|VH4|vwc_VH4_130cm|swp_VH4_122cm_kPa": -1.2463828164041857
+  },
+  "rule": "H4_CONFIRMED: delta <= -2 kPa and CI 97.5 % < 0 (block bootstrap by unit, 1000, seed 17); DESCRIPTIVE_ONLY if < 6 G0 series or (< 3 units and < 4 water years) (plan D.1)",
+  "ci95": null,
+  "conclusion": "DESCRIPTIVE_ONLY",
+  "reason": "5 series (< 6) "
+}
