@@ -1,0 +1,11 @@
+#00059 2026-11-23T06:17:58+00:00 EVAL feature matrix build start
+#00060 2026-11-23T06:17:58+00:00 G5_SELECTED_BEFORE_EVAL PASS: {"selected_seq": 54, "eval_matrix_seq": 59, "selected_exists": true}
+#00061 2026-11-23T06:18:41+00:00 EVAL: 10/54 runs scored
+#00062 2026-11-23T06:19:17+00:00 EVAL: 20/54 runs scored
+#00063 2026-11-23T06:19:52+00:00 EVAL: 30/54 runs scored
+#00064 2026-11-23T06:20:27+00:00 EVAL: 40/54 runs scored
+#00065 2026-11-23T06:21:02+00:00 EVAL: 50/54 runs scored
+#00066 2026-11-23T06:21:15+00:00 EVAL: 54 runs scored (270 nodes)
+#00067 2026-11-23T06:21:16+00:00 G1_INPUTS_WSR PASS: {"select": {"split": "SELECT", "rows": [2916, 2916, 2916], "max_abs_diff": {"n_episodes": 0.0, "n_detected": 0.0, "detection_rate": 8.326672684688674e-17, "lead_median_h": 3.552713678800501e-15, "n_false_alarms": 0.0, "n_node_season_days": 0.0, "false_per_30d": 9.020562075079397e-17}, "nan_pattern_equal": {"n_episodes": true, "n_detected": true, "detection_rate": true, "lead_median_h": true, "n_false_alarms": true, "n_node_season_days": true, "false_per_30d": true}}, "fa_wsr_select": 0.33016304347826086, "grid_equals_full": true, "eval": {"split": "EVAL", "rows": [2916, 2916, 2916], "max_abs_diff": {"n_episodes": 0.0, "n_detected": 0.0, "detection_rate": 5.551115123125783e-17, "lead_median_h": 3.552713678800501e-15, "n_false_alarms": 0.0, "n_node_season_days": 0.0, "false_per_30d": 8.326672684688674e-17}, "nan_pattern_equal": {"n_episodes": true, "n_detected": true, "detection_rate": true, "lead_median_h": true, "n_false_alarms": true, "n_node_season_days": true, "false_per_30d": true}, "wsr_eval_measured": {"detector": "WSR_k1_r80", "mode": "measured", "split": "EVAL", "detection": {"median": 0.7416666666666667, "ci95": [0.645, 0.8], "n_cells": 52}, "false_per_30d": {"median": 0.36141304347826086, "ci95": [0.33967391304347827, 0.391304347826087], "n_cells": 52}, "lead_median_h": 10.833333333333334, "n_episodes": 1550, "n_detected": 744}}}
+#00068 2026-11-23T06:21:24+00:00 Q14_5a AI_BETTER; Q14_5b NOT_TRANSFER; HGB tau {'i': 27, 'tau': 0.006768750009458534}
+#00069 2026-11-23T06:21:24+00:00 eval done

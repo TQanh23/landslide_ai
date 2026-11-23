@@ -1,0 +1,62 @@
+{
+  "n_cell_episodes": 606,
+  "min_required": 50,
+  "n_distinct_rain_events_site_x_local_date": 270,
+  "n_cells_with_episode": 65,
+  "by_soil_column": [
+    {
+      "soil": "CARSEL_PARRISH_CL_Ks10",
+      "column": "B1",
+      "n": 99
+    },
+    {
+      "soil": "CARSEL_PARRISH_CL_Ks10",
+      "column": "B2p_150",
+      "n": 124
+    },
+    {
+      "soil": "CARSEL_PARRISH_CL_Ks10",
+      "column": "B2p_300",
+      "n": 78
+    },
+    {
+      "soil": "ROSETTA3_Ks1",
+      "column": "B1",
+      "n": 27
+    },
+    {
+      "soil": "ROSETTA3_Ks1",
+      "column": "B2p_150",
+      "n": 169
+    },
+    {
+      "soil": "ROSETTA3_Ks1",
+      "column": "B2p_300",
+      "n": 78
+    },
+    {
+      "soil": "ROSETTA3_Ks10",
+      "column": "B2p_150",
+      "n": 2
+    },
+    {
+      "soil": "ROSETTA3_Ks10",
+      "column": "B2p_300",
+      "n": 29
+    }
+  ],
+  "by_site": {
+    "MCC": 127,
+    "TT": 479
+  },
+  "by_year": {
+    "2010": 47,
+    "2011": 41,
+    "2012": 165,
+    "2013": 125,
+    "2014": 64,
+    "2015": 55,
+    "2016": 109
+  },
+  "status": "OK"
+}

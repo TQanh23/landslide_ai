@@ -1,0 +1,283 @@
+{
+  "source": "results/m14_5",
+  "not_mirrored_over_10MB": [
+    "m14_5_hydrus_obs_train.parquet",
+    "m14_5_train_table.parquet"
+  ],
+  "models_hash_only": [
+    "models/GRU_s17.pt",
+    "models/GRU_s29.pt",
+    "models/GRU_s41.pt",
+    "models/GRU_s53.pt",
+    "models/GRU_s67.pt",
+    "models/HGB60R_s17.joblib",
+    "models/HGB6h_s17.joblib",
+    "models/HGB_s17.joblib",
+    "models/HGB_s29.joblib",
+    "models/HGB_s41.joblib",
+    "models/HGB_s53.joblib",
+    "models/HGB_s67.joblib",
+    "models/LOSO_CARSEL_PARRISH_CL_Ks10_s17.joblib",
+    "models/LOSO_CARSEL_PARRISH_CL_Ks10_s29.joblib",
+    "models/LOSO_CARSEL_PARRISH_CL_Ks10_s41.joblib",
+    "models/LOSO_CARSEL_PARRISH_CL_Ks10_s53.joblib",
+    "models/LOSO_CARSEL_PARRISH_CL_Ks10_s67.joblib",
+    "models/LOSO_ROSETTA3_Ks10_s17.joblib",
+    "models/LOSO_ROSETTA3_Ks10_s29.joblib",
+    "models/LOSO_ROSETTA3_Ks10_s41.joblib",
+    "models/LOSO_ROSETTA3_Ks10_s53.joblib",
+    "models/LOSO_ROSETTA3_Ks10_s67.joblib",
+    "models/LOSO_ROSETTA3_Ks1_s17.joblib",
+    "models/LOSO_ROSETTA3_Ks1_s29.joblib",
+    "models/LOSO_ROSETTA3_Ks1_s41.joblib",
+    "models/LOSO_ROSETTA3_Ks1_s53.joblib",
+    "models/LOSO_ROSETTA3_Ks1_s67.joblib",
+    "models/LR_s0.joblib"
+  ],
+  "files": {
+    "m14_5_cell_metrics.csv": {
+      "sha256": "b6310e0bb9b70ec1eb638a2e6e1ffeef6d42aa17b7850f8d98cc144a8621edd6",
+      "bytes": 3537775
+    },
+    "m14_5_cell_metrics_select.csv": {
+      "sha256": "df233c819f88b18b61e6f16b966c39983016da4d0c221ccf8fea37485af903d0",
+      "bytes": 322673
+    },
+    "m14_5_environment.json": {
+      "sha256": "394a82119674ed259711d50d4b7070eef6d00f0400bdc858a12f9f5b8d71ad21",
+      "bytes": 558
+    },
+    "m14_5_episodes.csv": {
+      "sha256": "fe5f244ddc67f5bb1ab74758167e33fce96a049110764b14f638bc7e649ca1dc",
+      "bytes": 4805809
+    },
+    "m14_5_eval_stdout.txt": {
+      "sha256": "88d2a5b8e9f65796a3196b0bd75dfd31a5ed44a1a4a9441b9c81cf5e61bdc670",
+      "bytes": 2136
+    },
+    "m14_5_eval_table.csv": {
+      "sha256": "67d9cfdbfe704fc9374f8876a9f283ad947925b05d07ee3c41a5d3f3ac9067c6",
+      "bytes": 2515
+    },
+    "m14_5_experiment_config.json": {
+      "sha256": "6f00d5911ad5a2c15a71538ff6e1f366b2568400d291c690136f036922f0cf5e",
+      "bytes": 6270
+    },
+    "m14_5_extend_stdout.txt": {
+      "sha256": "3ea404849fafbbcde9794e5708ce9c8ee21cdaa64ef75411d9a266fde2131d7f",
+      "bytes": 59097
+    },
+    "m14_5_features.json": {
+      "sha256": "7db536cbc33e53823b3544fe0cb0bcad31e96ef00fd39ef11d136df174cf10a5",
+      "bytes": 995
+    },
+    "m14_5_fig_episodes.pdf": {
+      "sha256": "dbe734d54ee118a5c3b6b2aebb977c538b28c4a7a58800bd6c9fca3774c40732",
+      "bytes": 98423
+    },
+    "m14_5_fig_episodes.png": {
+      "sha256": "ba15d834e3f3bbd6a4b89ecb95421722f8b31159e825883dfb3f33168e49761d",
+      "bytes": 491211
+    },
+    "m14_5_fig_stash_eval.npz": {
+      "sha256": "968a2cde57d07b0a25f1670a99f244a063bbc6d4e896f00e5fc2f8610ef69fed",
+      "bytes": 284291
+    },
+    "m14_5_fig_stash_select.npz": {
+      "sha256": "c8970da64f2e4bfc434d4c44cd997216acbdb1069465d18f62cc9dd876c86450",
+      "bytes": 139645
+    },
+    "m14_5_gate_result.json": {
+      "sha256": "2a4ee06b9d534cf652fc1bbe8062bbbec037fecdce736562dcc97562c06b89ff",
+      "bytes": 5810
+    },
+    "m14_5_hydrus_obs_train.parquet": {
+      "sha256": "99471180d103b268cfc5f0bfc0f06fcf9e47c98e4d7fc1e493964e91275e1dc5",
+      "bytes": 16779590
+    },
+    "m14_5_importance.csv": {
+      "sha256": "795637537dd6108434d40d5922d4a39a765ecd3f14980dff7957848b1a30a8d2",
+      "bytes": 2004
+    },
+    "m14_5_loso.csv": {
+      "sha256": "516c54253d84da1773d8c384cc798c8e7015629b886202058217baa0854ca860",
+      "bytes": 486
+    },
+    "m14_5_main_config_episodes.csv": {
+      "sha256": "00c7a0eafa2634ce1776b2180719bbf516a6980056e5798cd6edd2b53baff1b7",
+      "bytes": 462
+    },
+    "m14_5_model_manifest.json": {
+      "sha256": "2416fa6205738e7a977772442454718a5b130e5491336e88338a3eda44300ade",
+      "bytes": 15224
+    },
+    "m14_5_paired.csv": {
+      "sha256": "35946bb8b0930aeef7481183bf82a6028a2863b2cba93964127f33850fdd4167",
+      "bytes": 2810
+    },
+    "m14_5_pr_auc.csv": {
+      "sha256": "0de0314cd8fc63954631ef3c2652052cfdff4be8d2e274c6fd26679480892979",
+      "bytes": 807
+    },
+    "m14_5_report.md": {
+      "sha256": "cfb8f6d1528bfd7194106cfae14e83f022e4c66b4c14ebc3603e79509d6f78a2",
+      "bytes": 7249
+    },
+    "m14_5_run_log.txt": {
+      "sha256": "ac2553856d096a39880b0e6e8ea6607229695822dfc60d6cdc63dea1954113b0",
+      "bytes": 11252
+    },
+    "m14_5_run_status.csv": {
+      "sha256": "67777afac728789b6d9bc5410f26cb4f76f1fe6d5bcdf300616b2e54f4c2ab98",
+      "bytes": 21037
+    },
+    "m14_5_select_main_episodes.csv": {
+      "sha256": "4d81cae6a292db3512cb06d8cb907bf65264836a6251c0715c42c7d3d3b0aa1b",
+      "bytes": 348654
+    },
+    "m14_5_select_stdout.txt": {
+      "sha256": "13d943c6bcec0e74e528bec71698799c22cbef9295841c6419f0a5fbc15e4b7f",
+      "bytes": 2644
+    },
+    "m14_5_selected.json": {
+      "sha256": "e34194d61c005da6f50a8a1c3f8241787a637ff620141e9fa24cad55e337a646",
+      "bytes": 5369
+    },
+    "m14_5_selection_grid.csv": {
+      "sha256": "2a30fb0117d557f42568c9594b5f6711feb4beef0fa1c77526d8eb934d1c89c9",
+      "bytes": 52719
+    },
+    "m14_5_train_counts.json": {
+      "sha256": "25d2ccaaccf6f45824bb9018d207d1669341eb21a9bfbb0380fdf49c48791e78",
+      "bytes": 1055
+    },
+    "m14_5_train_episodes.csv": {
+      "sha256": "3ab117384471f35140f325f422e02dfa1cf7d73bee15d1e696298bb973fe3648",
+      "bytes": 39561
+    },
+    "m14_5_train_stdout.txt": {
+      "sha256": "e015a4a1c51f65c79a44bc691e224fc7129acb460b61d47ad37f8d85955e57d1",
+      "bytes": 4659
+    },
+    "m14_5_train_table.parquet": {
+      "sha256": "e540994a3c213a3b7c8f6c18cb917a2365fe6b6027d4aecb671db013a47e06a2",
+      "bytes": 46505829
+    },
+    "m14_5_verdict.json": {
+      "sha256": "5e3a52e1686cdd7bd65fff45c967ab3d6641aa3710d7255f2af8f4cd226d2057",
+      "bytes": 31857
+    },
+    "models/GRU_s17.pt": {
+      "sha256": "66b9563d715dfd604ebea8adea7416e77754f8640e745c5f057b3052d180888d",
+      "bytes": 18837
+    },
+    "models/GRU_s29.pt": {
+      "sha256": "fddd6710676f1c474641e48ea12c6beeb6ea605060d0fb3324a7dac109ba3a31",
+      "bytes": 18837
+    },
+    "models/GRU_s41.pt": {
+      "sha256": "19421eeea5c06332f9947fb69e37e6cd7429cd03cc8c19137de13119ef38ccbc",
+      "bytes": 18837
+    },
+    "models/GRU_s53.pt": {
+      "sha256": "540b82564652bbf5adb92f437ffc7c642169d5043e3591301d9e613a19db297d",
+      "bytes": 18837
+    },
+    "models/GRU_s67.pt": {
+      "sha256": "4781d1d0593c1246b9de2b87ac63ada6e8f047c496c38d1c354c9306b6f96ca1",
+      "bytes": 18837
+    },
+    "models/HGB60R_s17.joblib": {
+      "sha256": "ef5460c72fe2eae0c4229f3915a53fb2bbbfa98a52009743996601ae55e92c33",
+      "bytes": 732656
+    },
+    "models/HGB6h_s17.joblib": {
+      "sha256": "cfb046581d87d859b1a287ca456dd2da65bc412c094ca5ec23750c9529f9f73c",
+      "bytes": 747152
+    },
+    "models/HGB_s17.joblib": {
+      "sha256": "364e398052263c27275ad0aaf7597163326a8de97f5f55a39fe9c9e248e3311f",
+      "bytes": 747216
+    },
+    "models/HGB_s29.joblib": {
+      "sha256": "07b70e16eccec2e63fcd5ccde79749fd38f4a10ca04423c8fdf1dc2e4c369e63",
+      "bytes": 747200
+    },
+    "models/HGB_s41.joblib": {
+      "sha256": "bd426f3d2bc2d67e7ea738aefee4a09b025b34e5c06de25845002e42d86d5172",
+      "bytes": 747280
+    },
+    "models/HGB_s53.joblib": {
+      "sha256": "2ed2905f786f8ddf3ad5fe75a1d461680007b65e5fd9b4851062879e6497ebba",
+      "bytes": 747280
+    },
+    "models/HGB_s67.joblib": {
+      "sha256": "a5b9305d79658da50e1d52f97633ccb97fed9d46bf635aded5c8b71dfcb67480",
+      "bytes": 747312
+    },
+    "models/LOSO_CARSEL_PARRISH_CL_Ks10_s17.joblib": {
+      "sha256": "ca2876fdea7506420384950c65d10d424e2aa27f0b49d4311a062b9189311ba9",
+      "bytes": 747104
+    },
+    "models/LOSO_CARSEL_PARRISH_CL_Ks10_s29.joblib": {
+      "sha256": "f72a46cb28342d9cb69fe55819788c642455e8587a09e7284a290e8454479218",
+      "bytes": 747136
+    },
+    "models/LOSO_CARSEL_PARRISH_CL_Ks10_s41.joblib": {
+      "sha256": "3fb36f2d05929ff130e85c52e4949462fd746c4be440b50018575ab088343117",
+      "bytes": 747104
+    },
+    "models/LOSO_CARSEL_PARRISH_CL_Ks10_s53.joblib": {
+      "sha256": "d7f2882891fac4a19fa7cd4a6c25700393d509f8d711a21747fa01f599d2cd96",
+      "bytes": 747088
+    },
+    "models/LOSO_CARSEL_PARRISH_CL_Ks10_s67.joblib": {
+      "sha256": "33eef46b130f32ae519fe349cea6a352c565d6e43022c63348d3bd22be0973f2",
+      "bytes": 747232
+    },
+    "models/LOSO_ROSETTA3_Ks10_s17.joblib": {
+      "sha256": "95277600c66bb73a59b46a0e32f44af11f87d544220fdb787a4350e1892bedc2",
+      "bytes": 747184
+    },
+    "models/LOSO_ROSETTA3_Ks10_s29.joblib": {
+      "sha256": "f0ea7474b22091fbee8ee6ddc00fed7a265c2c8d7aa2d12f48de982a10237385",
+      "bytes": 747120
+    },
+    "models/LOSO_ROSETTA3_Ks10_s41.joblib": {
+      "sha256": "5a3f3f0698c0601cb1f3bfe01e0bd358fcb2f1e912b882b4af8a8acc45dc6d97",
+      "bytes": 747216
+    },
+    "models/LOSO_ROSETTA3_Ks10_s53.joblib": {
+      "sha256": "66dc6423ee8394547d074b59bc5b51ab744b115ac03aa7f10028c5aceefd2687",
+      "bytes": 747152
+    },
+    "models/LOSO_ROSETTA3_Ks10_s67.joblib": {
+      "sha256": "f447250eccaebb160857ea759cd9887b42427af12d26d7a6cb45868b351c38f2",
+      "bytes": 747216
+    },
+    "models/LOSO_ROSETTA3_Ks1_s17.joblib": {
+      "sha256": "06c2163722a0ebeeb5cccfba81bd54d3274c30ff465fc903e26dd439941faa16",
+      "bytes": 747168
+    },
+    "models/LOSO_ROSETTA3_Ks1_s29.joblib": {
+      "sha256": "e3d84746acef5491c6436ac1094eedf7b7439a3b114e893895336d83745cf9dd",
+      "bytes": 747200
+    },
+    "models/LOSO_ROSETTA3_Ks1_s41.joblib": {
+      "sha256": "e19ff402a376b35d13ef4b38996f51fb502e3b9c3bbc2ca5177eb4d4bf4b1a8b",
+      "bytes": 747152
+    },
+    "models/LOSO_ROSETTA3_Ks1_s53.joblib": {
+      "sha256": "d40fe770ddf279e1797d0bedeae2e4a2aff78591db2172a136e9b86e56607395",
+      "bytes": 747200
+    },
+    "models/LOSO_ROSETTA3_Ks1_s67.joblib": {
+      "sha256": "6cff88836ef351f7fafbe69c6144905d008a5341121fcc70deb6beed593fdf4f",
+      "bytes": 747232
+    },
+    "models/LR_s0.joblib": {
+      "sha256": "d154b55c204ec20359551258478804d6cecfe1fc792060363995adde96352208",
+      "bytes": 3681
+    }
+  }
+}

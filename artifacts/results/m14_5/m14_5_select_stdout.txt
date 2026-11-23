@@ -1,0 +1,16 @@
+#00043 2026-11-23T05:28:19+00:00 select start
+#00044 2026-11-23T05:28:23+00:00 models loaded ['HGB', 'LR', 'HGB60R', 'HGB6h', 'LOSO_ROSETTA3_Ks1', 'LOSO_ROSETTA3_Ks10', 'LOSO_CARSEL_PARRISH_CL_Ks10', 'GRU']; feature names equal manifest: {"HGB": true, "LR": true, "HGB60R": true, "HGB6h": true, "LOSO_ROSETTA3_Ks1": true, "LOSO_ROSETTA3_Ks10": true, "LOSO_CARSEL_PARRISH_CL_Ks10": true, "GRU": true}
+#00045 2026-11-23T05:29:25+00:00 SELECT: 10/72 runs scored
+#00046 2026-11-23T05:30:22+00:00 SELECT: 20/72 runs scored
+#00047 2026-11-23T05:31:17+00:00 SELECT: 30/72 runs scored
+#00048 2026-11-23T05:32:11+00:00 SELECT: 40/72 runs scored
+#00049 2026-11-23T05:33:07+00:00 SELECT: 50/72 runs scored
+#00050 2026-11-23T05:34:03+00:00 SELECT: 60/72 runs scored
+#00051 2026-11-23T05:34:59+00:00 SELECT: 70/72 runs scored
+#00052 2026-11-23T05:35:09+00:00 SELECT: 72 runs scored (360 nodes)
+#00053 2026-11-23T05:35:10+00:00 G1 SELECT: WSR vs m14_4 True; FA_WSR = 0.33016304347826086; WSR SELECT {"detector": "WSR_k1_r80", "mode": "measured", "split": "SELECT", "detection": {"median": 1.0, "ci95": [0.8, 1.0], "n_cells": 51}, "false_per_30d": {"median": 0.33016304347826086, "ci95": [0.33016304347826086, 0.358695652173913], "n_cells": 51}, "lead_median_h": 9.0, "n_episodes": 1290, "n_detected": 485}; grid = full True
+#00054 2026-11-23T05:35:10+00:00 writing m14_5_selected.json
+#00055 2026-11-23T05:35:10+00:00 m14_5_selected.json written (seq 54): {"HGB": {"i": 27, "tau": 0.006768750009458534}, "LR": {"i": 26, "tau": 0.005790443980602483}, "GRU": {"i": 25, "tau": 0.00495353520895917}, "HGB60R": {"i": 28, "tau": 0.007912342618981327}, "HGB6h": {"i": 18, "tau": 0.0016608827826277166}, "LOSO_ROSETTA3_Ks1": {"i": 25, "tau": 0.00495353520895917}, "LOSO_ROSETTA3_Ks10": {"i": 29, "tau": 0.009249147277217335}, "LOSO_CARSEL_PARRISH_CL_Ks10": {"i": 31, "tau": 0.012638482029342984}}
+#00056 2026-11-23T05:35:10+00:00 G1_INPUTS_WSR PASS: {"select": {"split": "SELECT", "rows": [2916, 2916, 2916], "max_abs_diff": {"n_episodes": 0.0, "n_detected": 0.0, "detection_rate": 8.326672684688674e-17, "lead_median_h": 3.552713678800501e-15, "n_false_alarms": 0.0, "n_node_season_days": 0.0, "false_per_30d": 9.020562075079397e-17}, "nan_pattern_equal": {"n_episodes": true, "n_detected": true, "detection_rate": true, "lead_median_h": true, "n_false_alarms": true, "n_node_season_days": true, "false_per_30d": true}}, "fa_wsr_select": 0.33016304347826086, "grid_equals_full": true, "eval": "set by the eval stage"}
+#00057 2026-11-23T05:35:10+00:00 SELECT permutation importance start (HGB, 5 repeats)
+#00058 2026-11-23T06:17:37+00:00 select done
