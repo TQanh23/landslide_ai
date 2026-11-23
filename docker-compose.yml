@@ -1,0 +1,53 @@
+# m16_4 (artifacts/decisions/m16_4_plan.md section 4): PostgreSQL 16, a one-shot loader, the test dashboard.
+# Ports are published on 127.0.0.1 only (local prototype, as m16_2). Needs .env with POSTGRES_PASSWORD (see .env.example).
+# Run: docker compose up -d --build, then open http://127.0.0.1:8501. Stop and delete the data: docker compose down -v
+name: lews
+
+x-app-env: &app-env
+  LEWS_DB_URL: postgresql+psycopg://lews:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/lews
+
+services:
+  db:
+    image: postgres:16.15
+    environment:
+      POSTGRES_USER: lews
+      POSTGRES_DB: lews
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - lews_pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lews -d lews"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  loader:
+    build: .
+    image: lews-app:m16_4
+    command: ["sh", "-c", "python -m src.db.migrate && python -m src.db.load"]
+    environment: *app-env
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  dashboard:
+    build: .
+    image: lews-app:m16_4
+    # inside the container Streamlit listens on 0.0.0.0 (overrides .streamlit/config.toml); the host side is 127.0.0.1
+    command: ["streamlit", "run", "src/dashboard/app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    environment: *app-env
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      loader:
+        condition: service_completed_successfully
+
+volumes:
+  lews_pgdata:

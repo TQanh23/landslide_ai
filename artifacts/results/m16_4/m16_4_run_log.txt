@@ -1,0 +1,57 @@
+2026-11-23T11:16:00+00:00 m16_4 start; stage official; plan 7a56c97; deviations 7fb770b; uncommitted: none; PostgreSQL 16.15, database lews
+2026-11-23T11:16:00+00:00 MARK 0 experiment config written
+2026-11-23T11:16:00+00:00 MARK 1 migrate 1
+2026-11-23T11:16:00+00:00 migrate 1 applied ['001_init.sql', '002_views.sql']; migrate 2 applied []
+2026-11-23T11:16:00+00:00 MARK 2 load 1
+2026-11-23T11:18:29+00:00 MARK 3 load 2
+2026-11-23T11:20:54+00:00 load: 21 pack checks PASS, 146.7 s; twice same content: True
+2026-11-23T11:20:54+00:00 MARK 4 G2 parity
+2026-11-23T11:21:22+00:00 G2 PASS: 28/28 items
+2026-11-23T11:21:22+00:00 MARK 5 G3 constraints
+2026-11-23T11:21:23+00:00 G3 PASS
+2026-11-23T11:21:23+00:00 docs: ['results\\m16_4\\m16_4_erd.mmd', 'results\\m16_4\\m16_4_data_dictionary.md']
+2026-11-23T11:21:23+00:00 MARK 6 G4 page timing (parquet, then PostgreSQL)
+2026-11-23T11:22:43+00:00 [parquet] MARK 0 server start (port 58371)
+2026-11-23T11:22:43+00:00 [parquet] page cold_start (first open of the app, not gated): 7.22 s
+2026-11-23T11:22:43+00:00 [parquet] MARK 1 cold start done
+2026-11-23T11:22:43+00:00 [parquet] page map: 3.31 s
+2026-11-23T11:22:43+00:00 [parquet] page node: 4.73 s
+2026-11-23T11:22:43+00:00 [parquet] page replay: 3.63 s
+2026-11-23T11:22:43+00:00 [parquet] page about: 2.12 s
+2026-11-23T11:22:43+00:00 [parquet] page replay_step6_low: 3.53 s
+2026-11-23T11:22:43+00:00 [parquet] page map_mcc_s1: 2.89 s
+2026-11-23T11:22:43+00:00 [parquet] page node_mcc_s1: 2.36 s
+2026-11-23T11:22:43+00:00 [parquet] page node_pukrongta: 3.68 s
+2026-11-23T11:22:43+00:00 [parquet] page map_placeholder: 2.90 s
+2026-11-23T11:22:43+00:00 [parquet] MARK 2 server stopped
+2026-11-23T11:22:43+00:00 parquet: [('cold_start', 7.22), ('map', 3.31), ('node', 4.73), ('replay', 3.63), ('about', 2.12), ('replay_step6_low', 3.53), ('map_mcc_s1', 2.89), ('node_mcc_s1', 2.36), ('node_pukrongta', 3.68), ('map_placeholder', 2.9)]; external requests 0
+2026-11-23T11:24:10+00:00 [postgresql] MARK 0 server start (port 52493)
+2026-11-23T11:24:10+00:00 [postgresql] page cold_start (first open of the app, not gated): 6.67 s
+2026-11-23T11:24:10+00:00 [postgresql] MARK 1 cold start done
+2026-11-23T11:24:10+00:00 [postgresql] page map: 5.38 s
+2026-11-23T11:24:10+00:00 [postgresql] page node: 5.24 s
+2026-11-23T11:24:10+00:00 [postgresql] page replay: 6.35 s
+2026-11-23T11:24:10+00:00 [postgresql] page about: 2.60 s
+2026-11-23T11:24:10+00:00 [postgresql] page replay_step6_low: 3.57 s
+2026-11-23T11:24:10+00:00 [postgresql] page map_mcc_s1: 3.44 s
+2026-11-23T11:24:10+00:00 [postgresql] page node_mcc_s1: 2.74 s
+2026-11-23T11:24:10+00:00 [postgresql] page node_pukrongta: 4.86 s
+2026-11-23T11:24:10+00:00 [postgresql] page map_placeholder: 2.78 s
+2026-11-23T11:24:10+00:00 [postgresql] MARK 2 server stopped
+2026-11-23T11:24:10+00:00 postgresql: [('cold_start', 6.67), ('map', 5.38), ('node', 5.24), ('replay', 6.35), ('about', 2.6), ('replay_step6_low', 3.57), ('map_mcc_s1', 3.44), ('node_mcc_s1', 2.74), ('node_pukrongta', 4.86), ('map_placeholder', 2.78)]; external requests 0
+2026-11-23T11:24:10+00:00 MARK 7 G5 pytest (no LEWS_DB_URL, then LEWS_DB_URL)
+2026-11-23T11:28:22+00:00 [pytest parquet] pytest run 1: rc 0, completed True, 382 passed, 51 skipped in 248.73s (0:04:08)
+2026-11-23T11:40:32+00:00 [pytest postgresql] pytest run 1: rc 0, completed True, 433 passed in 725.76s (0:12:05)
+2026-11-23T11:40:35+00:00 G4_PAGE_TIME_POSTGRESQL FAIL
+2026-11-23T11:40:35+00:00 G5_PYTEST_BOTH_MODES PASS
+2026-11-23T11:40:35+00:00 m16_4 done: [('G1_ROW_COUNTS', 'PASS'), ('G2_PARITY', 'PASS'), ('G3_CONSTRAINTS_READ_ONLY', 'PASS'), ('G4_PAGE_TIME_POSTGRESQL', 'FAIL'), ('G5_PYTEST_BOTH_MODES', 'PASS')]; order True; overall FAIL
+2026-11-23T11:41:42+00:00 MARK 0 G6 clone
+2026-11-23T11:42:08+00:00 MARK 1 G6 compose up
+2026-11-23T11:45:47+00:00 MARK 2 G6 pytest in dashboard container
+2026-11-23T11:48:53+00:00 MARK 3 G6 compose down -v
+2026-11-23T11:48:54+00:00 G6 FAIL: {'head': 'fca8e96bf9bd70e00c02e5876f5285e72d858fbe', 'clone': 'D:\\lews_g6\\clone_n5jx_lye', 'up_returncode': 1, 'up_build_s': 215.9, 'loader_exit_code': 0, 'services': {'dashboard': 'created', 'db': 'created', 'loader': 'created'}, 'pytest_returncode': 1, 'pytest_summary': '', 'pytest_s': 0.3, 'health': None, 'image_digests': {'postgres:16.15': ['postgres@sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657'], 'python:3.12.16-slim': ['python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b']}}
+2026-11-23T12:53:07+00:00 MARK 0 G6 clone
+2026-11-23T12:53:36+00:00 MARK 1 G6 compose up
+2026-11-23T12:55:35+00:00 MARK 2 G6 pytest in dashboard container
+2026-11-23T12:58:29+00:00 MARK 3 G6 compose down -v
+2026-11-23T12:58:32+00:00 G6 PASS: {'head': 'a7c420f7a4b3bec4a0c6376e2a4263ca29a3e4b7', 'clone': 'D:\\lews_g6\\clone_8a0csi_7', 'up_returncode': 0, 'up_build_s': 118.7, 'loader_exit_code': 0, 'services': {'dashboard': 'running', 'db': 'running', 'loader': 'exited'}, 'pytest_returncode': 0, 'pytest_summary': '51 passed in 165.88s (0:02:45)', 'pytest_s': 172.6, 'health': 'ok', 'image_digests': {'postgres:16.15': ['postgres@sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657'], 'python:3.12.16-slim': ['python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b']}}

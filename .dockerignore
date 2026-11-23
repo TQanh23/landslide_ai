@@ -1,0 +1,12 @@
+# m16_4: allow-list. data/, results/, .venv/, .git/ and everything else stay out of the image.
+*
+!pyproject.toml
+!src/
+!db/
+!config/
+!.streamlit/
+!tests/conftest.py
+!tests/db/
+!CLAUDE.md
+**/__pycache__
+**/*.pyc

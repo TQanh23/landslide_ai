@@ -43,6 +43,9 @@ architecture_layers:
   - name: "dashboard"
     role: "Real-time Monitoring & Alert Visualization"
     status: "PROTOTYPE"
+  - name: "database"
+    role: "PostgreSQL 16 copy of the m16_1 dashboard pack (m16_4): normalized tables, views, read-only dashboard connection; stores values, computes none"
+    status: "PROTOTYPE"  # src/db/, db/migrations/, docker-compose.yml; parquet pack with SHA256 stays the source
 
 provenance_categories:
   - "PHYSICAL_SENSOR"
