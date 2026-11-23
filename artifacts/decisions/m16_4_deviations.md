@@ -68,3 +68,10 @@ File này được ghi ngày 2026-11-23, sau khi viết code và chạy dev trê
   - Đã thử và bỏ: `work_mem` lớn hơn (2,0 → 1,8 s), chuyển nhị phân (không nhanh hơn), mảng `array_agg` một dòng (như COPY), tắt hash join (chậm hơn nhiều). Không thêm chỉ mục: thời gian còn lại nằm ở 8 phép nối của view cho 30 816 ô (0,58 s) và ở chuyển dữ liệu, không ở quét bảng.
   - Đo lại (Docker Desktop tắt): Bản đồ 5,37 s, Nút 5,33 s, Phát lại 6,75 s, các trang khác 2,6–4,5 s. Cùng ngày, chế độ parquet: Bản đồ 3,40 s, **Nút 5,04 s**, Phát lại 4,23 s (m16_2 ngày 16/11: 2,80 / 3,27 / 3,37 s), nên máy hôm nay chậm hơn lúc m16_2 đo. Vì vậy G4 có thể FAIL ở lần chạy chính thức. Không thêm tối ưu ngoài plan (ví dụ materialized view); nếu G4 FAIL thì ghi deviation và báo Quynh.
   - Lần chạy chính thức tắt Docker Desktop (không cần cho bước 4), bật lại cho G6.
+
+## Sau lần chạy chính thức (2026-11-23)
+
+- **D15. Lần chạy chính thức: G4 FAIL.** `run_m16_4_db.py --stage official` một lần (code `7fb770b`, CSDL `lews` mới, Docker Desktop tắt): G1, G2 (28/28 mục, 20 tổ hợp, 0 ô lệch), G3 (71 ràng buộc đã kiểm, 6 dòng sai bị từ chối đúng SQLSTATE, ghi qua kết nối dashboard trả 25006), G5 (không có `LEWS_DB_URL`: 382 PASS, 51 bỏ qua; có: 433 PASS, 0 bỏ qua; smoke PASS) đều PASS. Nạp mất 146,7 s mỗi lần.
+  - **G4 FAIL** ở 3/4 trang được đo, chế độ PostgreSQL: Bản đồ 5,38 s, Nút 5,24 s, Phát lại 6,35 s, Về hệ thống 2,60 s. Cùng lần chạy, chế độ parquet: 3,31 / 4,73 / 3,63 / 2,12 s.
+  - Phần thêm ở chế độ PostgreSQL là đọc lát `TT_2017` (khoảng 1,5–2 s mỗi lần, D14); trang Phát lại đọc hai lát (hai dict QC). Máy hôm nay chậm hơn lúc m16_2 đo (trang Nút parquet 4,73 s so với 3,27 s ngày 16/11).
+  - Không chạy lại, không thêm chỉ mục hay materialized view. Quynh đã được báo và cho chạy tiếp bước 5 (G6). Hướng sửa nếu cần: materialized view của phần nút (một dòng mỗi lần chạy × nút × ô), hoặc nới G4; cả hai cần Quynh quyết.
