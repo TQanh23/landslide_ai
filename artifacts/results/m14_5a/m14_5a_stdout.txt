@@ -1,0 +1,21 @@
+#00001 2026-11-23T06:55:31+00:00 m14_5a start (descriptive appendix). Phụ lục viết sau khi đã thấy EVAL; chỉ mô tả, không phải phép thử đăng ký trước.
+#00002 2026-11-23T06:55:38+00:00 A1_INPUTS_MODELS PASS: {"n_files": 61, "sha256_mismatch": [], "feature_names_equal_manifest": {"HGB": true, "LR": true, "HGB60R": true, "HGB6h": true, "LOSO_ROSETTA3_Ks1": true, "LOSO_ROSETTA3_Ks10": true, "LOSO_CARSEL_PARRISH_CL_Ks10": true, "GRU": true}}
+#00003 2026-11-23T06:56:20+00:00 SELECT: 10/72 runs scored
+#00004 2026-11-23T06:56:57+00:00 SELECT: 20/72 runs scored
+#00005 2026-11-23T06:57:36+00:00 SELECT: 30/72 runs scored
+#00006 2026-11-23T06:58:13+00:00 SELECT: 40/72 runs scored
+#00007 2026-11-23T06:58:52+00:00 SELECT: 50/72 runs scored
+#00008 2026-11-23T06:59:33+00:00 SELECT: 60/72 runs scored
+#00009 2026-11-23T07:00:11+00:00 SELECT: 70/72 runs scored
+#00010 2026-11-23T07:00:19+00:00 SELECT: 72 runs scored (360 nodes)
+#00011 2026-11-23T07:00:19+00:00 A2 SELECT: WSR cell metrics True; main tau vs selection_grid True {"HGB": 0.0, "LR": 0.0, "GRU": 5.551115123125783e-17, "HGB60R": 0.0, "HGB6h": 5.551115123125783e-17, "LOSO_ROSETTA3_Ks1": 5.551115123125783e-17, "LOSO_ROSETTA3_Ks10": 0.0, "LOSO_CARSEL_PARRISH_CL_Ks10": 0.0}
+#00012 2026-11-23T07:00:20+00:00 matched on-time (descriptive): WSR SELECT median on-share 0.00751; HGB HGB_t25 tau 0.0049535 on-share 0.00657
+#00013 2026-11-23T07:00:55+00:00 EVAL: 10/54 runs scored
+#00014 2026-11-23T07:01:31+00:00 EVAL: 20/54 runs scored
+#00015 2026-11-23T07:02:06+00:00 EVAL: 30/54 runs scored
+#00016 2026-11-23T07:02:41+00:00 EVAL: 40/54 runs scored
+#00017 2026-11-23T07:03:16+00:00 EVAL: 50/54 runs scored
+#00018 2026-11-23T07:03:30+00:00 EVAL: 54 runs scored (270 nodes)
+#00019 2026-11-23T07:03:30+00:00 A2_ALARMS_REPRODUCE_M14_5 PASS: {"select_wsr_cell_metrics": {"rows_ref": 2916, "rows_rebuilt_matched": 2916, "max_abs_diff": {"n_episodes": 0.0, "n_detected": 0.0, "detection_rate": 8.326672684688674e-17, "lead_median_h": 3.552713678800501e-15, "n_false_alarms": 0.0, "n_node_season_days": 0.0, "false_per_30d": 9.020562075079397e-17}, "nan_pattern_equal": true}, "select_main_tau_vs_selection_grid_max_abs": {"HGB": 0.0, "LR": 0.0, "GRU": 5.551115123125783e-17, "HGB60R": 0.0, "HGB6h": 5.551115123125783e-17, "LOSO_ROSETTA3_Ks1": 5.551115123125783e-17, "LOSO_ROSETTA3_Ks10": 0.0, "LOSO_CARSEL_PARRISH_CL_Ks10": 0.0}, "eval_cell_metrics_all_detectors": {"rows_ref": 29160, "rows_rebuilt_matched": 29160, "max_abs_diff": {"n_episodes": 0.0, "n_detected": 0.0, "detection_rate": 1.1102230246251565e-16, "lead_median_h": 3.552713678800501e-15, "n_false_alarms": 0.0, "n_node_season_days": 0.0, "false_per_30d": 2.220446049250313e-16}, "nan_pattern_equal": true}, "tol": 1e-09}
+#00020 2026-11-23T07:06:19+00:00 A3_PYTEST PASS: 379 passed in 164.98s (0:02:44)
+#00021 2026-11-23T07:06:19+00:00 m14_5a done
