@@ -1,0 +1,216 @@
+m16_4 G6 2026-11-23T12:53:07+00:00; HEAD a7c420f7a4b3bec4a0c6376e2a4263ca29a3e4b7; clone D:\lews_g6\clone_8a0csi_7
+
+$ git clone --quiet --no-hardlinks d:\landslide_ai D:\lews_g6\clone_8a0csi_7   # rc 0, 27.8 s
+
+
+
+$ git checkout --quiet a7c420f7a4b3bec4a0c6376e2a4263ca29a3e4b7   # rc 0, 0.6 s
+
+
+
+.env written from .env.example (POSTGRES_PASSWORD=change_me replaced by a random value)
+
+$ docker compose up -d --build   # rc 0, 118.7 s
+#1 [internal] load local bake definitions
+#1 reading from stdin 930B 0.0s done
+#1 DONE 0.0s
+
+#2 [dashboard internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.18kB 0.0s done
+#2 DONE 0.1s
+
+#3 [loader internal] load metadata for docker.io/library/python:3.12.16-slim
+#3 DONE 0.1s
+
+#4 [dashboard internal] load .dockerignore
+#4 transferring context: 265B 0.0s done
+#4 DONE 0.1s
+
+#5 [dashboard internal] load build context
+#5 ...
+
+#6 [loader 1/5] FROM docker.io/library/python:3.12.16-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#6 resolve docker.io/library/python:3.12.16-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b 0.1s done
+#6 DONE 0.1s
+
+#5 [dashboard internal] load build context
+#5 transferring context: 527.54kB 0.2s done
+#5 DONE 0.2s
+
+#7 [dashboard 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [dashboard 3/5] COPY pyproject.toml ./
+#8 CACHED
+
+#9 [dashboard 4/5] RUN pip install pandas==3.0.2 numpy==2.4.4 pyarrow==25.0.1 PyYAML==6.0.3 pytest==9.1.1  && python -c "import tomllib; e = tomllib.load(open('pyproject.toml', 'rb'))['project']['optional-dependencies']; print('\n'.join(e['dashboard'] + e['db']))" > /tmp/extras.txt  && pip install -r /tmp/extras.txt
+#9 CACHED
+
+#10 [dashboard 5/5] COPY . .
+#10 CACHED
+
+#7 [loader 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [loader 3/5] COPY pyproject.toml ./
+#8 CACHED
+
+#9 [loader 4/5] RUN pip install pandas==3.0.2 numpy==2.4.4 pyarrow==25.0.1 PyYAML==6.0.3 pytest==9.1.1  && python -c "import tomllib; e = tomllib.load(open('pyproject.toml', 'rb'))['project']['optional-dependencies']; print('\n'.join(e['dashboard'] + e['db']))" > /tmp/extras.txt  && pip install -r /tmp/extras.txt
+#9 CACHED
+
+#11 [dashboard] exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:6b6a55d57e18c224edc5ed23ba139f6c653e3b4ccb093ca69fe230559e1064ba done
+#11 exporting config sha256:02868285ac058c6f7ab80d1fa4c41fce0db1b45555fa67358eb066060d6c11f8 done
+#11 exporting attestation manifest sha256:014bebd25c8cf4a0d17f116138be0f0884b1de34e74e5d0b4e82f4c7f89b8a2a 0.1s done
+#11 exporting manifest list sha256:257648c5c449dd53cc37dae0e13d6d4cb7c77745887bdfa6fdaf865cdaa5aa95 0.0s done
+#11 naming to docker.io/library/lews-app:m16_4 done
+#11 unpacking to docker.io/library/lews-app:m16_4 0.0s done
+#11 DONE 0.2s
+
+#12 [loader] exporting to image
+#12 exporting layers 0.0s done
+#12 exporting manifest sha256:bc6b3cf7a7d68acfd1cf1a30b4d816559f48e8df659be806080e71c3ad1882b6 0.0s done
+#12 exporting config sha256:dc9c86f5740ff917fc5193dd42eb252b12eb7b6f20b8839a13a51dcc9dbd7d09 0.0s done
+#12 exporting attestation manifest sha256:7a776abf1fe4ba6d56bdfe0c8c512253e6af288c39963dad4ba727235f30238f 0.1s done
+#12 exporting manifest list sha256:3b4889b127d766f83c0e82238e10936cec25cd612a1951dc33544a0954ed5820 0.0s done
+#12 naming to docker.io/library/lews-app:m16_4 done
+#12 unpacking to docker.io/library/lews-app:m16_4 0.0s done
+#12 DONE 0.3s
+
+#13 [dashboard] resolving provenance for metadata file
+#13 DONE 0.0s
+
+#14 [loader] resolving provenance for metadata file
+#14 DONE 0.0s
+ Image lews-app:m16_4 Building 
+ Image lews-app:m16_4 Building 
+ Image lews-app:m16_4 Built 
+ Image lews-app:m16_4 Built 
+ Network lews_default Creating 
+ Network lews_default Created 
+ Volume lews_lews_pgdata Creating 
+ Volume lews_lews_pgdata Created 
+ Container lews-db-1 Creating 
+ Container lews-db-1 Created 
+ Container lews-loader-1 Creating 
+ Container lews-loader-1 Created 
+ Container lews-dashboard-1 Creating 
+ Container lews-dashboard-1 Created 
+ Container lews-db-1 Starting 
+ Container lews-db-1 Started 
+ Container lews-db-1 Waiting 
+ Container lews-db-1 Healthy 
+ Container lews-loader-1 Starting 
+ Container lews-loader-1 Started 
+ Container lews-loader-1 Waiting 
+ Container lews-loader-1 Exited 
+ Container lews-dashboard-1 Starting 
+ Container lews-dashboard-1 Started
+
+$ docker compose ps -a --format json   # rc 0, 0.5 s
+{"Command":"\"streamlit run src/d…\"","CreatedAt":"2026-11-23 19:53:54 +0700 +07","ExitCode":0,"Health":"","ID":"d221a9ff054b","Image":"lews-app:m16_4","Labels":"com.docker.compose.service=dashboard,com.docker.compose.version=5.3.1,desktop.docker.io/binds/0/Source=D:\\lews_g6\\clone_8a0csi_7\\artifacts,desktop.docker.io/binds/0/Target=/app/artifacts,com.docker.compose.project.working_dir=D:\\lews_g6\\clone_8a0csi_7,desktop.docker.io/ports.scheme=v2,com.docker.compose.depends_on=loader:service_completed_successfully:false,desktop.docker.io/ports/8501/tcp=127.0.0.1:8501,com.docker.compose.config-hash=85ea4df0910d711b59e451b7c6c2e9eee4f06995efb9d42c7be9a70057e558a6,com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.project=lews,com.docker.compose.project.config_files=D:\\lews_g6\\clone_8a0csi_7\\docker-compose.yml,desktop.docker.io/binds/0/SourceKind=hostFile,com.docker.compose.image=sha256:257648c5c449dd53cc37dae0e13d6d4cb7c77745887bdfa6fdaf865cdaa5aa95","LocalVolumes":"0","Mounts":"/run/desktop/m…","Name":"lews-dashboard-1","Names":"lews-dashboard-1","Networks":"lews_default","Ports":"127.0.0.1:8501-\u003e8501/tcp","Project":"lews","Publishers":[{"URL":"127.0.0.1","TargetPort":8501,"PublishedPort":8501,"Protocol":"tcp"}],"RunningFor":"About a minute ago","Service":"dashboard","Size":"0B","State":"running","Status":"Up 1 second"}
+{"Command":"\"docker-entrypoint.s…\"","CreatedAt":"2026-11-23 19:53:54 +0700 +07","ExitCode":0,"Health":"healthy","ID":"41008a3a94b4","Image":"postgres:16.15","Labels":"com.docker.compose.image=sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657,com.docker.compose.oneoff=False,com.docker.compose.project.working_dir=D:\\lews_g6\\clone_8a0csi_7,com.docker.compose.service=db,com.docker.compose.project=lews,com.docker.compose.project.config_files=D:\\lews_g6\\clone_8a0csi_7\\docker-compose.yml,com.docker.compose.version=5.3.1,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5432/tcp=127.0.0.1:5432,com.docker.compose.config-hash=cdb1eb215716c7da6f7ec978f63b5e5fe0fb81062b453b4b9c72a124fd6f881d,com.docker.compose.container-number=1,com.docker.compose.depends_on=","LocalVolumes":"1","Mounts":"lews_lews_pgda…","Name":"lews-db-1","Names":"lews-db-1","Networks":"lews_default","Ports":"127.0.0.1:5432-\u003e5432/tcp","Project":"lews","Publishers":[{"URL":"127.0.0.1","TargetPort":5432,"PublishedPort":5432,"Protocol":"tcp"}],"RunningFor":"About a minute ago","Service":"db","Size":"0B","State":"running","Status":"Up About a minute (healthy)"}
+{"Command":"\"sh -c 'python -m sr…\"","CreatedAt":"2026-11-23 19:53:54 +0700 +07","ExitCode":0,"Health":"","ID":"73990ad16aca","Image":"lews-app:m16_4","Labels":"com.docker.compose.container-number=1,com.docker.compose.depends_on=db:service_healthy:false,com.docker.compose.image=sha256:257648c5c449dd53cc37dae0e13d6d4cb7c77745887bdfa6fdaf865cdaa5aa95,com.docker.compose.oneoff=False,com.docker.compose.service=loader,com.docker.compose.version=5.3.1,desktop.docker.io/binds/0/Target=/app/artifacts,com.docker.compose.config-hash=8ba4aca02275339462a8e7c0e96bde39e2c230eef5130c0638447b69061f7256,com.docker.compose.project=lews,com.docker.compose.project.config_files=D:\\lews_g6\\clone_8a0csi_7\\docker-compose.yml,com.docker.compose.project.working_dir=D:\\lews_g6\\clone_8a0csi_7,desktop.docker.io/binds/0/Source=D:\\lews_g6\\clone_8a0csi_7\\artifacts,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/ports.scheme=v2","LocalVolumes":"0","Mounts":"/run/desktop/m…","Name":"lews-loader-1","Names":"lews-loader-1","Networks":"lews_default","Ports":"","Project":"lews","Publishers":[],"RunningFor":"About a minute ago","Service":"loader","Size":"0B","State":"exited","Status":"Exited (0) 2 seconds ago"}
+
+
+$ docker compose logs --no-color loader   # rc 0, 0.3 s
+loader-1  | migrate: applied ['001_init.sql', '002_views.sql']
+loader-1  | 2026-11-23 12:54:07.943 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | 2026-11-23 12:54:07.946 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | 2026-11-23 12:54:07.946 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | 2026-11-23 12:54:07.947 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | 2026-11-23 12:54:07.947 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | 2026-11-23 12:54:07.947 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | 2026-11-23 12:54:07.948 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | 2026-11-23 12:54:07.948 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | 2026-11-23 12:54:07.948 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | 2026-11-23 12:54:07.948 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | 2026-11-23 12:54:08.355 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | load: 21 pack checks PASS; rows {'scenario': 3, 'qc_config': 2, 'run': 10, 'site': 6, 'node': 6, 'placement': 12, 'sensor': 24, 'reading': 260012, 'node_rain': 56736, 'qc_result': 520024, 'node_state': 243478, 'site_level': 680832, 'episode': 63, 'milestone': 14, 'model_truth': 5136}
+
+
+$ docker compose exec -T dashboard python -X faulthandler -m pytest tests/db -m pg -q -p no:cacheprovider   # rc 0, 172.6 s
+...................................................                      [100%]
+51 passed in 165.88s (0:02:45)
+
+
+GET http://127.0.0.1:8501/_stcore/health -> 'ok'
+
+$ docker image inspect postgres:16.15 --format {{json .RepoDigests}}   # rc 0, 0.2 s
+["postgres@sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657"]
+
+
+$ docker image inspect python:3.12.16-slim --format {{json .RepoDigests}}   # rc 0, 0.1 s
+["python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"]
+
+
+$ docker compose logs --no-color --tail 40 dashboard db   # rc 0, 0.3 s
+db-1         | 2026-11-23 12:53:57.550 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+dashboard-1  | 2026-11-23 12:55:37.240 Uvicorn server started on 0.0.0.0:8501
+dashboard-1  | 
+dashboard-1  |   You can now view your Streamlit app in your browser.
+db-1         | 2026-11-23 12:53:57.558 UTC [65] LOG:  database system was shut down at 2026-11-23 12:53:57 UTC
+dashboard-1  | 
+db-1         | 2026-11-23 12:53:57.567 UTC [1] LOG:  database system is ready to accept connections
+dashboard-1  |   URL: http://localhost:8501
+db-1         | 2026-11-23 12:56:17.217 UTC [63] LOG:  checkpoint starting: wal
+db-1         | 2026-11-23 12:56:27.645 UTC [319] LOG:  skipping vacuum of "reading" --- lock not available
+db-1         | 2026-11-23 12:56:27.645 UTC [319] LOG:  skipping vacuum of "node_rain" --- lock not available
+dashboard-1  | 
+db-1         | 2026-11-23 12:56:27.645 UTC [319] LOG:  skipping vacuum of "qc_result" --- lock not available
+dashboard-1  |   Detected WSL. Using poll-based file watching for better compatibility. To force watchdog, set server.fileWatcherType = "watchdog".
+db-1         | 2026-11-23 12:56:27.645 UTC [319] LOG:  skipping vacuum of "node_state" --- lock not available
+db-1         | 2026-11-23 12:56:27.645 UTC [319] LOG:  skipping vacuum of "site_level" --- lock not available
+db-1         | 2026-11-23 12:56:27.645 UTC [319] LOG:  skipping vacuum of "model_truth" --- lock not available
+db-1         | 2026-11-23 12:56:27.645 UTC [319] LOG:  skipping analyze of "episode" --- lock not available
+db-1         | 2026-11-23 12:57:27.641 UTC [441] LOG:  skipping vacuum of "reading" --- lock not available
+db-1         | 2026-11-23 12:57:27.641 UTC [441] LOG:  skipping vacuum of "node_rain" --- lock not available
+db-1         | 2026-11-23 12:57:27.641 UTC [441] LOG:  skipping vacuum of "qc_result" --- lock not available
+db-1         | 2026-11-23 12:57:27.641 UTC [441] LOG:  skipping vacuum of "node_state" --- lock not available
+db-1         | 2026-11-23 12:57:27.642 UTC [441] LOG:  skipping vacuum of "site_level" --- lock not available
+db-1         | 2026-11-23 12:57:27.642 UTC [441] LOG:  skipping analyze of "episode" --- lock not available
+db-1         | 2026-11-23 12:57:27.642 UTC [441] LOG:  skipping vacuum of "model_truth" --- lock not available
+db-1         | 2026-11-23 12:57:39.765 UTC [63] LOG:  checkpoint complete: wrote 1751 buffers (10.7%); 0 WAL file(s) added, 0 removed, 33 recycled; write=82.349 s, sync=0.118 s, total=82.552 s; sync files=338, longest=0.021 s, average=0.001 s; distance=534582 kB, estimate=534582 kB; lsn=0/40348628, redo lsn=0/2232CBD0
+db-1         | 2026-11-23 12:57:51.331 UTC [63] LOG:  checkpoint starting: wal
+db-1         | 2026-11-23 12:58:12.077 UTC [244] ERROR:  new row for relation "reading" violates check constraint "ck_reading_grid"
+db-1         | 2026-11-23 12:58:12.077 UTC [244] DETAIL:  Failing row contains (HYD_TT_2017_k0:soil_moisture_20cm, 2017-08-02 00:05:00+00, 1).
+db-1         | 2026-11-23 12:58:12.077 UTC [244] STATEMENT:  INSERT INTO reading SELECT sensor_id, '2017-08-02 00:05:00+00', 1 FROM sensor LIMIT 1
+db-1         | 2026-11-23 12:58:12.083 UTC [244] ERROR:  insert or update on table "placement" violates foreign key constraint "placement_node_id_scenario_id_fkey"
+db-1         | 2026-11-23 12:58:12.083 UTC [244] DETAIL:  Key (node_id, scenario_id)=(Node1, MCC_S1) is not present in table "node".
+db-1         | 2026-11-23 12:58:12.083 UTC [244] STATEMENT:  INSERT INTO placement VALUES ('Node1', 'SITE_HIGH', 'MCC_S1')
+db-1         | 2026-11-23 12:58:12.089 UTC [244] ERROR:  insert or update on table "node_rain" violates foreign key constraint "node_rain_node_id_fkey"
+db-1         | 2026-11-23 12:58:12.089 UTC [244] DETAIL:  Key (node_id)=(NO_SUCH_NODE) is not present in table "node".
+db-1         | 2026-11-23 12:58:12.089 UTC [244] STATEMENT:  INSERT INTO node_rain VALUES ('NO_SUCH_NODE', '2017-08-02 00:00:00+00', 0, 0)
+db-1         | 2026-11-23 12:58:12.094 UTC [244] ERROR:  new row for relation "model_truth" violates check constraint "ck_model_truth_provenance"
+db-1         | 2026-11-23 12:58:12.094 UTC [244] DETAIL:  Failing row contains (HYD_TT_2017_k0, 2017-01-01 00:00:00+00, 0, 0, 1, f, f, f, 2017-01-01 00:00:00+00, r, {}, SIMULATED_SENSOR, s).
+db-1         | 2026-11-23 12:58:12.094 UTC [244] STATEMENT:  INSERT INTO model_truth SELECT node_id, '2017-01-01 00:00:00+00', 0, 0, 1, false, false, false, '2017-01-01 00:00:00+00', 'r', '{}', 'SIMULATED_SENSOR', 's' FROM node LIMIT 1
+db-1         | 2026-11-23 12:58:12.099 UTC [244] ERROR:  new row for relation "site_level" violates check constraint "ck_site_level_level"
+db-1         | 2026-11-23 12:58:12.099 UTC [244] DETAIL:  Failing row contains (1, HYD_TT_2017_k0, TT_SITE_HIGH, 2017-04-01 00:00:00+00, RED).
+db-1         | 2026-11-23 12:58:12.099 UTC [244] STATEMENT:  INSERT INTO site_level SELECT run_id, node_id, site_id, ts_utc, 'RED' FROM site_level LIMIT 1
+db-1         | 2026-11-23 12:58:12.103 UTC [244] ERROR:  new row for relation "node" violates check constraint "ck_node_provenance"
+db-1         | 2026-11-23 12:58:12.103 UTC [244] DETAIL:  Failing row contains (X_NODE, MCC_S1, LAB_SENSOR).
+db-1         | 2026-11-23 12:58:12.103 UTC [244] STATEMENT:  INSERT INTO node VALUES ('X_NODE', 'MCC_S1', 'LAB_SENSOR')
+db-1         | 2026-11-23 12:58:12.127 UTC [523] ERROR:  cannot execute INSERT in a read-only transaction
+db-1         | 2026-11-23 12:58:12.127 UTC [523] STATEMENT:  INSERT INTO qc_config VALUES ('X_QC', 'test')
+
+
+$ docker compose down -v --remove-orphans   # rc 0, 3.2 s
+
+ Container lews-dashboard-1 Stopping 
+ Container lews-dashboard-1 Stopped 
+ Container lews-dashboard-1 Removing 
+ Container lews-dashboard-1 Removed 
+ Container lews-loader-1 Stopping 
+ Container lews-loader-1 Stopped 
+ Container lews-loader-1 Removing 
+ Container lews-loader-1 Removed 
+ Container lews-db-1 Stopping 
+ Container lews-db-1 Stopped 
+ Container lews-db-1 Removing 
+ Container lews-db-1 Removed 
+ Volume lews_lews_pgdata Removing 
+ Network lews_default Removing 
+ Volume lews_lews_pgdata Removed 
+ Network lews_default Removed
+

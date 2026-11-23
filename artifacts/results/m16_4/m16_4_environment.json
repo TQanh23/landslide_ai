@@ -1,0 +1,27 @@
+{
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "postgresql_server_version": "16.15",
+  "postgresql_install": "EDB binaries zip postgresql-16.15-2-windows-x64 (initdb, port 5433; not Docker)",
+  "packages": {
+    "psycopg": "3.3.8",
+    "psycopg-binary": "3.3.8",
+    "SQLAlchemy": "2.1.8",
+    "pandas": "3.0.2",
+    "pyarrow": "25.0.1",
+    "numpy": "2.4.4",
+    "streamlit": "1.66.1",
+    "playwright": "1.64.1",
+    "pytest": "9.1.1"
+  },
+  "git_head": "7fb770be6f9e361e3ea2550bd62f91a1461d4d1e",
+  "images": {
+    "postgres:16.15": [
+      "postgres@sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657"
+    ],
+    "python:3.12.16-slim": [
+      "python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+    ]
+  },
+  "docker": "29.6.2"
+}
