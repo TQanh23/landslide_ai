@@ -4,6 +4,9 @@ The dashboard only reads this pack: no detector, level or threshold is computed 
 mirror artifacts/results/m16_1/ (every file < 10 MB); M16_1_DATA_DIR switches to another copy (e.g. results/m16_1).
 Every file is checked against m16_1_mirror_manifest.json before it is read. Functions are pure (no Streamlit needed);
 the readers are wrapped in st.cache_data when Streamlit is importable, so each slice is read once per process.
+m16_4: the table readers (options, timeline, sites, truth, milestones, durations) go through repository.py; with
+LEWS_DB_URL set they read the PostgreSQL copy of the pack, otherwise the pack files as before. Static files (map,
+bounds, experiment config, reports) are always read from the pack folder.
 Experimental prototype: the levels are display states, not warnings; the truth is model FS < 1, not a real landslide.
 """
 import hashlib
@@ -82,6 +85,12 @@ def verify(d: str = None) -> dict:
     return out
 
 
+def repo():
+    """Table source (m16_4): the pack, or its PostgreSQL copy when LEWS_DB_URL is set (src/dashboard/repository.py)."""
+    from src.dashboard.repository import get_repository  # repository imports this module
+    return get_repository()
+
+
 def path(name: str) -> Path:
     verify(str(pack_dir()))
     return pack_dir() / f"{P}{name}"
@@ -97,28 +106,13 @@ def levels() -> dict:
 @cache
 def options() -> dict:
     """Per scenario: QC dicts, rules, nodes and the time range of the timeline."""
-    import pyarrow.parquet as pq
-    keys = ["scenario", "qc_thresholds", "rule", "node_id"]
-    t = (pq.read_table(path("timeline.parquet"), columns=keys + ["timestamp"])
-         .group_by(keys).aggregate([("timestamp", "min"), ("timestamp", "max")]).to_pandas())
-    t = t.rename(columns={"timestamp_min": "t_min", "timestamp_max": "t_max"})
-    out = {}
-    for s in SCENARIOS:
-        g = t[t["scenario"] == s]
-        out[s] = {"qc": sorted(g["qc_thresholds"].unique(), key=lambda q: q != QC_DEFAULT),
-                  "rules": sorted(g["rule"].unique(), key=lambda r: r != RULE_DEFAULT),
-                  "nodes": sorted(g["node_id"].unique()),
-                  "t_range": {n: (pd.Timestamp(gg["t_min"].min()), pd.Timestamp(gg["t_max"].max()))
-                              for n, gg in g.groupby("node_id")}}
-    return out
+    return repo().options()
 
 
 @cache
 def timeline(scenario: str, qc: str, rule: str, node: str) -> pd.DataFrame:
     """Rows of one scenario x QC dict x rule x node (every site), sorted by site and time."""
-    f = [("scenario", "==", scenario), ("qc_thresholds", "==", qc), ("rule", "==", rule), ("node_id", "==", node)]
-    df = pd.read_parquet(path("timeline.parquet"), filters=f)
-    return df.sort_values(["site_id", "timestamp"], na_position="first").reset_index(drop=True)
+    return repo().timeline(scenario, qc, rule, node)
 
 
 def node_series(tl: pd.DataFrame) -> pd.DataFrame:
@@ -149,8 +143,7 @@ def levels_at(tl: pd.DataFrame, t) -> dict:
 
 @cache
 def sites(scenario: str) -> list:
-    g = json.loads(path("sites.geojson").read_text(encoding="utf-8"))
-    return [f for f in g["features"] if f["properties"]["scenario"] == scenario]
+    return repo().sites(scenario)
 
 
 @cache
@@ -164,17 +157,17 @@ def map_png() -> Path:
 
 @cache
 def truth() -> pd.DataFrame:
-    return pd.read_parquet(path("truth.parquet"))
+    return repo().truth()
 
 
 @cache
 def milestones() -> pd.DataFrame:
-    return pd.read_csv(path("milestones.csv"), float_precision="round_trip")
+    return repo().milestones()
 
 
 @cache
 def durations() -> pd.DataFrame:
-    return pd.read_csv(path("level_durations.csv"), float_precision="round_trip")
+    return repo().durations()
 
 
 @cache
