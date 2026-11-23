@@ -374,7 +374,8 @@ def docker_g6():
         ps, _ = sh(["docker", "compose", "ps", "-a", "--format", "json"], work, lines)
         cont = [json.loads(x) for x in ps.stdout.splitlines() if x.strip()]
         lo = next((c for c in cont if c.get("Service") == "loader"), {})
-        obs["loader_exit_code"] = lo.get("ExitCode")
+        # a container that never ran reports ExitCode 0 too: only an exited loader counts
+        obs["loader_exit_code"] = lo.get("ExitCode") if lo.get("State") == "exited" else None
         obs["services"] = {c.get("Service"): c.get("State") for c in cont}
         sh(["docker", "compose", "logs", "--no-color", "loader"], work, lines)
         s2 = mark("G6 pytest in dashboard container")

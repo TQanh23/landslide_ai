@@ -75,3 +75,11 @@ File này được ghi ngày 2026-11-23, sau khi viết code và chạy dev trê
   - **G4 FAIL** ở 3/4 trang được đo, chế độ PostgreSQL: Bản đồ 5,38 s, Nút 5,24 s, Phát lại 6,35 s, Về hệ thống 2,60 s. Cùng lần chạy, chế độ parquet: 3,31 / 4,73 / 3,63 / 2,12 s.
   - Phần thêm ở chế độ PostgreSQL là đọc lát `TT_2017` (khoảng 1,5–2 s mỗi lần, D14); trang Phát lại đọc hai lát (hai dict QC). Máy hôm nay chậm hơn lúc m16_2 đo (trang Nút parquet 4,73 s so với 3,27 s ngày 16/11).
   - Không chạy lại, không thêm chỉ mục hay materialized view. Quynh đã được báo và cho chạy tiếp bước 5 (G6). Hướng sửa nếu cần: materialized view của phần nút (một dòng mỗi lần chạy × nút × ô), hoặc nới G4; cả hai cần Quynh quyết.
+
+- **D16. G6 FAIL vì môi trường: cổng 5432 đã bị chiếm.** `run_m16_4_db.py --stage docker` (HEAD `fca8e96`, bản clone sạch trong `D:\lews_g6`, `.env` từ `.env.example`): image dựng xong (215,9 s, digest `postgres@sha256:f9a7b9eb…029657`, `python@sha256:5e2bdb1b…4fa5b`), nhưng `docker compose up -d --build` trả mã 1 khi mở cổng của `db`, nguyên văn:
+
+  `Error response from daemon: ports are not available: exposing port TCP 127.0.0.1:5432 -> 127.0.0.1:0: listen tcp4 127.0.0.1:5432: bind: An attempt was made to access a socket in a way forbidden by its access permissions.`
+
+  - Nguyên nhân: dịch vụ PostgreSQL 18 của máy (`postgresql-x64-18`, `D:\PostgreSQL`) nghe `0.0.0.0:5432` (D2). Ba container dừng ở trạng thái `created`; `loader` không chạy, pytest trong container và `/_stcore/health` không thực hiện được. `docker compose down -v` đã dọn.
+  - Không sửa lược đồ, code hay cổng của `docker-compose.yml` để né (plan mục 4 chốt `127.0.0.1:5432`). Agent không có quyền admin để tạm dừng dịch vụ PG18. Đã báo Quynh.
+  - Sửa trong script: `loader_exit_code` ghi 0 cho container chưa từng chạy (giá trị mặc định của Docker); giờ chỉ lấy mã thoát khi `loader` ở trạng thái `exited`. Kết luận G6 FAIL không đổi.
