@@ -1,0 +1,56 @@
+{
+  "features": [
+    "x_20",
+    "x_40",
+    "x_60",
+    "d7_20",
+    "d7_40",
+    "d7_60",
+    "d30_20",
+    "d30_40",
+    "d30_60",
+    "r3_20",
+    "r3_40",
+    "r3_60",
+    "r24_20",
+    "r24_40",
+    "r24_60",
+    "valid24_20",
+    "valid24_40",
+    "valid24_60",
+    "rain_1h",
+    "rain_24h",
+    "rain_72h"
+  ],
+  "hgb60r": [
+    "x_60",
+    "d7_60",
+    "d30_60",
+    "r3_60",
+    "r24_60",
+    "valid24_60",
+    "rain_1h",
+    "rain_24h",
+    "rain_72h"
+  ],
+  "gru_input": [
+    "xt_20",
+    "xt_40",
+    "xt_60",
+    "m_20",
+    "m_40",
+    "m_60",
+    "rain_1h"
+  ],
+  "gru_steps_h": 72,
+  "definitions": {
+    "x_d": "last valid x~_d in (b - 36, b] (bins)",
+    "d7_d": "W1 score at b",
+    "d30_d": "WS score at b",
+    "r3_d": "x~(b) - x~(b - 18)",
+    "r24_d": "x~(b) - x~(b - 144)",
+    "valid24_d": "valid share of bins (b - 144, b]",
+    "rain_1h/24h/72h": "HYDRUS input rain in (t - 1/24/72 h, t]"
+  },
+  "x_tilde": "layer0 (R0) + compensate (detectors.py), as ws_score"
+}

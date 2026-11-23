@@ -120,3 +120,10 @@ File này được ghi ngày 2026-11-23, sau `extend`, `count`, `dev` và một 
   | dev G5 | PASS (số thứ tự 7 < 8) |
 
   - Số đợt TRAIN theo đất: Rosetta Ks × 1: 274; CP Ks × 10: 301; Rosetta Ks × 10: 31.
+
+## Sau lần chạy chính thức (2026-11-23)
+
+- **D15. Lần chạy và quan sát.**
+  - `train` (624 s), `select` (49 phút, trong đó permutation importance 42 phút), `eval` (3,5 phút) và `report` mỗi bước chạy chính thức một lần. Mọi gate PASS; không chạy lại bước nào.
+  - Stdout của từng bước được giữ ở `m14_5_{extend,train,select,eval}_stdout.txt`.
+  - **Quan sát trên hình:** x̃_20 của nút có thể trôi xuống giá trị âm. Nguyên nhân là `compensate` trừ dồn các bước nhảy ≥ 10 điểm, mà kênh 20 cm có đoạn kẹt ở 100 (`sensor.py`). Đây là định nghĩa x̃ của `detectors.py`, dùng chung cho W1/WS; m14_5 không đổi nó. Các đặc trưng hiệu (`d7`, `d30`, `r3`, `r24`) ít bị ảnh hưởng hơn `x_20`.

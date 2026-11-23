@@ -1,0 +1,1185 @@
+{
+  "Q14_5a": {
+    "verdict": "AI_BETTER",
+    "tau": 0.006768750009458534,
+    "comparison": "HGB-WSR",
+    "tau_rule": "main",
+    "mode": "measured",
+    "a": "HGB_t27",
+    "b": "WSR_k1_r80",
+    "ddet_median": 0.15000000000000002,
+    "ddet_ci_cell_low": 0.12666666666666665,
+    "ddet_ci_cell_high": 0.18799999999999997,
+    "ddet_ci_run_low": 0.06666666666666665,
+    "ddet_ci_run_high": 0.23333333333333328,
+    "dfa_median": 0.09239130434782608,
+    "dfa_ci_cell_low": 0.08152173913043476,
+    "dfa_ci_cell_high": 0.24728260869565222,
+    "dfa_ci_run_low": 0.01623641304347823,
+    "dfa_ci_run_high": 0.27995923913043447,
+    "n_cells": 52,
+    "rule": "EVAL, measured, HGB at the same-false-alarm tau: AI_BETTER if median ddet >= 0.05, CI low > 0 in both bootstraps and median dFA <= 0.2 / 30 d; AI_WORSE if CI high < 0 in both; else AI_NOT_BETTER; NO_CANDIDATE if no tau on SELECT"
+  },
+  "Q14_5b": {
+    "verdict": "NOT_TRANSFER",
+    "per_soil": [
+      {
+        "held_out_soil": "ROSETTA3_Ks1",
+        "loso_tau": {
+          "i": 25,
+          "tau": 0.00495353520895917
+        },
+        "n_cells": 23,
+        "hgb_full_detection": 0.9666666666666667,
+        "loso_detection": 1.0,
+        "loso_false_per_30d": 0.32065217391304346,
+        "loso_lead_median_h": 20.0,
+        "ratio": 1.0344827586206897,
+        "assessable": true
+      },
+      {
+        "held_out_soil": "ROSETTA3_Ks10",
+        "loso_tau": {
+          "i": 29,
+          "tau": 0.009249147277217335
+        },
+        "n_cells": 2,
+        "hgb_full_detection": 0.66,
+        "loso_detection": 0.6466666666666667,
+        "loso_false_per_30d": 0.6168478260869565,
+        "loso_lead_median_h": 24.0,
+        "ratio": 0.9797979797979799,
+        "assessable": true
+      },
+      {
+        "held_out_soil": "CARSEL_PARRISH_CL_Ks10",
+        "loso_tau": {
+          "i": 31,
+          "tau": 0.012638482029342984
+        },
+        "n_cells": 27,
+        "hgb_full_detection": 1.0,
+        "loso_detection": 0.4,
+        "loso_false_per_30d": 0.13043478260869565,
+        "loso_lead_median_h": 18.0,
+        "ratio": 0.4,
+        "assessable": true
+      }
+    ],
+    "rule": "ratio = median detection LOSO / full HGB on the held-out soil's EVAL cells; TRANSFERS_SOIL if every ratio >= 0.8 and LOSO median false <= 1.0; NOT_TRANSFER if one ratio < 0.8 or false > 1.0; NOT_ASSESSABLE if full HGB detection < 0.1 on a soil"
+  },
+  "Q14_5c": {
+    "eval_table": [
+      {
+        "model": "WSR",
+        "detector": "WSR_k1_r80",
+        "mode": "measured",
+        "tau": null,
+        "n_cells": 52,
+        "detection_median": 0.7416666666666667,
+        "det_ci_cell": [
+          0.645,
+          0.8
+        ],
+        "det_ci_run": [
+          0.6,
+          0.8
+        ],
+        "lead_median_h": 10.833333333333334,
+        "false_per_30d_median": 0.36141304347826086,
+        "fa_ci_cell": [
+          0.33967391304347827,
+          0.391304347826087
+        ],
+        "n_episodes": 1550,
+        "n_detected": 744
+      },
+      {
+        "model": "WSR",
+        "detector": "WSR_k1_r80",
+        "mode": "noiseless",
+        "tau": null,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          0.8333333333333334,
+          1.0
+        ],
+        "det_ci_run": [
+          0.9166666666666667,
+          1.0
+        ],
+        "lead_median_h": 10.833333333333334,
+        "false_per_30d_median": 0.3804347826086957,
+        "fa_ci_cell": [
+          0.3532608695652174,
+          0.40760869565217395
+        ],
+        "n_episodes": 310,
+        "n_detected": 187
+      },
+      {
+        "model": "HGB",
+        "detector": "HGB_t27",
+        "mode": "measured",
+        "tau": 0.006768750009458534,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          0.8583333333333334,
+          1.0
+        ],
+        "det_ci_run": [
+          0.8998214285714285,
+          1.0
+        ],
+        "lead_median_h": 21.0,
+        "false_per_30d_median": 0.532608695652174,
+        "fa_ci_cell": [
+          0.5054347826086957,
+          0.6250679347826084
+        ],
+        "n_episodes": 1550,
+        "n_detected": 965,
+        "tau_rule": "main"
+      },
+      {
+        "model": "HGB",
+        "detector": "HGB_t27",
+        "mode": "noiseless",
+        "tau": 0.006768750009458534,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          0.8,
+          1.0
+        ],
+        "det_ci_run": [
+          0.9166666666666667,
+          1.0
+        ],
+        "lead_median_h": 20.0,
+        "false_per_30d_median": 0.2989130434782609,
+        "fa_ci_cell": [
+          0.27173913043478265,
+          0.2989130434782609
+        ],
+        "n_episodes": 310,
+        "n_detected": 182,
+        "tau_rule": "main"
+      },
+      {
+        "model": "HGB",
+        "detector": "HGB_t23",
+        "mode": "measured",
+        "tau": 0.003625117049988535,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          0.955,
+          1.0
+        ],
+        "det_ci_run": [
+          0.9333333333333333,
+          1.0
+        ],
+        "lead_median_h": 24.0,
+        "false_per_30d_median": 1.190217391304348,
+        "fa_ci_cell": [
+          1.1630434782608696,
+          1.4894701086956503
+        ],
+        "n_episodes": 1550,
+        "n_detected": 1119,
+        "tau_rule": "sub"
+      },
+      {
+        "model": "HGB",
+        "detector": "HGB_t23",
+        "mode": "noiseless",
+        "tau": 0.003625117049988535,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          1.0,
+          1.0
+        ],
+        "det_ci_run": [
+          1.0,
+          1.0
+        ],
+        "lead_median_h": 23.0,
+        "false_per_30d_median": 0.9782608695652175,
+        "fa_ci_cell": [
+          0.923913043478261,
+          1.0054347826086958
+        ],
+        "n_episodes": 310,
+        "n_detected": 221,
+        "tau_rule": "sub"
+      },
+      {
+        "model": "LR",
+        "detector": "LR_t26",
+        "mode": "measured",
+        "tau": 0.005790443980602483,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          1.0,
+          1.0
+        ],
+        "det_ci_run": [
+          1.0,
+          1.0
+        ],
+        "lead_median_h": 23.0,
+        "false_per_30d_median": 0.5217391304347826,
+        "fa_ci_cell": [
+          0.48913043478260865,
+          0.5869565217391305
+        ],
+        "n_episodes": 1550,
+        "n_detected": 978,
+        "tau_rule": "main"
+      },
+      {
+        "model": "LR",
+        "detector": "LR_t21",
+        "mode": "measured",
+        "tau": 0.0026529484644318944,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          0.99,
+          1.0
+        ],
+        "det_ci_run": [
+          0.9857142857142858,
+          1.0
+        ],
+        "lead_median_h": 28.0,
+        "false_per_30d_median": 0.9510869565217391,
+        "fa_ci_cell": [
+          0.8804347826086957,
+          1.0
+        ],
+        "n_episodes": 1550,
+        "n_detected": 1077,
+        "tau_rule": "sub"
+      },
+      {
+        "model": "GRU",
+        "detector": "GRU_t25",
+        "mode": "measured",
+        "tau": 0.00495353520895917,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          0.925,
+          1.0
+        ],
+        "det_ci_run": [
+          0.9285714285714286,
+          1.0
+        ],
+        "lead_median_h": 23.0,
+        "false_per_30d_median": 0.4076086956521739,
+        "fa_ci_cell": [
+          0.37228260869565216,
+          0.42934782608695654
+        ],
+        "n_episodes": 1550,
+        "n_detected": 956,
+        "tau_rule": "main"
+      },
+      {
+        "model": "GRU",
+        "detector": "GRU_t21",
+        "mode": "measured",
+        "tau": 0.0026529484644318944,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          0.95,
+          1.0
+        ],
+        "det_ci_run": [
+          1.0,
+          1.0
+        ],
+        "lead_median_h": 25.0,
+        "false_per_30d_median": 0.9728260869565217,
+        "fa_ci_cell": [
+          0.9320652173913043,
+          1.2690217391304348
+        ],
+        "n_episodes": 1550,
+        "n_detected": 1128,
+        "tau_rule": "sub"
+      },
+      {
+        "model": "HGB60R",
+        "detector": "HGB60R_t28",
+        "mode": "measured",
+        "tau": 0.007912342618981327,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          0.87,
+          1.0
+        ],
+        "det_ci_run": [
+          0.8500000000000001,
+          1.0
+        ],
+        "lead_median_h": 21.0,
+        "false_per_30d_median": 0.5896739130434783,
+        "fa_ci_cell": [
+          0.5679347826086956,
+          0.6277173913043479
+        ],
+        "n_episodes": 1550,
+        "n_detected": 980,
+        "tau_rule": "main"
+      },
+      {
+        "model": "HGB60R",
+        "detector": "HGB60R_t24",
+        "mode": "measured",
+        "tau": 0.004237587160604063,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          0.99,
+          1.0
+        ],
+        "det_ci_run": [
+          0.9857124542124542,
+          1.0
+        ],
+        "lead_median_h": 23.0,
+        "false_per_30d_median": 1.0543478260869565,
+        "fa_ci_cell": [
+          1.048913043478261,
+          1.2581521739130435
+        ],
+        "n_episodes": 1550,
+        "n_detected": 1103,
+        "tau_rule": "sub"
+      },
+      {
+        "model": "HGB6h",
+        "detector": "HGB6h_t18",
+        "mode": "measured",
+        "tau": 0.0016608827826277166,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          0.8733333333333333,
+          1.0
+        ],
+        "det_ci_run": [
+          0.8,
+          1.0
+        ],
+        "lead_median_h": 13.0,
+        "false_per_30d_median": 0.3967391304347826,
+        "fa_ci_cell": [
+          0.3777173913043478,
+          0.41847826086956524
+        ],
+        "n_episodes": 1550,
+        "n_detected": 905,
+        "tau_rule": "main"
+      },
+      {
+        "model": "HGB6h",
+        "detector": "HGB6h_t13",
+        "mode": "measured",
+        "tau": 0.0007609496685459876,
+        "n_cells": 52,
+        "detection_median": 1.0,
+        "det_ci_cell": [
+          0.9788888888888889,
+          1.0
+        ],
+        "det_ci_run": [
+          1.0,
+          1.0
+        ],
+        "lead_median_h": 18.0,
+        "false_per_30d_median": 1.2201086956521738,
+        "fa_ci_cell": [
+          1.1494565217391304,
+          1.5
+        ],
+        "n_episodes": 1550,
+        "n_detected": 1097,
+        "tau_rule": "sub"
+      }
+    ],
+    "paired": [
+      {
+        "comparison": "HGB-WSR",
+        "tau_rule": "main",
+        "mode": "measured",
+        "a": "HGB_t27",
+        "b": "WSR_k1_r80",
+        "ddet_median": 0.15000000000000002,
+        "ddet_ci_cell_low": 0.12666666666666665,
+        "ddet_ci_cell_high": 0.18799999999999997,
+        "ddet_ci_run_low": 0.06666666666666665,
+        "ddet_ci_run_high": 0.23333333333333328,
+        "dfa_median": 0.09239130434782608,
+        "dfa_ci_cell_low": 0.08152173913043476,
+        "dfa_ci_cell_high": 0.24728260869565222,
+        "dfa_ci_run_low": 0.01623641304347823,
+        "dfa_ci_run_high": 0.27995923913043447,
+        "n_cells": 52
+      },
+      {
+        "comparison": "HGB-WSR",
+        "tau_rule": "main",
+        "mode": "noiseless",
+        "a": "HGB_t27",
+        "b": "WSR_k1_r80",
+        "ddet_median": 0.0,
+        "ddet_ci_cell_low": 0.0,
+        "ddet_ci_cell_high": 0.0,
+        "ddet_ci_run_low": 0.0,
+        "ddet_ci_run_high": 0.0,
+        "dfa_median": -0.09510869565217395,
+        "dfa_ci_cell_low": -0.19021739130434784,
+        "dfa_ci_cell_high": 0.0,
+        "dfa_ci_run_low": -0.24456521739130438,
+        "dfa_ci_run_high": 0.05434782608695651,
+        "n_cells": 52
+      },
+      {
+        "comparison": "HGB-WSR",
+        "tau_rule": "sub",
+        "mode": "measured",
+        "a": "HGB_t23",
+        "b": "WSR_k1_r80",
+        "ddet_median": 0.19999999999999996,
+        "ddet_ci_cell_low": 0.15384615384615385,
+        "ddet_ci_cell_high": 0.25131578947368427,
+        "ddet_ci_run_low": 0.14327428698752226,
+        "ddet_ci_run_high": 0.2967068965517239,
+        "dfa_median": 0.7717391304347825,
+        "dfa_ci_cell_low": 0.7336956521739131,
+        "dfa_ci_cell_high": 1.1576086956521738,
+        "dfa_ci_run_low": 0.6195652173913043,
+        "dfa_ci_run_high": 1.0597826086956523,
+        "n_cells": 52
+      },
+      {
+        "comparison": "HGB-WSR",
+        "tau_rule": "sub",
+        "mode": "noiseless",
+        "a": "HGB_t23",
+        "b": "WSR_k1_r80",
+        "ddet_median": 0.0,
+        "ddet_ci_cell_low": 0.0,
+        "ddet_ci_cell_high": 0.0,
+        "ddet_ci_run_low": 0.0,
+        "ddet_ci_run_high": 0.0,
+        "dfa_median": 0.5298913043478262,
+        "dfa_ci_cell_low": 0.48913043478260876,
+        "dfa_ci_cell_high": 0.611413043478261,
+        "dfa_ci_run_low": 0.4347826086956522,
+        "dfa_ci_run_high": 0.6793478260869567,
+        "n_cells": 52
+      },
+      {
+        "comparison": "LR-WSR",
+        "tau_rule": "main",
+        "mode": "measured",
+        "a": "LR_t26",
+        "b": "WSR_k1_r80",
+        "ddet_median": 0.16666666666666663,
+        "ddet_ci_cell_low": 0.12,
+        "ddet_ci_cell_high": 0.19999999999999996,
+        "ddet_ci_run_low": 0.09090909090909094,
+        "ddet_ci_run_high": 0.24,
+        "dfa_median": 0.1684782608695652,
+        "dfa_ci_cell_low": 0.07065217391304346,
+        "dfa_ci_cell_high": 0.22554347826086957,
+        "dfa_ci_run_low": 0.021739130434782594,
+        "dfa_ci_run_high": 0.30978260869565216,
+        "n_cells": 52
+      },
+      {
+        "comparison": "LR-WSR",
+        "tau_rule": "sub",
+        "mode": "measured",
+        "a": "LR_t21",
+        "b": "WSR_k1_r80",
+        "ddet_median": 0.19999999999999996,
+        "ddet_ci_cell_low": 0.15833333333333333,
+        "ddet_ci_cell_high": 0.21428571428571427,
+        "ddet_ci_run_low": 0.12,
+        "ddet_ci_run_high": 0.27146428571428555,
+        "dfa_median": 0.5434782608695652,
+        "dfa_ci_cell_low": 0.48641304347826086,
+        "dfa_ci_cell_high": 0.5679347826086958,
+        "dfa_ci_run_low": 0.42934782608695643,
+        "dfa_ci_run_high": 0.619701086956521,
+        "n_cells": 52
+      },
+      {
+        "comparison": "GRU-WSR",
+        "tau_rule": "main",
+        "mode": "measured",
+        "a": "GRU_t25",
+        "b": "WSR_k1_r80",
+        "ddet_median": 0.16666666666666663,
+        "ddet_ci_cell_low": 0.12,
+        "ddet_ci_cell_high": 0.19999999999999996,
+        "ddet_ci_run_low": 0.08750000000000002,
+        "ddet_ci_run_high": 0.22505681818181786,
+        "dfa_median": 0.024456521739130432,
+        "dfa_ci_cell_low": -0.024456521739130432,
+        "dfa_ci_cell_high": 0.057065217391304324,
+        "dfa_ci_run_low": -0.07065217391304347,
+        "dfa_ci_run_high": 0.10869565217391303,
+        "n_cells": 52
+      },
+      {
+        "comparison": "GRU-WSR",
+        "tau_rule": "sub",
+        "mode": "measured",
+        "a": "GRU_t21",
+        "b": "WSR_k1_r80",
+        "ddet_median": 0.19999999999999996,
+        "ddet_ci_cell_low": 0.16333333333333333,
+        "ddet_ci_cell_high": 0.245,
+        "ddet_ci_run_low": 0.12521739130434784,
+        "ddet_ci_run_high": 0.297132352941176,
+        "dfa_median": 0.5244565217391304,
+        "dfa_ci_cell_low": 0.5190217391304347,
+        "dfa_ci_cell_high": 0.8885869565217391,
+        "dfa_ci_run_low": 0.4347826086956522,
+        "dfa_ci_run_high": 0.8206521739130435,
+        "n_cells": 52
+      },
+      {
+        "comparison": "HGB60R-WSR",
+        "tau_rule": "main",
+        "mode": "measured",
+        "a": "HGB60R_t28",
+        "b": "WSR_k1_r80",
+        "ddet_median": 0.16666666666666663,
+        "ddet_ci_cell_low": 0.1499166666666667,
+        "ddet_ci_cell_high": 0.19999999999999996,
+        "ddet_ci_run_low": 0.09999999999999998,
+        "ddet_ci_run_high": 0.2222222222222222,
+        "dfa_median": 0.16847826086956524,
+        "dfa_ci_cell_low": 0.15760869565217395,
+        "dfa_ci_cell_high": 0.25020380434782497,
+        "dfa_ci_run_low": 0.1167798913043478,
+        "dfa_ci_run_high": 0.27717391304347827,
+        "n_cells": 52
+      },
+      {
+        "comparison": "HGB60R-WSR",
+        "tau_rule": "sub",
+        "mode": "measured",
+        "a": "HGB60R_t24",
+        "b": "WSR_k1_r80",
+        "ddet_median": 0.19999999999999996,
+        "ddet_ci_cell_low": 0.16666666666666663,
+        "ddet_ci_cell_high": 0.22,
+        "ddet_ci_run_low": 0.14064285714285718,
+        "ddet_ci_run_high": 0.28,
+        "dfa_median": 0.6467391304347826,
+        "dfa_ci_cell_low": 0.5978260869565218,
+        "dfa_ci_cell_high": 0.9293478260869565,
+        "dfa_ci_run_low": 0.5543478260869565,
+        "dfa_ci_run_high": 0.8641304347826086,
+        "n_cells": 52
+      },
+      {
+        "comparison": "HGB6h-WSR",
+        "tau_rule": "main",
+        "mode": "measured",
+        "a": "HGB6h_t18",
+        "b": "WSR_k1_r80",
+        "ddet_median": 0.15000000000000002,
+        "ddet_ci_cell_low": 0.0641025641025641,
+        "ddet_ci_cell_high": 0.16904761904761903,
+        "ddet_ci_run_low": 0.05147727272727273,
+        "ddet_ci_run_high": 0.19999999999999996,
+        "dfa_median": 0.021739130434782594,
+        "dfa_ci_cell_low": -0.03260869565217392,
+        "dfa_ci_cell_high": 0.13315217391304346,
+        "dfa_ci_run_low": -0.06793478260869565,
+        "dfa_ci_run_high": 0.11684782608695651,
+        "n_cells": 52
+      },
+      {
+        "comparison": "HGB6h-WSR",
+        "tau_rule": "sub",
+        "mode": "measured",
+        "a": "HGB6h_t13",
+        "b": "WSR_k1_r80",
+        "ddet_median": 0.19999999999999996,
+        "ddet_ci_cell_low": 0.1645833333333333,
+        "ddet_ci_cell_high": 0.24,
+        "ddet_ci_run_low": 0.1333333333333333,
+        "ddet_ci_run_high": 0.27502976190476175,
+        "dfa_median": 0.7608695652173914,
+        "dfa_ci_cell_low": 0.7092391304347826,
+        "dfa_ci_cell_high": 1.1548913043478262,
+        "dfa_ci_run_low": 0.6304347826086957,
+        "dfa_ci_run_high": 1.0271739130434783,
+        "n_cells": 52
+      }
+    ],
+    "pr_auc": [
+      {
+        "model": "HGB",
+        "label": "f24>0",
+        "rows": 1188000,
+        "positive_share": 0.018303872053872055,
+        "pr_auc": 0.14147979354087445,
+        "subset": "all EVAL rows"
+      },
+      {
+        "model": "LR",
+        "label": "f24>0",
+        "rows": 1188000,
+        "positive_share": 0.018303872053872055,
+        "pr_auc": 0.12963495605989106,
+        "subset": "all EVAL rows"
+      },
+      {
+        "model": "GRU",
+        "label": "f24>0",
+        "rows": 1188000,
+        "positive_share": 0.018303872053872055,
+        "pr_auc": 0.15063372194791294,
+        "subset": "all EVAL rows"
+      },
+      {
+        "model": "HGB60R",
+        "label": "f24>0",
+        "rows": 1188000,
+        "positive_share": 0.018303872053872055,
+        "pr_auc": 0.1326030430843204,
+        "subset": "all EVAL rows"
+      },
+      {
+        "model": "HGB6h",
+        "label": "f24>0",
+        "rows": 1188000,
+        "positive_share": 0.018303872053872055,
+        "pr_auc": 0.13970985117617082,
+        "subset": "all EVAL rows"
+      },
+      {
+        "model": "HGB6h",
+        "label": "f6>0",
+        "rows": 1188000,
+        "positive_share": 0.00523989898989899,
+        "pr_auc": 0.08802323234465786,
+        "subset": "all EVAL rows"
+      },
+      {
+        "model": "LOSO_ROSETTA3_Ks1",
+        "label": "f24>0",
+        "rows": 396000,
+        "positive_share": 0.025025252525252527,
+        "pr_auc": 0.16864925782879575,
+        "subset": "held-out soil ROSETTA3_Ks1"
+      },
+      {
+        "model": "LOSO_ROSETTA3_Ks10",
+        "label": "f24>0",
+        "rows": 396000,
+        "positive_share": 0.0048484848484848485,
+        "pr_auc": 0.056535243988319536,
+        "subset": "held-out soil ROSETTA3_Ks10"
+      },
+      {
+        "model": "LOSO_CARSEL_PARRISH_CL_Ks10",
+        "label": "f24>0",
+        "rows": 396000,
+        "positive_share": 0.02503787878787879,
+        "pr_auc": 0.15160389413804232,
+        "subset": "held-out soil CARSEL_PARRISH_CL_Ks10"
+      }
+    ],
+    "by_column": {
+      "WSR_k1_r80|B1": {
+        "detector": "WSR_k1_r80",
+        "mode": "measured",
+        "split": "EVAL",
+        "detection": {
+          "median": 0.3666666666666667,
+          "ci95": [
+            0.225,
+            0.65
+          ],
+          "n_cells": 8
+        },
+        "false_per_30d": {
+          "median": 0.3940217391304348,
+          "ci95": [
+            0.375,
+            0.43478260869565216
+          ],
+          "n_cells": 8
+        },
+        "lead_median_h": 25.5,
+        "n_episodes": 330,
+        "n_detected": 121
+      },
+      "WSR_k1_r80|B2p_150": {
+        "detector": "WSR_k1_r80",
+        "mode": "measured",
+        "split": "EVAL",
+        "detection": {
+          "median": 0.8,
+          "ci95": [
+            0.76,
+            0.8333333333333334
+          ],
+          "n_cells": 35
+        },
+        "false_per_30d": {
+          "median": 0.3423913043478261,
+          "ci95": [
+            0.29347826086956524,
+            0.3858695652173913
+          ],
+          "n_cells": 35
+        },
+        "lead_median_h": 8.833333333333334,
+        "n_episodes": 790,
+        "n_detected": 510
+      },
+      "WSR_k1_r80|B2p_300": {
+        "detector": "WSR_k1_r80",
+        "mode": "measured",
+        "split": "EVAL",
+        "detection": {
+          "median": 0.25,
+          "ci95": [
+            0.16666666666666666,
+            0.3230769230769231
+          ],
+          "n_cells": 9
+        },
+        "false_per_30d": {
+          "median": 0.41304347826086957,
+          "ci95": [
+            0.30434782608695654,
+            0.43478260869565216
+          ],
+          "n_cells": 9
+        },
+        "lead_median_h": 24.833333333333332,
+        "n_episodes": 430,
+        "n_detected": 113
+      },
+      "HGB_t27|B1": {
+        "detector": "HGB_t27",
+        "mode": "measured",
+        "split": "EVAL",
+        "detection": {
+          "median": 0.4666666666666667,
+          "ci95": [
+            0.32857142857142857,
+            0.8
+          ],
+          "n_cells": 8
+        },
+        "false_per_30d": {
+          "median": 0.41304347826086957,
+          "ci95": [
+            0.3804347826086957,
+            0.6304347826086957
+          ],
+          "n_cells": 8
+        },
+        "lead_median_h": 35.0,
+        "n_episodes": 330,
+        "n_detected": 153
+      },
+      "HGB_t27|B2p_150": {
+        "detector": "HGB_t27",
+        "mode": "measured",
+        "split": "EVAL",
+        "detection": {
+          "median": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n_cells": 35
+        },
+        "false_per_30d": {
+          "median": 0.5380434782608695,
+          "ci95": [
+            0.532608695652174,
+            0.75
+          ],
+          "n_cells": 35
+        },
+        "lead_median_h": 19.0,
+        "n_episodes": 790,
+        "n_detected": 666
+      },
+      "HGB_t27|B2p_300": {
+        "detector": "HGB_t27",
+        "mode": "measured",
+        "split": "EVAL",
+        "detection": {
+          "median": 0.3157894736842105,
+          "ci95": [
+            0.25,
+            0.35384615384615387
+          ],
+          "n_cells": 9
+        },
+        "false_per_30d": {
+          "median": 0.5054347826086957,
+          "ci95": [
+            0.3967391304347826,
+            0.6358695652173914
+          ],
+          "n_cells": 9
+        },
+        "lead_median_h": 39.5,
+        "n_episodes": 430,
+        "n_detected": 146
+      }
+    },
+    "main_config_episodes": [
+      {
+        "site": "TT",
+        "year": 2017,
+        "t_fs_utc": "2017-10-10 22:00:00",
+        "t_fs_local_date": "2017-10-11",
+        "split": "SELECT",
+        "WSR_k1_r80|measured_n_detected_of_5": 5,
+        "WSR_k1_r80|measured_lead_median_h": 8.666666666666666,
+        "HGB_t27|measured_n_detected_of_5": 5,
+        "HGB_t27|measured_lead_median_h": 21.0
+      },
+      {
+        "site": "TT",
+        "year": 2018,
+        "t_fs_utc": "2018-06-25 00:00:00",
+        "t_fs_local_date": "2018-06-25",
+        "split": "EVAL",
+        "WSR_k1_r80|measured_n_detected_of_5": 5,
+        "WSR_k1_r80|measured_lead_median_h": 16.833333333333332,
+        "HGB_t27|measured_n_detected_of_5": 5,
+        "HGB_t27|measured_lead_median_h": 23.0
+      },
+      {
+        "site": "TT",
+        "year": 2018,
+        "t_fs_utc": "2018-08-30 16:00:00",
+        "t_fs_local_date": "2018-08-30",
+        "split": "EVAL",
+        "WSR_k1_r80|measured_n_detected_of_5": 5,
+        "WSR_k1_r80|measured_lead_median_h": 8.833333333333334,
+        "HGB_t27|measured_n_detected_of_5": 5,
+        "HGB_t27|measured_lead_median_h": 15.0
+      },
+      {
+        "site": "TT",
+        "year": 2022,
+        "t_fs_utc": "2022-08-26 00:00:00",
+        "t_fs_local_date": "2022-08-26",
+        "split": "EVAL",
+        "WSR_k1_r80|measured_n_detected_of_5": 3,
+        "WSR_k1_r80|measured_lead_median_h": 7.833333333333333,
+        "HGB_t27|measured_n_detected_of_5": 5,
+        "HGB_t27|measured_lead_median_h": 23.0
+      }
+    ],
+    "importance_top5": [
+      {
+        "feature": "rain_1h",
+        "logloss_increase_mean": 0.0004131784455645,
+        "logloss_increase_std": 2.5726152626298603e-06,
+        "base_logloss": 0.004134551070628,
+        "n_rows": 1584000,
+        "split": "SELECT",
+        "repeats": 5
+      },
+      {
+        "feature": "rain_72h",
+        "logloss_increase_mean": 0.000241079141112,
+        "logloss_increase_std": 4.852923590352659e-06,
+        "base_logloss": 0.004134551070628,
+        "n_rows": 1584000,
+        "split": "SELECT",
+        "repeats": 5
+      },
+      {
+        "feature": "d7_60",
+        "logloss_increase_mean": 4.484880574784061e-05,
+        "logloss_increase_std": 5.908690009014842e-07,
+        "base_logloss": 0.004134551070628,
+        "n_rows": 1584000,
+        "split": "SELECT",
+        "repeats": 5
+      },
+      {
+        "feature": "rain_24h",
+        "logloss_increase_mean": 3.19227208214359e-05,
+        "logloss_increase_std": 1.5928138918114592e-06,
+        "base_logloss": 0.004134551070628,
+        "n_rows": 1584000,
+        "split": "SELECT",
+        "repeats": 5
+      },
+      {
+        "feature": "x_60",
+        "logloss_increase_mean": 2.5655493487774723e-05,
+        "logloss_increase_std": 1.6065899328910233e-06,
+        "base_logloss": 0.004134551070628,
+        "n_rows": 1584000,
+        "split": "SELECT",
+        "repeats": 5
+      }
+    ]
+  },
+  "wsr_eval": {
+    "detector": "WSR_k1_r80",
+    "mode": "measured",
+    "split": "EVAL",
+    "detection": {
+      "median": 0.7416666666666667,
+      "ci95": [
+        0.645,
+        0.8
+      ],
+      "n_cells": 52
+    },
+    "false_per_30d": {
+      "median": 0.36141304347826086,
+      "ci95": [
+        0.33967391304347827,
+        0.391304347826087
+      ],
+      "n_cells": 52
+    },
+    "lead_median_h": 10.833333333333334,
+    "n_episodes": 1550,
+    "n_detected": 744
+  },
+  "fa_wsr_select": 0.33016304347826086,
+  "selected": {
+    "HGB": {
+      "main": {
+        "i": 27,
+        "tau": 0.006768750009458534
+      },
+      "sub": {
+        "i": 23,
+        "tau": 0.003625117049988535
+      },
+      "status": "SELECTED",
+      "fa_ref_main": 0.33016304347826086,
+      "fa_ref_sub": 1.0,
+      "select_soils": [
+        "ROSETTA3_Ks1",
+        "ROSETTA3_Ks10",
+        "CARSEL_PARRISH_CL_Ks10"
+      ]
+    },
+    "LR": {
+      "main": {
+        "i": 26,
+        "tau": 0.005790443980602483
+      },
+      "sub": {
+        "i": 21,
+        "tau": 0.0026529484644318944
+      },
+      "status": "SELECTED",
+      "fa_ref_main": 0.33016304347826086,
+      "fa_ref_sub": 1.0,
+      "select_soils": [
+        "ROSETTA3_Ks1",
+        "ROSETTA3_Ks10",
+        "CARSEL_PARRISH_CL_Ks10"
+      ]
+    },
+    "GRU": {
+      "main": {
+        "i": 25,
+        "tau": 0.00495353520895917
+      },
+      "sub": {
+        "i": 21,
+        "tau": 0.0026529484644318944
+      },
+      "status": "SELECTED",
+      "fa_ref_main": 0.33016304347826086,
+      "fa_ref_sub": 1.0,
+      "select_soils": [
+        "ROSETTA3_Ks1",
+        "ROSETTA3_Ks10",
+        "CARSEL_PARRISH_CL_Ks10"
+      ]
+    },
+    "HGB60R": {
+      "main": {
+        "i": 28,
+        "tau": 0.007912342618981327
+      },
+      "sub": {
+        "i": 24,
+        "tau": 0.004237587160604063
+      },
+      "status": "SELECTED",
+      "fa_ref_main": 0.33016304347826086,
+      "fa_ref_sub": 1.0,
+      "select_soils": [
+        "ROSETTA3_Ks1",
+        "ROSETTA3_Ks10",
+        "CARSEL_PARRISH_CL_Ks10"
+      ]
+    },
+    "HGB6h": {
+      "main": {
+        "i": 18,
+        "tau": 0.0016608827826277166
+      },
+      "sub": {
+        "i": 13,
+        "tau": 0.0007609496685459876
+      },
+      "status": "SELECTED",
+      "fa_ref_main": 0.33016304347826086,
+      "fa_ref_sub": 1.0,
+      "select_soils": [
+        "ROSETTA3_Ks1",
+        "ROSETTA3_Ks10",
+        "CARSEL_PARRISH_CL_Ks10"
+      ]
+    },
+    "LOSO_ROSETTA3_Ks1": {
+      "main": {
+        "i": 25,
+        "tau": 0.00495353520895917
+      },
+      "sub": {
+        "i": 22,
+        "tau": 0.0031011689265747783
+      },
+      "status": "SELECTED",
+      "fa_ref_main": 0.358695652173913,
+      "fa_ref_sub": 1.0,
+      "select_soils": [
+        "ROSETTA3_Ks10",
+        "CARSEL_PARRISH_CL_Ks10"
+      ]
+    },
+    "LOSO_ROSETTA3_Ks10": {
+      "main": {
+        "i": 29,
+        "tau": 0.009249147277217335
+      },
+      "sub": {
+        "i": 25,
+        "tau": 0.00495353520895917
+      },
+      "status": "SELECTED",
+      "fa_ref_main": 0.33627717391304346,
+      "fa_ref_sub": 1.0,
+      "select_soils": [
+        "ROSETTA3_Ks1",
+        "CARSEL_PARRISH_CL_Ks10"
+      ]
+    },
+    "LOSO_CARSEL_PARRISH_CL_Ks10": {
+      "main": {
+        "i": 31,
+        "tau": 0.012638482029342984
+      },
+      "sub": {
+        "i": 27,
+        "tau": 0.006768750009458534
+      },
+      "status": "SELECTED",
+      "fa_ref_main": 0.33016304347826086,
+      "fa_ref_sub": 1.0,
+      "select_soils": [
+        "ROSETTA3_Ks1",
+        "ROSETTA3_Ks10"
+      ]
+    }
+  },
+  "train_counts": {
+    "n_cell_episodes": 606,
+    "min_required": 50,
+    "n_distinct_rain_events_site_x_local_date": 270,
+    "n_cells_with_episode": 65,
+    "by_soil_column": [
+      {
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B1",
+        "n": 99
+      },
+      {
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2p_150",
+        "n": 124
+      },
+      {
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2p_300",
+        "n": 78
+      },
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B1",
+        "n": 27
+      },
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_150",
+        "n": 169
+      },
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_300",
+        "n": 78
+      },
+      {
+        "soil": "ROSETTA3_Ks10",
+        "column": "B2p_150",
+        "n": 2
+      },
+      {
+        "soil": "ROSETTA3_Ks10",
+        "column": "B2p_300",
+        "n": 29
+      }
+    ],
+    "by_site": {
+      "MCC": 127,
+      "TT": 479
+    },
+    "by_year": {
+      "2010": 47,
+      "2011": 41,
+      "2012": 165,
+      "2013": 125,
+      "2014": 64,
+      "2015": 55,
+      "2016": 109
+    },
+    "status": "OK"
+  },
+  "statement": "S\u1ef1 th\u1eadt \u1edf \u0111\u00e2y l\u00e0 FS < 1 c\u1ee7a m\u00f4 h\u00ecnh, kh\u00f4ng ph\u1ea3i s\u1ea1t l\u1edf th\u1eadt; k\u1ebft qu\u1ea3 l\u00e0 gi\u1edbi h\u1ea1n tr\u00ean trong m\u00f4 ph\u1ecfng, kh\u00f4ng ph\u1ea3i hi\u1ec7u n\u0103ng tr\u00ean d\u1eef li\u1ec7u \u0111o."
+}

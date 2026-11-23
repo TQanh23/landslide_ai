@@ -1,0 +1,29 @@
+#00017 2026-11-23T05:17:35+00:00 train start
+#00018 2026-11-23T05:17:35+00:00 TRAIN seeds checked: {"n_new": 630, "unique": true, "min": 150000, "max": 151254, "n_used_checked": 3773, "overlap": [], "checked": "run_m13_1_port.used_seeds(), m13_1 seeds (M131_SEEDS of m13_2), m13_2 official and dev seeds, probe 99000-99059"}; no overlap with 140000-142094; constrain OK
+#00019 2026-11-23T05:17:51+00:00 TRAIN features: 20/126 runs
+#00020 2026-11-23T05:18:08+00:00 TRAIN features: 40/126 runs
+#00021 2026-11-23T05:18:28+00:00 TRAIN features: 60/126 runs
+#00022 2026-11-23T05:18:46+00:00 TRAIN features: 80/126 runs
+#00023 2026-11-23T05:19:07+00:00 TRAIN features: 100/126 runs
+#00024 2026-11-23T05:19:26+00:00 TRAIN features: 120/126 runs
+#00025 2026-11-23T05:19:37+00:00 G3_SPLITS_SEEDS PASS: {"years_disjoint": true, "train_table_years": [2010, 2011, 2012, 2013, 2014, 2015, 2016], "seeds": {"n_new": 630, "unique": true, "min": 150000, "max": 151254, "n_used_checked": 3773, "overlap": [], "checked": "run_m13_1_port.used_seeds(), m13_1 seeds (M131_SEEDS of m13_2), m13_2 official and dev seeds, probe 99000-99059"}, "overlap_m14_3_seeds": [], "ok": true}
+#00026 2026-11-23T05:19:39+00:00 TRAIN table: 2772000 rows, f24 > 0 share 0.0158; causality {"n_nodes": 3, "n_hours_checked": 60, "n_changed": 0, "changed": []}
+#00027 2026-11-23T05:21:28+00:00 model HGB: 5 fit(s) saved
+#00028 2026-11-23T05:21:28+00:00 HGB fitted in 108 s
+#00029 2026-11-23T05:21:39+00:00 model LR: 1 fit(s) saved
+#00030 2026-11-23T05:21:54+00:00 model HGB60R: 1 fit(s) saved
+#00031 2026-11-23T05:22:15+00:00 model HGB6h: 1 fit(s) saved
+#00032 2026-11-23T05:23:22+00:00 model LOSO_ROSETTA3_Ks1: 5 fit(s) saved
+#00033 2026-11-23T05:24:31+00:00 model LOSO_ROSETTA3_Ks10: 5 fit(s) saved
+#00034 2026-11-23T05:25:41+00:00 model LOSO_CARSEL_PARRISH_CL_Ks10: 5 fit(s) saved
+#00035 2026-11-23T05:25:41+00:00 CPU models done in 361 s
+d:\landslide_ai\experiments\temporal\m14\run_m14_5_ai_fs.py:629: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  tot += float(loss) * len(j)
+#00036 2026-11-23T05:26:14+00:00 GRU seed 17: {"n_pos": 43805, "n_neg_sampled": 272820, "epoch_loss": [0.05647048359551786, 0.005875630199198861, 0.005533587501348653, 0.00540053335111625, 0.005309018133658926, 0.005219192280216776, 0.005152093267517566, 0.005117331468630722, 0.005094179285687983, 0.005074389320134563]}
+#00037 2026-11-23T05:26:40+00:00 GRU seed 29: {"n_pos": 43805, "n_neg_sampled": 272820, "epoch_loss": [0.03494574667732211, 0.005678417763824619, 0.005478883193307246, 0.005361452418976958, 0.005257339882427967, 0.005187766625661001, 0.00514142812391985, 0.005116735555149212, 0.005094128504941116, 0.00507556152115644]}
+#00038 2026-11-23T05:27:06+00:00 GRU seed 41: {"n_pos": 43805, "n_neg_sampled": 272820, "epoch_loss": [0.036307095595398325, 0.005683559827427125, 0.005427275734384788, 0.005287258040118761, 0.00519697428528518, 0.005154665632366816, 0.005126955424679206, 0.0051017867089717985, 0.005080112888873729, 0.005061150488815393]}
+#00039 2026-11-23T05:27:33+00:00 GRU seed 53: {"n_pos": 43805, "n_neg_sampled": 272820, "epoch_loss": [0.03887069637777024, 0.005647861928631619, 0.005433523338973416, 0.005314294439687166, 0.005220554868342481, 0.0051587449293943955, 0.005124652222351881, 0.005099133632896248, 0.005083018846698091, 0.005066159237401933]}
+#00040 2026-11-23T05:27:58+00:00 GRU seed 67: {"n_pos": 43805, "n_neg_sampled": 272820, "epoch_loss": [0.03832924677491588, 0.005725220333845118, 0.005485065666631458, 0.0053766748364889785, 0.005294138897982479, 0.0052052704249558315, 0.00516119753354789, 0.005132565430465879, 0.0051073338015235155, 0.005085011928336767]}
+#00041 2026-11-23T05:27:59+00:00 G4_FEATURES_CAUSAL PASS: {"names": {"n_features": 21, "order_as_plan": ["x_20", "x_40", "x_60", "d7_20", "d7_40", "d7_60", "d30_20", "d30_40", "d30_60", "r3_20", "r3_40", "r3_60", "r24_20", "r24_40", "r24_60", "valid24_20", "valid24_40", "valid24_60", "rain_1h", "rain_24h", "rain_72h"], "forbidden_hits": [], "hgb60r_subset": true, "ok": true}, "model_feature_names_equal_manifest": {"HGB": true, "LR": true, "HGB60R": true, "HGB6h": true, "LOSO_ROSETTA3_Ks1": true, "LOSO_ROSETTA3_Ks10": true, "LOSO_CARSEL_PARRISH_CL_Ks10": true, "GRU": true}, "causality": {"n_nodes": 3, "n_hours_checked": 60, "n_changed": 0, "changed": []}, "training_table_predictors": true}
+#00042 2026-11-23T05:27:59+00:00 train done

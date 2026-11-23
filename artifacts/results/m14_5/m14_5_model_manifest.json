@@ -1,0 +1,609 @@
+{
+  "training_table": {
+    "path": "results/m14_5\\m14_5_train_table.parquet",
+    "sha256": "e540994a3c213a3b7c8f6c18cb917a2365fe6b6027d4aecb671db013a47e06a2",
+    "rows": 2772000,
+    "predictor_columns": [
+      "x_20",
+      "x_40",
+      "x_60",
+      "d7_20",
+      "d7_40",
+      "d7_60",
+      "d30_20",
+      "d30_40",
+      "d30_60",
+      "r3_20",
+      "r3_40",
+      "r3_60",
+      "r24_20",
+      "r24_40",
+      "r24_60",
+      "valid24_20",
+      "valid24_40",
+      "valid24_60",
+      "rain_1h",
+      "rain_24h",
+      "rain_72h"
+    ],
+    "label": "f24 (soft, plan section 3)"
+  },
+  "libraries": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "torch": "2.11.0+cu126",
+    "joblib": "1.5.3"
+  },
+  "models": {
+    "HGB": {
+      "files": [
+        {
+          "path": "models/HGB_s17.joblib",
+          "sha256": "364e398052263c27275ad0aaf7597163326a8de97f5f55a39fe9c9e248e3311f",
+          "seed": 17
+        },
+        {
+          "path": "models/HGB_s29.joblib",
+          "sha256": "07b70e16eccec2e63fcd5ccde79749fd38f4a10ca04423c8fdf1dc2e4c369e63",
+          "seed": 29
+        },
+        {
+          "path": "models/HGB_s41.joblib",
+          "sha256": "bd426f3d2bc2d67e7ea738aefee4a09b025b34e5c06de25845002e42d86d5172",
+          "seed": 41
+        },
+        {
+          "path": "models/HGB_s53.joblib",
+          "sha256": "2ed2905f786f8ddf3ad5fe75a1d461680007b65e5fd9b4851062879e6497ebba",
+          "seed": 53
+        },
+        {
+          "path": "models/HGB_s67.joblib",
+          "sha256": "a5b9305d79658da50e1d52f97633ccb97fed9d46bf635aded5c8b71dfcb67480",
+          "seed": 67
+        }
+      ],
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "seeds": [
+        17,
+        29,
+        41,
+        53,
+        67
+      ],
+      "label": "f24",
+      "train_rows": "all TRAIN",
+      "feature_names_in_equal": true,
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0,
+        "max_features": 0.8,
+        "early_stopping": false
+      },
+      "score": "mean probability of the seeds"
+    },
+    "LR": {
+      "files": [
+        {
+          "path": "models/LR_s0.joblib",
+          "sha256": "d154b55c204ec20359551258478804d6cecfe1fc792060363995adde96352208",
+          "seed": 0
+        }
+      ],
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "seeds": [
+        0
+      ],
+      "label": "f24",
+      "train_rows": "all TRAIN",
+      "feature_names_in_equal": true,
+      "params": "SimpleImputer(median, add_indicator) -> StandardScaler -> LogisticRegression(C=1, max_iter=2000)"
+    },
+    "HGB60R": {
+      "files": [
+        {
+          "path": "models/HGB60R_s17.joblib",
+          "sha256": "ef5460c72fe2eae0c4229f3915a53fb2bbbfa98a52009743996601ae55e92c33",
+          "seed": 17
+        }
+      ],
+      "features": [
+        "x_60",
+        "d7_60",
+        "d30_60",
+        "r3_60",
+        "r24_60",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "seeds": [
+        17
+      ],
+      "label": "f24",
+      "train_rows": "all TRAIN",
+      "feature_names_in_equal": true,
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0,
+        "max_features": 0.8,
+        "early_stopping": false
+      }
+    },
+    "HGB6h": {
+      "files": [
+        {
+          "path": "models/HGB6h_s17.joblib",
+          "sha256": "cfb046581d87d859b1a287ca456dd2da65bc412c094ca5ec23750c9529f9f73c",
+          "seed": 17
+        }
+      ],
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "seeds": [
+        17
+      ],
+      "label": "f6 (6 h horizon)",
+      "train_rows": "all TRAIN",
+      "feature_names_in_equal": true,
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0,
+        "max_features": 0.8,
+        "early_stopping": false
+      }
+    },
+    "LOSO_ROSETTA3_Ks1": {
+      "files": [
+        {
+          "path": "models/LOSO_ROSETTA3_Ks1_s17.joblib",
+          "sha256": "06c2163722a0ebeeb5cccfba81bd54d3274c30ff465fc903e26dd439941faa16",
+          "seed": 17
+        },
+        {
+          "path": "models/LOSO_ROSETTA3_Ks1_s29.joblib",
+          "sha256": "e3d84746acef5491c6436ac1094eedf7b7439a3b114e893895336d83745cf9dd",
+          "seed": 29
+        },
+        {
+          "path": "models/LOSO_ROSETTA3_Ks1_s41.joblib",
+          "sha256": "e19ff402a376b35d13ef4b38996f51fb502e3b9c3bbc2ca5177eb4d4bf4b1a8b",
+          "seed": 41
+        },
+        {
+          "path": "models/LOSO_ROSETTA3_Ks1_s53.joblib",
+          "sha256": "d40fe770ddf279e1797d0bedeae2e4a2aff78591db2172a136e9b86e56607395",
+          "seed": 53
+        },
+        {
+          "path": "models/LOSO_ROSETTA3_Ks1_s67.joblib",
+          "sha256": "6cff88836ef351f7fafbe69c6144905d008a5341121fcc70deb6beed593fdf4f",
+          "seed": 67
+        }
+      ],
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "seeds": [
+        17,
+        29,
+        41,
+        53,
+        67
+      ],
+      "label": "f24",
+      "train_rows": "TRAIN without ROSETTA3_Ks1",
+      "feature_names_in_equal": true,
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0,
+        "max_features": 0.8,
+        "early_stopping": false
+      },
+      "held_out_soil": "ROSETTA3_Ks1"
+    },
+    "LOSO_ROSETTA3_Ks10": {
+      "files": [
+        {
+          "path": "models/LOSO_ROSETTA3_Ks10_s17.joblib",
+          "sha256": "95277600c66bb73a59b46a0e32f44af11f87d544220fdb787a4350e1892bedc2",
+          "seed": 17
+        },
+        {
+          "path": "models/LOSO_ROSETTA3_Ks10_s29.joblib",
+          "sha256": "f0ea7474b22091fbee8ee6ddc00fed7a265c2c8d7aa2d12f48de982a10237385",
+          "seed": 29
+        },
+        {
+          "path": "models/LOSO_ROSETTA3_Ks10_s41.joblib",
+          "sha256": "5a3f3f0698c0601cb1f3bfe01e0bd358fcb2f1e912b882b4af8a8acc45dc6d97",
+          "seed": 41
+        },
+        {
+          "path": "models/LOSO_ROSETTA3_Ks10_s53.joblib",
+          "sha256": "66dc6423ee8394547d074b59bc5b51ab744b115ac03aa7f10028c5aceefd2687",
+          "seed": 53
+        },
+        {
+          "path": "models/LOSO_ROSETTA3_Ks10_s67.joblib",
+          "sha256": "f447250eccaebb160857ea759cd9887b42427af12d26d7a6cb45868b351c38f2",
+          "seed": 67
+        }
+      ],
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "seeds": [
+        17,
+        29,
+        41,
+        53,
+        67
+      ],
+      "label": "f24",
+      "train_rows": "TRAIN without ROSETTA3_Ks10",
+      "feature_names_in_equal": true,
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0,
+        "max_features": 0.8,
+        "early_stopping": false
+      },
+      "held_out_soil": "ROSETTA3_Ks10"
+    },
+    "LOSO_CARSEL_PARRISH_CL_Ks10": {
+      "files": [
+        {
+          "path": "models/LOSO_CARSEL_PARRISH_CL_Ks10_s17.joblib",
+          "sha256": "ca2876fdea7506420384950c65d10d424e2aa27f0b49d4311a062b9189311ba9",
+          "seed": 17
+        },
+        {
+          "path": "models/LOSO_CARSEL_PARRISH_CL_Ks10_s29.joblib",
+          "sha256": "f72a46cb28342d9cb69fe55819788c642455e8587a09e7284a290e8454479218",
+          "seed": 29
+        },
+        {
+          "path": "models/LOSO_CARSEL_PARRISH_CL_Ks10_s41.joblib",
+          "sha256": "3fb36f2d05929ff130e85c52e4949462fd746c4be440b50018575ab088343117",
+          "seed": 41
+        },
+        {
+          "path": "models/LOSO_CARSEL_PARRISH_CL_Ks10_s53.joblib",
+          "sha256": "d7f2882891fac4a19fa7cd4a6c25700393d509f8d711a21747fa01f599d2cd96",
+          "seed": 53
+        },
+        {
+          "path": "models/LOSO_CARSEL_PARRISH_CL_Ks10_s67.joblib",
+          "sha256": "33eef46b130f32ae519fe349cea6a352c565d6e43022c63348d3bd22be0973f2",
+          "seed": 67
+        }
+      ],
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "seeds": [
+        17,
+        29,
+        41,
+        53,
+        67
+      ],
+      "label": "f24",
+      "train_rows": "TRAIN without CARSEL_PARRISH_CL_Ks10",
+      "feature_names_in_equal": true,
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0,
+        "max_features": 0.8,
+        "early_stopping": false
+      },
+      "held_out_soil": "CARSEL_PARRISH_CL_Ks10"
+    },
+    "GRU": {
+      "files": [
+        {
+          "path": "models/GRU_s17.pt",
+          "sha256": "66b9563d715dfd604ebea8adea7416e77754f8640e745c5f057b3052d180888d",
+          "seed": 17
+        },
+        {
+          "path": "models/GRU_s29.pt",
+          "sha256": "fddd6710676f1c474641e48ea12c6beeb6ea605060d0fb3324a7dac109ba3a31",
+          "seed": 29
+        },
+        {
+          "path": "models/GRU_s41.pt",
+          "sha256": "19421eeea5c06332f9947fb69e37e6cd7429cd03cc8c19137de13119ef38ccbc",
+          "seed": 41
+        },
+        {
+          "path": "models/GRU_s53.pt",
+          "sha256": "540b82564652bbf5adb92f437ffc7c642169d5043e3591301d9e613a19db297d",
+          "seed": 53
+        },
+        {
+          "path": "models/GRU_s67.pt",
+          "sha256": "4781d1d0593c1246b9de2b87ac63ada6e8f047c496c38d1c354c9306b6f96ca1",
+          "seed": 67
+        }
+      ],
+      "features": [
+        "xt_20",
+        "xt_40",
+        "xt_60",
+        "m_20",
+        "m_40",
+        "m_60",
+        "rain_1h"
+      ],
+      "seeds": [
+        17,
+        29,
+        41,
+        53,
+        67
+      ],
+      "label": "f24",
+      "train_rows": "all f24 > 0 rows + 10 % of f24 = 0 rows (weight 10), per seed",
+      "steps_h": 72,
+      "config": {
+        "hidden": 32,
+        "layers": 1,
+        "lr": 0.001,
+        "batch": 512,
+        "epochs": 10,
+        "neg_frac": 0.1,
+        "neg_weight": 10.0
+      },
+      "normalization": {
+        "xt_20": [
+          41.567657470703125,
+          55.33692932128906
+        ],
+        "xt_40": [
+          39.28339767456055,
+          10.202397346496582
+        ],
+        "xt_60": [
+          38.36450958251953,
+          7.7507734298706055
+        ],
+        "rain_1h": [
+          0.29362761974334717,
+          0.4797382652759552
+        ]
+      },
+      "device": "cuda",
+      "fit_info": [
+        {
+          "n_pos": 43805,
+          "n_neg_sampled": 272820,
+          "epoch_loss": [
+            0.05647048359551786,
+            0.005875630199198861,
+            0.005533587501348653,
+            0.00540053335111625,
+            0.005309018133658926,
+            0.005219192280216776,
+            0.005152093267517566,
+            0.005117331468630722,
+            0.005094179285687983,
+            0.005074389320134563
+          ]
+        },
+        {
+          "n_pos": 43805,
+          "n_neg_sampled": 272820,
+          "epoch_loss": [
+            0.03494574667732211,
+            0.005678417763824619,
+            0.005478883193307246,
+            0.005361452418976958,
+            0.005257339882427967,
+            0.005187766625661001,
+            0.00514142812391985,
+            0.005116735555149212,
+            0.005094128504941116,
+            0.00507556152115644
+          ]
+        },
+        {
+          "n_pos": 43805,
+          "n_neg_sampled": 272820,
+          "epoch_loss": [
+            0.036307095595398325,
+            0.005683559827427125,
+            0.005427275734384788,
+            0.005287258040118761,
+            0.00519697428528518,
+            0.005154665632366816,
+            0.005126955424679206,
+            0.0051017867089717985,
+            0.005080112888873729,
+            0.005061150488815393
+          ]
+        },
+        {
+          "n_pos": 43805,
+          "n_neg_sampled": 272820,
+          "epoch_loss": [
+            0.03887069637777024,
+            0.005647861928631619,
+            0.005433523338973416,
+            0.005314294439687166,
+            0.005220554868342481,
+            0.0051587449293943955,
+            0.005124652222351881,
+            0.005099133632896248,
+            0.005083018846698091,
+            0.005066159237401933
+          ]
+        },
+        {
+          "n_pos": 43805,
+          "n_neg_sampled": 272820,
+          "epoch_loss": [
+            0.03832924677491588,
+            0.005725220333845118,
+            0.005485065666631458,
+            0.0053766748364889785,
+            0.005294138897982479,
+            0.0052052704249558315,
+            0.00516119753354789,
+            0.005132565430465879,
+            0.0051073338015235155,
+            0.005085011928336767
+          ]
+        }
+      ],
+      "feature_names_in_equal": true
+    }
+  },
+  "tau_selection": "set by the select stage (plan section 4)"
+}
