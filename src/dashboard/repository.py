@@ -158,18 +158,19 @@ class PostgresRepository(Repository):
 
     def timeline(self, scenario, qc, rule, node):
         """v_node_timeline rows of one slice. The node columns are equal at every site of a node (load.py checks it,
-        G2 compares every cell), so they are fetched once from the view (first site) and repeated for each site;
-        the level rows come from site_level, the site columns from site."""
+        G2 compares every cell), so they are read once from mv_node_part (the stored node part of v_node_timeline,
+        m16_4 A1; index on the slice key) and repeated for each site; the level rows come from site_level, the site
+        columns from site."""
         key = (scenario, qc, rule, node)
         where = "scenario = {} AND qc_thresholds = {} AND rule = {} AND node_id = {}"
         sites = self.query('SELECT site_id FROM placement WHERE node_id = :node ORDER BY site_id COLLATE "C"',
                            node=node)["site_id"].tolist()
-        if not sites:  # PUKRONGTA: one row per bin, no site
-            df = self.copy_csv(f'SELECT * FROM v_node_timeline WHERE {where} ORDER BY "timestamp"', *key)
+        node_cols = ", ".join(f'"{c}"' for c in TL_COLUMNS if c not in TL_SITE)
+        nd = self.copy_csv(f'SELECT {node_cols} FROM mv_node_part WHERE {where} ORDER BY "timestamp"', *key)
+        if not sites:  # PUKRONGTA: one row per bin, no site; the site columns as v_node_timeline gives them
+            df = nd.assign(site_id=None, spatial_class="NONE", outside_training_domain=None, level=None,
+                           spatial_provenance=None)[list(TL_COLUMNS)]
         else:
-            node_cols = ", ".join(f'"{c}"' for c in TL_COLUMNS if c not in TL_SITE)
-            nd = self.copy_csv(f'SELECT {node_cols} FROM v_node_timeline WHERE {where} AND site_id = {{}} '
-                               f'ORDER BY "timestamp"', *key, sites[0])
             lv = self.copy_csv('SELECT sl.site_id, sl.ts_utc AS "timestamp", sl.level FROM site_level sl '
                                'JOIN run r ON r.run_id = sl.run_id WHERE r.scenario_id = {} AND r.qc_config_id = {} '
                                'AND r.rule = {} AND sl.node_id = {} ORDER BY sl.site_id COLLATE "C", sl.ts_utc', *key)

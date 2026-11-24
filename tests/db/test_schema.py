@@ -41,7 +41,7 @@ def test_migrate_twice_applies_nothing_the_second_time(eng, loaded):
     assert M.migrate(eng) == []
     with eng.connect() as c:
         got = dict(c.execute(text("SELECT version, sha256 FROM schema_migrations")).fetchall())
-    assert set(got) == {f.name for f in M.files()} == {"001_init.sql", "002_views.sql"}
+    assert set(got) == {f.name for f in M.files()} == {"001_init.sql", "002_views.sql", "003_mv_node_part.sql"}
 
 
 def test_migrate_stops_when_an_applied_file_changed(eng, loaded, tmp_path, monkeypatch):
@@ -69,9 +69,9 @@ def test_every_table_and_column_has_a_comment(eng):
     q = """SELECT c.relname, a.attname, obj_description(c.oid, 'pg_class'), col_description(c.oid, a.attnum), c.relkind
            FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
            JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped
-           WHERE n.nspname = 'public' AND c.relkind IN ('r', 'v')"""
+           WHERE n.nspname = 'public' AND c.relkind IN ('r', 'v', 'm')"""
     with eng.connect() as c:
         rows = c.execute(text(q)).fetchall()
     assert rows
-    assert not [(r[0]) for r in rows if not r[2]], "table or view without COMMENT ON"
+    assert not [(r[0]) for r in rows if not r[2]], "table, view or materialized view without COMMENT ON"
     assert not [(r[0], r[1]) for r in rows if r[4] == "r" and not r[3]], "column without COMMENT ON"
