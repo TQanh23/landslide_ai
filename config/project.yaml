@@ -47,6 +47,7 @@ architecture_layers:
     role: "PostgreSQL 16 copy of the m16_1 dashboard pack (m16_4): normalized tables, views, read-only dashboard connection; stores values, computes none"
     status: "PROTOTYPE"  # src/db/, db/migrations/, docker-compose.yml; parquet pack with SHA256 stays the source
     m16_4_a1: "UNDETERMINED"  # mv_node_part (003); G4 FAIL (PostgreSQL node 5.35 s, replay 5.32 s > 5 s), G5 FAIL, G6 PASS after shm_size 256mb; artifacts/gates/m16_4a1_gate_result.json
+    m16_5: "M16_5_FAIL"  # HGB shadow mode (004_model_score.sql, node switch); G1-G5 PASS, G6 FAIL (m16_4 test_schema lists 001-003, kept, D2), G7 FAIL (MemoryError in tests/pwp); HGB not in the levels; artifacts/gates/m16_5_gate_result.json
 
 provenance_categories:
   - "PHYSICAL_SENSOR"

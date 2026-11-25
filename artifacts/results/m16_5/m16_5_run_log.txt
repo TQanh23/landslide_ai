@@ -1,0 +1,75 @@
+#00001 2026-11-25T06:38:19+00:00 m16_5 build start; dev False; plan 1cae613; deviations fe60af8; uncommitted: none; out results/m16_5
+#00002 2026-11-25T06:38:19+00:00 tau read from m14_5_selected.json: i 27, tau 0.006768750009458534
+#00003 2026-11-25T06:38:30+00:00 G1 PASS: 79/79 SHA256, feature names True
+#00004 2026-11-25T06:38:31+00:00 G2 PASS: {'run': 'TT_ROSETTA3_Ks1_B2p_150_ET0_2017', 'node_k': 0, 'cells_compared': 92448, 'cells_differ': 0, 'max_abs_diff': 0.0, 'nan_pattern_equal': True, 'bins': [0, 30816], 'n_bins_pack': 30816, 'bin_6k_plus_5_is_hour_k_minus_10_min': True, 'wsr_alarm_pack_equals_stash': True}
+#00005 2026-11-25T06:38:31+00:00 HGB predict start: 5136 hours, 5 seeds
+#00006 2026-11-25T06:38:34+00:00 G3 PASS: {'n_hours': 5136, 'p_max_abs_diff': 0.0, 'tol': 1e-09, 'episode_rows_ref': 24, 'episode_rows_new': 24, 'rows_matched': 24, 'detected_equal': True, 'lead_h_equal': True, 'n_detected': 21}
+#00007 2026-11-25T06:38:35+00:00 pack written: ['m16_5_model_score.parquet', 'm16_5_model_episodes.csv', 'm16_5_milestones.csv', 'm16_5_season_summary.csv', 'm16_5_model_card.json']; rows 30816; HGB on 58.00 h, WSR on 62.50 h; HGB_ON_FIRST lead 21.0; WSR_ON_FIRST lead 8.833333333333334
+#00008 2026-11-25T06:38:35+00:00 G1_INPUTS PASS
+#00009 2026-11-25T06:38:35+00:00 G2_SAME_NODE PASS
+#00010 2026-11-25T06:38:35+00:00 G3_SAME_P_AND_ALARM PASS
+#00011 2026-11-25T06:38:35+00:00 label PENDING
+#00012 2026-11-25T06:40:20+00:00 m16_5 gate start; HEAD 464f51352aa4547c7659810033c836a30a8ccb75; uncommitted: none
+#00013 2026-11-25T06:40:20+00:00 lews: migrate twice, load (with the m16_5 pack)
+#00014 2026-11-25T06:43:18+00:00 migrate ['004_model_score.sql'] then []; counts {'scenario': 3, 'qc_config': 2, 'run': 10, 'site': 6, 'node': 6, 'placement': 12, 'sensor': 24, 'reading': 260012, 'node_rain': 56736, 'qc_result': 520024, 'node_state': 243478, 'site_level': 680832, 'episode': 63, 'milestone': 14, 'model_truth': 5136}; model {'model': 1, 'model_score': 30816}; mv_node_part 243478; v_node_timeline 697366
+#00015 2026-11-25T06:43:20+00:00 page timing start; free RAM 2580 MB
+#00016 2026-11-25T06:44:35+00:00 [parquet, switch off] MARK 0 server start (port 51570)
+#00017 2026-11-25T06:44:35+00:00 [parquet, switch off] page cold_start (first open of the app, not gated): 5.70 s
+#00018 2026-11-25T06:44:35+00:00 [parquet, switch off] MARK 1 cold start done
+#00019 2026-11-25T06:44:35+00:00 [parquet, switch off] page map: 2.36 s
+#00020 2026-11-25T06:44:35+00:00 [parquet, switch off] page node: 5.02 s
+#00021 2026-11-25T06:44:35+00:00 [parquet, switch off] page replay: 3.24 s
+#00022 2026-11-25T06:44:35+00:00 [parquet, switch off] page about: 2.60 s
+#00023 2026-11-25T06:44:35+00:00 [parquet, switch off] page replay_step6_low: 3.40 s
+#00024 2026-11-25T06:44:35+00:00 [parquet, switch off] page map_mcc_s1: 2.20 s
+#00025 2026-11-25T06:44:35+00:00 [parquet, switch off] page node_mcc_s1: 3.57 s
+#00026 2026-11-25T06:44:35+00:00 [parquet, switch off] page node_pukrongta: 3.28 s
+#00027 2026-11-25T06:44:35+00:00 [parquet, switch off] page map_placeholder: 1.77 s
+#00028 2026-11-25T06:44:35+00:00 [parquet, switch off] MARK 2 server stopped
+#00029 2026-11-25T06:44:35+00:00 parquet switch off: [('cold_start', 5.7), ('map', 2.36), ('node', 5.02), ('replay', 3.24), ('about', 2.6), ('replay_step6_low', 3.4), ('map_mcc_s1', 2.2), ('node_mcc_s1', 3.57), ('node_pukrongta', 3.28), ('map_placeholder', 1.77)]
+#00030 2026-11-25T06:45:47+00:00 [postgresql, switch on] MARK 0 server start (port 61103)
+#00031 2026-11-25T06:45:47+00:00 [postgresql, switch on] page cold_start (first open of the app, not gated): 4.98 s
+#00032 2026-11-25T06:45:47+00:00 [postgresql, switch on] MARK 1 cold start done
+#00033 2026-11-25T06:45:47+00:00 [postgresql, switch on] page map: 3.35 s
+#00034 2026-11-25T06:45:47+00:00 [postgresql, switch on] page node: 3.59 s
+#00035 2026-11-25T06:45:47+00:00 [postgresql, switch on] page replay: 4.10 s
+#00036 2026-11-25T06:45:47+00:00 [postgresql, switch on] page about: 2.04 s
+#00037 2026-11-25T06:45:47+00:00 [postgresql, switch on] page replay_step6_low: 3.09 s
+#00038 2026-11-25T06:45:47+00:00 [postgresql, switch on] page map_mcc_s1: 2.26 s
+#00039 2026-11-25T06:45:47+00:00 [postgresql, switch on] page node_mcc_s1: 2.78 s
+#00040 2026-11-25T06:45:47+00:00 [postgresql, switch on] page node_pukrongta: 2.88 s
+#00041 2026-11-25T06:45:47+00:00 [postgresql, switch on] page map_placeholder: 1.65 s
+#00042 2026-11-25T06:45:47+00:00 [postgresql, switch on] MARK 2 server stopped
+#00043 2026-11-25T06:45:47+00:00 postgresql switch on: [('cold_start', 4.98), ('map', 3.35), ('node', 3.59), ('replay', 4.1), ('about', 2.04), ('replay_step6_low', 3.09), ('map_mcc_s1', 2.26), ('node_mcc_s1', 2.78), ('node_pukrongta', 2.88), ('map_placeholder', 1.65)]
+#00044 2026-11-25T06:46:53+00:00 [parquet, switch on] MARK 0 server start (port 60036)
+#00045 2026-11-25T06:46:53+00:00 [parquet, switch on] page cold_start (first open of the app, not gated): 4.27 s
+#00046 2026-11-25T06:46:53+00:00 [parquet, switch on] MARK 1 cold start done
+#00047 2026-11-25T06:46:53+00:00 [parquet, switch on] page map: 1.76 s
+#00048 2026-11-25T06:46:53+00:00 [parquet, switch on] page node: 3.24 s
+#00049 2026-11-25T06:46:53+00:00 [parquet, switch on] page replay: 3.71 s
+#00050 2026-11-25T06:46:53+00:00 [parquet, switch on] page about: 1.37 s
+#00051 2026-11-25T06:46:53+00:00 [parquet, switch on] page replay_step6_low: 2.16 s
+#00052 2026-11-25T06:46:53+00:00 [parquet, switch on] page map_mcc_s1: 1.70 s
+#00053 2026-11-25T06:46:53+00:00 [parquet, switch on] page node_mcc_s1: 3.42 s
+#00054 2026-11-25T06:46:53+00:00 [parquet, switch on] page node_pukrongta: 1.85 s
+#00055 2026-11-25T06:46:53+00:00 [parquet, switch on] page map_placeholder: 1.70 s
+#00056 2026-11-25T06:46:53+00:00 [parquet, switch on] MARK 2 server stopped
+#00057 2026-11-25T06:46:53+00:00 parquet switch on: [('cold_start', 4.27), ('map', 1.76), ('node', 3.24), ('replay', 3.71), ('about', 1.37), ('replay_step6_low', 2.16), ('map_mcc_s1', 1.7), ('node_mcc_s1', 3.42), ('node_pukrongta', 1.85), ('map_placeholder', 1.7)]
+#00058 2026-11-25T06:46:53+00:00 pytest start (no LEWS_DB_URL, then lews)
+#00059 2026-11-25T06:50:32+00:00 pytest parquet: rc 3, completed True, 2 failed, 387 passed, 65 skipped in 215.90s (0:03:35); failed ['tests.pwp.test_pwp1_2_a7_a8::test_a7_b2_b3_trained_on_demeaned_targets', 'tests.pwp.test_pwp1_2_amendments::test_a2_mask_and_every_model_predicts_on_it', 'pytest::internal']
+#00060 2026-11-25T07:01:14+00:00 pytest postgresql: rc 1, completed True, 1 failed, 492 passed in 638.89s (0:10:38); failed ['tests.db.test_schema::test_migrate_twice_applies_nothing_the_second_time']
+#00061 2026-11-25T07:01:17+00:00 smoke rc 0
+#00062 2026-11-25T07:01:19+00:00 G4_NOT_IN_LEVEL PASS
+#00063 2026-11-25T07:01:19+00:00 G5_DASHBOARD PASS
+#00064 2026-11-25T07:01:19+00:00 G6_DATABASE FAIL
+#00065 2026-11-25T07:01:19+00:00 G7_PYTEST_SMOKE FAIL
+#00066 2026-11-25T07:01:19+00:00 label M16_5_FAIL
+#00067 2026-11-25T08:40:07+00:00 G6 docker: clone 464f51352aa4547c7659810033c836a30a8ccb75 into D:/lews_g6\m16_5_6da8b95f
+#00068 2026-11-25T08:40:18+00:00 G6 compose up -d --build
+#00069 2026-11-25T08:41:46+00:00 G6 second load into the filled volume (D6)
+#00070 2026-11-25T08:42:54+00:00 G6 pytest tests/db -m pg in the dashboard container
+#00071 2026-11-25T08:45:36+00:00 G6 compose down -v
+#00072 2026-11-25T08:45:39+00:00 G6_DATABASE FAIL
+#00073 2026-11-25T08:45:39+00:00 label M16_5_FAIL
+#00074 2026-11-25T08:45:41+00:00 G6 docker FAIL: {'ref': '464f51352aa4547c7659810033c836a30a8ccb75', 'head': '464f51352aa4547c7659810033c836a30a8ccb75', 'clone': 'D:/lews_g6\\m16_5_6da8b95f', 'pack_in_clone': True, 'up_returncode': 0, 'loader_exit_code': 0, 'load_1_log_ok': True, 'reload_returncode': 0, 'reload_log_ok': True, 'pytest_returncode': 1, 'pytest_summary': '1 failed, 64 passed in 157.74s (0:02:37)', 'pytest_failed': ['FAILED tests/db/test_schema.py::test_migrate_twice_applies_nothing_the_second_time'], 'health': 'ok', 'order': [67, 68, 69, 70, 71], 'pass': False}
+#00075 2026-11-25T08:47:29+00:00 screens (switch on, parquet, not a gate): ['m16_5_02_node.png', 'm16_5_02_node_full.png', 'm16_5_03_replay.png', 'm16_5_03_replay_full.png']
