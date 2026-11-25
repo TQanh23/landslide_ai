@@ -9,9 +9,9 @@ from pathlib import Path
 from sqlalchemy import text
 
 from src.db.connection import engine as make_engine
-from src.db.load import TABLES
+from src.db.load import MODEL_TABLES, TABLES
 
-ORDER = TABLES + ["schema_migrations"]
+ORDER = TABLES + MODEL_TABLES + ["schema_migrations"]
 SHORT = {"text": "text", "double precision": "float8", "timestamp with time zone": "timestamptz", "smallint": "int2",
          "integer": "int4", "bigint": "int8", "boolean": "bool", "numeric": "numeric"}
 KIND = {"p": "PRIMARY KEY", "f": "FOREIGN KEY", "u": "UNIQUE", "c": "CHECK"}

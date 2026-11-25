@@ -97,8 +97,10 @@ def wait_ready(page, sel):
     page.wait_for_selector("[data-testid='stStatusWidget']", state="detached", timeout=60000)
 
 
-def screens(out_dir, timed=True):
+def screens(out_dir, timed=True, shadow=False):
+    """shadow (m16_5 D5, D11): the node page opens with ?hgb=1, i.e. the HGB shadow switch on; default = m16_2."""
     from playwright.sync_api import sync_playwright
+    pages = [(n, u + "?hgb=1" if shadow and n == "node" else u, s) for n, u, s in TIMED]
     shots = os.path.join(out_dir, "screens")
     os.makedirs(shots, exist_ok=True)
     port = free_port()
@@ -121,7 +123,7 @@ def screens(out_dir, timed=True):
             log(f"page {WARMUP[0]} (first open of the app, not gated): {dt:.2f} s")
             page.close()
             seq_warm = mark("cold start done")
-            for i, (name, url, sel) in enumerate(TIMED + EXTRA):
+            for i, (name, url, sel) in enumerate(pages + EXTRA):
                 page = ctx.new_page()
                 page.on("request", lambda r, n=name: external.append({"page": n, "url": r.url})
                         if r.url.split(":")[0] in ("http", "https", "ws", "wss")
@@ -140,7 +142,7 @@ def screens(out_dir, timed=True):
                 page.wait_for_timeout(1500)
                 page.screenshot(path=os.path.join(shots, f"{P}{i + 1:02d}_{name}_full.png"))
                 rows.append({"order": i + 1, "page": name, "url": f"/{url}", "seconds_to_chart": round(dt, 2),
-                             "timed_gate": (name, url, sel) in TIMED, "cold_cache": False, "limit_s": LIMIT_S,
+                             "timed_gate": i < len(TIMED), "cold_cache": False, "limit_s": LIMIT_S,
                              "pass": dt <= LIMIT_S})
                 log(f"page {name}: {dt:.2f} s")
                 page.close()

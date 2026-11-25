@@ -1,0 +1,24 @@
+{
+  "plan_commit": "1cae613",
+  "deviations_commit": "fe60af8",
+  "run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2017",
+  "seed": 140490,
+  "node": "HYD_TT_2017_k0",
+  "tau": {
+    "i": 27,
+    "value": 0.006768750009458534
+  },
+  "model": "HGB",
+  "model_id": "m14_5_HGB_t27",
+  "detector": "HGB_t27",
+  "window_bins": 432,
+  "g3_tol": 1e-09,
+  "page_limit_s": 5.0,
+  "data_files": [
+    "m16_5_model_score.parquet",
+    "m16_5_model_episodes.csv",
+    "m16_5_milestones.csv",
+    "m16_5_season_summary.csv",
+    "m16_5_model_card.json"
+  ]
+}

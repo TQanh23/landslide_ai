@@ -50,6 +50,10 @@ class Repository:
     def durations(self) -> pd.DataFrame:
         raise NotImplementedError
 
+    def model_scores(self, scenario: str, node: str) -> pd.DataFrame:
+        """m16_5: HGB shadow rows of one node (data.MODEL_COLUMNS), sorted by time."""
+        raise NotImplementedError
+
 
 class ParquetRepository(Repository):
     """The m16_1 pack files (SHA256 checked by data.path)."""
@@ -78,6 +82,11 @@ class ParquetRepository(Repository):
 
     def durations(self):
         return pd.read_csv(data.path("level_durations.csv"), float_precision="round_trip")
+
+    def model_scores(self, scenario, node):
+        f = [("scenario", "==", scenario), ("node_id", "==", node)]
+        df = pd.read_parquet(data.model_path("model_score.parquet"), filters=f)
+        return df.sort_values("timestamp").reset_index(drop=True)
 
 
 TL_BOOL = ("outside_training_domain", "w1_alarm", "w3_alarm", "wsr_alarm", "rain_ok", "health_ok")
@@ -115,6 +124,13 @@ SQL_MILESTONES = """SELECT r.scenario_id AS scenario, m.node_id, r.qc_config_id 
        m.bin_ts_utc AS bin_timestamp_utc, m.lead_h, m.value, m.health_ok_at_bin
 FROM milestone m JOIN run r ON r.run_id = m.run_id LEFT JOIN site si ON si.site_id = m.site_id
 ORDER BY m.milestone_id"""
+SQL_MODEL_SCORES = """SELECT n.scenario_id AS scenario, s.node_id, s.ts_utc AS "timestamp", s.hour_k, m.name AS model, m.tau,
+       s.p, s.score, s.alarm, m.output_type, m.input_provenance, m.role
+FROM model_score s JOIN model m ON m.model_id = s.model_id JOIN node n ON n.node_id = s.node_id
+WHERE n.scenario_id = :scenario AND s.node_id = :node ORDER BY s.ts_utc"""
+MODEL_TYPES = {"scenario": "str", "node_id": "str", "timestamp": "datetime64[ns, UTC]", "hour_k": "int64", "model": "str",
+               "tau": "float64", "p": "float64", "score": "float64", "alarm": "bool", "output_type": "str",
+               "input_provenance": "str", "role": "str"}
 SQL_DURATIONS = """SELECT site_id, spatial_class, node_id, level, n_bins, hours, share, n_bins_total, rule, scenario,
        qc_thresholds
 FROM v_level_durations
@@ -216,6 +232,14 @@ class PostgresRepository(Repository):
         return df.astype({"n_bins": "int64", "hours": "float64", "share": "float64", "n_bins_total": "int64",
                           **{c: "str" for c in ("site_id", "spatial_class", "node_id", "level", "rule", "scenario",
                                                 "qc_thresholds")}})
+
+    def model_scores(self, scenario, node):
+        """m16_5 table model_score (004_model_score.sql); NULL p / score -> NaN as the parquet."""
+        df = self.query(SQL_MODEL_SCORES, scenario=scenario, node=node)
+        if df.empty:
+            return pd.DataFrame({c: pd.Series(dtype=t) for c, t in MODEL_TYPES.items()})
+        df["timestamp"] = pd.to_datetime(df["timestamp"], utc=True)
+        return df.astype(MODEL_TYPES)
 
 
 @lru_cache(maxsize=None)

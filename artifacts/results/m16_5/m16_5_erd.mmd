@@ -1,0 +1,188 @@
+erDiagram
+    scenario {
+        text scenario_id PK "Mã kịch bản theo plan m16_1 (cột scenario của gói)."
+        text source_scenario "Tên kịch bản gốc ở milestone nguồn (m15_2, m13_1, m12_6)."
+        text transmission "Cách truyền dữ liệu nút (SIMULATED_REPLAY: phát lại, không có truyền thật)."
+        text rain_source "Nguồn mưa đưa vào nút; NULL khi kịch bản không có mưa mm (PUKRONGTA)."
+        text rain_provenance "Provenance của mưa (HISTORICAL_REMOTE_SENSING, GPM IMERG); NULL khi không có mưa."
+    }
+    qc_config {
+        text qc_config_id PK "Tên dict ngưỡng QC (cột qc_thresholds của gói)."
+        text source "Nơi định nghĩa dict trong code."
+    }
+    run {
+        int2 run_id PK,UK "Số thứ tự lần chạy, theo thứ tự xuất hiện đầu tiên trong m16_1_timeline.parquet."
+        text scenario_id FK,UK "Kịch bản của lần chạy."
+        text qc_config_id FK,UK "Cấu hình QC của lần chạy."
+        text rule UK "Quy tắc độ ẩm cho lớp thời gian Medium: wsr (chính) hoặc w1 (so sánh)."
+        text milestone "Milestone đã tính các giá trị (m16_1)."
+        text stage "Giai đoạn chạy của gói (cột stage, official)."
+        text pack_manifest_sha256 "SHA256 của m16_1_mirror_manifest.json lúc nạp."
+        text pack_git_commit "Commit đã dựng gói (git_head trong m16_1_environment.json)."
+    }
+    site {
+        text site_id PK,UK "Mã vị trí (SITE_* của m15_1, TT_SITE_* của m16_1)."
+        text scenario_id FK,UK "Kịch bản có vị trí này."
+        float8 lon "Kinh độ WGS84 của tâm pixel lsa2_8 (độ)."
+        float8 lat "Vĩ độ WGS84 của tâm pixel lsa2_8 (độ)."
+        text spatial_class "Lớp nhạy cảm tương đối lsa2_8 tại pixel: High (lớp 1), Medium (lớp 2), Low (lớp 3)."
+        int2 class_code "Mã lớp lsa2_8 của pixel (1, 2, 3)."
+        bool outside_training_domain "Pixel nằm ngoài miền huấn luyện lsa2_8 (lsa2_8_outside_domain_yenbai.tif = 1)."
+        int4 raster_row "Hàng pixel trong raster lsa2_8."
+        int4 raster_col "Cột pixel trong raster lsa2_8."
+        float8 distance_km "Khoảng cách (km) từ điểm yêu cầu đến pixel hợp lệ được chọn (SpatialLayer.nearest_valid)."
+        text spatial_provenance "Provenance của lớp không gian (HISTORICAL_EVENT: bản đồ lsa2_8 và điểm sạt)."
+    }
+    node {
+        text node_id PK,UK "Mã nút (cột node_id của gói)."
+        text scenario_id FK,UK "Kịch bản có nút này."
+        text provenance "Nhãn provenance của chuỗi đo của nút (invariant 4)."
+    }
+    placement {
+        text node_id FK,PK "Nút."
+        text site_id FK,PK "Vị trí."
+        text scenario_id FK "Kịch bản chung của nút và vị trí (chỉ để kiểm khóa ngoại kép)."
+    }
+    sensor {
+        text sensor_id PK "Mã kênh: <node_id>:<contract_sensor>."
+        text node_id FK,UK "Nút có kênh này."
+        text channel UK "Hậu tố cột của gói: 20, 40, 60 (độ ẩm) hoặc tilt (nghiêng)."
+        text contract_sensor "Tên cảm biến trong config/sensor_contract_v2.yaml (soil_moisture_XXcm, rotation_x)."
+        int2 depth_cm "Độ sâu (cm) của cảm biến độ ẩm; NULL với kênh nghiêng."
+        text unit "Đơn vị theo config/sensor_contract_v2.yaml."
+    }
+    reading {
+        text sensor_id FK,PK "Kênh đo."
+        timestamptz ts_utc PK "Thời điểm ô 10 phút (UTC, đúng lưới 10 phút)."
+        float8 value "Giá trị đo (cột value_20, value_40, value_60, value_tilt của gói); NULL nếu thiếu."
+    }
+    node_rain {
+        text node_id FK,PK "Nút."
+        timestamptz ts_utc PK "Thời điểm ô 10 phút (UTC)."
+        float8 rain_10min "Mưa trong ô 10 phút (mm), mảng mưa truyền vào WSR."
+        float8 rain_72h "Tổng mưa 72 h (mm, detectors.rain_sum); NULL nếu thiếu ô nào trong 432 ô."
+    }
+    qc_result {
+        text qc_config_id FK,PK "Cấu hình QC."
+        text sensor_id FK,PK "Kênh đo."
+        timestamptz ts_utc FK,PK "Thời điểm ô 10 phút (UTC)."
+        text quality_flag "Cờ QC (src/iot/quality QC_STATES; ưu tiên MISSING > OUTLIER > STUCK > VALID)."
+        text health "Health của kênh (src/iot/health HEALTH_STATES; MISSING khi ô không có dòng pipeline)."
+    }
+    node_state {
+        int2 run_id FK,PK "Lần chạy (kịch bản, QC, quy tắc)."
+        text scenario_id FK "Kịch bản của lần chạy và của nút (chỉ để kiểm khóa ngoại kép)."
+        text node_id FK,PK "Nút."
+        timestamptz ts_utc PK "Thời điểm ô 10 phút (UTC)."
+        float8 ws_xt60 "x̃60: độ ẩm 60 cm dùng cho điểm WS (detectors.ws_score)."
+        float8 ws_m "M(t): mức cao nhất 30 ngày của độ ẩm 60 cm (cột ws_M của gói)."
+        float8 ws_score "Điểm WS: độ ẩm 60 cm so với mức cao nhất 30 ngày (m14_3)."
+        float8 w1_score "Điểm W1 (độ ẩm 60 cm tương đối, m12_8)."
+        bool w1_alarm "Alarm thô W1 (trước health)."
+        float8 w3_score "Điểm W3 (nghiêng, m12_7); NULL khi kịch bản không có W3."
+        bool w3_alarm "Alarm thô W3; NULL ở PUKRONGTA."
+        float8 wsr_score "Điểm WSR = min(ws + κ, R72 − r) (m14_4, m15_2)."
+        bool wsr_alarm "Alarm thô WSR; NULL ở PUKRONGTA (không có mưa mm)."
+        bool rain_ok "Mưa 72 h hữu hạn ở ô này; NULL ở PUKRONGTA."
+        bool health_ok "Health 60 cm và nghiêng VALID, giá trị có mặt (và rain_ok với quy tắc wsr)."
+        text temporal_class "Lớp thời gian của nút (Low, Medium, High, UNKNOWN); NULL ở PUKRONGTA."
+    }
+    site_level {
+        int2 run_id FK,PK "Lần chạy."
+        text node_id FK,PK "Nút."
+        text site_id FK,PK "Vị trí; cùng kịch bản với nút qua placement và node_state."
+        timestamptz ts_utc FK,PK "Thời điểm ô 10 phút (UTC)."
+        text level "Mã mức trong config/warning_config.yaml, do fuse() của m15_1 tính trong m16_1."
+    }
+    episode {
+        int4 episode_id PK "Số thứ tự dòng trong m16_1_episodes.csv (từ 1)."
+        int2 run_id FK "Lần chạy của đợt alarm; NULL với đợt FS < 1 (đầu ra mô hình, gói ghi QC n/a)."
+        text scenario_id FK "Kịch bản (chỉ để kiểm khóa ngoại kép)."
+        text node_id FK "Nút."
+        text kind "ALARM (đợt alarm thô) hoặc FS_LT_1 (đợt FS < 1 của mô hình m14_2)."
+        text detector "Bộ báo (W1, W3, WSR) hoặc nguồn FS."
+        timestamptz start_utc "Ô đầu tiên của đợt (UTC)."
+        timestamptz end_utc "Ô cuối cùng của đợt (UTC)."
+        int4 start_bin "Chỉ số ô đầu tiên trong chuỗi của nút."
+        int4 end_bin "Chỉ số ô cuối cùng."
+        int4 n_bins_on "Số ô alarm bật (hoặc số ô FS < 1) trong đợt."
+        text rule_note "Quy tắc tách đợt, nguyên văn từ gói."
+    }
+    milestone {
+        int4 milestone_id PK "Số thứ tự dòng trong m16_1_milestones.csv (từ 1)."
+        int2 run_id FK "Lần chạy (quy tắc wsr, một cấu hình QC)."
+        text scenario_id FK "Kịch bản (chỉ để kiểm khóa ngoại kép)."
+        text node_id FK "Nút."
+        text site_id FK "Vị trí với mốc LEVEL_GE_ADVISORY_FIRST; NULL với các mốc khác."
+        text milestone_code "Mã mốc (cột milestone của gói)."
+        timestamptz t_fs_utc "t_FS: giờ đầu tiên FS < 1 của mô hình (UTC)."
+        text window_rule "Cửa sổ tìm mốc, nguyên văn (cột window của gói)."
+        int4 bin "Chỉ số ô của mốc trong chuỗi của nút."
+        timestamptz bin_ts_utc "Thời điểm ô của mốc (UTC)."
+        float8 lead_h "Thời gian trước t_FS (giờ) = (b − ô) / 6."
+        text value "Giá trị tại mốc dạng chữ như gói: R72 (mm), FS, hoặc mã mức; NULL nếu không có."
+        bool health_ok_at_bin "health_ok của nút tại ô của mốc."
+    }
+    model_truth {
+        text node_id FK,PK "Nút phát lại HYDRUS."
+        timestamptz ts_utc PK "Giờ của giá trị FS (UTC, cột timestamp_utc của gói)."
+        int4 hour_k "Chỉ số giờ k trong mùa."
+        int4 bin_end_of_hour "Chỉ số ô 10 phút cuối giờ k, 6(k + 1) − 1 (m14_3 D3)."
+        float8 fs "Hệ số an toàn FS của mô hình (cấu hình chính m14_2)."
+        bool fs_lt_1 "FS < 1 ở giờ này (giá trị của gói)."
+        bool in_analysis_season "Giờ nằm trong mùa phân tích."
+        bool is_t_fs "Giờ này là t_FS."
+        timestamptz t_fs_utc "t_FS của chuỗi (UTC)."
+        text hydrus_run "Tên lần chạy HYDRUS m14_2 (cột run của gói)."
+        text config "Cấu hình đất và FS dạng JSON, nguyên văn từ gói."
+        text provenance "Provenance: SIMULATED (đầu ra mô hình)."
+        text source "Nguồn tính FS, nguyên văn từ gói."
+    }
+    model {
+        text model_id PK "Mã mô hình (m14_5_HGB_t27)."
+        text milestone "Milestone huấn luyện mô hình (m14_5)."
+        text name "Tên mô hình (HGB: HistGradientBoosting, trung bình xác suất của 5 seed)."
+        float8 tau "Ngưỡng τ chính i = 27 của m14_5_selected.json; alarm khi p − τ ≥ 0."
+        text manifest_sha256 "SHA256 của results/m14_5/m14_5_model_manifest.json."
+        jsonb features "Danh sách 21 đặc trưng theo thứ tự (bằng feature_names_in_ của 5 mô hình, invariant 7)."
+        text role "Vai trò: chỉ SHADOW (chạy song song, không đi vào fuse() hay mức)."
+        text output_type "Loại đầu ra: MODEL_OUTPUT (xác suất của mô hình, không phải số đo)."
+        text input_provenance "Provenance của chuỗi đầu vào: SIMULATED_SENSOR."
+    }
+    model_score {
+        text model_id FK,PK "Mô hình (khóa ngoại tới model)."
+        text node_id FK,PK "Nút (khóa ngoại tới node)."
+        timestamptz ts_utc PK "Thời điểm ô 10 phút (UTC, đúng lưới 10 phút)."
+        int4 hour_k "Chỉ số giờ k của mùa HYDRUS (ô b thuộc giờ b // 6)."
+        float8 p "Xác suất HGB của giờ k, chỉ có tại ô cuối giờ b = 6k + 5; NULL ở ô khác."
+        float8 score "p − τ tại cùng ô; NULL ở ô khác."
+        bool alarm "Alarm HGB sau hold_alarm (giữ quyết định cuối giờ đến ô cuối giờ sau)."
+    }
+    schema_migrations {
+        text version PK "Tên file migration."
+        text sha256 "SHA256 của file lúc áp; file đổi sau khi áp thì migrate dừng."
+        timestamptz applied_at "Thời điểm áp (UTC)."
+    }
+    qc_config ||--o{ run : "qc_config_id"
+    scenario ||--o{ run : "scenario_id"
+    scenario ||--o{ site : "scenario_id"
+    scenario ||--o{ node : "scenario_id"
+    node ||--o{ placement : "node_id, scenario_id"
+    site ||--o{ placement : "site_id, scenario_id"
+    node ||--o{ sensor : "node_id"
+    sensor ||--o{ reading : "sensor_id"
+    node ||--o{ node_rain : "node_id"
+    qc_config ||--o{ qc_result : "qc_config_id"
+    reading ||--o{ qc_result : "sensor_id, ts_utc"
+    node ||--o{ node_state : "node_id, scenario_id"
+    run ||--o{ node_state : "run_id, scenario_id"
+    placement ||--o{ site_level : "node_id, site_id"
+    node_state ||--o{ site_level : "run_id, node_id, ts_utc"
+    node ||--o{ episode : "node_id, scenario_id"
+    run |o--o{ episode : "run_id, scenario_id"
+    node ||--o{ milestone : "node_id, scenario_id"
+    placement |o--o{ milestone : "node_id, site_id"
+    run ||--o{ milestone : "run_id, scenario_id"
+    node ||--o{ model_truth : "node_id"
+    model ||--o{ model_score : "model_id"
+    node ||--o{ model_score : "node_id"

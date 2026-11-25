@@ -13,6 +13,8 @@ from src.dashboard import data
 FLAG_COLORS = {"VALID": "#D9D9D9", "STUCK": "#E08214", "OUTLIER": "#B2182B", "MISSING": "#4D4D4D"}
 HEALTH_COLORS = {"VALID": "#D9D9D9", "DEGRADED": "#FDB863", "FAILED": "#B2182B", "MISSING": "#4D4D4D"}
 ALARM_COLORS = {"tắt": "#F0F0F0", "bật": "#542788", "không có": "#FFFFFF"}
+SHADOW_COLOR = "#8B7355"  # m16_5: neutral taupe, not a level, W1, W3 or WSR colour
+SHADOW_COLORS = {"tắt": "#F0F0F0", "WSR bật": ALARM_COLORS["bật"], "HGB bật": SHADOW_COLOR, "không có": "#FFFFFF"}
 CHANNELS = (("20", "20 cm"), ("40", "40 cm"), ("60", "60 cm"), ("tilt", "nghiêng"))
 
 
@@ -49,8 +51,10 @@ def f32(v) -> np.ndarray:
 
 
 def node_figure(ns: pd.DataFrame, sl: pd.DataFrame, scenario: str, t_mark=None, fs: pd.DataFrame = None,
-                t_fs=None, height_per_row=110):
-    """ns: node rows (data.node_series); sl: timestamp x site levels (data.site_levels); fs: truth table (TT)."""
+                t_fs=None, height_per_row=110, model=None):
+    """ns: node rows (data.node_series); sl: timestamp x site levels (data.site_levels); fs: truth table (TT);
+    model: m16_5 HGB rows of the same node and window (data.model_scores), drawn as its own layer with WSR on the
+    same axis; model=None gives the m16_2 figure."""
     # SVG for a window (fast to draw); WebGL only for long series (> 5000 bins, "Vẽ cả chuỗi")
     Line = go.Scattergl if len(ns) > 5000 else go.Scatter  # noqa: N806
     prov = ns["provenance"].iloc[0]
@@ -64,9 +68,14 @@ def node_figure(ns: pd.DataFrame, sl: pd.DataFrame, scenario: str, t_mark=None, 
     if not third:
         rows += [("alarm", f"Alarm W1 / W3 / WSR (thô, trước health) · {prov}"),
                  ("level", f"Mức ghép theo vị trí · nút {prov} × bản đồ HISTORICAL_EVENT")]
+    if model is not None:
+        rows += [("hgb", f"{data.SHADOW_NAME}: xác suất p theo giờ, vạch τ = {model['tau'].iloc[0]:.4f} · "
+                         f"MODEL_OUTPUT từ nút {prov}, không dùng cho mức"),
+                 ("hgb_alarm", f"{data.SHADOW_NAME}: alarm HGB cạnh alarm WSR (thô) · không dùng cho mức")]
     if fs is not None:
         rows += [("fs", "FS theo giờ, vạch FS = 1 và t_FS · đầu ra mô hình m14_2 (SIMULATED), không phải sạt lở thật")]
-    heights = {"soil": 2, "rain": 1, "r72": 1.2, "tilt": 1, "qc": 1.2, "health": 1.2, "alarm": 1, "level": 1, "fs": 1.4}
+    heights = {"soil": 2, "rain": 1, "r72": 1.2, "tilt": 1, "qc": 1.2, "health": 1.2, "alarm": 1, "level": 1, "fs": 1.4,
+               "hgb": 1.2, "hgb_alarm": 0.8}
     fig = make_subplots(rows=len(rows), cols=1, shared_xaxes=True, vertical_spacing=0.035,
                         subplot_titles=[t for _, t in rows], row_heights=[heights[k] for k, _ in rows])
     r = {k: i + 1 for i, (k, _) in enumerate(rows)}
@@ -92,6 +101,16 @@ def node_figure(ns: pd.DataFrame, sl: pd.DataFrame, scenario: str, t_mark=None, 
         _strip(fig, r["alarm"], x, al, ALARM_COLORS)
         lv = {k: v["color"] for k, v in data.levels().items()}
         _strip(fig, r["level"], ms(sl.index), {s.replace("SITE_", ""): sl[s] for s in sl.columns}, lv)
+    if model is not None:
+        pm = model[model["p"].notna()]
+        fig.add_trace(Line(x=ms(pm["timestamp"]), y=f32(pm["p"]), name="HGB p",
+                           line={**line, "color": SHADOW_COLOR}), row=r["hgb"], col=1)
+        fig.add_hline(y=float(model["tau"].iloc[0]), line=dict(color=SHADOW_COLOR, dash="dot", width=1),
+                      row=r["hgb"], col=1)
+        on = model.set_index("timestamp")["alarm"].reindex(pd.DatetimeIndex(ns["timestamp"]))
+        _strip(fig, r["hgb_alarm"], x, {"WSR": ns["wsr_alarm"].map({True: "WSR bật", False: "tắt"}).fillna("không có"),
+                                        "HGB": pd.Series(on.to_numpy()).map({True: "HGB bật", False: "tắt"})
+                                        .fillna("không có")}, SHADOW_COLORS)
     if fs is not None:
         fx = ms(fs["timestamp_utc"])
         fig.add_trace(Line(x=fx, y=f32(fs["fs"]), name="FS", line={**line, "color": "#000000"}), row=r["fs"], col=1)
