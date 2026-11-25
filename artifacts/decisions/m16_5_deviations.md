@@ -1,0 +1,60 @@
+# m16_5 deviations
+
+Plan: `artifacts/decisions/m16_5_plan.md` (commit `1cae613`, không sửa). Base: `main` tại `1150aa0` (sau m16_4 PR #55 và A1 PR #56). Mỗi mục được commit trước khi chạy phần liên quan.
+
+## D0. Thời điểm và GVHD
+
+- Bắt đầu ngày 25/11/2026, sớm hơn khung 13–18/12 của plan.
+- Câu trả lời của Quynh (25/11, Bước 0.2):
+  - GVHD đã đồng ý làm m16_5 chưa? **Chưa, nhưng Quynh vẫn muốn chạy.** Plan yêu cầu GVHD đồng ý trước khi viết code; điều kiện này chưa có.
+  - Chạy bây giờ thay vì 13–18/12 được không? **Chạy bây giờ.**
+- SHA256 đầu vào (Bước 0.3, trước khi viết code): 110 file (`m14_5_mirror_manifest.json` trên `results/m14_5/` và `artifacts/results/m14_5/`, 5 file HGB theo `m14_5_model_manifest.json`, gói m16_1 theo `m16_1_mirror_manifest.json`), 0 lệch.
+- Mốc pytest (Bước 0.4): ghi ở D0a khi xong.
+
+## D1. Số migration `004_model_score.sql`
+
+Thay `003_model_score.sql` của plan mục 3, vì A1 đã dùng `003` (`003_mv_node_part.sql`, A1 mục 2). Nội dung bảng như plan mục 3. `004` không tạo, sửa hay tham chiếu `mv_node_part`, `v_node_timeline`, `site_level`, `node_state`.
+
+## D2. Cách nạp sau A1
+
+- `load.py` giữ nguyên `TABLES` và `PLAN_ROWS` của m16_4 (15 bảng); thêm `MODEL_TABLES = ["model", "model_score"]` và số dòng kỳ vọng riêng (`model` 1, `model_score` 30 816). Test m16_4 trong `tests/db/` chạy không sửa.
+- Hai bảng mới nạp trong cùng giao dịch với 15 bảng, trước `REFRESH MATERIALIZED VIEW mv_node_part`. `REFRESH` và kiểm 243 478 dòng giữ nguyên.
+- Không có gói m16_5 thì `load.py` bỏ hai bảng, ghi một dòng log `m16_5 pack absent, model tables empty`, và vẫn thành công. G6 yêu cầu có gói.
+- Nếu một test m16_4 vẫn hỏng vì thêm bảng, dừng và báo Quynh; không sửa test m16_4.
+- **Đã thấy trước khi viết code (25/11):** `tests/db/test_schema.py::test_migrate_twice_applies_nothing_the_second_time` khẳng định tập migration đã áp **bằng đúng** `{001_init.sql, 002_views.sql, 003_mv_node_part.sql}`. Có `004_model_score.sql` thì test này FAIL ở chế độ PostgreSQL (G7) và trong Docker (G6). Đã báo Quynh; Quynh chọn **giữ test, chấp nhận FAIL**. Test không được sửa; G6 và G7 sẽ ghi FAIL này nguyên văn, và theo D8 nhãn tổng là `M16_5_FAIL` nếu không có lý do khác.
+
+## D3. Nơi đọc gói và repository
+
+Gói m16_5 đọc từ `artifacts/results/m16_5/` (đổi bằng `M16_5_DATA_DIR`), SHA256 theo `m16_5_mirror_manifest.json`. `data.model_scores()` đi qua `repo().model_scores()` (`ParquetRepository` đọc parquet; `PostgresRepository` đọc `model_score`, kết nối chỉ đọc). `model_milestones()`, `model_summary()`, `model_card()` luôn đọc file của gói, như file tĩnh của m16_4.
+
+## D4. Thứ tự build, mirror, gate
+
+G6 chạy `docker compose up` trên clone sạch, và container mount `./artifacts` của clone. Vì vậy: `build` → mirror các file dữ liệu sang `artifacts/results/m16_5/` → commit, push → `gate` (G6 trên clone của hash đó) → mirror gate, report. Plan ghi `build`, `gate`, `mirror`; đây là thay đổi thứ tự, không đổi kiểm.
+
+## D5. G5 đo thời gian trang
+
+- Giữ đúng plan: chế độ parquet, công tắc bật, mỗi trang ≤ 5,00 s, một số đo mỗi trang, đo bằng `run_m16_2_screens.screens()`.
+- `screens()` thêm tham số `shadow=False`; mặc định cho kết quả y như m16_2. Bật thì tick công tắc ở trang Nút trước khi đo.
+- Cùng lần chạy, ngay trước số đo gate, đo thêm công tắc tắt (parquet) và công tắc bật ở chế độ PostgreSQL. Hai số này chỉ để mô tả, không vào gate, không dùng để bỏ số đo gate.
+- Lý do ghi trước: trong A1 (24/11), trang Nút ở parquet đã 6,50 s trên máy này, nên G5 có thể FAIL vì máy, không vì m16_5. Số đo công tắc tắt trong cùng lần chạy cho phép tách hai nguyên nhân.
+- Ghi RAM trống trước khi đo. Đóng ứng dụng nặng nếu được.
+
+## D6. G6 thêm thử nạp lại vào volume đã có dữ liệu (bài học A1)
+
+Sau `docker compose up -d --build` và `loader` thoát 0, chạy `docker compose run --rm loader` lần hai trên cùng volume; phải thoát 0, log có `mv_node_part refreshed, 243478 rows` và đủ số dòng hai bảng mới. Các kiểm khác của G6 m16_4 và A1-D5 giữ nguyên.
+
+## D7. pytest (G7)
+
+Mỗi chế độ chạy đúng một lần, `--junitxml` giữ ở `results/m16_5/junit/` (không mirror). FAIL thì giữ FAIL; được chạy chẩn đoán một lần nữa, ghi riêng, không thay kết quả gate.
+
+## D8. Nhãn tổng (bài học A1: mọi tổ hợp đều có nhãn)
+
+- `M16_5_PASS`: G1–G7 đều PASS.
+- `M16_5_PERF_FAIL`: chỉ phần thời gian của G5 FAIL; mọi kiểm khác của G5 và G1–G4, G6, G7 PASS.
+- `M16_5_FAIL`: mọi trường hợp còn lại.
+
+Runner tính nhãn từ gate result, không gõ tay.
+
+## D9. Nguồn m14_5a
+
+Report m14_5a đọc từ `origin/m14_5a` (`9793423`), chưa merge. Model card trích verdict m14_5 nguyên văn và câu kết luận của plan mục 5 nguyên văn; không tự tóm tắt lại m14_5a.
