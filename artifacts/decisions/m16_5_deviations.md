@@ -145,3 +145,17 @@ Cửa sổ 7 ngày quanh t_FS (ô 27 270–28 283, 169 giờ). Nút dựng lại
   - `tests/db/test_model_score.py:34` kiểm `"004_model_score.sql" in got` (là phần tử của tập, không phải bằng tập).
   - `tests/db/test_mv_node_part.py:17-18` (`M16_4_SHA`) chỉ so SHA256 của `001` và `002`.
   - `tests/db/test_schema.py:49,51` dùng `002_views.sql` làm file mẫu để sửa trong `test_migrate_stops_when_an_applied_file_changed`.
+
+### Kiểm sau sửa (25/11, HEAD `304f4d5`, `Start-Process`, hai lượt tuần tự, mỗi lượt một lần)
+
+Không phải gate; không thay G6 hay G7 của m16_5; không ghi vào `m16_5_gate_result.json`. Log: `D:\m16_5_fix\pytest_log.txt`.
+
+| Lượt | RAM trống trước lượt | passed | failed | errors | skipped | Thời gian |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1. không đặt `LEWS_DB_URL` (`no_db.xml`) | 3 386 MB | 428 | 0 | 0 | 65 | 173,67 s |
+| 2. `LEWS_DB_URL` = `lews` cổng 5433 (`with_db.xml`) | 3 799 MB | 493 | 0 | 0 | 0 | 587,27 s |
+
+- Không lượt nào hết bộ nhớ, không có `INTERNALERROR`, không chạy lại.
+- Trước lượt 2, `pg_ctl status`: `server is running (PID: 33488)`.
+- `test_migrate_twice_applies_nothing_the_second_time` bị bỏ qua ở lượt 1 (marker `pg`) và PASS ở lượt 2.
+- Sau lượt 2, số dòng `lews`: `mv_node_part` 243 478, `model_score` 30 816.
