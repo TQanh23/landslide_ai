@@ -6,7 +6,8 @@
 3. normalize(): one DataFrame per table, columns in table order.
 4. load(): one transaction: TRUNCATE every table, COPY every frame, count, REFRESH MATERIALIZED VIEW mv_node_part
    (m16_4 A1) and count it, ANALYZE, commit. Running it twice gives
-   the same content. The pack (parquet with SHA256) stays the source; the database stores values, computes none.
+   the same content. m16_5 (D2): the two model tables (004_model_score.sql) are loaded from the m16_5 pack in the
+   same transaction, before the REFRESH; without the pack (or with --dev) they stay empty and the load still succeeds. The pack (parquet with SHA256) stays the source; the database stores values, computes none.
 
 Run from the repo root:  python -m src.db.load            (full pack)
                          python -m src.db.load --dev      (MCC_S1, PLACEHOLDER_UNCALIBRATED, wsr only)
@@ -45,6 +46,8 @@ PLAN_TIMELINE_ROWS = 697366
 TABLES = ["scenario", "qc_config", "run", "site", "node", "placement", "sensor", "reading", "node_rain", "qc_result",
           "node_state", "site_level", "episode", "milestone", "model_truth"]
 CHUNK = 100_000
+MODEL_TABLES = ["model", "model_score"]  # m16_5 D2: kept apart from TABLES / PLAN_ROWS, so the m16_4 tests hold
+MODEL_ROWS = {"model": 1, "model_score": 30816}
 MV = "mv_node_part"  # m16_4 A1 (003_mv_node_part.sql): one row per node_state row, refreshed by every load
 
 
@@ -222,6 +225,21 @@ def normalize(p: dict) -> dict:
     return {k: out[k].reset_index(drop=True) for k in TABLES}
 
 
+def model_frames():
+    """m16_5 pack -> {model, model_score} frames (SHA256 checked by data.model_path), or None without the pack."""
+    if not data.model_available():
+        return None
+    sc = pd.read_parquet(data.model_path("model_score.parquet"))
+    card = json.loads(data.model_path("model_card.json").read_text(encoding="utf-8"))
+    model = pd.DataFrame([{"model_id": card["model_id"], "milestone": card["milestone"], "name": card["name"],
+                           "tau": card["tau"]["value"], "manifest_sha256": card["model_manifest"]["sha256"],
+                           "features": json.dumps(card["features"]), "role": card["role"],
+                           "output_type": card["output_type"], "input_provenance": card["input_provenance"]}])
+    score = pd.DataFrame({"model_id": card["model_id"], "node_id": sc["node_id"], "ts_utc": sc["timestamp"],
+                          "hour_k": sc["hour_k"], "p": sc["p"], "score": sc["score"], "alarm": sc["alarm"]})
+    return {"model": model, "model_score": score}
+
+
 def digest(conn, table) -> tuple:
     """(rows, order-free sum of hashtextextended over the row texts) of one table; conn is a SQLAlchemy connection."""
     from sqlalchemy import text
@@ -241,23 +259,31 @@ def load(eng=None, only=None) -> dict:
     p = read_pack(only)
     checks = check_pack(p, full=only is None)
     frames = normalize(p)
+    mf = model_frames() if only is None else None  # --dev loads MCC_S1 only: the model node is not there
+    if mf is None:
+        print("m16_5 pack absent, model tables empty" if only is None else "dev load: model tables empty")
     eng = eng or make_engine()
     with eng.begin() as conn:
         raw = conn.connection.driver_connection
         with raw.cursor() as cur:
-            cur.execute(f"TRUNCATE {', '.join(TABLES)}")
+            cur.execute(f"TRUNCATE {', '.join(TABLES + MODEL_TABLES)}")
             for t in TABLES:
                 copy_frame(cur, t, frames[t])
             counts = {t: cur.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in TABLES}
             bad = {t: (counts[t], len(frames[t])) for t in TABLES if counts[t] != len(frames[t])}
             if bad:
                 raise RuntimeError(f"row counts after COPY differ from the frames (rolled back): {bad}")
+            for t in MODEL_TABLES if mf else []:
+                copy_frame(cur, t, mf[t])
+            model_counts = {t: cur.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in MODEL_TABLES}
+            if mf and model_counts != {t: len(mf[t]) for t in MODEL_TABLES}:
+                raise RuntimeError(f"model tables after COPY: {model_counts} (rolled back)")
             cur.execute(f"REFRESH MATERIALIZED VIEW {MV}")  # m16_4 A1: stored join, never skipped
             n_mv = cur.execute(f"SELECT count(*) FROM {MV}").fetchone()[0]
             if n_mv != counts["node_state"]:
                 raise RuntimeError(f"{MV} has {n_mv} rows, node_state {counts['node_state']} (rolled back)")
             cur.execute("ANALYZE")
-    return {"counts": counts, MV: n_mv, "checks": checks, "pack_dir": str(p["dir"]), "only": only}
+    return {"counts": counts, "model_counts": model_counts, MV: n_mv, "checks": checks, "pack_dir": str(p["dir"]), "only": only}
 
 
 if __name__ == "__main__":
@@ -265,4 +291,5 @@ if __name__ == "__main__":
     ap.add_argument("--dev", action="store_true", help=f"load only {DEV_ONLY}")
     a = ap.parse_args()
     r = load(only=DEV_ONLY if a.dev else None)
-    print(f"load: {len(r['checks'])} pack checks PASS; rows {r['counts']}; {MV} refreshed, {r[MV]} rows")
+    print(f"load: {len(r['checks'])} pack checks PASS; rows {r['counts']}; model rows {r['model_counts']}; "
+          f"{MV} refreshed, {r[MV]} rows")

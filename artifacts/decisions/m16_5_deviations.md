@@ -72,3 +72,9 @@ Cửa sổ 7 ngày quanh t_FS (ô 27 270–28 283, 169 giờ). Nút dựng lại
 - G1: 79/79 SHA256 khớp (61 file `m14_5_mirror_manifest.json` trên `results/m14_5/`, 5 file HGB, 13 file gói m16_1); `feature_names_in_` của 5 mô hình bằng 21 đặc trưng của manifest.
 - G2: 3 042 ô so (1 014 ô × 3 độ sâu), 0 lệch, sai khác lớn nhất 0,0, cùng mẫu NaN; ô b = 6k + 5 mang nhãn giờ k − 10 phút ở mọi ô; `wsr_alarm` của gói m16_1 bằng `TT_2017_wsr` của stash.
 - G3: 169 giờ, sai khác tuyệt đối p lớn nhất 0,0 (ngưỡng 1e−9); alarm trên 1 014 ô của cửa sổ, 0 lệch. Phần `m14_5_select_main_episodes.csv` (mọi ô của lần chạy) chỉ kiểm ở lần chạy chính thức, vì cần cả chuỗi.
+
+## D11. Cách "tick công tắc" khi đo, và cách ghép G6 (ghi trước khi chạy gate)
+
+- Mỗi `page.goto` của `screens()` mở một phiên Streamlit mới, nên không tick được công tắc rồi giữ nó qua lần mở trang. `views/node.py` đọc `?hgb=1` ở lần chạy đầu của phiên để đặt công tắc bật (cùng cách `?step=` của trang Phát lại, `?scenario=` của thanh bên); `screens(shadow=True)` mở trang Nút bằng `nut?hgb=1`. Đây là cách thực hiện "tick công tắc trước khi đo" của D5; không đổi cách đo hay ngưỡng. Không có `?hgb=1` thì công tắc mặc định tắt.
+- G6 có hai phần trong một gate: phần trên `lews` (migrate hai lần, nạp, số dòng, mọi test `tests/db` trong lượt pytest PostgreSQL của G7, gồm test m16_4) và phần Docker (bước `docker`, D6). G6 PASS khi cả hai PASS. Như D2, `test_migrate_twice_applies_nothing_the_second_time` của m16_4 sẽ FAIL ở cả hai phần.
+- Bước dev "dựng trang Nút với công tắc bật" (plan mục 4) cần gói; nó được làm sau `build` và `mirror-data` chính thức, trước `gate`, và chỉ là kiểm hiển thị (không phải gate). Kết quả ghi ở D12.
