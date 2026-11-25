@@ -84,3 +84,24 @@ Cửa sổ 7 ngày quanh t_FS (ô 27 270–28 283, 169 giờ). Nút dựng lại
 - `build` một lần (log #00001–#00011): G1 PASS (79/79 SHA256, tên đặc trưng); G2 PASS (92 448 ô, 0 lệch, sai khác 0,0); G3 PASS (5 136 giờ, sai khác p lớn nhất 0,0; 24/24 dòng `HGB_t27`, `node_k` = 0 của `m14_5_select_main_episodes.csv` tái lập `detected` và `lead_h`; 21 dòng phát hiện).
 - `mirror-data`: 5 file gói sang `artifacts/results/m16_5/` với `m16_5_mirror_manifest.json`; `.gitattributes` có `artifacts/** -text`, nên clone giữ đúng byte.
 - Kiểm dev (không phải gate, không đặt `LEWS_DB_URL`): `pytest tests/dashboard/test_model_shadow.py -k "TestG4 or TT_2017 or default or replay or about"`: 14 passed. Trang Nút của `TT_2017` dựng được với công tắc bật và tắt, tầng HGB chỉ có khi bật.
+
+## D13. Kết quả `gate` (25/11, `Start-Process`, `lews` cổng 5433, HEAD `464f513`, một lần)
+
+- Nạp `lews`: migrate áp `004_model_score.sql` rồi lần hai `[]`; 15 bảng đúng `PLAN_ROWS`; `model` 1, `model_score` 30 816; `mv_node_part` 243 478; `v_node_timeline` 697 366.
+- G4 PASS: SHA256 13 file gói m16_1 không đổi; 20/20 tổ hợp `timeline()` bằng nhau khi có và không có gói m16_5; 3 test quét của `TestG4` PASS.
+- G5 PASS: 107 test m16_2 (`test_app.py`) và 43 test `TestG5` PASS; RAM trống 2 580 MB trước khi đo; 0 request ra ngoài localhost. Thời gian (giây, một số đo mỗi trang):
+
+  | Trang | Tắt, parquet (mô tả) | **Bật, parquet (gate)** | Bật, PostgreSQL (mô tả) |
+  | --- | --- | --- | --- |
+  | Bản đồ | 2,36 | **1,76** | 3,35 |
+  | Nút | 5,02 | **3,24** | 3,59 |
+  | Phát lại | 3,24 | **3,71** | 4,10 |
+  | Về hệ thống | 2,60 | **1,37** | 2,04 |
+
+- G6 FAIL (phần `lews`): 65 test `tests/db`, 1 FAIL: `tests.db.test_schema::test_migrate_twice_applies_nothing_the_second_time` (test m16_4 liệt kê đúng 001–003, như đã thấy ở D2; không sửa). Phần Docker chạy ở bước `docker`.
+- G7 FAIL, nguyên văn:
+  - không đặt `LEWS_DB_URL`: `rc 3, completed True, 2 failed, 387 passed, 65 skipped in 215.90s`; hỏng `tests.pwp.test_pwp1_2_a7_a8::test_a7_b2_b3_trained_on_demeaned_targets` (`RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 109491832 bytes.`), `tests.pwp.test_pwp1_2_amendments::test_a2_mask_and_every_model_predicts_on_it` (`numpy._core._exceptions._ArrayMemoryError: Unable to allocate 796. KiB for an array with shape (708, 72, 2)`), và `INTERNALERROR` của pytest (`MemoryError` khi in traceback), nên lượt dừng sau 455 test. Cả ba là hết bộ nhớ, ở test `tests/pwp` mà m16_5 không động tới;
+  - `LEWS_DB_URL` = `lews`: `rc 1, completed True, 1 failed, 492 passed in 638.89s`; hỏng đúng test m16_4 ở trên;
+  - smoke test rc 0.
+- Nhãn runner: **`M16_5_FAIL`**. Thứ tự log đúng (build #00002 < … < #00006; gate nạp #00013 < đo #00015 < pytest #00058 < kết thúc #00061).
+- Chẩn đoán D7 (một lần, ghi riêng, không thay gate): lượt không đặt `LEWS_DB_URL` chạy lại, RAM trống 2 418 MB: `428 passed, 65 skipped in 199.07s`, 0 hỏng (`results/m16_5/junit/m16_5_pytest_parquet_diag.xml`). Như D0a và A1-D12, lỗi bộ nhớ không lặp lại.
