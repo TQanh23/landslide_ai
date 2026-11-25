@@ -9,7 +9,14 @@ Plan: `artifacts/decisions/m16_5_plan.md` (commit `1cae613`, không sửa). Base
   - GVHD đã đồng ý làm m16_5 chưa? **Chưa, nhưng Quynh vẫn muốn chạy.** Plan yêu cầu GVHD đồng ý trước khi viết code; điều kiện này chưa có.
   - Chạy bây giờ thay vì 13–18/12 được không? **Chạy bây giờ.**
 - SHA256 đầu vào (Bước 0.3, trước khi viết code): 110 file (`m14_5_mirror_manifest.json` trên `results/m14_5/` và `artifacts/results/m14_5/`, 5 file HGB theo `m14_5_model_manifest.json`, gói m16_1 theo `m16_1_mirror_manifest.json`), 0 lệch.
-- Mốc pytest (Bước 0.4): ghi ở D0a khi xong.
+- Mốc pytest (Bước 0.4): ghi ở D0a.
+
+## D0a. Mốc pytest trên `main` `1150aa0` (25/11, trước khi viết code)
+
+- Không đặt `LEWS_DB_URL` (`D:\m16_5_junit\baseline_parquet.xml`): **lượt chết giữa chừng.** Nguyên văn đầu ra: các dòng tiến độ đến khoảng 98 %, dòng cuối `..........................F...F..................F............`, không có dòng tổng kết, không ghi được junit XML, mã thoát 1 (khoảng 3 phút). Windows không ghi lỗi ứng dụng; RAM trống sau đó 3,9 GB. Tên 3 test `F` không biết được.
+- `LEWS_DB_URL` = `lews` cổng 5433 (`baseline_postgresql.xml`): `437 passed in 564.32s`, mã thoát 0. Bằng số của A1-D12.
+- Đã báo Quynh; Quynh chọn chạy chẩn đoán một lần (`-X faulthandler -rf`, `baseline_parquet_diag.xml`, ghi riêng, không thay mốc): `382 passed, 55 skipped in 152.58s`, mã thoát 0. Như A1-D12, lỗi không lặp lại; nguyên nhân lượt chết chưa biết. Một lệnh nặng chạy song song với lượt chẩn đoán gặp `The paging file is too small` (máy thiếu bộ nhớ), nên từ đây không chạy hai việc nặng cùng lúc.
+- `.env` của máy đặt `LEWS_DB_URL` vào `lews_dev`; mốc và gate dùng cùng tài khoản với tên CSDL `lews`.
 
 ## D1. Số migration `004_model_score.sql`
 
