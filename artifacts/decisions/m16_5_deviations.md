@@ -105,3 +105,11 @@ Cửa sổ 7 ngày quanh t_FS (ô 27 270–28 283, 169 giờ). Nút dựng lại
   - smoke test rc 0.
 - Nhãn runner: **`M16_5_FAIL`**. Thứ tự log đúng (build #00002 < … < #00006; gate nạp #00013 < đo #00015 < pytest #00058 < kết thúc #00061).
 - Chẩn đoán D7 (một lần, ghi riêng, không thay gate): lượt không đặt `LEWS_DB_URL` chạy lại, RAM trống 2 418 MB: `428 passed, 65 skipped in 199.07s`, 0 hỏng (`results/m16_5/junit/m16_5_pytest_parquet_diag.xml`). Như D0a và A1-D12, lỗi bộ nhớ không lặp lại.
+
+## D14. Kết quả G6 phần Docker (25/11, clone sạch của `464f513` trong `D:\lews_g6\m16_5_6da8b95f`, một lần)
+
+- Trước khi chạy: cổng 5432 trống, `postgresql-x64-18` đã dừng (Quynh), `docker version` trả server 29.6.2 trong 20 s, không có project hay volume `lews`.
+- `docker compose up -d --build` rc 0; `loader` thoát 0; log có `mv_node_part refreshed, 243478 rows` và `model rows {'model': 1, 'model_score': 30816}`.
+- D6: `docker compose run --rm loader` lần hai trên cùng volume rc 0, log như trên.
+- `pytest tests/db -m pg` trong container dashboard: `1 failed, 64 passed in 157.74s`; hỏng `tests/db/test_schema.py::test_migrate_twice_applies_nothing_the_second_time` (D2). Health `ok`.
+- `docker compose down -v` đã chạy; clone đã xóa. G6 FAIL (cả hai phần, cùng một test m16_4). Không chạy lại (prompt Bước 5.3). Nhãn runner: **`M16_5_FAIL`**.
