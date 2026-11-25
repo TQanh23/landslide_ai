@@ -15,6 +15,9 @@ Run from the repo root, with LEWS_DB_URL set (PostgreSQL 16.15 on 5433, not Dock
     python experiments/dashboard/m16/run_m16_4a1.py --stage dev --out <D: temp dir>   # lews_dev, MCC_S1 subset
     python experiments/dashboard/m16/run_m16_4a1.py --stage official                 # results/m16_4a1/
     python experiments/dashboard/m16/run_m16_4a1.py --stage docker                   # A1-G6 on a clean clone
+    python experiments/dashboard/m16/run_m16_4a1.py --stage docker --after-fix       # A1-G6 after shm_size (A1-D11)
+    python experiments/dashboard/m16/run_m16_4a1.py --stage g5diag                   # A1-D12, not a gate
+    python experiments/dashboard/m16/run_m16_4a1.py --stage rowcheck                 # A1-D13, not a gate
     python experiments/dashboard/m16/run_m16_4a1.py --mirror                         # after the report
 """
 import argparse
@@ -318,25 +321,100 @@ def main(stage, out=None):
     M.write_text(os.path.join(OUT, P + "run_log.txt"), "\n".join(M.LOG) + "\n")
 
 
-def docker():
-    """m16_4 docker_g6 on a clean clone (writes OUT/P files), then the A1 loader checks from its log."""
+def docker(after_fix=False):
+    """m16_4 docker_g6 on a clean clone (writes OUT/P files), then the A1 loader checks from its log.
+    after_fix (A1-D11): the run after shm_size gets its own gate id and build log; A1_G6_DOCKER (run 2) is kept."""
+    gid = "A1_G6_DOCKER_AFTER_FIX" if after_fix else "A1_G6_DOCKER"
+    build = os.path.join(OUT, P + "docker_build.txt")
+    keep = build + ".run2" if after_fix and os.path.exists(build) else None
+    if keep:
+        shutil.copyfile(build, keep)  # docker_g6() overwrites the run-2 log
     M.docker_g6()
+    if keep:
+        os.replace(build, os.path.join(OUT, P + "docker_build_after_fix.txt"))
+        os.replace(keep, build)
+        build = os.path.join(OUT, P + "docker_build_after_fix.txt")
     gp = os.path.join(OUT, P + "gate_result.json")
     g = json.load(open(gp, encoding="utf-8"))
     g6 = next(x for x in g["gates"] if x["gate_id"] == "G6_DOCKER_CLEAN_CLONE")
-    txt = open(os.path.join(OUT, P + "docker_build.txt"), encoding="utf-8").read()
+    txt = open(build, encoding="utf-8").read()
     applied = "migrate: applied ['001_init.sql', '002_views.sql', '003_mv_node_part.sql']" in txt
     refreshed = "mv_node_part refreshed, 243478 rows" in txt
-    g6.update(gate_id="A1_G6_DOCKER", status="PASS" if g6["status"] == "PASS" and applied and refreshed else "FAIL")
-    g6["observed"].update(loader_applied_001_003=applied, loader_refreshed_mv_243478=refreshed)
-    g["gates"] = sorted([x for x in g["gates"] if x is g6 or x["gate_id"] != "A1_G6_DOCKER"], key=lambda x: x["gate_id"])
+    g6.update(gate_id=gid, status="PASS" if g6["status"] == "PASS" and applied and refreshed else "FAIL")
+    g6["observed"].update(loader_applied_001_003=applied, loader_refreshed_mv_243478=refreshed,
+                          log=os.path.basename(build))
+    g["gates"] = sorted([x for x in g["gates"] if x is g6 or x["gate_id"] != gid], key=lambda x: x["gate_id"])
     g["overall_status"] = "PASS" if all(x["status"] == "PASS" for x in g["gates"]) and g["order_ok"] else "FAIL"
     g["conclusion"] = label(g["gates"])
     M.write_text(gp, json.dumps(g, indent=2, ensure_ascii=False, default=str) + "\n")
-    msg = f"A1-G6 {g6['status']} (applied 001-003 {applied}, mv refreshed {refreshed}); conclusion {g['conclusion']}"
+    msg = f"{gid} {g6['status']} (applied 001-003 {applied}, mv refreshed {refreshed}); conclusion {g['conclusion']}"
     print(msg)
     with open(os.path.join(OUT, P + "run_log.txt"), "a", encoding="utf-8", newline="\n") as f:
         f.write(msg + "\n")
+
+
+def g5diag():
+    """A1-D12, not a gate: the pytest command of pytest_mode() -> run_m16_2_screens.run_pytest(), once per mode,
+    junit kept in results/m16_4a1/g5diag/. Writes m16_4a1_g5diag.csv and _summary.txt, never the gate file."""
+    import csv
+    import xml.etree.ElementTree as ET
+    url = os.environ.get("LEWS_DB_URL")
+    if not url or not url.endswith("/lews"):
+        raise SystemExit("set LEWS_DB_URL to the lews database (PostgreSQL 16, port 5433)")
+    d = os.path.join(OUT, "g5diag")
+    os.makedirs(d, exist_ok=True)
+    rows, summary = [], []
+    for mode, u in (("parquet", None), ("postgresql", url)):
+        env = {k: v for k, v in os.environ.items() if k != "LEWS_DB_URL"}
+        if u:
+            env["LEWS_DB_URL"] = u
+        xml = os.path.join(d, f"{P}g5diag_{mode}.xml")
+        s = mark(f"g5diag pytest {mode}")
+        r = subprocess.run([sys.executable, "-X", "faulthandler", "-m", "pytest", "tests/", "-q", "-rf", "-p",
+                            "no:cacheprovider", f"--junitxml={xml}"], capture_output=True, text=True, env=env)
+        last = (r.stdout.strip().splitlines() or [""])[-1]
+        line = f"{mode}: rc {r.returncode}, junit {os.path.exists(xml)}, {last}"
+        log(f"g5diag {line} (mark {s})")
+        summary.append(line)
+        if not os.path.exists(xml):
+            summary += ["  stderr tail:"] + ["  " + x for x in r.stderr.strip().splitlines()[-25:]]
+            continue
+        for tc in ET.parse(xml).getroot().iter("testcase"):
+            bad = tc.find("failure") if tc.find("failure") is not None else tc.find("error")
+            out = "skipped" if tc.find("skipped") is not None else ("passed" if bad is None else bad.tag)
+            msg = "" if bad is None else " ".join((bad.get("message") or "").split())[:300]
+            rows.append({"mode": mode, "test": f"{tc.get('classname')}::{tc.get('name')}", "outcome": out,
+                         "message": msg})
+            if bad is not None:
+                summary.append(f"  {out.upper()} {tc.get('classname')}::{tc.get('name')}: {msg}")
+    M.write_csv(os.path.join(OUT, P + "g5diag.csv"), rows)
+    M.write_text(os.path.join(OUT, P + "g5diag_summary.txt"),
+                 "m16_4a1 A1-D12 G5 diagnosis (not a gate; A1-G5 stays FAIL)\n" + "\n".join(summary) + "\n")
+    with open(os.path.join(OUT, P + "run_log.txt"), "a", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(M.LOG) + "\n")
+    M.LOG.clear()
+    print("\n".join(summary))
+
+
+def rowcheck():
+    """A1-D13, not a gate: row counts of lews after the g5diag PostgreSQL pass."""
+    from sqlalchemy import text
+    from src.db import load as L
+    from src.db.connection import engine
+    eng = engine(os.environ["LEWS_DB_URL"])
+    with eng.connect() as c:
+        n = {t: c.execute(text(f"SELECT count(*) FROM {t}")).scalar_one() for t in L.TABLES}
+        n["v_node_timeline"] = c.execute(text("SELECT count(*) FROM v_node_timeline")).scalar_one()
+        n["mv_node_part"] = c.execute(text("SELECT count(*) FROM mv_node_part")).scalar_one()
+        pop = c.execute(text("SELECT ispopulated FROM pg_matviews WHERE matviewname = 'mv_node_part'")).scalar_one()
+    eng.dispose()
+    want = {**L.PLAN_ROWS, "v_node_timeline": L.PLAN_TIMELINE_ROWS, "mv_node_part": L.PLAN_ROWS["node_state"]}
+    rows = [{"table": t, "rows": n[t], "plan_rows": want[t], "pass": n[t] == want[t]} for t in want]
+    rows[-1]["pass"] = rows[-1]["pass"] and pop is True
+    rows[-1]["table"] = f"mv_node_part (ispopulated {pop})"
+    M.write_csv(os.path.join(OUT, P + "row_counts_recheck.csv"), rows)
+    bad = [r for r in rows if not r["pass"]]
+    print(f"rowcheck: {len(rows) - len(bad)}/{len(rows)} match" + (f"; MISMATCH {bad}" if bad else ""))
 
 
 def mirror():
@@ -354,7 +432,8 @@ def mirror():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["dev", "official", "docker"])
+    ap.add_argument("--stage", choices=["dev", "official", "docker", "g5diag", "rowcheck"])
+    ap.add_argument("--after-fix", action="store_true", help="docker: A1_G6_DOCKER_AFTER_FIX (A1-D11)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--mirror", action="store_true")
     a = ap.parse_args()
@@ -367,6 +446,10 @@ if __name__ == "__main__":
     elif a.stage == "official":
         main("official")
     elif a.stage == "docker":
-        docker()
+        docker(a.after_fix)
+    elif a.stage == "g5diag":
+        g5diag()
+    elif a.stage == "rowcheck":
+        rowcheck()
     else:
         ap.error("--stage or --mirror")

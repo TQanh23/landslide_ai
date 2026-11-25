@@ -9,6 +9,7 @@ x-app-env: &app-env
 services:
   db:
     image: postgres:16.15
+    shm_size: 256mb  # m16_4 A1-D11: REFRESH mv_node_part on a reload ran out of the 64 MB default /dev/shm (A1-D9)
     environment:
       POSTGRES_USER: lews
       POSTGRES_DB: lews
