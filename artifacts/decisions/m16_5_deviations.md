@@ -65,3 +65,10 @@ Runner tính nhãn từ gate result, không gõ tay.
 ## D9. Nguồn m14_5a
 
 Report m14_5a đọc từ `origin/m14_5a` (`9793423`), chưa merge. Model card trích verdict m14_5 nguyên văn và câu kết luận của plan mục 5 nguyên văn; không tự tóm tắt lại m14_5a.
+
+## D10. Kết quả dev (25/11, `build --dev --out D:/m16_5_dev`, một lần)
+
+Cửa sổ 7 ngày quanh t_FS (ô 27 270–28 283, 169 giờ). Nút dựng lại bằng `node_series` của m14_5 (seed 140490, k = 0).
+- G1: 79/79 SHA256 khớp (61 file `m14_5_mirror_manifest.json` trên `results/m14_5/`, 5 file HGB, 13 file gói m16_1); `feature_names_in_` của 5 mô hình bằng 21 đặc trưng của manifest.
+- G2: 3 042 ô so (1 014 ô × 3 độ sâu), 0 lệch, sai khác lớn nhất 0,0, cùng mẫu NaN; ô b = 6k + 5 mang nhãn giờ k − 10 phút ở mọi ô; `wsr_alarm` của gói m16_1 bằng `TT_2017_wsr` của stash.
+- G3: 169 giờ, sai khác tuyệt đối p lớn nhất 0,0 (ngưỡng 1e−9); alarm trên 1 014 ô của cửa sổ, 0 lệch. Phần `m14_5_select_main_episodes.csv` (mọi ô của lần chạy) chỉ kiểm ở lần chạy chính thức, vì cần cả chuỗi.
