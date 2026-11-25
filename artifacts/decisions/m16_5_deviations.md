@@ -113,3 +113,49 @@ Cửa sổ 7 ngày quanh t_FS (ô 27 270–28 283, 169 giờ). Nút dựng lại
 - D6: `docker compose run --rm loader` lần hai trên cùng volume rc 0, log như trên.
 - `pytest tests/db -m pg` trong container dashboard: `1 failed, 64 passed in 157.74s`; hỏng `tests/db/test_schema.py::test_migrate_twice_applies_nothing_the_second_time` (D2). Health `ok`.
 - `docker compose down -v` đã chạy; clone đã xóa. G6 FAIL (cả hai phần, cùng một test m16_4). Không chạy lại (prompt Bước 5.3). Nhãn runner: **`M16_5_FAIL`**.
+
+## Sau khi có kết quả (2026-11-25, Quynh quyết)
+
+## D15. Sửa test migrate của m16_4 và đường dẫn ảnh trong report
+
+- Nhánh `m16_5_fix` từ `origin/main` `dcd55c9`, vì PR #57 đã merge vào `main` lúc 08:52 UTC ngày 25/11. PR mở vào `main`.
+- **Lý do.** `tests/db/test_schema.py::test_migrate_twice_applies_nothing_the_second_time` (m16_4, sửa ở A1) kiểm hai việc:
+  - (a) lần migrate thứ hai không áp gì;
+  - (b) tập migration đúng bằng `{"001_init.sql", "002_views.sql", "003_mv_node_part.sql"}`.
+
+  (b) đúng ở m16_4, nhưng sai từ khi có migration mới, dù migration đó hợp lệ. Thông báo lỗi nguyên văn (lượt PostgreSQL của G7 m16_5, cùng test hỏng trong Docker ở D14):
+
+  ```
+  AssertionError: assert {'001_init.sq...el_score.sql'} == {'001_init.sq...ode_part.sql'}
+    Extra items in the left set:
+    '004_model_score.sql'
+  ```
+- **Cách sửa.**
+  - Chỉ đổi (b) thành kiểm tổng quát: `M.files()` không rỗng; tên file không trùng; tập đã áp bằng đúng tập file trên đĩa (không thiếu, không thừa); SHA256 ghi trong `schema_migrations` của từng file bằng SHA256 của file, tính như `migrate.py` tính (`hashlib.sha256(f.read_bytes())`; `migrate.py` không có hàm riêng cho việc này).
+  - (a) là ý định gốc của test và giữ nguyên. Tên test, fixture và marker không đổi.
+- **Không đổi kết quả.**
+  - Nhãn m16_5 vẫn `M16_5_FAIL`; G6 và G7 của m16_5 vẫn FAIL; `m16_5_gate_result.json` không sửa.
+  - Kết quả gate của m16_4 và A1 không đổi.
+  - pytest dưới đây chỉ để kiểm sau sửa: không phải gate, không thay G6 hay G7.
+- **Report.**
+  - Chỉ sửa `reports/m16_5_report.md`: `screens/` thành `../artifacts/results/m16_5/screens/`.
+  - `artifacts/results/m16_5/m16_5_report.md` giữ nguyên, vì từ thư mục đó `screens/...` trỏ đúng ảnh. Hai bản chỉ khác nhau ở đường dẫn ảnh.
+  - `reports/` bị gitignore, nên file được thêm bằng `git add -f` như `reports/m16_4_report.md`.
+- **Grep `tests/` tìm tên migration viết cứng.** Không có test nào khác hỏng vì có thêm migration:
+  - `tests/db/test_model_score.py:34` kiểm `"004_model_score.sql" in got` (là phần tử của tập, không phải bằng tập).
+  - `tests/db/test_mv_node_part.py:17-18` (`M16_4_SHA`) chỉ so SHA256 của `001` và `002`.
+  - `tests/db/test_schema.py:49,51` dùng `002_views.sql` làm file mẫu để sửa trong `test_migrate_stops_when_an_applied_file_changed`.
+
+### Kiểm sau sửa (25/11, HEAD `304f4d5`, `Start-Process`, hai lượt tuần tự, mỗi lượt một lần)
+
+Không phải gate; không thay G6 hay G7 của m16_5; không ghi vào `m16_5_gate_result.json`. Log: `D:\m16_5_fix\pytest_log.txt`.
+
+| Lượt | RAM trống trước lượt | passed | failed | errors | skipped | Thời gian |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1. không đặt `LEWS_DB_URL` (`no_db.xml`) | 3 386 MB | 428 | 0 | 0 | 65 | 173,67 s |
+| 2. `LEWS_DB_URL` = `lews` cổng 5433 (`with_db.xml`) | 3 799 MB | 493 | 0 | 0 | 0 | 587,27 s |
+
+- Không lượt nào hết bộ nhớ, không có `INTERNALERROR`, không chạy lại.
+- Trước lượt 2, `pg_ctl status`: `server is running (PID: 33488)`.
+- `test_migrate_twice_applies_nothing_the_second_time` bị bỏ qua ở lượt 1 (marker `pg`) và PASS ở lượt 2.
+- Sau lượt 2, số dòng `lews`: `mv_node_part` 243 478, `model_score` 30 816.
