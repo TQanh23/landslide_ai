@@ -1,0 +1,27 @@
+{
+  "source": "results/m16_5",
+  "git_head_at_mirror": "fe60af8d5d71216935d11ca855df4d6fce42d922",
+  "note": "SHA256 of the m16_5 pack files the dashboard reads (data.model_*); gate, report and screens are mirrored later and are not part of the pack",
+  "files": {
+    "m16_5_model_score.parquet": {
+      "sha256": "ec8424f16a88e19114e1f4e7d08587c805dc66fc83c18c6344bfb76c4ce28d03",
+      "bytes": 429327
+    },
+    "m16_5_model_episodes.csv": {
+      "sha256": "61d0c48719abda3b89bb013dbc12d5654e12d830288e0c4023dc553c7882a457",
+      "bytes": 1542
+    },
+    "m16_5_milestones.csv": {
+      "sha256": "d684dcb2e91141ca17d7576b361ba41cba8c53b8b44879c44a016d46b919db47",
+      "bytes": 940
+    },
+    "m16_5_season_summary.csv": {
+      "sha256": "f416e760bb259d21af0ca06363f83879ba56370943a76ac3dd0150421e9a2c66",
+      "bytes": 605
+    },
+    "m16_5_model_card.json": {
+      "sha256": "3819cfd60fd1ffdcb3b8b0ea0efd135cf11bd9428c0611b75a23d634f0908cc8",
+      "bytes": 7018
+    }
+  }
+}

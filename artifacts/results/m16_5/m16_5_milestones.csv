@@ -1,0 +1,4 @@
+scenario,node_id,qc_thresholds,rule,t_fs_utc,window,milestone,site_id,spatial_class,bin,bin_timestamp_utc,lead_h,value,health_ok_at_bin,detector,role,source
+TT_2017,HYD_TT_2017_k0,"n/a (HGB đọc chuỗi đo thô, không qua QC)",n/a,2017-10-10 22:00:00,"[t_FS - 72 h, t_FS] = bins [b - 432, b]",HGB_ON_FIRST,,,27653,2017-10-10 00:50:00+00:00,21.0,,,HGB_t27,SHADOW,"m16_5 (HGB m14_5, tau i = 27)"
+TT_2017,HYD_TT_2017_k0,"n/a (HGB đọc chuỗi đo thô, không qua QC)",n/a,2017-10-10 22:00:00,"[t_FS - 72 h, t_FS] = bins [b - 432, b]",HGB_ON_AT_T_FS,,,27779,2017-10-10 21:50:00+00:00,0.0,True,,HGB_t27,SHADOW,"m16_5 (HGB m14_5, tau i = 27)"
+TT_2017,HYD_TT_2017_k0,PLACEHOLDER_UNCALIBRATED,wsr,2017-10-10 22:00:00,"[t_FS - 72 h, t_FS] = bins [b - 432, b]",WSR_ON_FIRST,,,27726,2017-10-10 13:00:00+00:00,8.833333333333334,,False,"WSR (alarm thô, placeholder)",MAIN_RULE,m16_1_milestones.csv (chép nguyên dòng PLACEHOLDER_UNCALIBRATED)

@@ -78,3 +78,9 @@ Cửa sổ 7 ngày quanh t_FS (ô 27 270–28 283, 169 giờ). Nút dựng lại
 - Mỗi `page.goto` của `screens()` mở một phiên Streamlit mới, nên không tick được công tắc rồi giữ nó qua lần mở trang. `views/node.py` đọc `?hgb=1` ở lần chạy đầu của phiên để đặt công tắc bật (cùng cách `?step=` của trang Phát lại, `?scenario=` của thanh bên); `screens(shadow=True)` mở trang Nút bằng `nut?hgb=1`. Đây là cách thực hiện "tick công tắc trước khi đo" của D5; không đổi cách đo hay ngưỡng. Không có `?hgb=1` thì công tắc mặc định tắt.
 - G6 có hai phần trong một gate: phần trên `lews` (migrate hai lần, nạp, số dòng, mọi test `tests/db` trong lượt pytest PostgreSQL của G7, gồm test m16_4) và phần Docker (bước `docker`, D6). G6 PASS khi cả hai PASS. Như D2, `test_migrate_twice_applies_nothing_the_second_time` của m16_4 sẽ FAIL ở cả hai phần.
 - Bước dev "dựng trang Nút với công tắc bật" (plan mục 4) cần gói; nó được làm sau `build` và `mirror-data` chính thức, trước `gate`, và chỉ là kiểm hiển thị (không phải gate). Kết quả ghi ở D12.
+
+## D12. Build chính thức và kiểm dev trang Nút (25/11)
+
+- `build` một lần (log #00001–#00011): G1 PASS (79/79 SHA256, tên đặc trưng); G2 PASS (92 448 ô, 0 lệch, sai khác 0,0); G3 PASS (5 136 giờ, sai khác p lớn nhất 0,0; 24/24 dòng `HGB_t27`, `node_k` = 0 của `m14_5_select_main_episodes.csv` tái lập `detected` và `lead_h`; 21 dòng phát hiện).
+- `mirror-data`: 5 file gói sang `artifacts/results/m16_5/` với `m16_5_mirror_manifest.json`; `.gitattributes` có `artifacts/** -text`, nên clone giữ đúng byte.
+- Kiểm dev (không phải gate, không đặt `LEWS_DB_URL`): `pytest tests/dashboard/test_model_shadow.py -k "TestG4 or TT_2017 or default or replay or about"`: 14 passed. Trang Nút của `TT_2017` dựng được với công tắc bật và tắt, tầng HGB chỉ có khi bật.
