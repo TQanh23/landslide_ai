@@ -1,0 +1,3 @@
+m16_4a1 A1-D12 G5 diagnosis (not a gate; A1-G5 stays FAIL)
+parquet: rc 0, junit True, 382 passed, 55 skipped in 175.00s (0:02:55)
+postgresql: rc 0, junit True, 437 passed in 602.87s (0:10:02)

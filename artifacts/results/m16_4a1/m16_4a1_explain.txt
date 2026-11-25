@@ -1,0 +1,43 @@
+EXPLAIN (ANALYZE, BUFFERS) SELECT "scenario", "qc_thresholds", "rule", "node_id", "timestamp", "value_20", "value_40", "value_60", "value_tilt", "rain_10min", "rain_72h", "quality_flag_20", "quality_flag_40", "quality_flag_60", "quality_flag_tilt", "health_20", "health_40", "health_60", "health_tilt", "ws_xt60", "ws_M", "ws_score", "w1_score", "w1_alarm", "w3_score", "w3_alarm", "wsr_score", "wsr_alarm", "rain_ok", "health_ok", "temporal_class", "provenance", "transmission", "rain_provenance", "rain_source", "source_scenario", "stage" FROM mv_node_part WHERE scenario = 'TT_2017' AND qc_thresholds = 'CALIBRATED_THIRD_PARTY_M12_30' AND rule = 'wsr' AND node_id = 'HYD_TT_2017_k0' ORDER BY "timestamp"
+
+Gather Merge  (cost=15293.91..16703.11 rows=12078 width=362) (actual time=74.843..100.333 rows=30816 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=2083, temp read=1246 written=1248
+  ->  Sort  (cost=14293.88..14308.98 rows=6039 width=362) (actual time=28.383..32.300 rows=10272 loops=3)
+        Sort Key: "timestamp"
+        Sort Method: external merge  Disk: 9968kB
+        Buffers: shared hit=2083, temp read=1246 written=1248
+        Worker 0:  Sort Method: quicksort  Memory: 3006kB
+        Worker 1:  Sort Method: quicksort  Memory: 146kB
+        ->  Parallel Bitmap Heap Scan on mv_node_part  (cost=821.45..13914.63 rows=6039 width=362) (actual time=3.259..11.115 rows=10272 loops=3)
+              Recheck Cond: ((scenario = 'TT_2017'::text) AND (qc_thresholds = 'CALIBRATED_THIRD_PARTY_M12_30'::text) AND (rule = 'wsr'::text) AND (node_id = 'HYD_TT_2017_k0'::text))
+              Heap Blocks: exact=1334
+              Buffers: shared hit=2067
+              ->  Bitmap Index Scan on ux_mv_node_part_slice  (cost=0.00..817.83 rows=14494 width=0) (actual time=9.409..9.410 rows=30816 loops=1)
+                    Index Cond: ((scenario = 'TT_2017'::text) AND (qc_thresholds = 'CALIBRATED_THIRD_PARTY_M12_30'::text) AND (rule = 'wsr'::text) AND (node_id = 'HYD_TT_2017_k0'::text))
+                    Buffers: shared hit=357
+Planning Time: 0.185 ms
+Execution Time: 105.625 ms
+
+EXPLAIN (ANALYZE, BUFFERS) SELECT "scenario", "qc_thresholds", "rule", "node_id", "timestamp", "value_20", "value_40", "value_60", "value_tilt", "rain_10min", "rain_72h", "quality_flag_20", "quality_flag_40", "quality_flag_60", "quality_flag_tilt", "health_20", "health_40", "health_60", "health_tilt", "ws_xt60", "ws_M", "ws_score", "w1_score", "w1_alarm", "w3_score", "w3_alarm", "wsr_score", "wsr_alarm", "rain_ok", "health_ok", "temporal_class", "provenance", "transmission", "rain_provenance", "rain_source", "source_scenario", "stage" FROM mv_node_part WHERE scenario = 'TT_2017' AND qc_thresholds = 'PLACEHOLDER_UNCALIBRATED' AND rule = 'wsr' AND node_id = 'HYD_TT_2017_k0' ORDER BY "timestamp"
+
+Gather Merge  (cost=15333.88..16770.38 rows=12312 width=362) (actual time=108.892..137.209 rows=30816 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=2049, temp read=1255 written=1257
+  ->  Sort  (cost=14333.85..14349.24 rows=6156 width=362) (actual time=38.614..43.216 rows=10272 loops=3)
+        Sort Key: "timestamp"
+        Sort Method: external merge  Disk: 10040kB
+        Buffers: shared hit=2049, temp read=1255 written=1257
+        Worker 0:  Sort Method: quicksort  Memory: 571kB
+        Worker 1:  Sort Method: quicksort  Memory: 2534kB
+        ->  Parallel Bitmap Heap Scan on mv_node_part  (cost=837.74..13946.40 rows=6156 width=362) (actual time=3.630..13.340 rows=10272 loops=3)
+              Recheck Cond: ((scenario = 'TT_2017'::text) AND (qc_thresholds = 'PLACEHOLDER_UNCALIBRATED'::text) AND (rule = 'wsr'::text) AND (node_id = 'HYD_TT_2017_k0'::text))
+              Heap Blocks: exact=1337
+              Buffers: shared hit=2033
+              ->  Bitmap Index Scan on ux_mv_node_part_slice  (cost=0.00..834.04 rows=14775 width=0) (actual time=10.489..10.489 rows=30816 loops=1)
+                    Index Cond: ((scenario = 'TT_2017'::text) AND (qc_thresholds = 'PLACEHOLDER_UNCALIBRATED'::text) AND (rule = 'wsr'::text) AND (node_id = 'HYD_TT_2017_k0'::text))
+                    Buffers: shared hit=324
+Planning Time: 0.264 ms
+Execution Time: 143.018 ms

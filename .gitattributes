@@ -1,2 +1,3 @@
 artifacts/** -text
 data/raw/iot_physical/** -text
+db/migrations/*.sql text eol=lf

@@ -3,7 +3,8 @@
 Run from the repo root:  streamlit run src/dashboard/app.py
 Reads only the m16_1 data pack (artifacts/results/m16_1/, or M16_1_DATA_DIR); recomputes no detector or level.
 Experimental prototype on a local machine: the levels shown are display states, not warnings; the truth in the
-scenarios is model FS < 1, not a real landslide. No user input except the filters, no network service, no database.
+scenarios is model FS < 1, not a real landslide. No user input except the filters and no network service; data is
+read from the m16_1 pack or, when LEWS_DB_URL is set, from a read-only PostgreSQL copy of it (m16_4).
 """
 import sys
 import time

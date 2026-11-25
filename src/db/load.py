@@ -4,7 +4,8 @@
 2. check_pack(): the properties of plan section 0 (values repeated over QC dicts, rules and sites are identical, ...)
    and the uniqueness every table key needs. A failed check stops the load; no copy is picked.
 3. normalize(): one DataFrame per table, columns in table order.
-4. load(): one transaction: TRUNCATE every table, COPY every frame, count, ANALYZE, commit. Running it twice gives
+4. load(): one transaction: TRUNCATE every table, COPY every frame, count, REFRESH MATERIALIZED VIEW mv_node_part
+   (m16_4 A1) and count it, ANALYZE, commit. Running it twice gives
    the same content. The pack (parquet with SHA256) stays the source; the database stores values, computes none.
 
 Run from the repo root:  python -m src.db.load            (full pack)
@@ -44,6 +45,7 @@ PLAN_TIMELINE_ROWS = 697366
 TABLES = ["scenario", "qc_config", "run", "site", "node", "placement", "sensor", "reading", "node_rain", "qc_result",
           "node_state", "site_level", "episode", "milestone", "model_truth"]
 CHUNK = 100_000
+MV = "mv_node_part"  # m16_4 A1 (003_mv_node_part.sql): one row per node_state row, refreshed by every load
 
 
 def sha256(path) -> str:
@@ -250,8 +252,12 @@ def load(eng=None, only=None) -> dict:
             bad = {t: (counts[t], len(frames[t])) for t in TABLES if counts[t] != len(frames[t])}
             if bad:
                 raise RuntimeError(f"row counts after COPY differ from the frames (rolled back): {bad}")
+            cur.execute(f"REFRESH MATERIALIZED VIEW {MV}")  # m16_4 A1: stored join, never skipped
+            n_mv = cur.execute(f"SELECT count(*) FROM {MV}").fetchone()[0]
+            if n_mv != counts["node_state"]:
+                raise RuntimeError(f"{MV} has {n_mv} rows, node_state {counts['node_state']} (rolled back)")
             cur.execute("ANALYZE")
-    return {"counts": counts, "checks": checks, "pack_dir": str(p["dir"]), "only": only}
+    return {"counts": counts, MV: n_mv, "checks": checks, "pack_dir": str(p["dir"]), "only": only}
 
 
 if __name__ == "__main__":
@@ -259,4 +265,4 @@ if __name__ == "__main__":
     ap.add_argument("--dev", action="store_true", help=f"load only {DEV_ONLY}")
     a = ap.parse_args()
     r = load(only=DEV_ONLY if a.dev else None)
-    print(f"load: {len(r['checks'])} pack checks PASS; rows {r['counts']}")
+    print(f"load: {len(r['checks'])} pack checks PASS; rows {r['counts']}; {MV} refreshed, {r[MV]} rows")

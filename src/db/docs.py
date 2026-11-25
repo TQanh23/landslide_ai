@@ -20,7 +20,7 @@ KIND = {"p": "PRIMARY KEY", "f": "FOREIGN KEY", "u": "UNIQUE", "c": "CHECK"}
 def catalog(eng) -> dict:
     q = {"rel": """SELECT c.oid, c.relname, c.relkind, obj_description(c.oid, 'pg_class') AS comment
                    FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-                   WHERE n.nspname = 'public' AND c.relkind IN ('r', 'v')""",
+                   WHERE n.nspname = 'public' AND c.relkind IN ('r', 'v', 'm')""",
          "col": """SELECT a.attrelid AS oid, a.attnum, a.attname, format_type(a.atttypid, a.atttypmod) AS type,
                           a.attnotnull, col_description(a.attrelid, a.attnum) AS comment
                    FROM pg_attribute a JOIN pg_class c ON c.oid = a.attrelid
@@ -39,9 +39,9 @@ def catalog(eng) -> dict:
             x["indexes"] = [i for i in r["idx"] if i["tablename"] == name]
             x["rows"] = conn.execute(text(f'SELECT count(*) FROM "{name}"')).scalar_one() if x["relkind"] == "r" else None
             x["view_def"] = (conn.execute(text("SELECT pg_get_viewdef(CAST(:o AS oid), true)"), {"o": x["oid"]}).scalar_one()
-                             if x["relkind"] == "v" else None)
+                             if x["relkind"] in ("v", "m") else None)  # m: materialized view (m16_4 A1)
     tables = [n for n in ORDER if n in rel] + sorted(n for n, x in rel.items() if x["relkind"] == "r" and n not in ORDER)
-    views = sorted(n for n, x in rel.items() if x["relkind"] == "v")
+    views = sorted(n for n, x in rel.items() if x["relkind"] in ("v", "m"))
     return {"rel": rel, "tables": tables, "views": views}
 
 
@@ -101,8 +101,11 @@ def dictionary(cat) -> str:
         out += ["", "Chỉ mục:", ""] + [f"- `{i['indexname']}`: `{i['indexdef']}`" for i in t["indexes"]] + [""]
     for n in cat["views"]:
         v = cat["rel"][n]
-        out += [f"## View `{n}`", "", v["comment"] or "", "", "| Cột | Kiểu |", "| --- | --- |"]
+        kind = "Materialized view" if v["relkind"] == "m" else "View"
+        out += [f"## {kind} `{n}`", "", v["comment"] or "", "", "| Cột | Kiểu |", "| --- | --- |"]
         out += [f"| `{c['attname']}` | {c['type']} |" for c in v["columns"]]
+        if v["indexes"]:
+            out += ["", "Chỉ mục:", ""] + [f"- `{i['indexname']}`: `{i['indexdef']}`" for i in v["indexes"]]
         out += ["", "Định nghĩa:", "", "```sql", v["view_def"].strip(), "```", ""]
     return "\n".join(out)
 

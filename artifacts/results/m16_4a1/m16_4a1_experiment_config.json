@@ -1,0 +1,48 @@
+{
+  "stage": "official",
+  "plan_commit": "d9e443a",
+  "deviations_commit": "d138edb",
+  "database": "lews",
+  "postgresql_server_version": "16.15",
+  "public_relations_before_migrate": 0,
+  "load_only": null,
+  "pack_dir": "D:\\landslide_ai\\artifacts\\results\\m16_1",
+  "page_limit_s": 5.0,
+  "plan_rows": {
+    "scenario": 3,
+    "qc_config": 2,
+    "run": 10,
+    "site": 6,
+    "node": 6,
+    "placement": 12,
+    "sensor": 24,
+    "reading": 260012,
+    "node_rain": 56736,
+    "qc_result": 520024,
+    "node_state": 243478,
+    "site_level": 680832,
+    "episode": 63,
+    "milestone": 14,
+    "model_truth": 5136
+  },
+  "plan_timeline_rows": 697366,
+  "mv_rows": 243478,
+  "m16_4_migration_sha256": {
+    "001_init.sql": "1d590b27e8e024299c4b719acfc2d78bfe37c80c57b18e38fb71529a417bb306",
+    "002_views.sql": "ec383f91604df1d4d84175f6e9cc1a94726f4f2a537db2d7a49c0427284d8ada"
+  },
+  "slice_timing": {
+    "slice": [
+      "TT_2017",
+      "wsr",
+      "HYD_TT_2017_k0"
+    ],
+    "repeats_per_qc": 5
+  },
+  "m16_4_g4_postgresql_s": {
+    "map": 5.38,
+    "node": 5.24,
+    "replay": 6.35,
+    "about": 2.6
+  }
+}

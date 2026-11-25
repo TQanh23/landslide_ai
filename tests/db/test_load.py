@@ -33,10 +33,10 @@ def test_g1_row_counts_equal_the_plan(eng, loaded):
 
 def test_load_twice_gives_the_same_content(eng, loaded):
     with eng.connect() as c:
-        before = {t: digest(c, t) for t in L.TABLES}
+        before = {t: digest(c, t) for t in L.TABLES + [L.MV]}
     again = L.load(eng)
     with eng.connect() as c:
-        after = {t: digest(c, t) for t in L.TABLES}
+        after = {t: digest(c, t) for t in L.TABLES + [L.MV]}
     assert again["counts"] == loaded["counts"] and after == before
 
 
