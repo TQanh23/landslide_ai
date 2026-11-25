@@ -329,7 +329,7 @@ def docker():
     refreshed = "mv_node_part refreshed, 243478 rows" in txt
     g6.update(gate_id="A1_G6_DOCKER", status="PASS" if g6["status"] == "PASS" and applied and refreshed else "FAIL")
     g6["observed"].update(loader_applied_001_003=applied, loader_refreshed_mv_243478=refreshed)
-    g["gates"] = sorted([x for x in g["gates"] if x["gate_id"] != "A1_G6_DOCKER"], key=lambda x: x["gate_id"])
+    g["gates"] = sorted([x for x in g["gates"] if x is g6 or x["gate_id"] != "A1_G6_DOCKER"], key=lambda x: x["gate_id"])
     g["overall_status"] = "PASS" if all(x["status"] == "PASS" for x in g["gates"]) and g["order_ok"] else "FAIL"
     g["conclusion"] = label(g["gates"])
     M.write_text(gp, json.dumps(g, indent=2, ensure_ascii=False, default=str) + "\n")
