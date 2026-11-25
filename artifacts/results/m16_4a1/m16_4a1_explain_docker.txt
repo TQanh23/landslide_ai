@@ -1,0 +1,329 @@
+m16_4a1 A1-D11 step 3a: EXPLAIN in the db container (note, not a gate)
+clone /d/lews_g6/explain_759623103; HEAD 8e65e070dd60dcee58bb7236013d3bc6fbc363ae; start 2026-11-25T04:52:21Z
+
+## docker compose up -d --build (last lines)
+up rc 0
+ Container lews-dashboard-1 Creating 
+ Container lews-dashboard-1 Created 
+ Container lews-db-1 Starting 
+ Container lews-db-1 Started 
+ Container lews-db-1 Waiting 
+ Container lews-db-1 Healthy 
+ Container lews-loader-1 Starting 
+ Container lews-loader-1 Started 
+ Container lews-loader-1 Waiting 
+ Container lews-loader-1 Exited 
+ Container lews-dashboard-1 Starting 
+ Container lews-dashboard-1 Started 
+loader: exited 0
+loader-1  | 2026-11-25 04:52:41.993 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | 2026-11-25 04:52:41.994 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | 2026-11-25 04:52:42.177 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+loader-1  | load: 21 pack checks PASS; rows {'scenario': 3, 'qc_config': 2, 'run': 10, 'site': 6, 'node': 6, 'placement': 12, 'sensor': 24, 'reading': 260012, 'node_rain': 56736, 'qc_result': 520024, 'node_state': 243478, 'site_level': 680832, 'episode': 63, 'milestone': 14, 'model_truth': 5136}; mv_node_part refreshed, 243478 rows
+
+## df -h /dev/shm (db)
+df: 'D:/Git/dev/shm': No such file or directory
+
+## settings
+max_parallel_workers_per_gather = 2
+max_parallel_workers = 8
+work_mem = 4MB
+shared_buffers = 128MB
+
+## pg_get_viewdef('mv_node_part'::regclass, true)
+ SELECT ns.run_id,
+    r.scenario_id AS scenario,
+    r.qc_config_id AS qc_thresholds,
+    r.rule,
+    ns.node_id,
+    ns.ts_utc AS "timestamp",
+    d20.value AS value_20,
+    d40.value AS value_40,
+    d60.value AS value_60,
+    dtl.value AS value_tilt,
+    nr.rain_10min,
+    nr.rain_72h,
+    q20.quality_flag AS quality_flag_20,
+    q40.quality_flag AS quality_flag_40,
+    q60.quality_flag AS quality_flag_60,
+    qtl.quality_flag AS quality_flag_tilt,
+    q20.health AS health_20,
+    q40.health AS health_40,
+    q60.health AS health_60,
+    qtl.health AS health_tilt,
+    ns.ws_xt60,
+    ns.ws_m AS "ws_M",
+    ns.ws_score,
+    ns.w1_score,
+    ns.w1_alarm,
+    ns.w3_score,
+    ns.w3_alarm,
+    ns.wsr_score,
+    ns.wsr_alarm,
+    ns.rain_ok,
+    ns.health_ok,
+    ns.temporal_class,
+    n.provenance,
+    sc.transmission,
+    sc.rain_provenance,
+    sc.rain_source,
+    sc.source_scenario,
+    r.stage
+   FROM node_state ns
+     JOIN run r ON r.run_id = ns.run_id
+     JOIN scenario sc ON sc.scenario_id = r.scenario_id
+     JOIN node n ON n.node_id = ns.node_id
+     LEFT JOIN ( SELECT se.node_id,
+            x.ts_utc,
+            x.value
+           FROM sensor se
+             JOIN reading x ON x.sensor_id = se.sensor_id
+          WHERE se.channel = '20'::text) d20 ON d20.node_id = ns.node_id AND d20.ts_utc = ns.ts_utc
+     LEFT JOIN ( SELECT se.node_id,
+            x.ts_utc,
+            x.value
+           FROM sensor se
+             JOIN reading x ON x.sensor_id = se.sensor_id
+          WHERE se.channel = '40'::text) d40 ON d40.node_id = ns.node_id AND d40.ts_utc = ns.ts_utc
+     LEFT JOIN ( SELECT se.node_id,
+            x.ts_utc,
+            x.value
+           FROM sensor se
+             JOIN reading x ON x.sensor_id = se.sensor_id
+          WHERE se.channel = '60'::text) d60 ON d60.node_id = ns.node_id AND d60.ts_utc = ns.ts_utc
+     LEFT JOIN ( SELECT se.node_id,
+            x.ts_utc,
+            x.value
+           FROM sensor se
+             JOIN reading x ON x.sensor_id = se.sensor_id
+          WHERE se.channel = 'tilt'::text) dtl ON dtl.node_id = ns.node_id AND dtl.ts_utc = ns.ts_utc
+     LEFT JOIN ( SELECT se.node_id,
+            x.qc_config_id,
+            x.ts_utc,
+            x.quality_flag,
+            x.health
+           FROM sensor se
+             JOIN qc_result x ON x.sensor_id = se.sensor_id
+          WHERE se.channel = '20'::text) q20 ON q20.node_id = ns.node_id AND q20.qc_config_id = r.qc_config_id AND q20.ts_utc = ns.ts_utc
+     LEFT JOIN ( SELECT se.node_id,
+            x.qc_config_id,
+            x.ts_utc,
+            x.quality_flag,
+            x.health
+           FROM sensor se
+             JOIN qc_result x ON x.sensor_id = se.sensor_id
+          WHERE se.channel = '40'::text) q40 ON q40.node_id = ns.node_id AND q40.qc_config_id = r.qc_config_id AND q40.ts_utc = ns.ts_utc
+     LEFT JOIN ( SELECT se.node_id,
+            x.qc_config_id,
+            x.ts_utc,
+            x.quality_flag,
+            x.health
+           FROM sensor se
+             JOIN qc_result x ON x.sensor_id = se.sensor_id
+          WHERE se.channel = '60'::text) q60 ON q60.node_id = ns.node_id AND q60.qc_config_id = r.qc_config_id AND q60.ts_utc = ns.ts_utc
+     LEFT JOIN ( SELECT se.node_id,
+            x.qc_config_id,
+            x.ts_utc,
+            x.quality_flag,
+            x.health
+           FROM sensor se
+             JOIN qc_result x ON x.sensor_id = se.sensor_id
+          WHERE se.channel = 'tilt'::text) qtl ON qtl.node_id = ns.node_id AND qtl.qc_config_id = r.qc_config_id AND qtl.ts_utc = ns.ts_utc
+     LEFT JOIN node_rain nr ON nr.node_id = ns.node_id AND nr.ts_utc = ns.ts_utc
+
+## EXPLAIN (VERBOSE, SETTINGS)
+Gather  (cost=67138.28..136642.63 rows=243478 width=361)
+  Output: ns.run_id, r.scenario_id, r.qc_config_id, r.rule, ns.node_id, ns.ts_utc, x.value, x_1.value, x_2.value, x_3.value, nr.rain_10min, nr.rain_72h, x_4.quality_flag, x_5.quality_flag, x_6.quality_flag, x_7.quality_flag, x_4.health, x_5.health, x_6.health, x_7.health, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, n.provenance, sc.transmission, sc.rain_provenance, sc.rain_source, sc.source_scenario, r.stage
+  Workers Planned: 2
+  ->  Hash Left Join  (cost=66138.28..111294.83 rows=101449 width=361)
+        Output: ns.run_id, r.scenario_id, r.qc_config_id, r.rule, ns.node_id, ns.ts_utc, x.value, x_1.value, x_2.value, x_3.value, nr.rain_10min, nr.rain_72h, x_4.quality_flag, x_5.quality_flag, x_6.quality_flag, x_7.quality_flag, x_4.health, x_5.health, x_6.health, x_7.health, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, n.provenance, sc.transmission, sc.rain_provenance, sc.rain_source, sc.source_scenario, r.stage
+        Inner Unique: true
+        Hash Cond: ((ns.node_id = nr.node_id) AND (ns.ts_utc = nr.ts_utc))
+        ->  Parallel Hash Left Join  (cost=64267.88..108891.81 rows=101449 width=345)
+              Output: ns.run_id, ns.node_id, ns.ts_utc, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, x_1.value, x.value, r.scenario_id, r.qc_config_id, r.rule, r.stage, sc.transmission, sc.rain_provenance, sc.rain_source, sc.source_scenario, n.provenance, x_5.quality_flag, x_5.health, x_4.quality_flag, x_4.health, x_3.value, x_2.value, x_7.quality_flag, x_7.health, x_6.quality_flag, x_6.health
+              Hash Cond: ((ns.node_id = se_6.node_id) AND (r.qc_config_id = x_6.qc_config_id) AND (ns.ts_utc = x_6.ts_utc))
+              ->  Parallel Hash Left Join  (cost=53298.57..91673.70 rows=101449 width=333)
+                    Output: ns.run_id, ns.node_id, ns.ts_utc, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, x_1.value, x.value, r.scenario_id, r.qc_config_id, r.rule, r.stage, sc.transmission, sc.rain_provenance, sc.rain_source, sc.source_scenario, n.provenance, x_5.quality_flag, x_5.health, x_4.quality_flag, x_4.health, x_3.value, x_2.value, x_7.quality_flag, x_7.health
+                    Hash Cond: ((ns.node_id = se_7.node_id) AND (r.qc_config_id = x_7.qc_config_id) AND (ns.ts_utc = x_7.ts_utc))
+                    ->  Parallel Hash Left Join  (cost=42329.25..74455.59 rows=101449 width=321)
+                          Output: ns.run_id, ns.node_id, ns.ts_utc, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, x_1.value, x.value, r.scenario_id, r.qc_config_id, r.rule, r.stage, sc.transmission, sc.rain_provenance, sc.rain_source, sc.source_scenario, n.provenance, x_5.quality_flag, x_5.health, x_4.quality_flag, x_4.health, x_3.value, x_2.value
+                          Hash Cond: ((ns.node_id = se_2.node_id) AND (ns.ts_utc = x_2.ts_utc))
+                          ->  Parallel Hash Left Join  (cost=37232.45..66084.24 rows=101449 width=313)
+                                Output: ns.run_id, ns.node_id, ns.ts_utc, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, x_1.value, x.value, r.scenario_id, r.qc_config_id, r.rule, r.stage, sc.transmission, sc.rain_provenance, sc.rain_source, sc.source_scenario, n.provenance, x_5.quality_flag, x_5.health, x_4.quality_flag, x_4.health, x_3.value
+                                Hash Cond: ((ns.node_id = se_3.node_id) AND (ns.ts_utc = x_3.ts_utc))
+                                ->  Parallel Hash Left Join  (cost=32135.65..57712.90 rows=101449 width=305)
+                                      Output: ns.run_id, ns.node_id, ns.ts_utc, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, x_1.value, x.value, r.scenario_id, r.qc_config_id, r.rule, r.stage, sc.transmission, sc.rain_provenance, sc.rain_source, sc.source_scenario, n.provenance, x_5.quality_flag, x_5.health, x_4.quality_flag, x_4.health
+                                      Hash Cond: ((ns.node_id = se_4.node_id) AND (r.qc_config_id = x_4.qc_config_id) AND (ns.ts_utc = x_4.ts_utc))
+                                      ->  Parallel Hash Left Join  (cost=21166.34..40494.79 rows=101449 width=293)
+                                            Output: ns.run_id, ns.node_id, ns.ts_utc, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, x_1.value, x.value, r.scenario_id, r.qc_config_id, r.rule, r.stage, sc.transmission, sc.rain_provenance, sc.rain_source, sc.source_scenario, n.provenance, x_5.quality_flag, x_5.health
+                                            Hash Cond: ((ns.node_id = se_5.node_id) AND (r.qc_config_id = x_5.qc_config_id) AND (ns.ts_utc = x_5.ts_utc))
+                                            ->  Hash Join  (cost=10197.03..23276.68 rows=101449 width=281)
+                                                  Output: ns.run_id, ns.node_id, ns.ts_utc, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, x_1.value, x.value, r.scenario_id, r.qc_config_id, r.rule, r.stage, sc.transmission, sc.rain_provenance, sc.rain_source, sc.source_scenario, n.provenance
+                                                  Inner Unique: true
+                                                  Hash Cond: (ns.node_id = n.node_id)
+                                                  ->  Hash Join  (cost=10195.89..22821.14 rows=101449 width=264)
+                                                        Output: ns.run_id, ns.node_id, ns.ts_utc, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, x_1.value, x.value, r.scenario_id, r.qc_config_id, r.rule, r.stage, sc.transmission, sc.rain_provenance, sc.rain_source, sc.source_scenario
+                                                        Inner Unique: true
+                                                        Hash Cond: (r.scenario_id = sc.scenario_id)
+                                                        ->  Hash Join  (cost=10194.83..22177.56 rows=101449 width=142)
+                                                              Output: ns.run_id, ns.node_id, ns.ts_utc, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, x_1.value, x.value, r.scenario_id, r.qc_config_id, r.rule, r.stage
+                                                              Inner Unique: true
+                                                              Hash Cond: (ns.run_id = r.run_id)
+                                                              ->  Parallel Hash Left Join  (cost=10193.60..21797.17 rows=101449 width=95)
+                                                                    Output: ns.run_id, ns.node_id, ns.ts_utc, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, x_1.value, x.value
+                                                                    Hash Cond: ((ns.node_id = se.node_id) AND (ns.ts_utc = x.ts_utc))
+                                                                    ->  Parallel Hash Left Join  (cost=5096.80..13425.83 rows=101449 width=87)
+                                                                          Output: ns.run_id, ns.node_id, ns.ts_utc, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class, x_1.value
+                                                                          Hash Cond: ((ns.node_id = se_1.node_id) AND (ns.ts_utc = x_1.ts_utc))
+                                                                          ->  Parallel Seq Scan on public.node_state ns  (cost=0.00..5054.49 rows=101449 width=79)
+                                                                                Output: ns.run_id, ns.scenario_id, ns.node_id, ns.ts_utc, ns.ws_xt60, ns.ws_m, ns.ws_score, ns.w1_score, ns.w1_alarm, ns.w3_score, ns.w3_alarm, ns.wsr_score, ns.wsr_alarm, ns.rain_ok, ns.health_ok, ns.temporal_class
+                                                                          ->  Parallel Hash  (cost=4523.25..4523.25 rows=38237 width=24)
+                                                                                Output: se_1.node_id, x_1.value, x_1.ts_utc
+                                                                                ->  Hash Join  (cost=1.38..4523.25 rows=38237 width=24)
+                                                                                      Output: se_1.node_id, x_1.value, x_1.ts_utc
+                                                                                      Inner Unique: true
+                                                                                      Hash Cond: (x_1.sensor_id = se_1.sensor_id)
+                                                                                      ->  Parallel Seq Scan on public.reading x_1  (cost=0.00..4049.48 rows=152948 width=44)
+                                                                                            Output: x_1.sensor_id, x_1.ts_utc, x_1.value
+                                                                                      ->  Hash  (cost=1.30..1.30 rows=6 width=33)
+                                                                                            Output: se_1.sensor_id, se_1.node_id
+                                                                                            ->  Seq Scan on public.sensor se_1  (cost=0.00..1.30 rows=6 width=33)
+                                                                                                  Output: se_1.sensor_id, se_1.node_id
+                                                                                                  Filter: (se_1.channel = '40'::text)
+                                                                    ->  Parallel Hash  (cost=4523.25..4523.25 rows=38237 width=24)
+                                                                          Output: se.node_id, x.value, x.ts_utc
+                                                                          ->  Hash Join  (cost=1.38..4523.25 rows=38237 width=24)
+                                                                                Output: se.node_id, x.value, x.ts_utc
+                                                                                Inner Unique: true
+                                                                                Hash Cond: (x.sensor_id = se.sensor_id)
+                                                                                ->  Parallel Seq Scan on public.reading x  (cost=0.00..4049.48 rows=152948 width=44)
+                                                                                      Output: x.sensor_id, x.ts_utc, x.value
+                                                                                ->  Hash  (cost=1.30..1.30 rows=6 width=33)
+                                                                                      Output: se.sensor_id, se.node_id
+                                                                                      ->  Seq Scan on public.sensor se  (cost=0.00..1.30 rows=6 width=33)
+                                                                                            Output: se.sensor_id, se.node_id
+                                                                                            Filter: (se.channel = '20'::text)
+                                                              ->  Hash  (cost=1.10..1.10 rows=10 width=49)
+                                                                    Output: r.scenario_id, r.qc_config_id, r.rule, r.stage, r.run_id
+                                                                    ->  Seq Scan on public.run r  (cost=0.00..1.10 rows=10 width=49)
+                                                                          Output: r.scenario_id, r.qc_config_id, r.rule, r.stage, r.run_id
+                                                        ->  Hash  (cost=1.03..1.03 rows=3 width=130)
+                                                              Output: sc.transmission, sc.rain_provenance, sc.rain_source, sc.source_scenario, sc.scenario_id
+                                                              ->  Seq Scan on public.scenario sc  (cost=0.00..1.03 rows=3 width=130)
+                                                                    Output: sc.transmission, sc.rain_provenance, sc.rain_source, sc.source_scenario, sc.scenario_id
+                                                  ->  Hash  (cost=1.06..1.06 rows=6 width=25)
+                                                        Output: n.provenance, n.node_id
+                                                        ->  Seq Scan on public.node n  (cost=0.00..1.06 rows=6 width=25)
+                                                              Output: n.provenance, n.node_id
+                                            ->  Parallel Hash  (cost=10021.36..10021.36 rows=54169 width=55)
+                                                  Output: se_5.node_id, x_5.quality_flag, x_5.health, x_5.qc_config_id, x_5.ts_utc
+                                                  ->  Hash Join  (cost=1.38..10021.36 rows=54169 width=55)
+                                                        Output: se_5.node_id, x_5.quality_flag, x_5.health, x_5.qc_config_id, x_5.ts_utc
+                                                        Inner Unique: true
+                                                        Hash Cond: (x_5.sensor_id = se_5.sensor_id)
+                                                        ->  Parallel Seq Scan on public.qc_result x_5  (cost=0.00..9350.77 rows=216677 width=75)
+                                                              Output: x_5.qc_config_id, x_5.sensor_id, x_5.ts_utc, x_5.quality_flag, x_5.health
+                                                        ->  Hash  (cost=1.30..1.30 rows=6 width=33)
+                                                              Output: se_5.sensor_id, se_5.node_id
+                                                              ->  Seq Scan on public.sensor se_5  (cost=0.00..1.30 rows=6 width=33)
+                                                                    Output: se_5.sensor_id, se_5.node_id
+                                                                    Filter: (se_5.channel = '40'::text)
+                                      ->  Parallel Hash  (cost=10021.36..10021.36 rows=54169 width=55)
+                                            Output: se_4.node_id, x_4.quality_flag, x_4.health, x_4.qc_config_id, x_4.ts_utc
+                                            ->  Hash Join  (cost=1.38..10021.36 rows=54169 width=55)
+                                                  Output: se_4.node_id, x_4.quality_flag, x_4.health, x_4.qc_config_id, x_4.ts_utc
+                                                  Inner Unique: true
+                                                  Hash Cond: (x_4.sensor_id = se_4.sensor_id)
+                                                  ->  Parallel Seq Scan on public.qc_result x_4  (cost=0.00..9350.77 rows=216677 width=75)
+                                                        Output: x_4.qc_config_id, x_4.sensor_id, x_4.ts_utc, x_4.quality_flag, x_4.health
+                                                  ->  Hash  (cost=1.30..1.30 rows=6 width=33)
+                                                        Output: se_4.sensor_id, se_4.node_id
+                                                        ->  Seq Scan on public.sensor se_4  (cost=0.00..1.30 rows=6 width=33)
+                                                              Output: se_4.sensor_id, se_4.node_id
+                                                              Filter: (se_4.channel = '20'::text)
+                                ->  Parallel Hash  (cost=4523.25..4523.25 rows=38237 width=24)
+                                      Output: se_3.node_id, x_3.value, x_3.ts_utc
+                                      ->  Hash Join  (cost=1.38..4523.25 rows=38237 width=24)
+                                            Output: se_3.node_id, x_3.value, x_3.ts_utc
+                                            Inner Unique: true
+                                            Hash Cond: (x_3.sensor_id = se_3.sensor_id)
+                                            ->  Parallel Seq Scan on public.reading x_3  (cost=0.00..4049.48 rows=152948 width=44)
+                                                  Output: x_3.sensor_id, x_3.ts_utc, x_3.value
+                                            ->  Hash  (cost=1.30..1.30 rows=6 width=33)
+                                                  Output: se_3.sensor_id, se_3.node_id
+                                                  ->  Seq Scan on public.sensor se_3  (cost=0.00..1.30 rows=6 width=33)
+                                                        Output: se_3.sensor_id, se_3.node_id
+                                                        Filter: (se_3.channel = 'tilt'::text)
+                          ->  Parallel Hash  (cost=4523.25..4523.25 rows=38237 width=24)
+                                Output: se_2.node_id, x_2.value, x_2.ts_utc
+                                ->  Hash Join  (cost=1.38..4523.25 rows=38237 width=24)
+                                      Output: se_2.node_id, x_2.value, x_2.ts_utc
+                                      Inner Unique: true
+                                      Hash Cond: (x_2.sensor_id = se_2.sensor_id)
+                                      ->  Parallel Seq Scan on public.reading x_2  (cost=0.00..4049.48 rows=152948 width=44)
+                                            Output: x_2.sensor_id, x_2.ts_utc, x_2.value
+                                      ->  Hash  (cost=1.30..1.30 rows=6 width=33)
+                                            Output: se_2.sensor_id, se_2.node_id
+                                            ->  Seq Scan on public.sensor se_2  (cost=0.00..1.30 rows=6 width=33)
+                                                  Output: se_2.sensor_id, se_2.node_id
+                                                  Filter: (se_2.channel = '60'::text)
+                    ->  Parallel Hash  (cost=10021.36..10021.36 rows=54169 width=55)
+                          Output: se_7.node_id, x_7.quality_flag, x_7.health, x_7.qc_config_id, x_7.ts_utc
+                          ->  Hash Join  (cost=1.38..10021.36 rows=54169 width=55)
+                                Output: se_7.node_id, x_7.quality_flag, x_7.health, x_7.qc_config_id, x_7.ts_utc
+                                Inner Unique: true
+                                Hash Cond: (x_7.sensor_id = se_7.sensor_id)
+                                ->  Parallel Seq Scan on public.qc_result x_7  (cost=0.00..9350.77 rows=216677 width=75)
+                                      Output: x_7.qc_config_id, x_7.sensor_id, x_7.ts_utc, x_7.quality_flag, x_7.health
+                                ->  Hash  (cost=1.30..1.30 rows=6 width=33)
+                                      Output: se_7.sensor_id, se_7.node_id
+                                      ->  Seq Scan on public.sensor se_7  (cost=0.00..1.30 rows=6 width=33)
+                                            Output: se_7.sensor_id, se_7.node_id
+                                            Filter: (se_7.channel = 'tilt'::text)
+              ->  Parallel Hash  (cost=10021.36..10021.36 rows=54169 width=55)
+                    Output: se_6.node_id, x_6.quality_flag, x_6.health, x_6.qc_config_id, x_6.ts_utc
+                    ->  Hash Join  (cost=1.38..10021.36 rows=54169 width=55)
+                          Output: se_6.node_id, x_6.quality_flag, x_6.health, x_6.qc_config_id, x_6.ts_utc
+                          Inner Unique: true
+                          Hash Cond: (x_6.sensor_id = se_6.sensor_id)
+                          ->  Parallel Seq Scan on public.qc_result x_6  (cost=0.00..9350.77 rows=216677 width=75)
+                                Output: x_6.qc_config_id, x_6.sensor_id, x_6.ts_utc, x_6.quality_flag, x_6.health
+                          ->  Hash  (cost=1.30..1.30 rows=6 width=33)
+                                Output: se_6.sensor_id, se_6.node_id
+                                ->  Seq Scan on public.sensor se_6  (cost=0.00..1.30 rows=6 width=33)
+                                      Output: se_6.sensor_id, se_6.node_id
+                                      Filter: (se_6.channel = '60'::text)
+        ->  Hash  (cost=1019.36..1019.36 rows=56736 width=35)
+              Output: nr.rain_10min, nr.rain_72h, nr.node_id, nr.ts_utc
+              ->  Seq Scan on public.node_rain nr  (cost=0.00..1019.36 rows=56736 width=35)
+                    Output: nr.rain_10min, nr.rain_72h, nr.node_id, nr.ts_utc
+JIT:
+  Functions: 214
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+
+end 2026-11-25T04:53:53Z
+
+## docker compose down -v --remove-orphans
+ Container lews-dashboard-1 Stopping 
+ Container lews-dashboard-1 Stopped 
+ Container lews-dashboard-1 Removing 
+ Container lews-dashboard-1 Removed 
+ Container lews-loader-1 Stopping 
+ Container lews-loader-1 Stopped 
+ Container lews-loader-1 Removing 
+ Container lews-loader-1 Removed 
+ Container lews-db-1 Stopping 
+ Container lews-db-1 Stopped 
+ Container lews-db-1 Removing 
+ Container lews-db-1 Removed 
+ Network lews_default Removing 
+ Volume lews_lews_pgdata Removing 
+ Volume lews_lews_pgdata Removed 
+ Network lews_default Removed 
+done; clone removed: yes
+
+## df -h /dev/shm (db), measured again: the first df above was rewritten by Git Bash path conversion; db service only (no build, no load), clone of 8e65e07, 2026-11-25T04:55:06Z
+up db rc 0
+Filesystem      Size  Used Avail Use% Mounted on
+shm             256M  1.1M  255M   1% /dev/shm
+down -v rc 0

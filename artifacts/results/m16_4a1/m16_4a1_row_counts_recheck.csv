@@ -1,0 +1,18 @@
+table,rows,plan_rows,pass
+scenario,3,3,True
+qc_config,2,2,True
+run,10,10,True
+site,6,6,True
+node,6,6,True
+placement,12,12,True
+sensor,24,24,True
+reading,260012,260012,True
+node_rain,56736,56736,True
+qc_result,520024,520024,True
+node_state,243478,243478,True
+site_level,680832,680832,True
+episode,63,63,True
+milestone,14,14,True
+model_truth,5136,5136,True
+v_node_timeline,697366,697366,True
+mv_node_part (ispopulated True),243478,243478,True
