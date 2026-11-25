@@ -1,4 +1,5 @@
 """m16_4: migrations, comments, and CHECK lists equal to their sources (so the schema cannot drift from the code)."""
+import hashlib
 import re
 
 import pytest
@@ -41,7 +42,11 @@ def test_migrate_twice_applies_nothing_the_second_time(eng, loaded):
     assert M.migrate(eng) == []
     with eng.connect() as c:
         got = dict(c.execute(text("SELECT version, sha256 FROM schema_migrations")).fetchall())
-    assert set(got) == {f.name for f in M.files()} == {"001_init.sql", "002_views.sql", "003_mv_node_part.sql"}
+    files = M.files()
+    assert files
+    assert len({f.name for f in files}) == len(files)
+    assert set(got) == {f.name for f in files}  # every file applied, no extra record (m16_5 D15: no fixed list)
+    assert got == {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in files}  # as migrate() hashes
 
 
 def test_migrate_stops_when_an_applied_file_changed(eng, loaded, tmp_path, monkeypatch):
