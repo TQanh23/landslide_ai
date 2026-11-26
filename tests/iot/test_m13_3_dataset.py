@@ -87,3 +87,21 @@ def test_hydrus_mapped_at_read_time_with_suction_negative():
         ths = m["bot_ths"] if m["layered"] and d > m["boundary_cm"] else m["top_ths"]
         sel = df[f"vwc_m3m3_{d}cm_true"] < ths - 0.01
         assert (df.loc[sel, f"psi_kpa_{d}cm_true"] < 0).all()
+
+
+@pytest.mark.skipif(not BUILT, reason="results/m13_3 not built")
+@pytest.mark.parametrize("sid", ["H_col_0028", "H_col_0005"])  # one of the 26 D18 columns, one column without flags
+def test_psi_sign_flag_is_bool_and_follows_the_g4_rule(sid):
+    st = pd.read_parquet(os.path.join(DS.OUT, DS.SERIES))
+    m = st[st["series_id"] == sid].iloc[0]
+    if not os.path.exists(m["source_path"]):
+        pytest.skip("results/pwp3_1/sim absent")
+    df = DS.load("HYDRUS_PWP3", series=[sid])
+    n = 0
+    for d in DS.H_DEPTHS:
+        f = df[f"psi_sign_flag_{d}cm"]
+        assert f.dtype == bool
+        want = (df[f"psi_kpa_{d}cm_true"] >= 0) & (df[f"vwc_m3m3_{d}cm_true"] < DS.theta_s_at(m, d) - 0.01)
+        assert (f == want).all()
+        n += int(f.sum())
+    assert (n > 0) == (sid == "H_col_0028")
