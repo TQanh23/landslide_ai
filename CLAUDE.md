@@ -7,7 +7,7 @@ This file guides Claude Code when working in this repository.
 LandslideAI is a research codebase for an IoT-enabled spatio-temporal Landslide Early Warning System (LEWS) in northern Vietnam. The LSA dataset is `YenBai_LSA_spatial_dataset.csv`; Sa Pa survey data and Hanoi weather data are used in exploratory work. It has two separate questions:
 
 - **WHERE** is the terrain susceptible? This was addressed by **LSA v1.0** (Landslide Susceptibility Assessment; M2–M9 evaluated ExtraTrees on static GIS, soil, Sentinel-2, ERA5 and GPM features). **LSA v1.0 is SUPERSEDED** by the lsa2_1 shortcut probe (`artifacts/gates/lsa2_1_decision_record.md`); it stays frozen and must not be modified or retrained. The files in `models/lsa/v1/` are not an LSA model (errata E4). New LSA work goes to the lsa2_x branch (`experiments/lsa/v2/`).
-- **WHEN** is risk rising? This is the temporal EWS plus IoT telemetry work: M10 is validated, M11 is closed, and M12–M16 are planned (fusion, warning engine, dashboard).
+- **WHEN** is risk rising? This is the temporal EWS plus IoT telemetry work: M10 is validated, M11 is closed, and M12–M16 are in progress on simulated and third-party sensor data (ingestion and QC, simulator and detectors, fusion, data pack, Streamlit dashboard, PostgreSQL); there is no lab hardware.
 
 `README.md` holds the full architecture, roadmap table and provenance categories. `config/project.yaml` holds the status of each layer in machine-readable form.
 
@@ -15,7 +15,7 @@ LandslideAI is a research codebase for an IoT-enabled spatio-temporal Landslide 
 
 - Windows, Python 3.12 in `.venv/`. Run scripts with `.venv/Scripts/python.exe <script>` or activate `.venv\Scripts\Activate.ps1`.
 - The dependency lists do not match: `requirements.txt` is the full research set (GEE, rasterio, torch, landlab and more), while `pyproject.toml` is a minimal core with `dev`/`cv`/`physics` extras.
-- Run the pytest suite with `.venv/Scripts/python.exe -m pytest tests/` (currently `tests/iot/`: QC, health, M11 golden equivalence, NaN-aware comparison, provenance). There is no linter config in use. The smoke test for `src/` is `python scratch/test_src_imports.py`, which checks the `models/lsa/v1` manifest fields (not LSA validity), the IoT simulator and the fusion/warning logic.
+- Run the pytest suite with `.venv/Scripts/python.exe -m pytest tests/` (`tests/iot`, `fusion`, `temporal`, `dashboard`, `db`, `lsa`, `pwp`; `tests/db` is mostly PostgreSQL tests behind the `pg` marker; run one folder at a time on a low-memory machine). There is no linter config in use. The smoke test for `src/` is `python scratch/test_src_imports.py`, which checks the `models/lsa/v1` manifest fields (not LSA validity), the IoT simulator and the fusion/warning logic.
 - The frozen-artifact integrity check is `python scratch/verify_frozen_integrity.py`.
 - API keys (OpenWeather, Earth Engine, LoRaWAN) go in `.env`; see `.env.example`. `.env` is gitignored (m16_4); it also holds `POSTGRES_PASSWORD` and, optionally, `LEWS_DB_URL`.
 - PostgreSQL tests (m16_4): `tests/db/` carry the `pg` marker (registered in `tests/conftest.py`) and are skipped unless `LEWS_DB_URL` is set. With it set, the session fixture migrates and reloads the whole m16_1 pack into that database (twice, about 2.5 min each), and `tests/dashboard/` then reads PostgreSQL. Point it at a dev database, not one you want to keep as it is.

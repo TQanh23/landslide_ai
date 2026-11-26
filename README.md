@@ -15,7 +15,7 @@ The project separates two questions:
 | **WHERE** is the terrain susceptible? | LSA v1.0 (M2–M9) is SUPERSEDED; being rebuilt in the lsa2_x branch ([decision record](artifacts/gates/lsa2_1_decision_record.md)). `models/lsa/v1/` holds a legacy daily model, not LSA ([errata E4](artifacts/errata/lsa_v1_errata.md)) | `experiments/lsa/`, `experiments/lsa/v2/` |
 | **WHEN** is risk rising? | Temporal EWS: event-aligned, zero-lookahead temporal validation | `experiments/temporal/m10/` |
 | What do in-situ sensors say? | IoT: 10-minute sensor simulation, QC, sensor health and causal temporal features | `experiments/iot/m11/`, `src/iot/` |
-| Combined risk and warning state | Fusion + warning engine | `src/fusion/` (placeholder functions only) |
+| Combined risk and warning state | Fusion + warning engine (display states of a prototype) | `src/fusion/` (`fuse()` decision table, m15_1/m15_2), `experiments/fusion/m15/` |
 
 Most of the working logic is in **standalone milestone scripts** under `experiments/`. The `src/` package holds the reusable parts: IoT ingestion, QC and health, the node simulator, the warning detectors, fusion, the dashboard and the PostgreSQL loader.
 
@@ -42,7 +42,7 @@ The authoritative machine-readable status is [config/project.yaml](config/projec
 
 ## Architecture
 
-Only the M2–M11 part of this flow is implemented, as milestone scripts:
+M2–M11 run as milestone scripts. M12–M16 run in `src/` on simulated and third-party sensor data; no lab node, firmware or field validation exists:
 
 ```text
 Remote sensing + landslide inventory (satelite_data/data/, data/)
@@ -62,8 +62,9 @@ LSA v1.0 SUPERSEDED (lsa2_1; WHERE rebuilt in lsa2_x) · models/lsa/v1/*.joblib 
 M11 IoT: synthetic scenarios → per-sensor QC → sensor health → causal temporal features
         │
         ▼
-─────────────────────────── not implemented beyond stubs ───────────────────────────
-M12 physical-node ingestion → M13/M14 temporal trigger → M15 fusion → warning → M16 dashboard
+M12 ingestion, QC, health (src/iot) → M13/M14 node simulator, HYDRUS replay, W1/W3/WSR detectors (src/temporal)
+  → M15 fuse() with the lsa2_8 class map (src/fusion) → M16 data pack, PostgreSQL, Streamlit test dashboard (src/db, src/dashboard)
+─────────────── not built: lab sensor nodes, firmware, field validation ───────────────
 ```
 
 ---
@@ -90,7 +91,8 @@ landslide_ai/
 │   ├── iot/m11/
 │   ├── auxiliary/computer_vision/   # DenseNet-121 segmentation notebooks
 │   ├── iot/m12/, iot/m13/     # m12_x scripts; m13_1 port gates, fixture and config builders
-│   └── temporal_ews/m13–m14, fusion/m15, system/m16   # empty placeholders
+│   ├── temporal/m14/, fusion/m15/, dashboard/m16/   # m14_x trigger studies, m15 fusion, m16 pack/dashboard/DB gates
+│   └── pwp/                   # pore-water-pressure soft-sensor studies (pwp1–pwp3)
 ├── models/lsa/v1/             # FROZEN legacy daily single-point models + manifest (not LSA; errata E4)
 ├── artifacts/                 # contracts, schemas, gate files, migration hash manifest
 ├── notebooks/                 # exploration/crawling, lsa, iot notebooks
@@ -188,8 +190,8 @@ python -c "import pandas as pd; print(pd.read_parquet('results/m5/temporally_val
 | [config/temporal_contract.yaml](config/temporal_contract.yaml) | The same rules plus lag windows and leakage controls for forward work | Lag/leakage sections only; the core rules are inherited from the frozen contract |
 | [config/sensor_schema.yaml](config/sensor_schema.yaml) | M11 sensor contract: 10-min sampling, ISO-8601 UTC, fields, valid ranges | Extend only in a new milestone |
 | [config/data_sources.yaml](config/data_sources.yaml) | Data source catalog, directories, provenance labels | Yes, when adding sources |
-| [config/model_config.yaml](config/model_config.yaml) | LSA v1 (frozen) and temporal/fusion (planned) model settings | `lsa_v1` section: no |
-| [config/warning_config.yaml](config/warning_config.yaml) | Warning levels, fusion matrix, anomaly override thresholds | Yes (planned M15 work) |
+| [config/model_config.yaml](config/model_config.yaml) | LSA v1 (frozen) and temporal/fusion model settings | `lsa_v1` section: no |
+| [config/warning_config.yaml](config/warning_config.yaml) | Display levels, fusion matrix, W3 override, WSR parameters (the matrix in `fuse()` must equal it, checked by `tests/fusion/`; WSR parameters read by the m15/m16 scripts and the dashboard) | Only in a milestone |
 | `.env` (from [.env.example](.env.example)) | `OPENWEATHER_API_KEY`, `EARTH_ENGINE_SERVICE_ACCOUNT`, `EARTH_ENGINE_PRIVATE_KEY_PATH`, `LORAWAN_SERVER_*`, `ALERT_WEBHOOK_URL` | Local only; never commit |
 
 - **Seeds.** The LSA/temporal evaluation uses the fixed seeds `[17, 29, 41, 53, 67]`. The M11 simulator scenarios use seed `2026`.
@@ -241,7 +243,7 @@ Scripts are listed in execution order within each milestone. Paths are relative 
 | M10.2–M10.6 | Audit, diagnosis, event horizons, data expansion, closure | `run_m10_2_audit.py`, `run_m10_3_diagnosis.py`, `run_m10_4.py`, `run_m10_5_data_expansion.py`, `run_m10_5_1_audit.py`, `run_m10_5_2_audit.py`, `run_m10_6_closure.py` | `results/m10*/` | `results/m10_2/` … `results/m10_6/` | Closed |
 | M11 | IoT simulation, QC, health, temporal features | `iot/m11/run_m11_simulation.py` | none (synthetic) | `results/m11/` | Closed |
 | M11.1–M11.6 | Audit/correction cycles, NaN-aware reproducibility, interface freeze | `run_m11_1_audit.py`, `run_m11_2_correction.py`, `run_m11_3_audit.py`, `run_m11_4_correction.py`, `run_m11_5_audit.py`, `run_m11_5_1_audit.py`, `run_m11_5_2_audit.py`, `run_m11_6_closure.py` | preceding `results/m11*/` | `results/m11_1/` … `results/m11_6/` | Closed |
-| M12–M16 | Physical ingestion, temporal trigger, fusion, system | none | — | — | Planned |
+| M12–M16 | Ingestion and QC calibration, simulator and detectors, trigger studies, fusion, data pack, dashboard, PostgreSQL | `iot/m12/`, `iot/m13/`, `temporal/m14/`, `fusion/m15/`, `dashboard/m16/` | M11 contracts, GPM, HYDRUS-1D, lsa2_8 map, Pukrongta | `results/m12_*` … `results/m16_*`, `artifacts/gates/` | In progress (see [Current Status](#current-status)) |
 
 ---
 
@@ -287,7 +289,7 @@ Each milestone folder follows the same pattern: `<mN_x>_gate_result.json` (PASS/
 Simulated in M11. Since m12_6 the chain runs under sensor contract v2 (`config/sensor_contract_v2.yaml`) via `src/iot/pipeline.py`, tested on a simulated LoRa replay of the Pukrongta data (`THIRD_PARTY_SENSOR`, `transmission = SIMULATED_REPLAY`). No lab node has sent data yet.
 
 ```text
-Sensor stream (SIMULATED_SENSOR in M11; PHYSICAL_SENSOR planned for M12)
+Sensor stream (SIMULATED_SENSOR, THIRD_PARTY_SENSOR; PHYSICAL_SENSOR_LAB once a lab node exists)
   → schema validation (node_id, timestamp, sensor, value, unit; 10-min UTC)
   → per-sensor QC (range, stuck, missing → flagged MISSING, not imputed)
   → sensor health state
