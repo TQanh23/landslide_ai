@@ -1,0 +1,30 @@
+{
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "git_head": "da89aa48026cd158ab1625db09c147d1db8af9ce",
+  "base": "d2441d0",
+  "packages": {
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "pyarrow": "25.0.1",
+    "pytest": "9.1.1"
+  },
+  "a1": {
+    "path": "artifacts/decisions/m13_3_plan_amendment_A1.md",
+    "sha256": "ba8e195e531bedc815804dbbc409fa165d8a70f1f7d1878c9219caeb456f0ace"
+  },
+  "plan_m13_3": {
+    "path": "artifacts/decisions/m13_3_plan.md",
+    "sha256": "13d2ac3ae9c322349462d4763942811c5e743e9f6caacedbbbacb9e4ecce573e"
+  },
+  "m13_3_files_sha256_before_a1": {
+    "artifacts/results/m13_3/m13_3_box_params_source.md": "b17fb34a66273c80799e4a09d0fe7253eee80ba0582d99c518c2617de77dc0f7",
+    "artifacts/results/m13_3/m13_3_channels.csv": "d9702f38104c5692c5330ad4e4483bc5ea030f20d7933029165a92da85229bb9",
+    "artifacts/results/m13_3/m13_3_dataset_datasheet.md": "1db36fe404c07eecdf83e86632914def59aab8f609836127dfb83da04cb8dc82",
+    "artifacts/results/m13_3/m13_3_dataset_manifest.json": "085f5fd3854cf450969a83139c4fb800b5cacf528fdc1c7783d14d8051dbc35d",
+    "artifacts/results/m13_3/m13_3_label_crosswalk.csv": "7f22cc23cd9c923ca52ae2538c1684c1f51857a52939b3f75c668def26dba031",
+    "artifacts/results/m13_3/m13_3_regime_overlap.csv": "e7e49bd5b033547f64a7777103313e7056d7e0e19a900435741743c273c3f721",
+    "artifacts/results/m13_3/m13_3_report.md": "23a7a863189ac357bb9980bf6d674bfa94522bf24422eb05d02fff46342f1af0",
+    "artifacts/gates/m13_3_gate_result.json": "e4ad99c979383852c241ae9f099eee0af808a2daba7632aca07aaaa0d9d85c63"
+  }
+}

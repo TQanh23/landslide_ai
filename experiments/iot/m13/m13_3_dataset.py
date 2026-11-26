@@ -52,6 +52,16 @@ def sha256(path):
     return h.hexdigest()
 
 
+def theta_s_at(meta, depth_cm):
+    """theta_s of the layer holding the depth (bottom layer below boundary_cm, as pwp3_1 write_hydrus)."""
+    return meta["bot_ths"] if meta["layered"] and depth_cm > meta["boundary_cm"] else meta["top_ths"]
+
+
+def psi_sign_flag(theta, psi, theta_s):
+    """True where psi >= 0 while theta < theta_s - 0.01 (m13_3 G4 rule; 259 cells in 26 hysteresis columns, D18)."""
+    return (np.asarray(psi) >= 0) & (np.asarray(theta) < theta_s - 0.01)
+
+
 def hydrus_wide(path, meta):
     """One pwp3_1 column file -> wide hourly frame in the common schema. meta: its row of the series table."""
     import pyarrow.parquet as pq
@@ -72,6 +82,9 @@ def hydrus_wide(path, meta):
         v = t[src].to_numpy().reshape(nd, n)
         for k, d in enumerate(H_DEPTHS):
             out[name.format(d=d)] = v[k]
+    for d in H_DEPTHS:  # m13_3 A1.2 (deviation A1-D2): per-cell flag, the m13_3 G4 rule
+        out[f"psi_sign_flag_{d}cm"] = psi_sign_flag(out[f"vwc_m3m3_{d}cm_true"], out[f"psi_kpa_{d}cm_true"],
+                                                    theta_s_at(meta, d))
     t_rel = (np.arange(n, dtype=np.int64)) * 3600
     head = pd.DataFrame({"source_sim": "HYDRUS_PWP3", "provenance": PROV, "regime": REGIME["HYDRUS_PWP3"],
                          "series_id": meta["series_id"], "split": meta["split"], "t_rel_s": t_rel,
