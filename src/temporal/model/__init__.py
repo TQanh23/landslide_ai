@@ -1,1 +1,0 @@
-"""Temporal trigger models."""
