@@ -26,6 +26,9 @@ def run_pipeline(envelopes: Iterable[dict], contract: dict, registry: dict, prov
     sensors = sensor_names(contract)
     envelopes = list(envelopes)
     packets, quarantine = ingest_envelopes(envelopes, registry, provenance, transmission, contract)
+    if packets.empty:
+        raise ValueError(f"no valid packets in {len(envelopes)} envelopes; quarantine reasons "
+                         f"{quarantine['reason'].value_counts().to_dict()}")
     grid = to_sampling_grid(packets, sp, sensors)
     long = to_long(grid, contract, sensors)
     validate_long_v2(long, contract)

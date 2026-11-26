@@ -32,6 +32,8 @@ def validate_single_provenance(df: pd.DataFrame) -> str:
     """Return the single provenance tag of df; raise if absent, invalid or mixed (R6)."""
     if "provenance" not in df.columns:
         raise ValueError("input has no 'provenance' column")
+    if df.empty:
+        raise ValueError("input has no records")
     if df["provenance"].isna().any():
         raise ValueError("input has records without a provenance tag")
     tags = pd.unique(df["provenance"])
