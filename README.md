@@ -115,7 +115,6 @@ landslide_ai/
 | `reports/` | Markdown reports for M2–M9 (flat, with copies in `reports/lsa/`) plus `repository_reorganization_report.md`. M10/M11 reports sit inside `results/m10*/`. |
 
 **Notes on duplicates and legacy paths:**
-- The `run_m*.py` / `generate_m*.py` / `create_era5_audit.py` / `debug_s2.py` files at the repo root are **byte-identical copies** of the ones in `experiments/`.
 - `satelite_data/data/` is still a **live input**. The M2, M3, M5 and M10.5 scripts read `satelite_data/data/master_dataset/YenBai_LSA_spatial_dataset.csv` and `satelite_data/data/landslide_inventory/...` from there. Do not delete it.
 
 ---
@@ -229,7 +228,7 @@ Scripts are listed in execution order within each milestone. Paths are relative 
 | Milestone | Purpose | Scripts | Main input | Main output | Status |
 |---|---|---|---|---|---|
 | M1 | — | none in repo (`lsa/m1/` empty) | — | — | — |
-| M2 / M2.5 | Temporal admissibility, event↔sample crosswalk, methodology decision | `lsa/m2/run_m2.py` (`generate_m2.py` identical) | `satelite_data/data/{master_dataset,era5_land_csv,sentinel2_csv,landslide_inventory}` | `results/m2/event_sample_crosswalk.csv`, `results/m2_5/` | Closed |
+| M2 / M2.5 | Temporal admissibility, event↔sample crosswalk, methodology decision | `lsa/m2/run_m2.py` | `satelite_data/data/{master_dataset,era5_land_csv,sentinel2_csv,landslide_inventory}` | `results/m2/event_sample_crosswalk.csv`, `results/m2_5/` | Closed |
 | M3 | Source recovery, GEE extraction, merging, feature reconstruction and audits | `lsa/m3/run_m3.py`, `generate_m3_5_audit.py`, `run_m3_6_*`, `create_era5_audit.py`, `run_m3_7_preflight_audit*.py`, `run_m3_7_aggregation.py`, `run_m3_7_1_*` | `results/m2/`, GEE | `data/m3_6*/raw/`, `results/m3*/` (`results/m3_7/dynamic_features.parquet`) | Closed |
 | M4 | Reconstruction QA | none in repo (`lsa/m4/` empty) | — | `results/m4_reconstruction_qa/` | Closed (outputs only) |
 | M5 | Temporally valid dataset construction | `lsa/m5/run_m5_dataset_construction.py` | `results/m2`, `results/m3_7`, contract | `results/m5/temporally_valid_dataset.parquet` | **FROZEN** |
