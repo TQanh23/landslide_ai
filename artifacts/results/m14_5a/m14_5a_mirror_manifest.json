@@ -1,0 +1,33 @@
+{
+  "source": "results/m14_5a",
+  "files": {
+    "m14_5a_alarm_time.csv": {
+      "sha256": "0394eb70360a0cc9395dc8aaa14528c08d4d1fc34ead2136881fb47f1474ee02",
+      "bytes": 4366
+    },
+    "m14_5a_gate_result.json": {
+      "sha256": "690667af904b0233ee98b050cf86c8c430c2fc367deb1cf06d2df7947269dec9",
+      "bytes": 2991
+    },
+    "m14_5a_matched_ontime.csv": {
+      "sha256": "786711270be01ab69b9c6819f8e83643368e078adc52aba27aeae1c6248bc6b7",
+      "bytes": 1002
+    },
+    "m14_5a_pooled_detection.csv": {
+      "sha256": "4b7902b02c728b08f66147e2e10645b9eb57102f7b85131b0d480f3e541209c7",
+      "bytes": 8350
+    },
+    "m14_5a_report.md": {
+      "sha256": "e482bb56242730e6bd9fdb7ccfc74515f7e578fda3c5695bc28cb7c408a84443",
+      "bytes": 4428
+    },
+    "m14_5a_run_log.txt": {
+      "sha256": "46c6b631a336a2b1de9875d956b830eaa4ca69abe97a4591fdae0d173d98263e",
+      "bytes": 2883
+    },
+    "m14_5a_stdout.txt": {
+      "sha256": "99178097b7c1f90378ccbae8f75bba81e3d0106cf694b76919d2340c90d8bc43",
+      "bytes": 2904
+    }
+  }
+}
