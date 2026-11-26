@@ -1,0 +1,9 @@
+source_sim,label,definition,based_on,label_kind,equivalent_to
+NODE_M13,danger,θ₆₀ thật ≥ θ_crit của nút (m12_15),"vwc_rawpct_60cm_true, params theta_crit",MODEL_TRUTH,
+NODE_M13,failed / failed_at_utc (bảng chuỗi),"D ≥ D_fail khi θ₆₀ ở trên θ_crit; chuỗi dừng ở lúc phá hủy (luật biến dạng giả định m12_7, không phải sạt lở thật)",deformation_mm_true,MODEL_TRUTH,
+NODE_M13,label_20cm / label_40cm / label_60cm,"nhãn ô m12_2: CLEAN, AMBIGUOUS_100 (= 100), FAULT_ZERO, FAULT_STARTUP (0 trong 6 ô đầu phiên), FAULT_GAP (mất gói)","vwc_rawpct_*_meas, packet_lost",RULE_ON_CHANNELS,
+BOX_NHAT_REIMPL,m4_state,STABLE / WATER_ACCUMULATION / DEFORMATION / SLIDING theo lịch 10/180/230 phút của M4-A1; mọi kịch bản dài ≤ 160 phút nên chỉ có STABLE và WATER_ACCUMULATION,thời gian,MODEL_TRUTH,
+BOX_NHAT_REIMPL,c2_state,"NO_MOTION / EARLY / DEFORMATION / SLIDING_RESPONSE theo A ở 0; 0,25; 0,75",c2activation_01_true,RULE_ON_CHANNELS,
+BOX_NHAT_REIMPL,m5a_state,"M5-A: SLIDING khi A ≥ 0,75; DEFORMATION khi A ≥ 0,25; WATER khi R > 0 hoặc W > 0,01 hoặc u ≥ 0,05 kPa; ngược lại STABLE","c2activation_01_true, wetness_01_true, pwp_kpa_true, rain_mm",RULE_ON_CHANNELS,
+BOX_NHAT_REIMPL,m5b_state,"M5-B (event_label của tác giả): máy trạng thái liền kề, hysteresis 0,25/0,15 và 0,75/0,60, dwell 2 phút","c2activation_01_true, wetness_01_true, pwp_kpa_true, rain_mm",RULE_ON_CHANNELS,
+HYDRUS_PWP3,(không có nhãn),pwp3_1 không sinh nhãn; mục tiêu học của pwp3_1 là ψ đo,,,
