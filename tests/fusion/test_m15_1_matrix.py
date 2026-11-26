@@ -7,7 +7,7 @@ import pytest
 import yaml
 
 from src.fusion.spatial_temporal.matrix_fusion import (DECISION_TABLE, LEVEL_ORDER, MATRIX, NODE_DEGRADED,
-                                                       SPATIAL_UNKNOWN, UNKNOWN, fuse, fuse_spatial_temporal)
+                                                       SPATIAL_UNKNOWN, UNKNOWN, fuse)
 
 SPATIAL = ["Low", "Medium", "High", UNKNOWN]
 TEMPORAL = ["Low", "Medium", "High", UNKNOWN]
@@ -92,8 +92,3 @@ def test_config_matches_matrix_and_has_no_operational_action():
         assert word not in text, word
     assert all(lv["action"].startswith("Hiển thị mức") for lv in cfg["levels"])
     assert cfg["physical_anomaly_overrides"]["override_warning_level"] == "WARNING"
-
-
-def test_legacy_placeholder_kept():
-    assert fuse_spatial_temporal("High", "Medium") == "WARNING"
-    assert fuse_spatial_temporal("High", "High") == "DANGER"

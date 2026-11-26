@@ -39,9 +39,7 @@ def test_imports():
     print("  src.iot: PASS")
     
     # Fusion
-    from src.fusion.spatial_temporal.matrix_fusion import fuse_spatial_temporal
-    from src.fusion.risk.risk_scorer import calculate_composite_risk
-    from src.fusion.warning.trigger_logic import determine_warning_level
+    from src.fusion.spatial_temporal.matrix_fusion import fuse, NODE_DEGRADED
     print("  src.fusion: PASS")
     
     # Dashboard
@@ -67,11 +65,8 @@ def test_imports():
     print("  IoT Synthetic Stream generator check: PASS")
     
     # Functional check: test fusion logic
-    alert = fuse_spatial_temporal("High", "High")
-    assert alert == "DANGER"
-    risk = calculate_composite_risk(0.9, 0.85)
-    lvl = determine_warning_level(risk)
-    assert lvl == "DANGER"
+    assert fuse("High", "High", False, True) == "DANGER"
+    assert fuse("High", "UNKNOWN", False, False) == NODE_DEGRADED
     print("  Fusion & Warning Logic check: PASS")
     
     print("\nALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!")
