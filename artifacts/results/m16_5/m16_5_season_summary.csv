@@ -1,0 +1,3 @@
+detector,alarm_source,node_id,n_bins,days,hours_on,hours_on_per_30d,n_episodes,episode_hours_median,lead_at_t_fs_h,note
+HGB,m16_5 HGB_t27,HYD_TT_2017_k0,30816,214.0,58.0,8.130841121495326,7,4.0,21.0,"mô tả trên một nút, một mùa; τ được chọn trên các năm có 2017, nên đây không phải phép thử ngoài mẫu"
+WSR,"m16_1 wsr_alarm (placeholder, rule wsr, alarm thô)",HYD_TT_2017_k0,30816,214.0,62.5,8.761682242990654,2,31.25,8.833333333333334,"mô tả trên một nút, một mùa; τ được chọn trên các năm có 2017, nên đây không phải phép thử ngoài mẫu"

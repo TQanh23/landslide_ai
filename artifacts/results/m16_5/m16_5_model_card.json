@@ -1,0 +1,234 @@
+{
+  "model_id": "m14_5_HGB_t27",
+  "milestone": "m14_5",
+  "name": "HGB",
+  "role": "SHADOW",
+  "output_type": "MODEL_OUTPUT",
+  "input_provenance": "SIMULATED_SENSOR",
+  "model_manifest": {
+    "path": "results/m14_5/m14_5_model_manifest.json",
+    "sha256": "2416fa6205738e7a977772442454718a5b130e5491336e88338a3eda44300ade"
+  },
+  "files": [
+    {
+      "path": "models/HGB_s17.joblib",
+      "sha256": "364e398052263c27275ad0aaf7597163326a8de97f5f55a39fe9c9e248e3311f",
+      "seed": 17
+    },
+    {
+      "path": "models/HGB_s29.joblib",
+      "sha256": "07b70e16eccec2e63fcd5ccde79749fd38f4a10ca04423c8fdf1dc2e4c369e63",
+      "seed": 29
+    },
+    {
+      "path": "models/HGB_s41.joblib",
+      "sha256": "bd426f3d2bc2d67e7ea738aefee4a09b025b34e5c06de25845002e42d86d5172",
+      "seed": 41
+    },
+    {
+      "path": "models/HGB_s53.joblib",
+      "sha256": "2ed2905f786f8ddf3ad5fe75a1d461680007b65e5fd9b4851062879e6497ebba",
+      "seed": 53
+    },
+    {
+      "path": "models/HGB_s67.joblib",
+      "sha256": "a5b9305d79658da50e1d52f97633ccb97fed9d46bf635aded5c8b71dfcb67480",
+      "seed": 67
+    }
+  ],
+  "features": [
+    "x_20",
+    "x_40",
+    "x_60",
+    "d7_20",
+    "d7_40",
+    "d7_60",
+    "d30_20",
+    "d30_40",
+    "d30_60",
+    "r3_20",
+    "r3_40",
+    "r3_60",
+    "r24_20",
+    "r24_40",
+    "r24_60",
+    "valid24_20",
+    "valid24_40",
+    "valid24_60",
+    "rain_1h",
+    "rain_24h",
+    "rain_72h"
+  ],
+  "seeds": [
+    17,
+    29,
+    41,
+    53,
+    67
+  ],
+  "params": {
+    "learning_rate": 0.05,
+    "max_iter": 200,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 100,
+    "l2_regularization": 1.0,
+    "max_features": 0.8,
+    "early_stopping": false
+  },
+  "score": "mean probability of the seeds",
+  "label": "f24",
+  "training_table": {
+    "path": "results/m14_5\\m14_5_train_table.parquet",
+    "sha256": "e540994a3c213a3b7c8f6c18cb917a2365fe6b6027d4aecb671db013a47e06a2",
+    "rows": 2772000,
+    "predictor_columns": [
+      "x_20",
+      "x_40",
+      "x_60",
+      "d7_20",
+      "d7_40",
+      "d7_60",
+      "d30_20",
+      "d30_40",
+      "d30_60",
+      "r3_20",
+      "r3_40",
+      "r3_60",
+      "r24_20",
+      "r24_40",
+      "r24_60",
+      "valid24_20",
+      "valid24_40",
+      "valid24_60",
+      "rain_1h",
+      "rain_24h",
+      "rain_72h"
+    ],
+    "label": "f24 (soft, plan section 3)"
+  },
+  "train_years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016
+  ],
+  "train_counts": {
+    "n_cell_episodes": 606,
+    "min_required": 50,
+    "n_distinct_rain_events_site_x_local_date": 270,
+    "n_cells_with_episode": 65,
+    "by_soil_column": [
+      {
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B1",
+        "n": 99
+      },
+      {
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2p_150",
+        "n": 124
+      },
+      {
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2p_300",
+        "n": 78
+      },
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B1",
+        "n": 27
+      },
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_150",
+        "n": 169
+      },
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_300",
+        "n": 78
+      },
+      {
+        "soil": "ROSETTA3_Ks10",
+        "column": "B2p_150",
+        "n": 2
+      },
+      {
+        "soil": "ROSETTA3_Ks10",
+        "column": "B2p_300",
+        "n": 29
+      }
+    ],
+    "by_site": {
+      "MCC": 127,
+      "TT": 479
+    },
+    "by_year": {
+      "2010": 47,
+      "2011": 41,
+      "2012": 165,
+      "2013": 125,
+      "2014": 64,
+      "2015": 55,
+      "2016": 109
+    },
+    "status": "OK"
+  },
+  "tau": {
+    "i": 27,
+    "value": 0.006768750009458534,
+    "rule": "SELECT, measured: among tau with median false (over SELECT cells) <= FA_WSR, highest mean detection; ties -> larger tau. Sub tau: same rule with false <= 1.0 / 30 d. LOSO: SELECT cells of the two training soils, FA_WSR on the same cells.",
+    "fa_wsr_select": 0.33016304347826086,
+    "source": "results/m14_5/m14_5_selected.json"
+  },
+  "feature_names_in_equal_manifest": true,
+  "verdict_m14_5": {
+    "Q14_5a": {
+      "verdict": "AI_BETTER",
+      "tau": 0.006768750009458534,
+      "comparison": "HGB-WSR",
+      "tau_rule": "main",
+      "mode": "measured",
+      "a": "HGB_t27",
+      "b": "WSR_k1_r80",
+      "ddet_median": 0.15000000000000002,
+      "ddet_ci_cell_low": 0.12666666666666665,
+      "ddet_ci_cell_high": 0.18799999999999997,
+      "ddet_ci_run_low": 0.06666666666666665,
+      "ddet_ci_run_high": 0.23333333333333328,
+      "dfa_median": 0.09239130434782608,
+      "dfa_ci_cell_low": 0.08152173913043476,
+      "dfa_ci_cell_high": 0.24728260869565222,
+      "dfa_ci_run_low": 0.01623641304347823,
+      "dfa_ci_run_high": 0.27995923913043447,
+      "n_cells": 52,
+      "rule": "EVAL, measured, HGB at the same-false-alarm tau: AI_BETTER if median ddet >= 0.05, CI low > 0 in both bootstraps and median dFA <= 0.2 / 30 d; AI_WORSE if CI high < 0 in both; else AI_NOT_BETTER; NO_CANDIDATE if no tau on SELECT"
+    },
+    "Q14_5b": {
+      "verdict": "NOT_TRANSFER",
+      "rule": "ratio = median detection LOSO / full HGB on the held-out soil's EVAL cells; TRANSFERS_SOIL if every ratio >= 0.8 and LOSO median false <= 1.0; NOT_TRANSFER if one ratio < 0.8 or false > 1.0; NOT_ASSESSABLE if full HGB detection < 0.1 on a soil"
+    }
+  },
+  "statement_m14_5": "Sự thật ở đây là FS < 1 của mô hình, không phải sạt lở thật; kết quả là giới hạn trên trong mô phỏng, không phải hiệu năng trên dữ liệu đo.",
+  "conclusion": "Trên các năm dùng để chọn ngưỡng và khi so ở cùng thời gian báo bật, HGB không tốt hơn WSR, và không chuyển được sang loại đất chưa thấy; vì vậy WSR là luật chính, HGB chỉ chạy song song.",
+  "limits": [
+    "Mọi giới hạn của m14_5 (mục 6 của plan m14_5) và m16_1 áp dụng. Sự thật là FS < 1 của mô hình, không phải sạt lở thật.",
+    "Một nút, một mùa. τ được chọn trên các năm có 2017, nên phần hiển thị này không phải phép thử ngoài mẫu.",
+    "HGB học trên cảm biến ảo có nhiễu lấy từ Pukrongta mùa khô; chưa có bằng chứng HGB dùng được trên cảm biến thật.",
+    "HGB bỏ qua QC và health của pipeline; trên hệ thống thật cần quy tắc riêng cho ô mất và cảm biến hỏng.",
+    "Shadow mode ở đây là hiển thị song song trên dữ liệu phát lại, không phải chạy trực tuyến."
+  ],
+  "node": {
+    "scenario": "TT_2017",
+    "node_id": "HYD_TT_2017_k0",
+    "hydrus_run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2017",
+    "node_k": 0,
+    "seed": 140490,
+    "split": "SELECT",
+    "note": "mô tả trên một nút, một mùa; τ được chọn trên các năm có 2017, nên đây không phải phép thử ngoài mẫu"
+  },
+  "m14_5a_source": "origin/m14_5a 9793423 (chưa merge; không tóm tắt lại, D9)"
+}

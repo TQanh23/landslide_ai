@@ -1,0 +1,20 @@
+{
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "git_head": "fe60af8d5d71216935d11ca855df4d6fce42d922",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "pyarrow": "25.0.1",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "torch": "2.11.0+cu126",
+    "streamlit": "1.66.1",
+    "plotly": "6.7.0",
+    "playwright": "1.64.1",
+    "pytest": "9.1.1",
+    "SQLAlchemy": "2.1.8",
+    "psycopg": "3.3.8"
+  },
+  "docker_server": "29.6.2"
+}

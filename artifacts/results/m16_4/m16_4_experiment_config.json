@@ -1,0 +1,32 @@
+{
+  "stage": "official",
+  "plan_commit": "7a56c97",
+  "deviations_commit": "7fb770b",
+  "database": "lews",
+  "postgresql_server_version": "16.15",
+  "load_only": null,
+  "pack_dir": "D:\\landslide_ai\\artifacts\\results\\m16_1",
+  "page_limit_s": 5.0,
+  "plan_rows": {
+    "scenario": 3,
+    "qc_config": 2,
+    "run": 10,
+    "site": 6,
+    "node": 6,
+    "placement": 12,
+    "sensor": 24,
+    "reading": 260012,
+    "node_rain": 56736,
+    "qc_result": 520024,
+    "node_state": 243478,
+    "site_level": 680832,
+    "episode": 63,
+    "milestone": 14,
+    "model_truth": 5136
+  },
+  "plan_timeline_rows": 697366,
+  "images": [
+    "postgres:16.15",
+    "python:3.12.16-slim"
+  ]
+}

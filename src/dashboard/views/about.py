@@ -60,3 +60,25 @@ st.subheader("Giới hạn (trích nguyên văn)")
 for name in ("m14_4", "m15_2", "m12_30", "m16_1"):
     st.markdown(f"**{name}** (`artifacts/results/{name}/{name}_report.md`)")
     st.markdown("\n".join(f"- {x}" for x in data.limits(name)))
+
+card = data.model_card()  # m16_5; every number below comes from m16_5_model_card.json
+if card:
+    st.subheader("AI chạy song song")
+    tr, tau = card["training_table"], card["tau"]
+    st.markdown(
+        f"- **Mô hình:** {card['name']} của {card['milestone']}, {len(card['seeds'])} seed {card['seeds']}, "
+        f"{card['score']}; vai trò `{card['role']}`, đầu ra `{card['output_type']}`.\n"
+        f"- **Huấn luyện:** cảm biến ảo của HYDRUS các năm {card['train_years'][0]}–{card['train_years'][-1]} "
+        f"({data.num(tr['rows'], 0)} dòng giờ, nhãn {tr['label']}), {len(card['features'])} đặc trưng từ chuỗi đo "
+        f"20/40/60 cm và mưa: {', '.join(f'`{f}`' for f in card['features'])}.\n"
+        f"- **Ngưỡng:** τ = {tau['value']:.6f} (i = {tau['i']}), quy tắc: {tau['rule']}\n"
+        f"- **Nút chạy song song:** `{card['node']['node_id']}` ({card['node']['hydrus_run']}, seed "
+        f"{card['node']['seed']}, tập {card['node']['split']}); {card['node']['note']}.")
+    v = card["verdict_m14_5"]
+    st.markdown("**Verdict m14_5 (nguyên văn):**\n"
+                f"- Q14_5a: `{v['Q14_5a']['verdict']}`. {v['Q14_5a']['rule']}\n"
+                f"- Q14_5b: `{v['Q14_5b']['verdict']}`. {v['Q14_5b']['rule']}\n\n"
+                f"{card['statement_m14_5']}")
+    st.info(card["conclusion"])
+    st.markdown("**Giới hạn (plan m16_5 mục 6, nguyên văn)**")
+    st.markdown("\n".join(f"- {x}" for x in card["limits"]))

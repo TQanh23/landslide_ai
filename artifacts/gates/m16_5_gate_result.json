@@ -1,0 +1,633 @@
+{
+  "task": "m16_5",
+  "gates": [
+    {
+      "gate_id": "G1_INPUTS",
+      "status": "PASS",
+      "observed": {
+        "n_files": 79,
+        "n_match": 79,
+        "mismatch": [],
+        "feature_names_in_equal_manifest": true,
+        "n_models": 5,
+        "n_features": 21
+      }
+    },
+    {
+      "gate_id": "G2_SAME_NODE",
+      "status": "PASS",
+      "observed": {
+        "run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2017",
+        "node_k": 0,
+        "cells_compared": 92448,
+        "cells_differ": 0,
+        "max_abs_diff": 0.0,
+        "nan_pattern_equal": true,
+        "bins": [
+          0,
+          30816
+        ],
+        "n_bins_pack": 30816,
+        "bin_6k_plus_5_is_hour_k_minus_10_min": true,
+        "wsr_alarm_pack_equals_stash": true
+      }
+    },
+    {
+      "gate_id": "G3_SAME_P_AND_ALARM",
+      "status": "PASS",
+      "observed": {
+        "n_hours": 5136,
+        "p_max_abs_diff": 0.0,
+        "tol": 1e-09,
+        "episode_rows_ref": 24,
+        "episode_rows_new": 24,
+        "rows_matched": 24,
+        "detected_equal": true,
+        "lead_h_equal": true,
+        "n_detected": 21
+      }
+    },
+    {
+      "gate_id": "G4_NOT_IN_LEVEL",
+      "status": "PASS",
+      "observed": {
+        "m16_1_sha256_unchanged": true,
+        "m16_1_files": 13,
+        "timeline_equal_without_m16_5_pack": {
+          "TT_2017/CALIBRATED_THIRD_PARTY_M12_30/wsr/HYD_TT_2017_k0": true,
+          "TT_2017/CALIBRATED_THIRD_PARTY_M12_30/w1/HYD_TT_2017_k0": true,
+          "TT_2017/PLACEHOLDER_UNCALIBRATED/wsr/HYD_TT_2017_k0": true,
+          "TT_2017/PLACEHOLDER_UNCALIBRATED/w1/HYD_TT_2017_k0": true,
+          "MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/wsr/S1_9974": true,
+          "MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/wsr/S1_9975": true,
+          "MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/wsr/S1_9976": true,
+          "MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/w1/S1_9974": true,
+          "MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/w1/S1_9975": true,
+          "MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/w1/S1_9976": true,
+          "MCC_S1/PLACEHOLDER_UNCALIBRATED/wsr/S1_9974": true,
+          "MCC_S1/PLACEHOLDER_UNCALIBRATED/wsr/S1_9975": true,
+          "MCC_S1/PLACEHOLDER_UNCALIBRATED/wsr/S1_9976": true,
+          "MCC_S1/PLACEHOLDER_UNCALIBRATED/w1/S1_9974": true,
+          "MCC_S1/PLACEHOLDER_UNCALIBRATED/w1/S1_9975": true,
+          "MCC_S1/PLACEHOLDER_UNCALIBRATED/w1/S1_9976": true,
+          "PUKRONGTA/CALIBRATED_THIRD_PARTY_M12_30/w1/Node1": true,
+          "PUKRONGTA/CALIBRATED_THIRD_PARTY_M12_30/w1/Node2": true,
+          "PUKRONGTA/PLACEHOLDER_UNCALIBRATED/w1/Node1": true,
+          "PUKRONGTA/PLACEHOLDER_UNCALIBRATED/w1/Node2": true
+        },
+        "pack_absent_in_check": true,
+        "scan_tests": [
+          {
+            "id": "tests.dashboard.test_model_shadow.TestG4::test_level_code_does_not_name_the_m16_5_pack",
+            "pass": true,
+            "skipped": false
+          },
+          {
+            "id": "tests.dashboard.test_model_shadow.TestG4::test_timeline_same_without_the_pack",
+            "pass": true,
+            "skipped": false
+          },
+          {
+            "id": "tests.dashboard.test_model_shadow.TestG4::test_figure_without_model_is_the_m16_2_figure",
+            "pass": true,
+            "skipped": false
+          }
+        ]
+      }
+    },
+    {
+      "gate_id": "G5_DASHBOARD",
+      "status": "PASS",
+      "observed": {
+        "parts": {
+          "tests": true,
+          "time": true
+        },
+        "m16_2_tests": {
+          "n": 107,
+          "failed": []
+        },
+        "m16_5_tests": {
+          "n": 43,
+          "failed": []
+        },
+        "limit_s": 5.0,
+        "gate_pages_parquet_switch_on": [
+          {
+            "mode": "parquet",
+            "switch": "on",
+            "order": 1,
+            "page": "map",
+            "url": "/",
+            "seconds_to_chart": 1.76,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "on",
+            "order": 2,
+            "page": "node",
+            "url": "/nut?hgb=1",
+            "seconds_to_chart": 3.24,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "on",
+            "order": 3,
+            "page": "replay",
+            "url": "/phat-lai",
+            "seconds_to_chart": 3.71,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "on",
+            "order": 4,
+            "page": "about",
+            "url": "/he-thong",
+            "seconds_to_chart": 1.37,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          }
+        ],
+        "descriptive_rows": [
+          {
+            "mode": "parquet",
+            "switch": "off",
+            "order": 0,
+            "page": "cold_start",
+            "url": "/he-thong",
+            "seconds_to_chart": 5.7,
+            "timed_gate": false,
+            "cold_cache": true,
+            "limit_s": 5.0,
+            "pass": false
+          },
+          {
+            "mode": "parquet",
+            "switch": "off",
+            "order": 1,
+            "page": "map",
+            "url": "/",
+            "seconds_to_chart": 2.36,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "off",
+            "order": 2,
+            "page": "node",
+            "url": "/nut",
+            "seconds_to_chart": 5.02,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": false
+          },
+          {
+            "mode": "parquet",
+            "switch": "off",
+            "order": 3,
+            "page": "replay",
+            "url": "/phat-lai",
+            "seconds_to_chart": 3.24,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "off",
+            "order": 4,
+            "page": "about",
+            "url": "/he-thong",
+            "seconds_to_chart": 2.6,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "off",
+            "order": 5,
+            "page": "replay_step6_low",
+            "url": "/phat-lai?step=5",
+            "seconds_to_chart": 3.4,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "off",
+            "order": 6,
+            "page": "map_mcc_s1",
+            "url": "/?scenario=MCC_S1",
+            "seconds_to_chart": 2.2,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "off",
+            "order": 7,
+            "page": "node_mcc_s1",
+            "url": "/nut?scenario=MCC_S1",
+            "seconds_to_chart": 3.57,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "off",
+            "order": 8,
+            "page": "node_pukrongta",
+            "url": "/nut?scenario=PUKRONGTA",
+            "seconds_to_chart": 3.28,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "off",
+            "order": 9,
+            "page": "map_placeholder",
+            "url": "/?qc=PLACEHOLDER_UNCALIBRATED",
+            "seconds_to_chart": 1.77,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "postgresql",
+            "switch": "on",
+            "order": 0,
+            "page": "cold_start",
+            "url": "/he-thong",
+            "seconds_to_chart": 4.98,
+            "timed_gate": false,
+            "cold_cache": true,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "postgresql",
+            "switch": "on",
+            "order": 1,
+            "page": "map",
+            "url": "/",
+            "seconds_to_chart": 3.35,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "postgresql",
+            "switch": "on",
+            "order": 2,
+            "page": "node",
+            "url": "/nut?hgb=1",
+            "seconds_to_chart": 3.59,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "postgresql",
+            "switch": "on",
+            "order": 3,
+            "page": "replay",
+            "url": "/phat-lai",
+            "seconds_to_chart": 4.1,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "postgresql",
+            "switch": "on",
+            "order": 4,
+            "page": "about",
+            "url": "/he-thong",
+            "seconds_to_chart": 2.04,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "postgresql",
+            "switch": "on",
+            "order": 5,
+            "page": "replay_step6_low",
+            "url": "/phat-lai?step=5",
+            "seconds_to_chart": 3.09,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "postgresql",
+            "switch": "on",
+            "order": 6,
+            "page": "map_mcc_s1",
+            "url": "/?scenario=MCC_S1",
+            "seconds_to_chart": 2.26,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "postgresql",
+            "switch": "on",
+            "order": 7,
+            "page": "node_mcc_s1",
+            "url": "/nut?scenario=MCC_S1",
+            "seconds_to_chart": 2.78,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "postgresql",
+            "switch": "on",
+            "order": 8,
+            "page": "node_pukrongta",
+            "url": "/nut?scenario=PUKRONGTA",
+            "seconds_to_chart": 2.88,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "postgresql",
+            "switch": "on",
+            "order": 9,
+            "page": "map_placeholder",
+            "url": "/?qc=PLACEHOLDER_UNCALIBRATED",
+            "seconds_to_chart": 1.65,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "on",
+            "order": 0,
+            "page": "cold_start",
+            "url": "/he-thong",
+            "seconds_to_chart": 4.27,
+            "timed_gate": false,
+            "cold_cache": true,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "on",
+            "order": 5,
+            "page": "replay_step6_low",
+            "url": "/phat-lai?step=5",
+            "seconds_to_chart": 2.16,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "on",
+            "order": 6,
+            "page": "map_mcc_s1",
+            "url": "/?scenario=MCC_S1",
+            "seconds_to_chart": 1.7,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "on",
+            "order": 7,
+            "page": "node_mcc_s1",
+            "url": "/nut?scenario=MCC_S1",
+            "seconds_to_chart": 3.42,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "on",
+            "order": 8,
+            "page": "node_pukrongta",
+            "url": "/nut?scenario=PUKRONGTA",
+            "seconds_to_chart": 1.85,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "mode": "parquet",
+            "switch": "on",
+            "order": 9,
+            "page": "map_placeholder",
+            "url": "/?qc=PLACEHOLDER_UNCALIBRATED",
+            "seconds_to_chart": 1.7,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          }
+        ],
+        "free_ram_mb_before": 2580,
+        "requests_leaving_localhost": [],
+        "rule": "D5: parquet, switch on (?hgb=1, D11), one measurement per page, run_m16_2_screens.screens(); switch off parquet and switch on PostgreSQL are descriptive"
+      }
+    },
+    {
+      "gate_id": "G6_DATABASE",
+      "status": "FAIL",
+      "observed": {
+        "local": {
+          "pass": false,
+          "migrate_1": [
+            "004_model_score.sql"
+          ],
+          "migrate_2": [],
+          "load_counts": {
+            "scenario": 3,
+            "qc_config": 2,
+            "run": 10,
+            "site": 6,
+            "node": 6,
+            "placement": 12,
+            "sensor": 24,
+            "reading": 260012,
+            "node_rain": 56736,
+            "qc_result": 520024,
+            "node_state": 243478,
+            "site_level": 680832,
+            "episode": 63,
+            "milestone": 14,
+            "model_truth": 5136
+          },
+          "model_counts": {
+            "model": 1,
+            "model_score": 30816
+          },
+          "mv_node_part": 243478,
+          "v_node_timeline": 697366,
+          "tests_db": {
+            "n": 65,
+            "failed": [
+              "tests.db.test_schema::test_migrate_twice_applies_nothing_the_second_time"
+            ]
+          }
+        },
+        "docker": {
+          "ref": "464f51352aa4547c7659810033c836a30a8ccb75",
+          "head": "464f51352aa4547c7659810033c836a30a8ccb75",
+          "clone": "D:/lews_g6\\m16_5_6da8b95f",
+          "pack_in_clone": true,
+          "up_returncode": 0,
+          "loader_exit_code": 0,
+          "load_1_log_ok": true,
+          "reload_returncode": 0,
+          "reload_log_ok": true,
+          "pytest_returncode": 1,
+          "pytest_summary": "1 failed, 64 passed in 157.74s (0:02:37)",
+          "pytest_failed": [
+            "FAILED tests/db/test_schema.py::test_migrate_twice_applies_nothing_the_second_time"
+          ],
+          "health": "ok",
+          "order": [
+            67,
+            68,
+            69,
+            70,
+            71
+          ],
+          "pass": false
+        }
+      }
+    },
+    {
+      "gate_id": "G7_PYTEST_SMOKE",
+      "status": "FAIL",
+      "observed": {
+        "pytest": [
+          {
+            "mode": "parquet",
+            "returncode": 3,
+            "completed": true,
+            "summary": "2 failed, 387 passed, 65 skipped in 215.90s (0:03:35)",
+            "n_tests": 456,
+            "n_pass": 453,
+            "n_skipped": 65,
+            "failed": [
+              "tests.pwp.test_pwp1_2_a7_a8::test_a7_b2_b3_trained_on_demeaned_targets",
+              "tests.pwp.test_pwp1_2_amendments::test_a2_mask_and_every_model_predicts_on_it",
+              "pytest::internal"
+            ],
+            "failed_lines": [],
+            "stderr_tail": []
+          },
+          {
+            "mode": "postgresql",
+            "returncode": 1,
+            "completed": true,
+            "summary": "1 failed, 492 passed in 638.89s (0:10:38)",
+            "n_tests": 493,
+            "n_pass": 492,
+            "n_skipped": 0,
+            "failed": [
+              "tests.db.test_schema::test_migrate_twice_applies_nothing_the_second_time"
+            ],
+            "failed_lines": [
+              "FAILED tests/db/test_schema.py::test_migrate_twice_applies_nothing_the_second_time"
+            ],
+            "stderr_tail": []
+          }
+        ],
+        "smoke_returncode": 0,
+        "smoke_tail": [
+          "",
+          "ALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!"
+        ],
+        "junit_dir": "results/m16_5/junit (D7)"
+      }
+    }
+  ],
+  "label": "M16_5_FAIL",
+  "stages": [
+    {
+      "stage": "build",
+      "seq": 7,
+      "git_head": "fe60af8d5d71216935d11ca855df4d6fce42d922"
+    },
+    {
+      "stage": "gate",
+      "seq": 61,
+      "git_head": "464f51352aa4547c7659810033c836a30a8ccb75"
+    },
+    {
+      "stage": "docker",
+      "seq": 71,
+      "git_head": "4e29fe66b56c6e1d271df411728209fd7f4e6f56"
+    }
+  ],
+  "plan_commit": "1cae613",
+  "deviations_commit": "4e29fe6",
+  "order_build": {
+    "tau_read": 2,
+    "g1": 3,
+    "g2": 4,
+    "predict": 5,
+    "g3": 6
+  },
+  "order_build_ok": true,
+  "order_gate": {
+    "load": 13,
+    "timing": 15,
+    "pytest": 58,
+    "end": 61
+  },
+  "order_gate_ok": true
+}

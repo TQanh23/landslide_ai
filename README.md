@@ -15,9 +15,9 @@ The project separates two questions:
 | **WHERE** is the terrain susceptible? | LSA v1.0 (M2–M9) is SUPERSEDED; being rebuilt in the lsa2_x branch ([decision record](artifacts/gates/lsa2_1_decision_record.md)). `models/lsa/v1/` holds a legacy daily model, not LSA ([errata E4](artifacts/errata/lsa_v1_errata.md)) | `experiments/lsa/`, `experiments/lsa/v2/` |
 | **WHEN** is risk rising? | Temporal EWS: event-aligned, zero-lookahead temporal validation | `experiments/temporal/m10/` |
 | What do in-situ sensors say? | IoT: 10-minute sensor simulation, QC, sensor health and causal temporal features | `experiments/iot/m11/`, `src/iot/` |
-| Combined risk and warning state | Fusion + warning engine | `src/fusion/` (placeholder functions only) |
+| Combined risk and warning state | Fusion + warning engine (display states of a prototype) | `src/fusion/` (`fuse()` decision table, m15_1/m15_2), `experiments/fusion/m15/` |
 
-Most of the working logic is in **standalone milestone scripts** under `experiments/`. The `src/` package is a small set of reusable helpers and interface stubs.
+Most of the working logic is in **standalone milestone scripts** under `experiments/`. The `src/` package holds the reusable parts: IoT ingestion, QC and health, the node simulator, the warning detectors, fusion, the dashboard and the PostgreSQL loader.
 
 ---
 
@@ -33,7 +33,7 @@ Most of the working logic is in **standalone milestone scripts** under `experime
 | M13 simulator and node detectors in `src/` | **m13_1 done** (G1–G5 PASS): the m12_14 node simulator (`src/iot/simulator/`, value-for-value equal to the script with the same seeds) and the W1/W3 detectors (`src/temporal/warning/detectors.py`) are in `src/`; output passes the m12_6 pipeline; replay scenario `MCC_2017-08-02` (simulated nodes, GPM rain). W2 forecasters not ported. **m13_2 done** (G1–G5 PASS): ensemble replay of `MCC_2017-08-02` (64 simulated nodes, GPM rain); Q13_2b `SPLIT_SENSITIVE` (triangle vs uniform24h, max daily Δp_danger 0.19); post-hoc addendum: the bucket model responds to rain intensity only through runoff. | `artifacts/gates/m13_1_gate_result.json`, `reports/m13_1_report.md`, `artifacts/gates/m13_2_gate_result.json`, `reports/m13_2_report.md`, `reports/m13_2_report_addendum.md` |
 | M14 temporal trigger models | **IN PROGRESS** (m14_1: HYDRUS-1D cross-check of T\*; m14_2: infinite-slope FS with suction stress on HYDRUS-1D, two 2017 Yen Bai events. Main config B2′(150): Q14_2a `BELOW`, Q14_2b `PARTIAL` (TT hit, MCC missed); G1 FAIL (GPM re-download, D17). Model FS, not a landslide forecast; m14_3: W1 and a near-saturation rule WS on virtual sensors against the m14_2 FS < 1 truth: Q14_3a `W1_BLIND` (EVAL median detection 0.00), Q14_3b `WS_NOT_SELECTED` (no κ with ≤ 1.0 false alarms / 30 days on SELECT); G1-G5 PASS. Model failure, not a real landslide; m14_4: sensor at slip depth (WSz) and WS gated by 72 h GPM rain (WSR): Q14_4a `NO_CANDIDATE`, Q14_4b `PASS` (WSR κ = 1, r = 80 mm; EVAL detection 0.74, 0.36 false alarms / 30 days); G4 FAIL from clock resolution (D7, run kept). Model FS, not a validated installation recommendation; m14_5: ML forecast of FS < 1 on the virtual nodes (HGB on 21 causal features of the 20/40/60 cm channels and rain; TRAIN = new HYDRUS runs 2010–2016). Q14_5a `AI_BETTER` (EVAL detection 1.00 vs WSR 0.74, paired +0.15, 0.53 vs 0.36 false alarms / 30 days; same gain with 60 cm + rain only, and none on noiseless series), Q14_5b `NOT_TRANSFER` (Carsel–Parrish held out: ratio 0.40); G1–G6 PASS. Upper bound inside the simulation, not performance on measured data) | `config/model_config.yaml` (`temporal_ews_v1: UNDER_DEVELOPMENT`), `reports/m14_2_report.md`, `reports/m14_3_report.md`, `reports/m14_4_report.md`, `reports/m14_5_report.md` |
 | M15 fusion | **m15_1 done** (G1–G4 PASS): technical check of the fusion of the lsa2_8 class map with the node temporal class (W1, W3, health). `src/fusion/spatial_temporal/spatial_lookup.py` (lsa2_8 rasters, SHA256 vs manifest), `fuse()` decision table in `matrix_fusion.py` (health first: a degraded node is `NODE_DEGRADED`, never `NORMAL`; W3 → at least `WARNING`), `src/fusion/warning/node_state.py`; `config/warning_config.yaml` now LSA v2 with neutral display actions. S1 nodes at 3 sites: 56.5% of bins `NODE_DEGRADED` (QC `STUCK` on 60 cm). **m15_2 done** (G1–G5 PASS, Q15_2b `WSR_VISIBLE`): WSR (m14_4, κ = 1, r = 80 mm) ported to `detectors.py` (`ws_score`, `rain_sum`, `wsr`, value for value equal to m14_3/m14_4) and `node_temporal_states(rain_mm, wsr, moisture_rule="wsr")` (Medium = WSR; missing rain → `NODE_DEGRADED`; default = m15_1). On the m14_2 main-config HYDRUS replay, WSR is on before all 4 model FS < 1 episodes and none is fully masked, but only 35–38% of WSR-on bins are `health_ok` (QC `STUCK` on 60 cm). Illustrative thresholds, model truth, no warning skill assessed. | `artifacts/gates/m15_1_gate_result.json`, `reports/m15_1_report.md`, `artifacts/results/m15_1/m15_1_fused_timeline.parquet`, `artifacts/gates/m15_2_gate_result.json`, `reports/m15_2_report.md`, `artifacts/results/m15_2/` |
-| M16 system / dashboard | **m16_1 done** (G1–G7 PASS): data pack for the test dashboard, built from the existing chain (no new thresholds): 3 scenarios (`TT_2017` HYDRUS replay at 3 lsa2_8 class pixels near the Tram Tau centre, `MCC_S1`, `PUKRONGTA`) × 2 QC dicts (`PLACEHOLDER_UNCALIBRATED`, `CALIBRATED_THIRD_PARTY_M12_30`) × 2 rules (`wsr`, `w1`); timeline (697 366 rows), model FS truth, sites GeoJSON, lsa2_8 map PNG in WGS84, episodes, replay milestones. Reproduces m15_2 case A, the m12_30 reruns and m12_6. Fused levels are display states of a prototype; the truth is model FS < 1. **m16_2 done** (G1–G6 PASS): local Streamlit + Folium + Plotly test dashboard (`streamlit run src/dashboard/app.py`, extra `dashboard`), 4 pages (map, node, TT 10/2017 replay, about), reads only the m16_1 pack (SHA256-checked), recomputes nothing; no CDN or tile service (Leaflet/jQuery vendored); every page opens in ≤ 5 s after the app start. Display states of a prototype, not warnings | `artifacts/gates/m16_1_gate_result.json`, `reports/m16_1_report.md`, `artifacts/results/m16_1/`, `artifacts/gates/m16_2_gate_result.json`, `reports/m16_2_report.md`, `artifacts/results/m16_2/` |
+| M16 system / dashboard | **m16_1 done** (G1–G7 PASS): data pack for the test dashboard, built from the existing chain (no new thresholds): 3 scenarios (`TT_2017` HYDRUS replay at 3 lsa2_8 class pixels near the Tram Tau centre, `MCC_S1`, `PUKRONGTA`) × 2 QC dicts (`PLACEHOLDER_UNCALIBRATED`, `CALIBRATED_THIRD_PARTY_M12_30`) × 2 rules (`wsr`, `w1`); timeline (697 366 rows), model FS truth, sites GeoJSON, lsa2_8 map PNG in WGS84, episodes, replay milestones. Reproduces m15_2 case A, the m12_30 reruns and m12_6. Fused levels are display states of a prototype; the truth is model FS < 1. **m16_2 done** (G1–G6 PASS): local Streamlit + Folium + Plotly test dashboard (`streamlit run src/dashboard/app.py`, extra `dashboard`), 4 pages (map, node, TT 10/2017 replay, about), reads only the m16_1 pack (SHA256-checked), recomputes nothing; no CDN or tile service (Leaflet/jQuery vendored); every page opens in ≤ 5 s after the app start. Display states of a prototype, not warnings. **m16_4** (G1–G3, G5, G6 PASS; **G4 FAIL**): PostgreSQL 16 copy of the m16_1 pack (15 normalized tables, composite FKs, CHECK lists tested against their sources, `v_node_timeline` = the pack's 42 columns, ERD and data dictionary from `COMMENT ON`), a repository layer (`LEWS_DB_URL` set → PostgreSQL over a read-only connection, else parquet as m16_2; 20/20 slices equal cell for cell) and `docker compose up -d --build` (db, loader, dashboard; ports on 127.0.0.1 only). G4: map, node and replay pages take 5.2–6.4 s in PostgreSQL mode (limit 5 s; parquet 3.3–4.7 s on the same run). **m16_4 A1** (label **`UNDETERMINED`**; G1–G3 PASS, **G4 FAIL**, G5 FAIL, G6 FAIL then PASS after `shm_size`): one pre-registered change, the materialized view `mv_node_part` (node part of `v_node_timeline`, refreshed in every load); measured once more, node 5.35 s and replay 5.32 s in PostgreSQL mode (map 4.92 s, about 2.55 s), still over 5 s; `TT_2017` slice 1.4–2.1 s → about 1.2–1.3 s; no further optimisation. `shm_size: 256mb` for `db` fixes a reload in Docker (parallel `REFRESH` ran out of the 64 MB `/dev/shm`). **m16_5** (label **`M16_5_FAIL`**; G1–G5 PASS, G6 FAIL, G7 FAIL): the m14_5 HGB (5 seeds, τ i = 27) run in shadow mode on node `HYD_TT_2017_k0` of `TT_2017` only, next to WSR: node-page switch "Hiện HGB chạy song song" (off by default), WSR/HGB lead on the replay page, verdict quoted on the about page; HGB never enters `fuse()` or the levels, WSR stays the main rule. p and alarm reproduce m14_5 exactly (0 difference); `004_model_score.sql` (`model`, `model_score`); pages ≤ 3.7 s with the switch on. G6 fails only on the m16_4 test that lists exactly migrations 001–003 (kept unchanged, D2); G7 also on two out-of-memory `tests/pwp` failures (diagnostic rerun clean). Descriptive, one node, one season: HGB lead 21 h, WSR 8.8 h at t_FS | `artifacts/gates/m16_5_gate_result.json`, `reports/m16_5_report.md`, `artifacts/results/m16_5/`, `artifacts/gates/m16_4_gate_result.json`, `reports/m16_4_report.md`, `artifacts/results/m16_4/`, `artifacts/gates/m16_4a1_gate_result.json`, `reports/m16_4a1_report.md`, `artifacts/results/m16_4a1/`, `artifacts/gates/m16_1_gate_result.json`, `reports/m16_1_report.md`, `artifacts/results/m16_1/`, `artifacts/gates/m16_2_gate_result.json`, `reports/m16_2_report.md`, `artifacts/results/m16_2/` |
 | Firmware | **DOCUMENTATION ONLY**; `firmware/physical_node/README.md` | — |
 
 The authoritative machine-readable status is [config/project.yaml](config/project.yaml).
@@ -42,7 +42,7 @@ The authoritative machine-readable status is [config/project.yaml](config/projec
 
 ## Architecture
 
-Only the M2–M11 part of this flow is implemented, as milestone scripts:
+M2–M11 run as milestone scripts. M12–M16 run in `src/` on simulated and third-party sensor data; no lab node, firmware or field validation exists:
 
 ```text
 Remote sensing + landslide inventory (satelite_data/data/, data/)
@@ -62,8 +62,9 @@ LSA v1.0 SUPERSEDED (lsa2_1; WHERE rebuilt in lsa2_x) · models/lsa/v1/*.joblib 
 M11 IoT: synthetic scenarios → per-sensor QC → sensor health → causal temporal features
         │
         ▼
-─────────────────────────── not implemented beyond stubs ───────────────────────────
-M12 physical-node ingestion → M13/M14 temporal trigger → M15 fusion → warning → M16 dashboard
+M12 ingestion, QC, health (src/iot) → M13/M14 node simulator, HYDRUS replay, W1/W3/WSR detectors (src/temporal)
+  → M15 fuse() with the lsa2_8 class map (src/fusion) → M16 data pack, PostgreSQL, Streamlit test dashboard (src/db, src/dashboard)
+─────────────── not built: lab sensor nodes, firmware, field validation ───────────────
 ```
 
 ---
@@ -77,20 +78,21 @@ landslide_ai/
 ├── pyproject.toml             # installable `src` package + optional extras (dev, cv, physics)
 ├── .env.example               # API key / service placeholders
 ├── config/                    # project status, data sources, contracts, sensor schema, warning config
-├── src/                       # small reusable package (mostly interface stubs)
-│   ├── common/                #   io (SHA256-verified loading), validation, provenance, spatial, temporal
-│   ├── lsa/                   #   frozen model loader, prediction/feature stubs
-│   ├── temporal/              #   audit/windows/features/controls/model stubs
-│   ├── iot/                   #   simulator, LoRa parser, QC, health, cleaning
-│   ├── fusion/                #   fusion matrix, composite risk, warning thresholds
-│   └── dashboard/             #   status stub
+├── src/                       # reusable package
+│   ├── lsa/                   #   legacy daily-model loader (not LSA, errata E4), shared spatial CV
+│   ├── temporal/warning/      #   W1, W3, WSR detectors
+│   ├── iot/                   #   payload codec, ingestion, QC, health, causal features, simulator, pipeline
+│   ├── fusion/                #   fuse() decision table, spatial lookup, node temporal state
+│   ├── dashboard/             #   Streamlit test dashboard (m16_2, m16_5)
+│   └── db/                    #   PostgreSQL copy of the m16_1 pack (m16_4)
 ├── experiments/               # milestone scripts (the real pipeline)
 │   ├── lsa/m2 … m9/
 │   ├── temporal/m10/
 │   ├── iot/m11/
 │   ├── auxiliary/computer_vision/   # DenseNet-121 segmentation notebooks
 │   ├── iot/m12/, iot/m13/     # m12_x scripts; m13_1 port gates, fixture and config builders
-│   └── temporal_ews/m13–m14, fusion/m15, system/m16   # empty placeholders
+│   ├── temporal/m14/, fusion/m15/, dashboard/m16/   # m14_x trigger studies, m15 fusion, m16 pack/dashboard/DB gates
+│   └── pwp/                   # pore-water-pressure soft-sensor studies (pwp1–pwp3)
 ├── models/lsa/v1/             # FROZEN legacy daily single-point models + manifest (not LSA; errata E4)
 ├── artifacts/                 # contracts, schemas, gate files, migration hash manifest
 ├── notebooks/                 # exploration/crawling, lsa, iot notebooks
@@ -115,7 +117,6 @@ landslide_ai/
 | `reports/` | Markdown reports for M2–M9 (flat, with copies in `reports/lsa/`) plus `repository_reorganization_report.md`. M10/M11 reports sit inside `results/m10*/`. |
 
 **Notes on duplicates and legacy paths:**
-- The `run_m*.py` / `generate_m*.py` / `create_era5_audit.py` / `debug_s2.py` files at the repo root are **byte-identical copies** of the ones in `experiments/`.
 - `satelite_data/data/` is still a **live input**. The M2, M3, M5 and M10.5 scripts read `satelite_data/data/master_dataset/YenBai_LSA_spatial_dataset.csv` and `satelite_data/data/landslide_inventory/...` from there. Do not delete it.
 
 ---
@@ -129,7 +130,8 @@ landslide_ai/
 | Core libraries | numpy, pandas, pyarrow, scipy, scikit-learn, xgboost, lightgbm, joblib, shap, pyyaml, geopandas |
 | Remote-sensing extraction (M3 only) | `earthengine-api`, `geemap`, plus an authenticated Google Earth Engine account |
 | Notebooks / auxiliary | torch, torchvision, segmentation-models-pytorch, opencv, labelme (CV notebooks); openmeteo-requests, requests-cache (weather notebooks); landlab (planned physics work) |
-| Not used | No database, Docker, Node.js or web framework. FastAPI is mentioned in `dashboard/` READMEs but is not installed or used. |
+| Database and Docker (m16_4) | PostgreSQL 16 (`psycopg[binary]` 3.3.8, SQLAlchemy 2.1.8 Core; extra `db`), Docker Compose (`postgres:16.15`, `python:3.12.16-slim`). Optional: without `LEWS_DB_URL` the dashboard reads the parquet pack. |
+| Not used | No Node.js, web framework or REST API. FastAPI is mentioned in `dashboard/` READMEs but is not installed or used. |
 
 ---
 
@@ -188,8 +190,8 @@ python -c "import pandas as pd; print(pd.read_parquet('results/m5/temporally_val
 | [config/temporal_contract.yaml](config/temporal_contract.yaml) | The same rules plus lag windows and leakage controls for forward work | Lag/leakage sections only; the core rules are inherited from the frozen contract |
 | [config/sensor_schema.yaml](config/sensor_schema.yaml) | M11 sensor contract: 10-min sampling, ISO-8601 UTC, fields, valid ranges | Extend only in a new milestone |
 | [config/data_sources.yaml](config/data_sources.yaml) | Data source catalog, directories, provenance labels | Yes, when adding sources |
-| [config/model_config.yaml](config/model_config.yaml) | LSA v1 (frozen) and temporal/fusion (planned) model settings | `lsa_v1` section: no |
-| [config/warning_config.yaml](config/warning_config.yaml) | Warning levels, fusion matrix, anomaly override thresholds | Yes (planned M15 work) |
+| [config/model_config.yaml](config/model_config.yaml) | LSA v1 (frozen) and temporal/fusion model settings | `lsa_v1` section: no |
+| [config/warning_config.yaml](config/warning_config.yaml) | Display levels, fusion matrix, W3 override, WSR parameters (the matrix in `fuse()` must equal it, checked by `tests/fusion/`; WSR parameters read by the m15/m16 scripts and the dashboard) | Only in a milestone |
 | `.env` (from [.env.example](.env.example)) | `OPENWEATHER_API_KEY`, `EARTH_ENGINE_SERVICE_ACCOUNT`, `EARTH_ENGINE_PRIVATE_KEY_PATH`, `LORAWAN_SERVER_*`, `ALERT_WEBHOOK_URL` | Local only; never commit |
 
 - **Seeds.** The LSA/temporal evaluation uses the fixed seeds `[17, 29, 41, 53, 67]`. The M11 simulator scenarios use seed `2026`.
@@ -208,14 +210,14 @@ All scripts must be run **from the repository root**, because they use relative 
 | Verify frozen artifacts | `python scratch/verify_frozen_integrity.py` | Console PASS/FAIL |
 | `src` smoke test | `python scratch/test_src_imports.py` | Console PASS/FAIL |
 | Generate a synthetic node stream (in memory) | `python -c "from src.iot.simulator.node_simulator import generate_simulated_node_stream as g; print(g('Node1','2026-09-24T00:00:00Z',periods=6))"` | DataFrame tagged `SIMULATED_SENSOR` |
-| Fusion/warning placeholder logic | `python -c "from src.fusion.spatial_temporal.matrix_fusion import fuse_spatial_temporal as f; print(f('High','Medium'))"` | `WARNING` |
+| Fusion decision table (m15_1) | `python -c "from src.fusion.spatial_temporal.matrix_fusion import fuse; print(fuse('High','Medium',False,True))"` | `WARNING` |
 | M11 IoT simulation (5 scenarios, QC, health, features) | `python experiments/iot/m11/run_m11_simulation.py` | `results/m11/` |
 | M11 closure / contracts | `python experiments/iot/m11/run_m11_6_closure.py` | `results/m11_6/` |
 | M10 temporal validation | `python experiments/temporal/m10/run_m10_temporal_validation.py` | `results/m10/` |
 | M6 LSA spatial CV (locked) | `python experiments/lsa/m6/run_m6_model_evaluation.py` | `results/m6/` |
 | M9 attribution experiment | `python experiments/lsa/m9/run_m9_attribution_experiment.py` | `results/m9/` |
 
-The fusion example returns `WARNING`. Note that `fuse_spatial_temporal` (matrix) and `calculate_composite_risk` + `determine_warning_level` (weighted score) are independent placeholder functions that are not wired together. The same inputs can yield different levels from each.
+The fusion example returns `WARNING`. `fuse(spatial, temporal, w3_active, health_ok)` is the only rule that turns classes into a level; a node whose health is not OK gives `NODE_DEGRADED`, never `NORMAL`.
 
 M3 extraction scripts (`run_m3_6_batch_extraction.py`, `run_m3_6_s2_*.py`, `run_m3_6_recovery_ee.py`, `run_m3_6_smoke_test.py`, `generate_m3_5_audit.py`, `debug_s2.py`) call `ee.Initialize()` and need an authenticated Google Earth Engine account.
 
@@ -228,7 +230,7 @@ Scripts are listed in execution order within each milestone. Paths are relative 
 | Milestone | Purpose | Scripts | Main input | Main output | Status |
 |---|---|---|---|---|---|
 | M1 | — | none in repo (`lsa/m1/` empty) | — | — | — |
-| M2 / M2.5 | Temporal admissibility, event↔sample crosswalk, methodology decision | `lsa/m2/run_m2.py` (`generate_m2.py` identical) | `satelite_data/data/{master_dataset,era5_land_csv,sentinel2_csv,landslide_inventory}` | `results/m2/event_sample_crosswalk.csv`, `results/m2_5/` | Closed |
+| M2 / M2.5 | Temporal admissibility, event↔sample crosswalk, methodology decision | `lsa/m2/run_m2.py` | `satelite_data/data/{master_dataset,era5_land_csv,sentinel2_csv,landslide_inventory}` | `results/m2/event_sample_crosswalk.csv`, `results/m2_5/` | Closed |
 | M3 | Source recovery, GEE extraction, merging, feature reconstruction and audits | `lsa/m3/run_m3.py`, `generate_m3_5_audit.py`, `run_m3_6_*`, `create_era5_audit.py`, `run_m3_7_preflight_audit*.py`, `run_m3_7_aggregation.py`, `run_m3_7_1_*` | `results/m2/`, GEE | `data/m3_6*/raw/`, `results/m3*/` (`results/m3_7/dynamic_features.parquet`) | Closed |
 | M4 | Reconstruction QA | none in repo (`lsa/m4/` empty) | — | `results/m4_reconstruction_qa/` | Closed (outputs only) |
 | M5 | Temporally valid dataset construction | `lsa/m5/run_m5_dataset_construction.py` | `results/m2`, `results/m3_7`, contract | `results/m5/temporally_valid_dataset.parquet` | **FROZEN** |
@@ -241,7 +243,7 @@ Scripts are listed in execution order within each milestone. Paths are relative 
 | M10.2–M10.6 | Audit, diagnosis, event horizons, data expansion, closure | `run_m10_2_audit.py`, `run_m10_3_diagnosis.py`, `run_m10_4.py`, `run_m10_5_data_expansion.py`, `run_m10_5_1_audit.py`, `run_m10_5_2_audit.py`, `run_m10_6_closure.py` | `results/m10*/` | `results/m10_2/` … `results/m10_6/` | Closed |
 | M11 | IoT simulation, QC, health, temporal features | `iot/m11/run_m11_simulation.py` | none (synthetic) | `results/m11/` | Closed |
 | M11.1–M11.6 | Audit/correction cycles, NaN-aware reproducibility, interface freeze | `run_m11_1_audit.py`, `run_m11_2_correction.py`, `run_m11_3_audit.py`, `run_m11_4_correction.py`, `run_m11_5_audit.py`, `run_m11_5_1_audit.py`, `run_m11_5_2_audit.py`, `run_m11_6_closure.py` | preceding `results/m11*/` | `results/m11_1/` … `results/m11_6/` | Closed |
-| M12–M16 | Physical ingestion, temporal trigger, fusion, system | none | — | — | Planned |
+| M12–M16 | Ingestion and QC calibration, simulator and detectors, trigger studies, fusion, data pack, dashboard, PostgreSQL | `iot/m12/`, `iot/m13/`, `temporal/m14/`, `fusion/m15/`, `dashboard/m16/` | M11 contracts, GPM, HYDRUS-1D, lsa2_8 map, Pukrongta | `results/m12_*` … `results/m16_*`, `artifacts/gates/` | In progress (see [Current Status](#current-status)) |
 
 ---
 
@@ -287,7 +289,7 @@ Each milestone folder follows the same pattern: `<mN_x>_gate_result.json` (PASS/
 Simulated in M11. Since m12_6 the chain runs under sensor contract v2 (`config/sensor_contract_v2.yaml`) via `src/iot/pipeline.py`, tested on a simulated LoRa replay of the Pukrongta data (`THIRD_PARTY_SENSOR`, `transmission = SIMULATED_REPLAY`). No lab node has sent data yet.
 
 ```text
-Sensor stream (SIMULATED_SENSOR in M11; PHYSICAL_SENSOR planned for M12)
+Sensor stream (SIMULATED_SENSOR, THIRD_PARTY_SENSOR; PHYSICAL_SENSOR_LAB once a lab node exists)
   → schema validation (node_id, timestamp, sensor, value, unit; 10-min UTC)
   → per-sensor QC (range, stuck, missing → flagged MISSING, not imputed)
   → sensor health state

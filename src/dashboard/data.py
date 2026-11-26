@@ -4,6 +4,11 @@ The dashboard only reads this pack: no detector, level or threshold is computed 
 mirror artifacts/results/m16_1/ (every file < 10 MB); M16_1_DATA_DIR switches to another copy (e.g. results/m16_1).
 Every file is checked against m16_1_mirror_manifest.json before it is read. Functions are pure (no Streamlit needed);
 the readers are wrapped in st.cache_data when Streamlit is importable, so each slice is read once per process.
+m16_4: the table readers (options, timeline, sites, truth, milestones, durations) go through repository.py; with
+LEWS_DB_URL set they read the PostgreSQL copy of the pack, otherwise the pack files as before. Static files (map,
+bounds, experiment config, reports) are always read from the pack folder.
+m16_5: model_scores() (through the repository), model_milestones(), model_summary() and model_card() read the m16_5
+pack of the HGB shadow run (artifacts/results/m16_5/, M16_5_DATA_DIR); HGB never enters the levels.
 Experimental prototype: the levels are display states, not warnings; the truth is model FS < 1, not a real landslide.
 """
 import hashlib
@@ -82,6 +87,12 @@ def verify(d: str = None) -> dict:
     return out
 
 
+def repo():
+    """Table source (m16_4): the pack, or its PostgreSQL copy when LEWS_DB_URL is set (src/dashboard/repository.py)."""
+    from src.dashboard.repository import get_repository  # repository imports this module
+    return get_repository()
+
+
 def path(name: str) -> Path:
     verify(str(pack_dir()))
     return pack_dir() / f"{P}{name}"
@@ -97,28 +108,13 @@ def levels() -> dict:
 @cache
 def options() -> dict:
     """Per scenario: QC dicts, rules, nodes and the time range of the timeline."""
-    import pyarrow.parquet as pq
-    keys = ["scenario", "qc_thresholds", "rule", "node_id"]
-    t = (pq.read_table(path("timeline.parquet"), columns=keys + ["timestamp"])
-         .group_by(keys).aggregate([("timestamp", "min"), ("timestamp", "max")]).to_pandas())
-    t = t.rename(columns={"timestamp_min": "t_min", "timestamp_max": "t_max"})
-    out = {}
-    for s in SCENARIOS:
-        g = t[t["scenario"] == s]
-        out[s] = {"qc": sorted(g["qc_thresholds"].unique(), key=lambda q: q != QC_DEFAULT),
-                  "rules": sorted(g["rule"].unique(), key=lambda r: r != RULE_DEFAULT),
-                  "nodes": sorted(g["node_id"].unique()),
-                  "t_range": {n: (pd.Timestamp(gg["t_min"].min()), pd.Timestamp(gg["t_max"].max()))
-                              for n, gg in g.groupby("node_id")}}
-    return out
+    return repo().options()
 
 
 @cache
 def timeline(scenario: str, qc: str, rule: str, node: str) -> pd.DataFrame:
     """Rows of one scenario x QC dict x rule x node (every site), sorted by site and time."""
-    f = [("scenario", "==", scenario), ("qc_thresholds", "==", qc), ("rule", "==", rule), ("node_id", "==", node)]
-    df = pd.read_parquet(path("timeline.parquet"), filters=f)
-    return df.sort_values(["site_id", "timestamp"], na_position="first").reset_index(drop=True)
+    return repo().timeline(scenario, qc, rule, node)
 
 
 def node_series(tl: pd.DataFrame) -> pd.DataFrame:
@@ -149,8 +145,7 @@ def levels_at(tl: pd.DataFrame, t) -> dict:
 
 @cache
 def sites(scenario: str) -> list:
-    g = json.loads(path("sites.geojson").read_text(encoding="utf-8"))
-    return [f for f in g["features"] if f["properties"]["scenario"] == scenario]
+    return repo().sites(scenario)
 
 
 @cache
@@ -164,17 +159,17 @@ def map_png() -> Path:
 
 @cache
 def truth() -> pd.DataFrame:
-    return pd.read_parquet(path("truth.parquet"))
+    return repo().truth()
 
 
 @cache
 def milestones() -> pd.DataFrame:
-    return pd.read_csv(path("milestones.csv"), float_precision="round_trip")
+    return repo().milestones()
 
 
 @cache
 def durations() -> pd.DataFrame:
-    return pd.read_csv(path("level_durations.csv"), float_precision="round_trip")
+    return repo().durations()
 
 
 @cache
@@ -222,6 +217,87 @@ def replay_row(ms: pd.DataFrame, qc: str, step) -> dict:
             "health_ok": "" if pd.isna(r["health_ok_at_bin"]) else ("đúng" if str(r["health_ok_at_bin"]) == "True"
                                                                       else "sai"),
             "t_fs_utc": str(r["t_fs_utc"])}
+
+
+# ----------------------------------------------------------------------------- m16_5: HGB in shadow mode
+# The m16_5 pack (artifacts/decisions/m16_5_plan.md section 2) is read only for display next to WSR; nothing in it
+# enters timeline(), the levels or the milestones above. No pack -> the functions return empty and the pages are m16_2.
+MIRROR5 = REPO / "artifacts" / "results" / "m16_5"
+MANIFEST5 = MIRROR5 / "m16_5_mirror_manifest.json"
+ENV_DIR5 = "M16_5_DATA_DIR"
+P5 = "m16_5_"
+SHADOW_SCENARIO = "TT_2017"
+SHADOW_NAME = "HGB · chạy song song"
+SHADOW_CAPTION = ("HGB chạy song song để so sánh, không dùng cho mức hiển thị. Học trên cảm biến ảo của HYDRUS "
+                  "(m14_5); 2017 là năm dùng để chọn ngưỡng.")  # plan section 3, verbatim
+SHADOW_REASON = {"MCC_S1": "HGB không chạy ở MCC_S1: nút của simulator bể chứa m13_1 nằm ngoài miền huấn luyện của "
+                           "m14_5 (HYDRUS-1D, cảm biến ảo m14_3).",
+                 "PUKRONGTA": "HGB không chạy ở PUKRONGTA: không có mưa mm nên không dựng được 3 đặc trưng mưa."}
+MODEL_COLUMNS = ("scenario", "node_id", "timestamp", "hour_k", "model", "tau", "p", "score", "alarm", "output_type",
+                 "input_provenance", "role")
+
+
+def model_dir() -> Path:
+    d = os.environ.get(ENV_DIR5)
+    if not d:
+        return MIRROR5
+    p = Path(d)
+    return p if p.is_absolute() else REPO / p
+
+
+def model_available() -> bool:
+    """The m16_5 manifest and every file it lists are present (not cached: G4 switches the folder)."""
+    if not MANIFEST5.exists():
+        return False
+    files = json.loads(MANIFEST5.read_text(encoding="utf-8"))["files"]
+    return all((model_dir() / f).exists() for f in files)
+
+
+@cache
+def verify_model(d: str = None) -> dict:
+    """SHA256 of every m16_5 pack file against m16_5_mirror_manifest.json; ValueError on a mismatch."""
+    d = Path(d) if d else model_dir()
+    out = {}
+    for f, v in json.loads(MANIFEST5.read_text(encoding="utf-8"))["files"].items():
+        got = sha256(d / f)
+        if got != v["sha256"]:
+            raise ValueError(f"SHA256 mismatch for {d / f}: {got} != {v['sha256']} (m16_5_mirror_manifest.json)")
+        out[f] = got
+    return out
+
+
+def model_path(name: str) -> Path:
+    verify_model(str(model_dir()))
+    return model_dir() / f"{P5}{name}"
+
+
+@cache
+def model_scores(scenario: str, node: str) -> pd.DataFrame:
+    """HGB rows (one per 10-min bin) of one node; empty without the m16_5 pack."""
+    if not model_available():
+        return pd.DataFrame(columns=list(MODEL_COLUMNS))
+    return repo().model_scores(scenario, node)
+
+
+@cache
+def model_milestones() -> pd.DataFrame:
+    if not model_available():
+        return pd.DataFrame()
+    return pd.read_csv(model_path("milestones.csv"), float_precision="round_trip")
+
+
+@cache
+def model_summary() -> pd.DataFrame:
+    if not model_available():
+        return pd.DataFrame()
+    return pd.read_csv(model_path("season_summary.csv"), float_precision="round_trip")
+
+
+@cache
+def model_card() -> dict:
+    if not model_available():
+        return {}
+    return json.loads(model_path("model_card.json").read_text(encoding="utf-8"))
 
 
 def limits(name: str) -> list:

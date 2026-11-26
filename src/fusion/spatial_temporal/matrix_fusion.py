@@ -7,7 +7,6 @@ fuse() is the m15_1 rule (artifacts/decisions/m15_1_plan.md section 1), in this 
   4. W3 on -> at least WARNING (physical_anomaly_overrides of config/warning_config.yaml).
 A degraded node is never shown as NORMAL. The thresholds behind the classes are illustrative, not calibrated against
 real events. Experimental prototype; no operational claim.
-fuse_spatial_temporal() is the earlier placeholder, kept unchanged for the smoke test.
 """
 UNKNOWN = "UNKNOWN"
 NODE_DEGRADED = "NODE_DEGRADED"
@@ -53,21 +52,3 @@ def fuse(spatial: str, temporal: str, w3_active: bool, health_ok: bool) -> str:
     if key not in DECISION_TABLE:
         raise ValueError(f"unknown spatial {spatial!r} or temporal {temporal!r} class")
     return DECISION_TABLE[key]
-
-
-def fuse_spatial_temporal(spatial_class: str, temporal_risk_class: str) -> str:
-    matrix = {
-        ("Low", "Low"): "NORMAL",
-        ("Low", "Medium"): "ADVISORY",
-        ("Low", "High"): "WATCH",
-        ("Medium", "Low"): "ADVISORY",
-        ("Medium", "Medium"): "WATCH",
-        ("Medium", "High"): "WARNING",
-        ("High", "Low"): "WATCH",
-        ("High", "Medium"): "WARNING",
-        ("High", "High"): "DANGER",
-        ("VeryHigh", "Low"): "WATCH",
-        ("VeryHigh", "Medium"): "WARNING",
-        ("VeryHigh", "High"): "DANGER",
-    }
-    return matrix.get((spatial_class, temporal_risk_class), "NORMAL")

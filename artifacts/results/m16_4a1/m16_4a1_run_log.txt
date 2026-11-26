@@ -1,0 +1,68 @@
+2026-11-24T07:39:24+00:00 m16_4a1 start; stage official; plan A1 d9e443a; deviations d138edb; uncommitted: none; PostgreSQL 16.15, database lews, public relations before 0
+2026-11-24T07:39:24+00:00 MARK 0 experiment config written
+2026-11-24T07:39:24+00:00 MARK 1 migrate 1
+2026-11-24T07:39:24+00:00 migrate 1 applied ['001_init.sql', '002_views.sql', '003_mv_node_part.sql']; migrate 2 applied []; schema_migrations {'001_init.sql': '1d590b27e8e024299c4b719acfc2d78bfe37c80c57b18e38fb71529a417bb306', '002_views.sql': 'ec383f91604df1d4d84175f6e9cc1a94726f4f2a537db2d7a49c0427284d8ada', '003_mv_node_part.sql': '50399e80ac83cf33702f50bcd28ee73f1cded792202536eab134583c1b60990c'}
+2026-11-24T07:39:24+00:00 MARK 2 load 1
+2026-11-24T07:42:08+00:00 MARK 3 load 2
+2026-11-24T07:44:40+00:00 load: 21 pack checks PASS, 161.3 s and 148.4 s; mv_node_part 243478 rows (populated True, 121790464 bytes); twice same content: True
+2026-11-24T07:44:40+00:00 A1-G1 PASS
+2026-11-24T07:44:40+00:00 MARK 4 A1-G2 parity
+2026-11-24T07:45:39+00:00 A1-G2 PASS: 31/31 items
+2026-11-24T07:45:39+00:00 MARK 5 A1-G3 constraints
+2026-11-24T07:45:39+00:00 A1-G3 PASS (dashboard REFRESH sqlstate 25006)
+2026-11-24T07:45:39+00:00 docs: ['results\\m16_4a1\\m16_4a1_erd.mmd', 'results\\m16_4a1\\m16_4a1_data_dictionary.md']
+2026-11-24T07:45:39+00:00 MARK 6 slice timing and EXPLAIN (report only)
+2026-11-24T07:45:54+00:00 slice timing: [{'scenario': 'TT_2017', 'qc_thresholds': 'CALIBRATED_THIRD_PARTY_M12_30', 'rule': 'wsr', 'node_id': 'HYD_TT_2017_k0', 'rows': 92448, 'n': 5, 'median_s': 1.219, 'min_s': 1.194, 'max_s': 1.378, 'all_s': '1.219 1.194 1.214 1.378 1.228', 'm16_4_d14_s': '1.4-2.1'}, {'scenario': 'TT_2017', 'qc_thresholds': 'PLACEHOLDER_UNCALIBRATED', 'rule': 'wsr', 'node_id': 'HYD_TT_2017_k0', 'rows': 92448, 'n': 5, 'median_s': 1.277, 'min_s': 1.174, 'max_s': 2.17, 'all_s': '2.170 1.277 1.963 1.196 1.174', 'm16_4_d14_s': '1.4-2.1'}]
+2026-11-24T07:45:54+00:00 MARK 7 A1-G4 page timing (parquet, then PostgreSQL)
+2026-11-24T07:47:25+00:00 [parquet] MARK 0 server start (port 62042)
+2026-11-24T07:47:25+00:00 [parquet] page cold_start (first open of the app, not gated): 9.97 s
+2026-11-24T07:47:25+00:00 [parquet] MARK 1 cold start done
+2026-11-24T07:47:25+00:00 [parquet] page map: 4.12 s
+2026-11-24T07:47:25+00:00 [parquet] page node: 6.50 s
+2026-11-24T07:47:25+00:00 [parquet] page replay: 3.97 s
+2026-11-24T07:47:25+00:00 [parquet] page about: 2.04 s
+2026-11-24T07:47:25+00:00 [parquet] page replay_step6_low: 3.64 s
+2026-11-24T07:47:25+00:00 [parquet] page map_mcc_s1: 2.96 s
+2026-11-24T07:47:25+00:00 [parquet] page node_mcc_s1: 4.33 s
+2026-11-24T07:47:25+00:00 [parquet] page node_pukrongta: 3.82 s
+2026-11-24T07:47:25+00:00 [parquet] page map_placeholder: 2.74 s
+2026-11-24T07:47:25+00:00 [parquet] MARK 2 server stopped
+2026-11-24T07:47:25+00:00 parquet: [('cold_start', 9.97), ('map', 4.12), ('node', 6.5), ('replay', 3.97), ('about', 2.04), ('replay_step6_low', 3.64), ('map_mcc_s1', 2.96), ('node_mcc_s1', 4.33), ('node_pukrongta', 3.82), ('map_placeholder', 2.74)]; external requests 0
+2026-11-24T07:48:55+00:00 [postgresql] MARK 0 server start (port 50321)
+2026-11-24T07:48:55+00:00 [postgresql] page cold_start (first open of the app, not gated): 8.26 s
+2026-11-24T07:48:55+00:00 [postgresql] MARK 1 cold start done
+2026-11-24T07:48:55+00:00 [postgresql] page map: 4.92 s
+2026-11-24T07:48:55+00:00 [postgresql] page node: 5.35 s
+2026-11-24T07:48:55+00:00 [postgresql] page replay: 5.32 s
+2026-11-24T07:48:55+00:00 [postgresql] page about: 2.55 s
+2026-11-24T07:48:55+00:00 [postgresql] page replay_step6_low: 3.75 s
+2026-11-24T07:48:55+00:00 [postgresql] page map_mcc_s1: 3.27 s
+2026-11-24T07:48:55+00:00 [postgresql] page node_mcc_s1: 4.73 s
+2026-11-24T07:48:55+00:00 [postgresql] page node_pukrongta: 3.98 s
+2026-11-24T07:48:55+00:00 [postgresql] page map_placeholder: 2.75 s
+2026-11-24T07:48:55+00:00 [postgresql] MARK 2 server stopped
+2026-11-24T07:48:55+00:00 postgresql: [('cold_start', 8.26), ('map', 4.92), ('node', 5.35), ('replay', 5.32), ('about', 2.55), ('replay_step6_low', 3.75), ('map_mcc_s1', 3.27), ('node_mcc_s1', 4.73), ('node_pukrongta', 3.98), ('map_placeholder', 2.75)]; external requests 0
+2026-11-24T07:48:55+00:00 A1-G4 FAIL
+2026-11-24T07:48:55+00:00 MARK 8 A1-G5 pytest (no LEWS_DB_URL, then LEWS_DB_URL)
+2026-11-24T07:54:21+00:00 [pytest parquet] pytest run 1: rc 1, completed True, 3 failed, 379 passed, 55 skipped in 321.69s (0:05:21)
+2026-11-24T08:08:30+00:00 [pytest postgresql] pytest run 1: rc 1, completed True, 1 failed, 436 passed in 844.31s (0:14:04)
+2026-11-24T08:08:34+00:00 A1-G5 FAIL
+2026-11-24T08:08:35+00:00 m16_4a1 done: [('A1_G1_SCHEMA_LOAD', 'PASS'), ('A1_G2_PARITY', 'PASS'), ('A1_G3_CONSTRAINTS', 'PASS'), ('A1_G4_PAGE_TIME_POSTGRESQL', 'FAIL'), ('A1_G5_PYTEST', 'FAIL')]; order True; overall FAIL; conclusion PENDING
+2026-11-25T04:08:06+00:00 MARK 0 G6 clone
+2026-11-25T04:08:25+00:00 MARK 1 G6 compose up
+2026-11-25T04:09:58+00:00 MARK 2 G6 pytest in dashboard container
+2026-11-25T04:11:12+00:00 MARK 3 G6 compose down -v
+2026-11-25T04:11:15+00:00 G6 FAIL: {'head': '4abd87bc699b59f917f39b399064b47145556318', 'clone': 'D:\\lews_g6\\clone_l0r_gafj', 'up_returncode': 0, 'up_build_s': 91.9, 'loader_exit_code': 0, 'services': {'dashboard': 'running', 'db': 'running', 'loader': 'exited'}, 'pytest_returncode': 1, 'pytest_summary': '10 passed, 45 errors in 69.11s (0:01:09)', 'pytest_s': 73.1, 'health': 'ok', 'image_digests': {'postgres:16.15': ['postgres@sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657'], 'python:3.12.16-slim': ['python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b']}}
+A1-G6 FAIL (applied 001-003 True, mv refreshed True); conclusion PENDING
+2026-11-25T04:26:59+00:00 A1-D12 g5diag start: free RAM 2.46 GB, C: free 2.8G, D: free 15G; PG16 5433 running (pg_ctl status)
+  running: Docker Desktop (6 processes), msedge (31), msedgewebview2 (6), VS Code (19); not closed by the agent
+2026-11-25T04:27:15+00:00 MARK 0 g5diag pytest parquet
+2026-11-25T04:30:12+00:00 g5diag parquet: rc 0, junit True, 382 passed, 55 skipped in 175.00s (0:02:55) (mark 0)
+2026-11-25T04:30:13+00:00 MARK 1 g5diag pytest postgresql
+2026-11-25T04:40:20+00:00 g5diag postgresql: rc 0, junit True, 437 passed in 602.87s (0:10:02) (mark 1)
+2026-11-25T04:55:35+00:00 MARK 0 G6 clone
+2026-11-25T04:55:48+00:00 MARK 1 G6 compose up
+2026-11-25T04:57:11+00:00 MARK 2 G6 pytest in dashboard container
+2026-11-25T04:59:57+00:00 MARK 3 G6 compose down -v
+2026-11-25T05:00:00+00:00 G6 PASS: {'head': 'bc41692ee3ce3e0ea76bd10acc516180c2403aa1', 'clone': 'D:\\lews_g6\\clone_3up4mp1g', 'up_returncode': 0, 'up_build_s': 82.3, 'loader_exit_code': 0, 'services': {'dashboard': 'running', 'db': 'running', 'loader': 'exited'}, 'pytest_returncode': 0, 'pytest_summary': '55 passed in 161.64s (0:02:41)', 'pytest_s': 165.3, 'health': 'ok', 'image_digests': {'postgres:16.15': ['postgres@sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657'], 'python:3.12.16-slim': ['python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b']}}
+A1_G6_DOCKER_AFTER_FIX PASS (applied 001-003 True, mv refreshed True); conclusion UNDETERMINED

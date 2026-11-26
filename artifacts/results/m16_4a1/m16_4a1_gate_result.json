@@ -1,0 +1,919 @@
+{
+  "task": "m16_4a1",
+  "stage": "official",
+  "overall_status": "FAIL",
+  "conclusion": "UNDETERMINED",
+  "plan_commit": "d9e443a",
+  "deviations_commit": "d138edb",
+  "order_ok": true,
+  "order": [
+    "experiment config written",
+    "migrate 1",
+    "load 1",
+    "load 2",
+    "A1-G2 parity",
+    "A1-G3 constraints",
+    "slice timing and EXPLAIN (report only)",
+    "A1-G4 page timing (parquet, then PostgreSQL)",
+    "A1-G5 pytest (no LEWS_DB_URL, then LEWS_DB_URL)"
+  ],
+  "m16_1_pack": {
+    "dir": "D:\\landslide_ai\\artifacts\\results\\m16_1",
+    "sha256_checked": 13
+  },
+  "gates": [
+    {
+      "gate_id": "A1_G1_SCHEMA_LOAD",
+      "status": "PASS",
+      "observed": {
+        "rows": [
+          {
+            "table": "scenario",
+            "rows": 3,
+            "plan_rows": 3,
+            "pass": true
+          },
+          {
+            "table": "qc_config",
+            "rows": 2,
+            "plan_rows": 2,
+            "pass": true
+          },
+          {
+            "table": "run",
+            "rows": 10,
+            "plan_rows": 10,
+            "pass": true
+          },
+          {
+            "table": "site",
+            "rows": 6,
+            "plan_rows": 6,
+            "pass": true
+          },
+          {
+            "table": "node",
+            "rows": 6,
+            "plan_rows": 6,
+            "pass": true
+          },
+          {
+            "table": "placement",
+            "rows": 12,
+            "plan_rows": 12,
+            "pass": true
+          },
+          {
+            "table": "sensor",
+            "rows": 24,
+            "plan_rows": 24,
+            "pass": true
+          },
+          {
+            "table": "reading",
+            "rows": 260012,
+            "plan_rows": 260012,
+            "pass": true
+          },
+          {
+            "table": "node_rain",
+            "rows": 56736,
+            "plan_rows": 56736,
+            "pass": true
+          },
+          {
+            "table": "qc_result",
+            "rows": 520024,
+            "plan_rows": 520024,
+            "pass": true
+          },
+          {
+            "table": "node_state",
+            "rows": 243478,
+            "plan_rows": 243478,
+            "pass": true
+          },
+          {
+            "table": "site_level",
+            "rows": 680832,
+            "plan_rows": 680832,
+            "pass": true
+          },
+          {
+            "table": "episode",
+            "rows": 63,
+            "plan_rows": 63,
+            "pass": true
+          },
+          {
+            "table": "milestone",
+            "rows": 14,
+            "plan_rows": 14,
+            "pass": true
+          },
+          {
+            "table": "model_truth",
+            "rows": 5136,
+            "plan_rows": 5136,
+            "pass": true
+          },
+          {
+            "table": "v_node_timeline",
+            "rows": 697366,
+            "plan_rows": 697366,
+            "pass": true
+          },
+          {
+            "table": "mv_node_part",
+            "rows": 243478,
+            "plan_rows": 243478,
+            "pass": true
+          }
+        ],
+        "migrate_1": [
+          "001_init.sql",
+          "002_views.sql",
+          "003_mv_node_part.sql"
+        ],
+        "migrate_2": [],
+        "schema_migrations": {
+          "001_init.sql": "1d590b27e8e024299c4b719acfc2d78bfe37c80c57b18e38fb71529a417bb306",
+          "002_views.sql": "ec383f91604df1d4d84175f6e9cc1a94726f4f2a537db2d7a49c0427284d8ada",
+          "003_mv_node_part.sql": "50399e80ac83cf33702f50bcd28ee73f1cded792202536eab134583c1b60990c"
+        },
+        "m16_4_sha256_equal": true,
+        "mv_populated": true,
+        "load_twice_same_digest": true,
+        "digests": {
+          "scenario": [
+            3,
+            5396291421124116255
+          ],
+          "qc_config": [
+            2,
+            -147831730306309436
+          ],
+          "run": [
+            10,
+            21866362170160287471
+          ],
+          "site": [
+            6,
+            -10978858775022259637
+          ],
+          "node": [
+            6,
+            1214709178873815310
+          ],
+          "placement": [
+            12,
+            -11644290876597967965
+          ],
+          "sensor": [
+            24,
+            34840367059018181972
+          ],
+          "reading": [
+            260012,
+            1718181354628648792611
+          ],
+          "node_rain": [
+            56736,
+            1573232258559320581041
+          ],
+          "qc_result": [
+            520024,
+            1917189036157321187250
+          ],
+          "node_state": [
+            243478,
+            -1643909248806216181308
+          ],
+          "site_level": [
+            680832,
+            -3928550454868647114612
+          ],
+          "episode": [
+            63,
+            -26615970160716801020
+          ],
+          "milestone": [
+            14,
+            -8878016770572489324
+          ],
+          "model_truth": [
+            5136,
+            194628252255062674187
+          ],
+          "mv_node_part": [
+            243478,
+            1247925008720238706729
+          ]
+        },
+        "load_s": [
+          161.3,
+          148.4
+        ],
+        "m16_4_load_s": 146.7,
+        "mv_node_part_bytes": 121790464,
+        "pack_checks": [
+          {
+            "check": "values 20/40/60 cm, tilt, rain 10 min and 72 h identical over (QC, rule, site) per (node, bin)",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "QC flags and health depend only on the QC dict per (node, bin)",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "scores, alarms, health_ok, temporal class depend only on (scenario, QC, rule, node, bin)",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "level present exactly where a site is present",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "check": "PUKRONGTA has no site; every other row has one",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "check": "one row per (scenario, QC, rule, node, site, bin)",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "check": "scenario and provenance per node",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "rain and source fields per scenario",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "site fields per site",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "stage per run",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "node-site pairs of the timeline are in m16_1_sites.geojson",
+            "pass": true,
+            "detail": "[]"
+          },
+          {
+            "check": "site class and outside-domain flag equal m16_1_sites.geojson",
+            "pass": true,
+            "detail": "[]"
+          },
+          {
+            "check": "timestamps on the 10 min grid",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "check": "count node_bins = 65003",
+            "pass": true,
+            "detail": "65003"
+          },
+          {
+            "check": "count qc_node_bins = 130006",
+            "pass": true,
+            "detail": "130006"
+          },
+          {
+            "check": "count run_node_bins = 243478",
+            "pass": true,
+            "detail": "243478"
+          },
+          {
+            "check": "count site_rows = 680832",
+            "pass": true,
+            "detail": "680832"
+          },
+          {
+            "check": "count episodes = 63",
+            "pass": true,
+            "detail": "63"
+          },
+          {
+            "check": "count milestones = 14",
+            "pass": true,
+            "detail": "14"
+          },
+          {
+            "check": "count level_durations = 504",
+            "pass": true,
+            "detail": "504"
+          },
+          {
+            "check": "count truth = 5136",
+            "pass": true,
+            "detail": "5136"
+          }
+        ],
+        "rule": "new database: migrate applies 001-003, then nothing; dev: counts equal the loaded frames (subset); official: plan section 2"
+      }
+    },
+    {
+      "gate_id": "A1_G2_PARITY",
+      "status": "PASS",
+      "observed": {
+        "timeline_combinations": 20,
+        "items": [
+          {
+            "item": "timeline/TT_2017/CALIBRATED_THIRD_PARTY_M12_30/wsr/HYD_TT_2017_k0",
+            "rows_pg": 92448,
+            "rows_parquet": 92448,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/TT_2017/CALIBRATED_THIRD_PARTY_M12_30/w1/HYD_TT_2017_k0",
+            "rows_pg": 92448,
+            "rows_parquet": 92448,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/TT_2017/PLACEHOLDER_UNCALIBRATED/wsr/HYD_TT_2017_k0",
+            "rows_pg": 92448,
+            "rows_parquet": 92448,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/TT_2017/PLACEHOLDER_UNCALIBRATED/w1/HYD_TT_2017_k0",
+            "rows_pg": 92448,
+            "rows_parquet": 92448,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/wsr/S1_9974",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/wsr/S1_9975",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/wsr/S1_9976",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/w1/S1_9974",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/w1/S1_9975",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/w1/S1_9976",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/PLACEHOLDER_UNCALIBRATED/wsr/S1_9974",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/PLACEHOLDER_UNCALIBRATED/wsr/S1_9975",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/PLACEHOLDER_UNCALIBRATED/wsr/S1_9976",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/PLACEHOLDER_UNCALIBRATED/w1/S1_9974",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/PLACEHOLDER_UNCALIBRATED/w1/S1_9975",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/PLACEHOLDER_UNCALIBRATED/w1/S1_9976",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/PUKRONGTA/CALIBRATED_THIRD_PARTY_M12_30/w1/Node1",
+            "rows_pg": 3526,
+            "rows_parquet": 3526,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/PUKRONGTA/CALIBRATED_THIRD_PARTY_M12_30/w1/Node2",
+            "rows_pg": 4741,
+            "rows_parquet": 4741,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/PUKRONGTA/PLACEHOLDER_UNCALIBRATED/w1/Node1",
+            "rows_pg": 3526,
+            "rows_parquet": 3526,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/PUKRONGTA/PLACEHOLDER_UNCALIBRATED/w1/Node2",
+            "rows_pg": 4741,
+            "rows_parquet": 4741,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "truth",
+            "rows_pg": 5136,
+            "rows_parquet": 5136,
+            "cols_pg": 13,
+            "cols_parquet": 13,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "milestones",
+            "rows_pg": 14,
+            "rows_parquet": 14,
+            "cols_pg": 14,
+            "cols_parquet": 14,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "durations",
+            "rows_pg": 504,
+            "rows_parquet": 504,
+            "cols_pg": 11,
+            "cols_parquet": 11,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "options",
+            "pass": true
+          },
+          {
+            "item": "sites/TT_2017",
+            "pass": true
+          },
+          {
+            "item": "sites/MCC_S1",
+            "pass": true
+          },
+          {
+            "item": "sites/PUKRONGTA",
+            "pass": true
+          },
+          {
+            "item": "v_level_durations vs m16_1_level_durations.csv",
+            "rows_pg": 504,
+            "rows_parquet": 504,
+            "cols_pg": 11,
+            "cols_parquet": 11,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "G2-view: mv_node_part EXCEPT node part of v_node_timeline",
+            "rows_pg": 0,
+            "pass": true
+          },
+          {
+            "item": "G2-view: node part of v_node_timeline EXCEPT mv_node_part",
+            "rows_pg": 0,
+            "pass": true
+          },
+          {
+            "item": "G2-view: DISTINCT node part of v_node_timeline rows = node_state rows",
+            "rows_pg": 243478,
+            "rows_parquet": 243478,
+            "pass": true
+          }
+        ],
+        "rule": "assert_frame_equal(check_exact) and 0 cells differ (NaN equal to NaN); G2-view EXCEPT both ways 0 rows, DISTINCT rows = node_state rows"
+      }
+    },
+    {
+      "gate_id": "A1_G3_CONSTRAINTS",
+      "status": "PASS",
+      "observed": {
+        "constraints": 71,
+        "not_validated": [],
+        "bad_rows": [
+          {
+            "case": "bin off the 10 min grid",
+            "sql": "INSERT INTO reading SELECT sensor_id, '2017-08-02 00:05:00+00', 1 FROM sensor LIMIT 1",
+            "expected_sqlstate": "23514",
+            "sqlstate": "23514",
+            "pass": true
+          },
+          {
+            "case": "node and site of two scenarios",
+            "sql": "INSERT INTO placement VALUES ('Node1', 'SITE_HIGH', 'MCC_S1')",
+            "expected_sqlstate": "23503",
+            "sqlstate": "23503",
+            "pass": true
+          },
+          {
+            "case": "node that does not exist",
+            "sql": "INSERT INTO node_rain VALUES ('NO_SUCH_NODE', '2017-08-02 00:00:00+00', 0, 0)",
+            "expected_sqlstate": "23503",
+            "sqlstate": "23503",
+            "pass": true
+          },
+          {
+            "case": "truth not SIMULATED",
+            "sql": "INSERT INTO model_truth SELECT node_id, '2017-01-01 00:00:00+00', 0, 0, 1, false, false, false, '2017-01-01 00:00:00+00', 'r', '{}', 'SIMULATED_SENSOR', 's' FROM node LIMIT 1",
+            "expected_sqlstate": "23514",
+            "sqlstate": "23514",
+            "pass": true
+          },
+          {
+            "case": "unknown level",
+            "sql": "INSERT INTO site_level SELECT run_id, node_id, site_id, ts_utc, 'RED' FROM site_level LIMIT 1",
+            "expected_sqlstate": "23514",
+            "sqlstate": "23514",
+            "pass": true
+          },
+          {
+            "case": "unknown provenance",
+            "sql": "INSERT INTO node VALUES ('X_NODE', 'MCC_S1', 'LAB_SENSOR')",
+            "expected_sqlstate": "23514",
+            "sqlstate": "23514",
+            "pass": true
+          }
+        ],
+        "dashboard_default_transaction_read_only": "on",
+        "dashboard_insert_sqlstate": "25006",
+        "dashboard_refresh_sqlstate": "25006"
+      }
+    },
+    {
+      "gate_id": "A1_G4_PAGE_TIME_POSTGRESQL",
+      "status": "FAIL",
+      "observed": {
+        "limit_s": 5.0,
+        "postgresql_timed_pages": [
+          {
+            "mode": "postgresql",
+            "order": 1,
+            "page": "map",
+            "url": "/",
+            "seconds_to_chart": 4.92,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true,
+            "ratio_pg_parquet": 1.194,
+            "m16_4_postgresql_s": 5.38
+          },
+          {
+            "mode": "postgresql",
+            "order": 2,
+            "page": "node",
+            "url": "/nut",
+            "seconds_to_chart": 5.35,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": false,
+            "ratio_pg_parquet": 0.823,
+            "m16_4_postgresql_s": 5.24
+          },
+          {
+            "mode": "postgresql",
+            "order": 3,
+            "page": "replay",
+            "url": "/phat-lai",
+            "seconds_to_chart": 5.32,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": false,
+            "ratio_pg_parquet": 1.34,
+            "m16_4_postgresql_s": 6.35
+          },
+          {
+            "mode": "postgresql",
+            "order": 4,
+            "page": "about",
+            "url": "/he-thong",
+            "seconds_to_chart": 2.55,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true,
+            "ratio_pg_parquet": 1.25,
+            "m16_4_postgresql_s": 2.6
+          }
+        ],
+        "m16_4_postgresql_s_2026_11_23": {
+          "map": 5.38,
+          "node": 5.24,
+          "replay": 6.35,
+          "about": 2.6
+        },
+        "all_rows": "m16_4a1_page_timing.csv",
+        "rule": "run_m16_2_screens.screens(): seconds from goto until the chart is visible after one untimed first open (m16_2 D12); one measurement per page"
+      }
+    },
+    {
+      "gate_id": "A1_G5_PYTEST",
+      "status": "FAIL",
+      "observed": {
+        "pytest": [
+          {
+            "mode": "parquet",
+            "runs": [
+              {
+                "run": 1,
+                "returncode": 1,
+                "completed": true,
+                "summary": "3 failed, 379 passed, 55 skipped in 321.69s (0:05:21)",
+                "failed": [
+                  "FAILED tests/pwp/test_pwp1_2_a7_a8.py::test_a7_b2_b3_trained_on_demeaned_targets",
+                  "FAILED tests/pwp/test_pwp1_2_amendments.py::test_a2_mask_and_every_model_predicts_on_it",
+                  "FAILED tests/pwp/test_pwp_models_synthetic.py::test_models_smoke_same_interface"
+                ],
+                "stderr_tail": []
+              }
+            ],
+            "n_tests": 437,
+            "n_pass": 434,
+            "n_skipped": 55,
+            "n_tests_db": 55,
+            "failed": [
+              "tests.pwp.test_pwp1_2_a7_a8::test_a7_b2_b3_trained_on_demeaned_targets",
+              "tests.pwp.test_pwp1_2_amendments::test_a2_mask_and_every_model_predicts_on_it",
+              "tests.pwp.test_pwp_models_synthetic::test_models_smoke_same_interface"
+            ],
+            "completed": true,
+            "pass": false
+          },
+          {
+            "mode": "postgresql",
+            "runs": [
+              {
+                "run": 1,
+                "returncode": 1,
+                "completed": true,
+                "summary": "1 failed, 436 passed in 844.31s (0:14:04)",
+                "failed": [
+                  "FAILED tests/dashboard/test_app.py::TestG2::test_map_replay_about_provenance"
+                ],
+                "stderr_tail": []
+              }
+            ],
+            "n_tests": 437,
+            "n_pass": 436,
+            "n_skipped": 0,
+            "n_tests_db": 55,
+            "failed": [
+              "tests.dashboard.test_app.TestG2::test_map_replay_about_provenance"
+            ],
+            "completed": true,
+            "pass": false
+          }
+        ],
+        "smoke_returncode": 0,
+        "smoke_tail": [
+          "",
+          "ALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!"
+        ],
+        "rule": "without LEWS_DB_URL the pg tests are skipped; with it none is skipped (tests/db/test_mv_node_part.py included)"
+      }
+    },
+    {
+      "gate_id": "A1_G6_DOCKER",
+      "status": "FAIL",
+      "observed": {
+        "head": "4abd87bc699b59f917f39b399064b47145556318",
+        "clone": "D:\\lews_g6\\clone_l0r_gafj",
+        "up_returncode": 0,
+        "up_build_s": 91.9,
+        "loader_exit_code": 0,
+        "services": {
+          "dashboard": "running",
+          "db": "running",
+          "loader": "exited"
+        },
+        "pytest_returncode": 1,
+        "pytest_summary": "10 passed, 45 errors in 69.11s (0:01:09)",
+        "pytest_s": 73.1,
+        "health": "ok",
+        "image_digests": {
+          "postgres:16.15": [
+            "postgres@sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657"
+          ],
+          "python:3.12.16-slim": [
+            "python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+          ]
+        },
+        "log": "m16_4a1_docker_build.txt",
+        "loader_applied_001_003": true,
+        "loader_refreshed_mv_243478": true,
+        "reconstructed_from": "m16_4a1_run_log.txt line 'G6 FAIL: {...}' and m16_4a1_docker_build.txt (A1-D10, A1-D11)"
+      }
+    },
+    {
+      "gate_id": "A1_G6_DOCKER_AFTER_FIX",
+      "status": "PASS",
+      "observed": {
+        "head": "bc41692ee3ce3e0ea76bd10acc516180c2403aa1",
+        "clone": "D:\\lews_g6\\clone_3up4mp1g",
+        "up_returncode": 0,
+        "up_build_s": 82.3,
+        "loader_exit_code": 0,
+        "services": {
+          "dashboard": "running",
+          "db": "running",
+          "loader": "exited"
+        },
+        "pytest_returncode": 0,
+        "pytest_summary": "55 passed in 161.64s (0:02:41)",
+        "pytest_s": 165.3,
+        "health": "ok",
+        "image_digests": {
+          "postgres:16.15": [
+            "postgres@sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657"
+          ],
+          "python:3.12.16-slim": [
+            "python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+          ]
+        },
+        "log": "m16_4a1_docker_build_after_fix.txt",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loader_applied_001_003": true,
+        "loader_refreshed_mv_243478": true
+      }
+    }
+  ]
+}

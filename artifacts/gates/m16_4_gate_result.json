@@ -1,0 +1,755 @@
+{
+  "task": "m16_4",
+  "stage": "official",
+  "overall_status": "FAIL",
+  "plan_commit": "7a56c97",
+  "deviations_commit": "7fb770b",
+  "order_ok": true,
+  "order": [
+    "experiment config written",
+    "migrate 1",
+    "load 1",
+    "load 2",
+    "G2 parity",
+    "G3 constraints",
+    "G4 page timing (parquet, then PostgreSQL)",
+    "G5 pytest (no LEWS_DB_URL, then LEWS_DB_URL)"
+  ],
+  "m16_1_pack": {
+    "dir": "D:\\landslide_ai\\artifacts\\results\\m16_1",
+    "sha256_checked": 13
+  },
+  "gates": [
+    {
+      "gate_id": "G1_ROW_COUNTS",
+      "status": "PASS",
+      "observed": {
+        "rows": [
+          {
+            "table": "scenario",
+            "rows": 3,
+            "plan_rows": 3,
+            "pass": true
+          },
+          {
+            "table": "qc_config",
+            "rows": 2,
+            "plan_rows": 2,
+            "pass": true
+          },
+          {
+            "table": "run",
+            "rows": 10,
+            "plan_rows": 10,
+            "pass": true
+          },
+          {
+            "table": "site",
+            "rows": 6,
+            "plan_rows": 6,
+            "pass": true
+          },
+          {
+            "table": "node",
+            "rows": 6,
+            "plan_rows": 6,
+            "pass": true
+          },
+          {
+            "table": "placement",
+            "rows": 12,
+            "plan_rows": 12,
+            "pass": true
+          },
+          {
+            "table": "sensor",
+            "rows": 24,
+            "plan_rows": 24,
+            "pass": true
+          },
+          {
+            "table": "reading",
+            "rows": 260012,
+            "plan_rows": 260012,
+            "pass": true
+          },
+          {
+            "table": "node_rain",
+            "rows": 56736,
+            "plan_rows": 56736,
+            "pass": true
+          },
+          {
+            "table": "qc_result",
+            "rows": 520024,
+            "plan_rows": 520024,
+            "pass": true
+          },
+          {
+            "table": "node_state",
+            "rows": 243478,
+            "plan_rows": 243478,
+            "pass": true
+          },
+          {
+            "table": "site_level",
+            "rows": 680832,
+            "plan_rows": 680832,
+            "pass": true
+          },
+          {
+            "table": "episode",
+            "rows": 63,
+            "plan_rows": 63,
+            "pass": true
+          },
+          {
+            "table": "milestone",
+            "rows": 14,
+            "plan_rows": 14,
+            "pass": true
+          },
+          {
+            "table": "model_truth",
+            "rows": 5136,
+            "plan_rows": 5136,
+            "pass": true
+          },
+          {
+            "table": "v_node_timeline",
+            "rows": 697366,
+            "plan_rows": 697366,
+            "pass": true
+          }
+        ],
+        "pack_checks": [
+          {
+            "check": "values 20/40/60 cm, tilt, rain 10 min and 72 h identical over (QC, rule, site) per (node, bin)",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "QC flags and health depend only on the QC dict per (node, bin)",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "scores, alarms, health_ok, temporal class depend only on (scenario, QC, rule, node, bin)",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "level present exactly where a site is present",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "check": "PUKRONGTA has no site; every other row has one",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "check": "one row per (scenario, QC, rule, node, site, bin)",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "check": "scenario and provenance per node",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "rain and source fields per scenario",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "site fields per site",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "stage per run",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "check": "node-site pairs of the timeline are in m16_1_sites.geojson",
+            "pass": true,
+            "detail": "[]"
+          },
+          {
+            "check": "site class and outside-domain flag equal m16_1_sites.geojson",
+            "pass": true,
+            "detail": "[]"
+          },
+          {
+            "check": "timestamps on the 10 min grid",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "check": "count node_bins = 65003",
+            "pass": true,
+            "detail": "65003"
+          },
+          {
+            "check": "count qc_node_bins = 130006",
+            "pass": true,
+            "detail": "130006"
+          },
+          {
+            "check": "count run_node_bins = 243478",
+            "pass": true,
+            "detail": "243478"
+          },
+          {
+            "check": "count site_rows = 680832",
+            "pass": true,
+            "detail": "680832"
+          },
+          {
+            "check": "count episodes = 63",
+            "pass": true,
+            "detail": "63"
+          },
+          {
+            "check": "count milestones = 14",
+            "pass": true,
+            "detail": "14"
+          },
+          {
+            "check": "count level_durations = 504",
+            "pass": true,
+            "detail": "504"
+          },
+          {
+            "check": "count truth = 5136",
+            "pass": true,
+            "detail": "5136"
+          }
+        ],
+        "migrate_1": [
+          "001_init.sql",
+          "002_views.sql"
+        ],
+        "migrate_2": [],
+        "load_twice_same_digest": true,
+        "load_s": 146.7,
+        "rule": "dev: counts equal the loaded frames (subset); official: plan section 2"
+      }
+    },
+    {
+      "gate_id": "G2_PARITY",
+      "status": "PASS",
+      "observed": {
+        "timeline_combinations": 20,
+        "items": [
+          {
+            "item": "timeline/TT_2017/CALIBRATED_THIRD_PARTY_M12_30/wsr/HYD_TT_2017_k0",
+            "rows_pg": 92448,
+            "rows_parquet": 92448,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/TT_2017/CALIBRATED_THIRD_PARTY_M12_30/w1/HYD_TT_2017_k0",
+            "rows_pg": 92448,
+            "rows_parquet": 92448,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/TT_2017/PLACEHOLDER_UNCALIBRATED/wsr/HYD_TT_2017_k0",
+            "rows_pg": 92448,
+            "rows_parquet": 92448,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/TT_2017/PLACEHOLDER_UNCALIBRATED/w1/HYD_TT_2017_k0",
+            "rows_pg": 92448,
+            "rows_parquet": 92448,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/wsr/S1_9974",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/wsr/S1_9975",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/wsr/S1_9976",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/w1/S1_9974",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/w1/S1_9975",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/CALIBRATED_THIRD_PARTY_M12_30/w1/S1_9976",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/PLACEHOLDER_UNCALIBRATED/wsr/S1_9974",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/PLACEHOLDER_UNCALIBRATED/wsr/S1_9975",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/PLACEHOLDER_UNCALIBRATED/wsr/S1_9976",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/PLACEHOLDER_UNCALIBRATED/w1/S1_9974",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/PLACEHOLDER_UNCALIBRATED/w1/S1_9975",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/MCC_S1/PLACEHOLDER_UNCALIBRATED/w1/S1_9976",
+            "rows_pg": 25920,
+            "rows_parquet": 25920,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/PUKRONGTA/CALIBRATED_THIRD_PARTY_M12_30/w1/Node1",
+            "rows_pg": 3526,
+            "rows_parquet": 3526,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/PUKRONGTA/CALIBRATED_THIRD_PARTY_M12_30/w1/Node2",
+            "rows_pg": 4741,
+            "rows_parquet": 4741,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/PUKRONGTA/PLACEHOLDER_UNCALIBRATED/w1/Node1",
+            "rows_pg": 3526,
+            "rows_parquet": 3526,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "timeline/PUKRONGTA/PLACEHOLDER_UNCALIBRATED/w1/Node2",
+            "rows_pg": 4741,
+            "rows_parquet": 4741,
+            "cols_pg": 42,
+            "cols_parquet": 42,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "truth",
+            "rows_pg": 5136,
+            "rows_parquet": 5136,
+            "cols_pg": 13,
+            "cols_parquet": 13,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "milestones",
+            "rows_pg": 14,
+            "rows_parquet": 14,
+            "cols_pg": 14,
+            "cols_parquet": 14,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "durations",
+            "rows_pg": 504,
+            "rows_parquet": 504,
+            "cols_pg": 11,
+            "cols_parquet": 11,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          },
+          {
+            "item": "options",
+            "pass": true
+          },
+          {
+            "item": "sites/TT_2017",
+            "pass": true
+          },
+          {
+            "item": "sites/MCC_S1",
+            "pass": true
+          },
+          {
+            "item": "sites/PUKRONGTA",
+            "pass": true
+          },
+          {
+            "item": "v_level_durations vs m16_1_level_durations.csv",
+            "rows_pg": 504,
+            "rows_parquet": 504,
+            "cols_pg": 11,
+            "cols_parquet": 11,
+            "same_columns_in_order": true,
+            "same_dtypes": true,
+            "cells_differ": 0,
+            "assert_frame_equal": true,
+            "pass": true
+          }
+        ],
+        "rule": "assert_frame_equal(check_exact) and 0 cells differ (NaN equal to NaN)"
+      }
+    },
+    {
+      "gate_id": "G3_CONSTRAINTS_READ_ONLY",
+      "status": "PASS",
+      "observed": {
+        "constraints": 71,
+        "not_validated": [],
+        "bad_rows": [
+          {
+            "case": "bin off the 10 min grid",
+            "sql": "INSERT INTO reading SELECT sensor_id, '2017-08-02 00:05:00+00', 1 FROM sensor LIMIT 1",
+            "expected_sqlstate": "23514",
+            "sqlstate": "23514",
+            "pass": true
+          },
+          {
+            "case": "node and site of two scenarios",
+            "sql": "INSERT INTO placement VALUES ('Node1', 'SITE_HIGH', 'MCC_S1')",
+            "expected_sqlstate": "23503",
+            "sqlstate": "23503",
+            "pass": true
+          },
+          {
+            "case": "node that does not exist",
+            "sql": "INSERT INTO node_rain VALUES ('NO_SUCH_NODE', '2017-08-02 00:00:00+00', 0, 0)",
+            "expected_sqlstate": "23503",
+            "sqlstate": "23503",
+            "pass": true
+          },
+          {
+            "case": "truth not SIMULATED",
+            "sql": "INSERT INTO model_truth SELECT node_id, '2017-01-01 00:00:00+00', 0, 0, 1, false, false, false, '2017-01-01 00:00:00+00', 'r', '{}', 'SIMULATED_SENSOR', 's' FROM node LIMIT 1",
+            "expected_sqlstate": "23514",
+            "sqlstate": "23514",
+            "pass": true
+          },
+          {
+            "case": "unknown level",
+            "sql": "INSERT INTO site_level SELECT run_id, node_id, site_id, ts_utc, 'RED' FROM site_level LIMIT 1",
+            "expected_sqlstate": "23514",
+            "sqlstate": "23514",
+            "pass": true
+          },
+          {
+            "case": "unknown provenance",
+            "sql": "INSERT INTO node VALUES ('X_NODE', 'MCC_S1', 'LAB_SENSOR')",
+            "expected_sqlstate": "23514",
+            "sqlstate": "23514",
+            "pass": true
+          }
+        ],
+        "dashboard_default_transaction_read_only": "on",
+        "dashboard_insert_sqlstate": "25006"
+      }
+    },
+    {
+      "gate_id": "G4_PAGE_TIME_POSTGRESQL",
+      "status": "FAIL",
+      "observed": {
+        "limit_s": 5.0,
+        "postgresql_timed_pages": [
+          {
+            "mode": "postgresql",
+            "order": 1,
+            "page": "map",
+            "url": "/",
+            "seconds_to_chart": 5.38,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": false
+          },
+          {
+            "mode": "postgresql",
+            "order": 2,
+            "page": "node",
+            "url": "/nut",
+            "seconds_to_chart": 5.24,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": false
+          },
+          {
+            "mode": "postgresql",
+            "order": 3,
+            "page": "replay",
+            "url": "/phat-lai",
+            "seconds_to_chart": 6.35,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": false
+          },
+          {
+            "mode": "postgresql",
+            "order": 4,
+            "page": "about",
+            "url": "/he-thong",
+            "seconds_to_chart": 2.6,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          }
+        ],
+        "all_rows": "m16_4_page_timing.csv",
+        "rule": "run_m16_2_screens.screens(): seconds from goto until the chart is visible after one untimed first open (m16_2 D12), in each mode"
+      }
+    },
+    {
+      "gate_id": "G5_PYTEST_BOTH_MODES",
+      "status": "PASS",
+      "observed": {
+        "pytest": [
+          {
+            "mode": "parquet",
+            "runs": [
+              {
+                "run": 1,
+                "returncode": 0,
+                "completed": true,
+                "summary": "382 passed, 51 skipped in 248.73s (0:04:08)",
+                "failed": [],
+                "stderr_tail": []
+              }
+            ],
+            "n_tests": 433,
+            "n_pass": 433,
+            "n_skipped": 51,
+            "n_tests_db": 51,
+            "failed": [],
+            "completed": true,
+            "pass": true
+          },
+          {
+            "mode": "postgresql",
+            "runs": [
+              {
+                "run": 1,
+                "returncode": 0,
+                "completed": true,
+                "summary": "433 passed in 725.76s (0:12:05)",
+                "failed": [],
+                "stderr_tail": []
+              }
+            ],
+            "n_tests": 433,
+            "n_pass": 433,
+            "n_skipped": 0,
+            "n_tests_db": 51,
+            "failed": [],
+            "completed": true,
+            "pass": true
+          }
+        ],
+        "smoke_returncode": 0,
+        "smoke_tail": [
+          "",
+          "ALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!"
+        ],
+        "rule": "without LEWS_DB_URL the pg tests are skipped; with it none is skipped"
+      }
+    },
+    {
+      "gate_id": "G6_DOCKER_CLEAN_CLONE",
+      "status": "PASS",
+      "observed": {
+        "head": "a7c420f7a4b3bec4a0c6376e2a4263ca29a3e4b7",
+        "clone": "D:\\lews_g6\\clone_8a0csi_7",
+        "up_returncode": 0,
+        "up_build_s": 118.7,
+        "loader_exit_code": 0,
+        "services": {
+          "dashboard": "running",
+          "db": "running",
+          "loader": "exited"
+        },
+        "pytest_returncode": 0,
+        "pytest_summary": "51 passed in 165.88s (0:02:45)",
+        "pytest_s": 172.6,
+        "health": "ok",
+        "image_digests": {
+          "postgres:16.15": [
+            "postgres@sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657"
+          ],
+          "python:3.12.16-slim": [
+            "python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+          ]
+        },
+        "log": "m16_4_docker_build.txt",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

@@ -29,6 +29,14 @@ def envelopes(seed=2026):
     return out
 
 
+def test_no_valid_packets_raises_clear_error():
+    import re
+    import pytest
+    for envs, reasons in (([], "{}"), (envelopes()[-1:], "{'BAD_LENGTH': 1}")):
+        with pytest.raises(ValueError, match=re.escape(f"no valid packets in {len(envs)} envelopes; quarantine reasons {reasons}")):
+            run_pipeline(envs, CONTRACT, REGISTRY, "SIMULATED_SENSOR", "SIMULATED_REPLAY")
+
+
 def test_end_to_end():
     envs = envelopes()
     r = run_pipeline(envs, CONTRACT, REGISTRY, "SIMULATED_SENSOR", "SIMULATED_REPLAY")
