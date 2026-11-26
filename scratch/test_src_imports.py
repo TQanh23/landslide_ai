@@ -9,8 +9,6 @@ def test_imports():
     
     # Common
     from src.common.io.data_loader import verify_sha256, load_dataset
-    from src.common.validation.schema_validator import validate_sensor_reading
-    from src.common.provenance.tracker import ProvenanceTag, tag_dataframe
     from src.common.spatial.geo_utils import haversine_distance_km
     from src.common.temporal.time_utils import to_utc_iso, is_strictly_pre_event
     print("  src.common: PASS")
@@ -41,9 +39,7 @@ def test_imports():
     print("  src.iot: PASS")
     
     # Fusion
-    from src.fusion.spatial_temporal.matrix_fusion import fuse_spatial_temporal
-    from src.fusion.risk.risk_scorer import calculate_composite_risk
-    from src.fusion.warning.trigger_logic import determine_warning_level
+    from src.fusion.spatial_temporal.matrix_fusion import fuse, NODE_DEGRADED
     print("  src.fusion: PASS")
     
     # Dashboard
@@ -69,11 +65,8 @@ def test_imports():
     print("  IoT Synthetic Stream generator check: PASS")
     
     # Functional check: test fusion logic
-    alert = fuse_spatial_temporal("High", "High")
-    assert alert == "DANGER"
-    risk = calculate_composite_risk(0.9, 0.85)
-    lvl = determine_warning_level(risk)
-    assert lvl == "DANGER"
+    assert fuse("High", "High", False, True) == "DANGER"
+    assert fuse("High", "UNKNOWN", False, False) == NODE_DEGRADED
     print("  Fusion & Warning Logic check: PASS")
     
     print("\nALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!")

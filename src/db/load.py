@@ -13,7 +13,6 @@ Run from the repo root:  python -m src.db.load            (full pack)
                          python -m src.db.load --dev      (MCC_S1, PLACEHOLDER_UNCALIBRATED, wsr only)
 """
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -51,10 +50,6 @@ MODEL_ROWS = {"model": 1, "model_score": 30816}
 MV = "mv_node_part"  # m16_4 A1 (003_mv_node_part.sql): one row per node_state row, refreshed by every load
 
 
-def sha256(path) -> str:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
 def read_pack(only=None) -> dict:
     d = data.pack_dir()
     data.verify(str(d))
@@ -67,7 +62,7 @@ def read_pack(only=None) -> dict:
             "milestones": pd.read_csv(d / "m16_1_milestones.csv", float_precision="round_trip"),
             "durations": pd.read_csv(d / "m16_1_level_durations.csv", float_precision="round_trip"),
             "truth": pd.read_parquet(d / "m16_1_truth.parquet"),
-            "manifest_sha256": sha256(data.MANIFEST),
+            "manifest_sha256": data.sha256(data.MANIFEST),
             "git_head": json.loads((d / "m16_1_environment.json").read_text(encoding="utf-8"))["git_head"]}
 
 

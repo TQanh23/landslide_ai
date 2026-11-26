@@ -209,14 +209,14 @@ All scripts must be run **from the repository root**, because they use relative 
 | Verify frozen artifacts | `python scratch/verify_frozen_integrity.py` | Console PASS/FAIL |
 | `src` smoke test | `python scratch/test_src_imports.py` | Console PASS/FAIL |
 | Generate a synthetic node stream (in memory) | `python -c "from src.iot.simulator.node_simulator import generate_simulated_node_stream as g; print(g('Node1','2026-09-24T00:00:00Z',periods=6))"` | DataFrame tagged `SIMULATED_SENSOR` |
-| Fusion/warning placeholder logic | `python -c "from src.fusion.spatial_temporal.matrix_fusion import fuse_spatial_temporal as f; print(f('High','Medium'))"` | `WARNING` |
+| Fusion decision table (m15_1) | `python -c "from src.fusion.spatial_temporal.matrix_fusion import fuse; print(fuse('High','Medium',False,True))"` | `WARNING` |
 | M11 IoT simulation (5 scenarios, QC, health, features) | `python experiments/iot/m11/run_m11_simulation.py` | `results/m11/` |
 | M11 closure / contracts | `python experiments/iot/m11/run_m11_6_closure.py` | `results/m11_6/` |
 | M10 temporal validation | `python experiments/temporal/m10/run_m10_temporal_validation.py` | `results/m10/` |
 | M6 LSA spatial CV (locked) | `python experiments/lsa/m6/run_m6_model_evaluation.py` | `results/m6/` |
 | M9 attribution experiment | `python experiments/lsa/m9/run_m9_attribution_experiment.py` | `results/m9/` |
 
-The fusion example returns `WARNING`. Note that `fuse_spatial_temporal` (matrix) and `calculate_composite_risk` + `determine_warning_level` (weighted score) are independent placeholder functions that are not wired together. The same inputs can yield different levels from each.
+The fusion example returns `WARNING`. `fuse(spatial, temporal, w3_active, health_ok)` is the only rule that turns classes into a level; a node whose health is not OK gives `NODE_DEGRADED`, never `NORMAL`.
 
 M3 extraction scripts (`run_m3_6_batch_extraction.py`, `run_m3_6_s2_*.py`, `run_m3_6_recovery_ee.py`, `run_m3_6_smoke_test.py`, `generate_m3_5_audit.py`, `debug_s2.py`) call `ee.Initialize()` and need an authenticated Google Earth Engine account.
 
