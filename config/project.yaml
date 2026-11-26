@@ -19,9 +19,9 @@ scientific_status:
     trained on M5 exists (errata E4).
   lsa_active_branch: "lsa2_x (experiments/lsa/v2/, results/lsa2_N/)"
   spatial_layer: "WHERE is the landscape susceptible? (Open: LSA v1.0 SUPERSEDED; work continues in lsa2_x)"
-  temporal_layer: "WHEN is risk increasing? (Active research M10-M14)"
-  fusion_layer: "Spatio-Temporal Fusion (Planned M15)"
-  system_layer: "End-to-End System Testbed (Planned M16)"
+  temporal_layer: "WHEN is risk increasing? (M10 closed; M13-M14 detectors W1/W3/WSR in src/temporal/warning; WSR is the main rule, m14_5 HGB shadow only)"
+  fusion_layer: "Spatio-Temporal Fusion (m15_1, m15_2 done: fuse() in src/fusion; display states of a prototype)"
+  system_layer: "Local test system (m16_1 pack, m16_2 dashboard, m16_4 PostgreSQL + Docker G4 FAIL, m16_5 HGB shadow M16_5_FAIL)"
   field_validation: "EXPERIMENTAL_PROTOTYPE (Not field validated at scale)"
 
 architecture_layers:
@@ -32,16 +32,16 @@ architecture_layers:
     role: "Dynamic Meteorological & Antecedent Triggering"
     status: "IN_DEVELOPMENT"
   - name: "iot"
-    role: "In-situ Sensor Monitoring (1 Physical Prototype Node + Simulated Nodes)"
+    role: "In-situ sensor chain on simulated nodes and the Pukrongta third-party data (no lab node yet; QC thresholds PLACEHOLDER_UNCALIBRATED)"
     status: "IN_DEVELOPMENT"
   - name: "fusion"
-    role: "Spatio-Temporal Risk Aggregation"
-    status: "PLANNED"
+    role: "Spatio-Temporal Risk Aggregation: fuse(spatial, temporal, w3_active, health_ok) with the lsa2_8 class map"
+    status: "PROTOTYPE"  # m15_1, m15_2; artifacts/gates/m15_1_gate_result.json, m15_2_gate_result.json
   - name: "warning"
-    role: "Multi-level Warning Engine"
-    status: "PLANNED"
+    role: "Display levels NORMAL..DANGER, NODE_DEGRADED, SPATIAL_UNKNOWN (config/warning_config.yaml); illustrative thresholds, not calibrated on real events"
+    status: "PROTOTYPE"  # levels come from fuse(); no alerting, no operational use
   - name: "dashboard"
-    role: "Real-time Monitoring & Alert Visualization"
+    role: "Local Streamlit test dashboard replaying the m16_1 pack (not real time, no alerts)"
     status: "PROTOTYPE"
   - name: "database"
     role: "PostgreSQL 16 copy of the m16_1 dashboard pack (m16_4): normalized tables, views, read-only dashboard connection; stores values, computes none"
