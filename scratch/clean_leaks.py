@@ -1,3 +1,8 @@
+"""M3.6 leak filter (source_date < cutoff_date), kept as a historical record.
+
+Moved from the repo root in cleanup PR 3. It read data/m3_6/raw/..., which no longer exists; do not re-run.
+Referenced by experiments/lsa/m3/run_m3_6_manifests_report.py and run_m3_7_preflight_audit.py.
+"""
 import pandas as pd
 import glob
 
