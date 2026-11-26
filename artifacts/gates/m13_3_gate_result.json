@@ -1,0 +1,280 @@
+{
+  "task": "m13_3",
+  "stage": "full",
+  "overall_status": "FAIL",
+  "plan_commit": "419e52e",
+  "deviations_commit": "c545b85",
+  "gates": [
+    {
+      "gate_id": "G0_PERMISSION",
+      "status": "PASS",
+      "observed": {
+        "first_lines": [
+          "G0 (2026-11-26): Quynh báo Anh Nhật \"đồng ý dùng repo\".",
+          "G0, câu hỏi (2026-11-26): \"Anh Nhật đồng ý cả việc cài đặt lại M1–M5 trong repo landslide_ai và dùng trong ĐATN, có ghi công, đúng không?\" Quynh trả lời: \"Đúng, đồng ý cả hai.\""
+        ]
+      }
+    },
+    {
+      "gate_id": "G1_INPUTS",
+      "status": "PASS",
+      "observed": {
+        "gpm_files": 6,
+        "gpm_all_match": true,
+        "pwp3_1_manifest_files": 638,
+        "pwp3_1_files_mismatch": [],
+        "pwp3_1_n_mismatch": 0,
+        "pwp3_1_n_ok_columns": 635,
+        "runs_sha_equal_manifest": true,
+        "nhat_clone": "C:\\Users\\Admin\\AppData\\Local\\Temp\\m13_3_nhat",
+        "nhat_head": "a11fa63d8d3bcbd53915b130ef08d7745341c1b9",
+        "nhat_clone_unmodified": true,
+        "nhat_clone_outside_repo": true
+      }
+    },
+    {
+      "gate_id": "G2_NODE",
+      "status": "PASS",
+      "observed": {
+        "n_nodes": 51,
+        "rerun_all_equal": true,
+        "seeds": {
+          "new": [
+            13300,
+            13347,
+            48
+          ],
+          "n_used_checked": 15980,
+          "overlap": [],
+          "scenario_seeds": [
+            9974,
+            9975,
+            9976
+          ],
+          "sites": [
+            "YenBai_001"
+          ]
+        },
+        "mcc_equal_to_long_v2": true,
+        "mcc_max_abs_diff": 0.0,
+        "mcc_m13_1_file_compared": true,
+        "tolerance": 1e-12,
+        "seconds": 10.0
+      }
+    },
+    {
+      "gate_id": "G3_BOX_REIMPL",
+      "status": "PASS",
+      "observed": {
+        "run_dir": "C:/Users/Admin/AppData/Local/Temp/m13_3_nhat_run",
+        "run_sources_equal_clone": true,
+        "scenarios": [
+          "HIGH_40mmh_10min",
+          "HIGH_40mmh_20min",
+          "HIGH_40mmh_30min",
+          "LOW_20mmh_10min",
+          "LOW_20mmh_20min",
+          "LOW_20mmh_30min"
+        ],
+        "max_abs_diff": {
+          "theta_m2": 8.326672684688674e-17,
+          "pwp_m3": 3.1086244689504383e-15,
+          "theta_d_wetness_m3": 4.996003610813204e-16,
+          "c1_c2": 1.5987211554602254e-14
+        },
+        "labels": {
+          "m5a_rows": 900,
+          "m5a_equal": 900,
+          "m5b_rows": 900,
+          "m5b_equal": 900,
+          "m4_c2_state_equal": true
+        },
+        "imu_seeded": true,
+        "imu": {
+          "n_samples": 144000,
+          "n_samples_original": 144000,
+          "max_abs_diff_physical": 1.787459069646502e-14,
+          "raw_counts_equal": true,
+          "state_equal": true,
+          "max_abs_diff_features_10s": 8.881784197001252e-15
+        },
+        "tolerance": 1e-09
+      }
+    },
+    {
+      "gate_id": "G4_SCHEMA",
+      "status": "FAIL",
+      "observed": {
+        "tables": "6 tables OK",
+        "hydrus_tables_checked": 635,
+        "hydrus_tables_with_problems": [],
+        "series_id_unique": true,
+        "n_series": 693,
+        "box_pwp_min": 0.0,
+        "hydrus_sign": {
+          "n_checked": 98857857,
+          "n_violations": 259,
+          "series_with_violation": [
+            "H_col_0028",
+            "H_col_0077",
+            "H_col_0160",
+            "H_col_0175",
+            "H_col_0208",
+            "H_col_0246",
+            "H_col_0318",
+            "H_col_0327",
+            "H_col_0330",
+            "H_col_0341",
+            "H_col_0353",
+            "H_col_0354",
+            "H_col_0446",
+            "H_col_0461",
+            "H_col_0471",
+            "H_col_0591",
+            "H_col_0619",
+            "H_col_0641",
+            "H_col_0651",
+            "H_col_0699",
+            "H_col_0700",
+            "H_col_0747",
+            "H_col_0868",
+            "H_col_0903",
+            "H_col_1095",
+            "H_col_1170"
+          ]
+        },
+        "load_many_mixed_refused": true,
+        "load_box_ok": true,
+        "each_split_one_source": true,
+        "hydrus_reference_checks": {
+          "pwp_commit": "4073c5137a8b1dd890c654c761ab5f0df29fe6c8",
+          "pwp_script_sha256": "e45d157204a6aebebf4fa49b486dbb1b2d9ac90d712349b42b29ff39cdd02af2",
+          "rain_input_hashes_match": true,
+          "n_series": 635,
+          "spec_all_equal": true,
+          "rain_all_equal": true,
+          "n_t0_known": 11,
+          "t0_known_all_equal": true,
+          "holdout_seen_note": "hold-out columns were seen in pwp3_1 and pwp3_1b"
+        }
+      }
+    },
+    {
+      "gate_id": "G5_TESTS",
+      "status": "FAIL",
+      "observed": {
+        "pytest": [
+          {
+            "target": "tests/iot",
+            "returncode": 1,
+            "summary": "1 failed, 125 passed in 9.52s"
+          },
+          {
+            "target": "tests/fusion",
+            "returncode": 0,
+            "summary": "83 passed in 1.97s"
+          },
+          {
+            "target": "tests/temporal",
+            "returncode": 0,
+            "summary": "13 passed in 1.97s"
+          },
+          {
+            "target": "tests/dashboard",
+            "returncode": 0,
+            "summary": "166 passed in 216.63s (0:03:36)"
+          },
+          {
+            "target": "tests/db",
+            "returncode": 0,
+            "summary": "2 passed, 65 skipped in 0.59s"
+          },
+          {
+            "target": "tests/lsa",
+            "returncode": 0,
+            "summary": "4 passed in 4.67s"
+          },
+          {
+            "target": "tests/pwp",
+            "returncode": 0,
+            "summary": "48 passed in 29.22s"
+          }
+        ],
+        "git_diff_main_src_config": []
+      }
+    },
+    {
+      "gate_id": "G6_DATASHEET_MANIFEST",
+      "status": "PASS",
+      "observed": {
+        "limits_verbatim": true,
+        "attribution_verbatim": true,
+        "manifest_files_with_sha_rows_seeds": true,
+        "manifest_commits": {
+          "plan": "419e52e",
+          "deviations": "c545b85",
+          "code_head": "c545b85e53e19706cbb68a2bf8bb5338861b9a77",
+          "pwp3_1_script": "4073c5137a8b1dd890c654c761ab5f0df29fe6c8"
+        }
+      }
+    }
+  ],
+  "counts": [
+    {
+      "file": "m13_3_node_train.parquet",
+      "source": "NODE_M13",
+      "split": "TRAIN",
+      "series": 24,
+      "rows": 170241
+    },
+    {
+      "file": "m13_3_node_val.parquet",
+      "source": "NODE_M13",
+      "split": "VAL",
+      "series": 8,
+      "rows": 69120
+    },
+    {
+      "file": "m13_3_node_test.parquet",
+      "source": "NODE_M13",
+      "split": "TEST",
+      "series": 16,
+      "rows": 119100
+    },
+    {
+      "file": "m13_3_node_scenario.parquet",
+      "source": "NODE_M13",
+      "split": "SCENARIO",
+      "series": 3,
+      "rows": 25920
+    },
+    {
+      "file": "m13_3_box_1min.parquet",
+      "source": "BOX_NHAT_REIMPL",
+      "split": "ALL",
+      "series": 6,
+      "rows": 900
+    },
+    {
+      "file": "m13_3_box_imu_10hz.parquet",
+      "source": "BOX_NHAT_REIMPL",
+      "split": "ALL",
+      "series": 1,
+      "rows": 144000
+    },
+    {
+      "file": "(reference) results/pwp3_1/sim/col_*.parquet",
+      "source": "HYDRUS_PWP3",
+      "split": "TRAIN",
+      "series": 512,
+      "rows": 13455360
+    },
+    {
+      "file": "(reference) results/pwp3_1/sim/col_*.parquet",
+      "source": "HYDRUS_PWP3",
+      "split": "HOLDOUT",
+      "series": 123,
+      "rows": 3232440
+    }
+  ]
+}

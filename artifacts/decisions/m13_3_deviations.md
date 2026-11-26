@@ -146,3 +146,45 @@ Plan không ghi chi tiết. Đã chốt như sau:
   `TRAIN`.
 - **Plan mục 4** cấm một tập chứa chuỗi của hai nguồn, không cấm hai nguồn dùng chung tên tập.
 - **Đã sửa:** kiểm rằng mỗi bảng chỉ có một `source_sim`. Ngưỡng của gate không đổi.
+
+## Sau lần chạy chính thức (`--stage full`, code `c545b85`)
+
+`m13_3_gate_result.json` của lần chạy này được giữ nguyên văn. Kết quả: G0 PASS, G1 PASS, G2 PASS, G3 PASS,
+**G4 FAIL**, **G5 FAIL**, G6 PASS, overall FAIL. Không đổi ngưỡng gate nào và không chạy lại stage full.
+
+### D17. G5 FAIL do lỗi trong test của m13_3, đã sửa sau lần chạy
+
+- **Lỗi:** `tests/iot/test_m13_3_dataset.py::test_built_tables_one_source_per_split_and_required_columns` báo
+  `TypeError: expected a string or tuple, not Series`. Test gọi `str.startswith` với một Series. Đây là lỗi trong code
+  của test, không phải của bộ dữ liệu. Sáu thư mục test còn lại đều PASS trong lần chạy đó.
+- **Sửa:** so tiền tố từng dòng bằng `zip`. Phép kiểm không đổi.
+- **Chạy lại `pytest` từng thư mục sau khi sửa:**
+  - iot 126 passed, fusion 83, temporal 13, dashboard 166, db 2 passed và 65 skipped (`pg`), lsa 4, pwp 48;
+  - tổng 442 passed và 65 skipped;
+  - `scratch/test_src_imports.py` PASS;
+  - `git diff main -- src/ config/` rỗng.
+- File gate vẫn ghi G5 FAIL, vì đó là kết quả của lần chạy chính thức.
+
+### D18. G4 FAIL ở phép kiểm dấu ψ của HYDRUS: chưa sửa, giữ nguyên
+
+- **Quy tắc G4 (plan mục 7):** ψ HYDRUS < 0 khi θ < θ_s − 0,01.
+- **Quan sát:** quy tắc được kiểm trên 98 857 857 ô (giờ × độ sâu). Có 259 ô có ψ ≥ 0, nằm ở 26 cột:
+  - 22 cột TRAIN và 4 cột HOLDOUT;
+  - **cả 26 cột đều chạy với trễ thủy lực** (`hyst_used = True`; tổng số cột có trễ là 160);
+  - không cột nào chạy không trễ bị vi phạm.
+- **Ví dụ:**
+  - `H_col_0028` (silt): θ = 0,298 trong khi θ_s = 0,46, ψ = +0,017 kPa;
+  - `H_col_0318` (sandy clay loam): θ = 0,201 trong khi θ_s = 0,39, ψ = +0,043 kPa.
+- Các giá trị ψ dương đều nhỏ, từ 0,01 đến 0,2 kPa.
+- **Diễn giải (giả thuyết, chưa kiểm):** đường làm ướt của mô hình trễ trong HYDRUS (iHyst = 1, pwp3_1 D1) có thể chạm
+  h ≥ 0 khi θ còn dưới θ_s. Nếu đúng, đây là tính chất của dữ liệu nguồn pwp3_1, không phải lỗi đọc hay lỗi đổi dấu.
+  - Hàm đọc không đổi dấu: D6.
+  - θ_s lấy đúng lớp chứa từng độ sâu, như `write_hydrus`.
+- **Không làm:**
+  - không đổi ngưỡng 0,01;
+  - không loại 26 cột;
+  - không sửa dữ liệu.
+- **Quynh quyết định một trong ba hướng**, ở một bước sau, có deviation hoặc plan mới:
+  - (a) giữ như hiện nay và ghi giới hạn này vào datasheet;
+  - (b) gắn cờ 26 cột;
+  - (c) viết lại quy tắc dấu cho cột có trễ thủy lực.

@@ -72,7 +72,7 @@ def test_built_tables_one_source_per_split_and_required_columns():
     assert DS.check_required(node) == [] and set(node["split"]) == {"TRAIN"} and set(node["source_sim"]) == {"NODE_M13"}
     st = pd.read_parquet(os.path.join(DS.OUT, DS.SERIES))
     assert st["series_id"].is_unique
-    assert all(st["series_id"].str.startswith(st["source_sim"].map(DS.PREFIX)))
+    assert all(s.startswith(DS.PREFIX[src]) for s, src in zip(st["series_id"], st["source_sim"]))
 
 
 @pytest.mark.skipif(not BUILT, reason="results/m13_3 not built")
