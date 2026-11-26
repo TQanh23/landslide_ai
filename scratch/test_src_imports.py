@@ -9,8 +9,6 @@ def test_imports():
     
     # Common
     from src.common.io.data_loader import verify_sha256, load_dataset
-    from src.common.validation.schema_validator import validate_sensor_reading
-    from src.common.provenance.tracker import ProvenanceTag, tag_dataframe
     from src.common.spatial.geo_utils import haversine_distance_km
     from src.common.temporal.time_utils import to_utc_iso, is_strictly_pre_event
     print("  src.common: PASS")

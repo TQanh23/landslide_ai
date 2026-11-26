@@ -50,7 +50,8 @@ architecture_layers:
     m16_5: "M16_5_FAIL"  # HGB shadow mode (004_model_score.sql, node switch); G1-G5 PASS, G6 FAIL (m16_4 test_schema lists 001-003, kept, D2), G7 FAIL (MemoryError in tests/pwp); HGB not in the levels; artifacts/gates/m16_5_gate_result.json
 
 provenance_categories:
-  - "PHYSICAL_SENSOR"
+  - "PHYSICAL_SENSOR_LAB"
+  - "THIRD_PARTY_SENSOR"
   - "SIMULATED_SENSOR"
   - "HISTORICAL_REMOTE_SENSING"
   - "HISTORICAL_EVENT"
