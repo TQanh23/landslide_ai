@@ -17,7 +17,7 @@ The project separates two questions:
 | What do in-situ sensors say? | IoT: 10-minute sensor simulation, QC, sensor health and causal temporal features | `experiments/iot/m11/`, `src/iot/` |
 | Combined risk and warning state | Fusion + warning engine | `src/fusion/` (placeholder functions only) |
 
-Most of the working logic is in **standalone milestone scripts** under `experiments/`. The `src/` package is a small set of reusable helpers and interface stubs.
+Most of the working logic is in **standalone milestone scripts** under `experiments/`. The `src/` package holds the reusable parts: IoT ingestion, QC and health, the node simulator, the warning detectors, fusion, the dashboard and the PostgreSQL loader.
 
 ---
 
@@ -77,13 +77,13 @@ landslide_ai/
 ├── pyproject.toml             # installable `src` package + optional extras (dev, cv, physics)
 ├── .env.example               # API key / service placeholders
 ├── config/                    # project status, data sources, contracts, sensor schema, warning config
-├── src/                       # small reusable package (mostly interface stubs)
-│   ├── common/                #   io (SHA256-verified loading), validation, provenance, spatial, temporal
-│   ├── lsa/                   #   frozen model loader, prediction/feature stubs
-│   ├── temporal/              #   audit/windows/features/controls/model stubs
-│   ├── iot/                   #   simulator, LoRa parser, QC, health, cleaning
-│   ├── fusion/                #   fusion matrix, composite risk, warning thresholds
-│   └── dashboard/             #   status stub
+├── src/                       # reusable package
+│   ├── lsa/                   #   legacy daily-model loader (not LSA, errata E4), shared spatial CV
+│   ├── temporal/warning/      #   W1, W3, WSR detectors
+│   ├── iot/                   #   payload codec, ingestion, QC, health, causal features, simulator, pipeline
+│   ├── fusion/                #   fuse() decision table, spatial lookup, node temporal state
+│   ├── dashboard/             #   Streamlit test dashboard (m16_2, m16_5)
+│   └── db/                    #   PostgreSQL copy of the m16_1 pack (m16_4)
 ├── experiments/               # milestone scripts (the real pipeline)
 │   ├── lsa/m2 … m9/
 │   ├── temporal/m10/
