@@ -40,3 +40,19 @@ A1 không bị sửa. Hai mục dưới đây được ghi **trước** khi vi�
 - A1-G4 không cho sửa manifest, nên sau A1 giá trị đó là của bản trước A1.
 - SHA256 của bản sau A1 ghi ở `m13_3a1_gate_result.json`.
 - `m13_3_dataset.load` không kiểm SHA256 của từ điển kênh, nên hàm đọc không bị ảnh hưởng.
+
+## Sau lần chạy (code `da89aa4`)
+
+### A1-D4. Đính chính khoảng ψ dương ghi ở D18
+
+- **D18 ghi:** "Các giá trị ψ dương đều nhỏ, từ 0,01 đến 0,2 kPa." Khoảng này lấy từ một mẫu 4 cột, không phải từ đủ 259
+  ô.
+- **Trên đủ 259 ô** (`m13_3a1_diagnosis.json`): ψ từ 0 đến 9,22 kPa.
+- D18 không được sửa (A1), nên đính chính được ghi ở đây.
+
+### A1-D5. Script m13_3 không được cập nhật
+
+- Không đổi `build_m13_3_sim_dataset.py`: A1 không chạy lại m13_3.
+- `channels()` trong script đó không có 6 dòng `psi_sign_flag_{d}cm`.
+- Nếu chạy lại m13_3 mà không cập nhật script, phép kiểm từ điển kênh của G4 sẽ báo 6 cột không có dòng nào trong từ
+  điển.

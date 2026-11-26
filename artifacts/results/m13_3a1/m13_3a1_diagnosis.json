@@ -1,0 +1,68 @@
+{
+  "n_cells": 259,
+  "n_columns": 26,
+  "strict": {
+    "DRYING_SCANNING": {
+      "cells": 119,
+      "columns": 4
+    },
+    "OTHER": {
+      "cells": 140,
+      "columns": 26
+    },
+    "frac_drying": 0.4594594594594595
+  },
+  "conclusion": "UNEXPLAINED",
+  "rule": "DRYING_SCANNING: dtheta_6h <= 0 and |theta - theta_rev| <= 0.02 (A1.1; reversal strict, A1-D1)",
+  "plateau_variant_report_only": {
+    "DRYING_SCANNING": {
+      "cells": 137,
+      "columns": 5
+    },
+    "OTHER": {
+      "cells": 122,
+      "columns": 26
+    }
+  },
+  "twin_holdout": {
+    "cells": 20,
+    "columns": 4,
+    "psi_nohyst_kpa_min": -4.3453264236450195,
+    "psi_nohyst_kpa_max": 0.0470719188451767,
+    "n_psi_nohyst_ge_0": 2
+  },
+  "by_split": {
+    "HOLDOUT": 20,
+    "TRAIN": 239
+  },
+  "by_soil_class": {
+    "clay_loam": 40,
+    "loam": 37,
+    "sandy_clay_loam": 12,
+    "sandy_loam": 2,
+    "silt": 29,
+    "silt_loam": 23,
+    "silty_clay_loam": 116
+  },
+  "by_depth_cm": {
+    "20": 16,
+    "40": 55,
+    "60": 13,
+    "90": 62,
+    "120": 9,
+    "150": 104
+  },
+  "psi_kpa": [
+    0.0,
+    9.223154067993164
+  ],
+  "theta_s_minus_theta": [
+    0.012299996614456188,
+    0.26859999358654024
+  ],
+  "dtheta_6h_le_0": 207,
+  "abs_theta_minus_rev_le_0.02": 151,
+  "hours_since_rain_median": 0.0,
+  "all_hyst_used": true,
+  "note": "report only, not a gate (A1.1)"
+}

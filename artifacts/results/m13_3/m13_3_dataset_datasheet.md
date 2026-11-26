@@ -120,3 +120,22 @@ Hộp đất: xem Ghi công; repo của tác giả không có giấy phép, nên
 tác giả (G0). Mưa nút: NASA GPM IMERG V07 (Huffman và cộng sự, NASA GES DISC). Nhiễu cảm biến nút và HYDRUS: bộ dữ liệu
 LoRaWAN của Pukrongta và cộng sự (CC BY 4.0). HYDRUS: mưa trạm của pwp1 (D2/D3/D4) và tham số đất Carsel & Parrish (1988).
 Bộ dữ liệu không được commit vào repo.
+
+## Bổ sung A1
+
+Bổ sung `m13_3_plan_amendment_A1.md`, thêm sau khi m13_3 đã chạy. G4 và G5 của m13_3 vẫn là FAIL; A1 gắn cờ, không sửa kết quả. Các đoạn ở trên không đổi.
+
+1. **ψ dương ở cột có trễ:** 259 ô có ψ ≥ 0 khi θ < θ_s − 0,01, ở 26 cột HYDRUS có trễ thủy lực. Các ô này đã gắn cờ
+   `psi_sign_flag_{d}cm` khi đọc bằng `load("HYDRUS_PWP3")`. Chẩn đoán A1.1, chỉ để báo cáo: 119/259 ô
+   (46%) thuộc `DRYING_SCANNING`, 140 ô thuộc `OTHER`, nên kết luận là chưa giải thích được (`UNEXPLAINED`).
+   Khi dùng cặp θ–ψ của HYDRUS làm sự thật, lọc bỏ các ô có cờ, hoặc ghi rõ là đã giữ chúng. Danh sách ô:
+   `artifacts/results/m13_3a1/m13_3a1_psi_flags.csv`.
+2. **Hộp đất không giao hai nguồn còn lại:**
+   - Khoảng 5–95 % của hộp đất không giao NODE hay HYDRUS ở cường độ mưa, độ dài sự kiện mưa và áp lực nước.
+   - Vì vậy, với hộp đất, chỉ dùng U1 (kiểm thử hệ thống ở thang phút).
+   - U2 trong hộp đất không có nghĩa: chỉ có 6 kịch bản tất định, PWP là hàm của θ, và nhãn là quy tắc trên các kênh.
+   - U3 có hộp đất ở một đầu là ngoại suy hoàn toàn ra ngoài miền huấn luyện. Không báo nó như "khoảng cách giữa hai mô phỏng".
+3. **NODE và HYDRUS:** hai nguồn chồng nhau ở mưa, nhưng không có chung một kênh đo nào. Độ ẩm của NODE là % thô, còn
+   HYDRUS dùng m³/m³ và ψ. U3 giữa hai nguồn chỉ có nghĩa cho bài toán mà đầu vào chung là mưa.
+4. **IMU hộp đất:** cả 6 kịch bản dùng chung một chuỗi IMU 240 phút (D8), nên IMU không mang thông tin về kịch bản.
+5. **Một site:** mọi nút `NODE_M13` cùng ở `YenBai_001`, site `CALIBRATED` duy nhất (D1).
