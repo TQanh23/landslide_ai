@@ -34,3 +34,15 @@ R1 dùng các ô của G-sim: 123 cột HOLDOUT, k = 14, mỗi 24 h một ô t�
 ## D7. Loại cảm biến trên D2
 
 D2 chỉ có một loại cảm biến sức hút (Teros 21), nên bảng theo loại cảm biến chỉ có một dòng.
+
+## D8. Bước kiểm chạy trước commit code
+
+`check` chạy lúc HEAD là commit merge `7b3f864`, trước khi code được commit (`74b7719`); `run_commit` trong `pwp4_0_environment.json` ghi commit merge. Khác biệt duy nhất của script sau bước này là thêm `flatten_parameters()` trong `scaled()` để tắt một cảnh báo của cuDNN. Chạy lại G-sim (c) bằng script đã commit vẫn ra 5,62758045851071 và 6,841447830200195 kPa, trùng từng chữ số.
+
+## D9. Phiên làm việc bị ngắt ở bước D
+
+Phiên Claude Code bị ngắt sau khi bước D bắt đầu; tiến trình vẫn chạy tới hết. Không fold nào chạy lại, không có lần chạy bước D thứ hai. Bước E chạy một lần, sau commit đóng băng `42c03c1`.
+
+## D10. λ sát ngưỡng
+
+Ở k = 7, λ = 0,25 (33,644 kPa) kém λ = 0,5 (33,167 kPa) 0,476 kPa, dưới ngưỡng 0,5 của luật, nên luật chọn 0,25. Luật được áp dụng nguyên, không chọn lại; bước E chỉ chấm λ = 0,25.
