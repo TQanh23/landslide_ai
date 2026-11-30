@@ -1,0 +1,281 @@
+{
+  "milestone": "pwp4_L",
+  "analysis_type": "EXPLORATORY_DESCRIPTIVE",
+  "plan": "experiments/pwp/pwp4_L/pwp4_L_plan.md",
+  "plan_sha256_lf": "4c209aa7f1c75b9770ccb2eda03a4b271a68c2fb1d746e62f3fd53319f228856",
+  "conclusion": "L_FAIL",
+  "beats_min_B0_B1_M6": {
+    "A_fit_T1_predict_T2": false,
+    "B_fit_T2_predict_T1": false
+  },
+  "beats_NoSim_L": {
+    "A_fit_T1_predict_T2": false,
+    "B_fit_T2_predict_T1": false
+  },
+  "rule": "L_PASS: both directions L-F < min(B0, B1, M6@1min) and L-F < NoSim-L; L_PARTIAL: L-F beats min(B0, B1, M6@1min) in exactly one direction; L_FAIL otherwise (plan 5); B2 report only; no CI (two experiments)",
+  "pooled_rmse_kPa": {
+    "A_fit_T1_predict_T2": {
+      "L-Z": 1.1441502113672006,
+      "L-F": 0.7205179510681083,
+      "NoSim-L": 0.536493049031641,
+      "B0": 0.6315996867051005,
+      "B1": 0.5432598643046957,
+      "M6@1min": 0.5405544748598746,
+      "B2": 0.5982822834764923
+    },
+    "B_fit_T2_predict_T1": {
+      "L-Z": 4.3981750137649085,
+      "L-F": 4.150259663213561,
+      "NoSim-L": 0.5457509932325393,
+      "B0": 0.3537888371638617,
+      "B1": 0.5650787128577665,
+      "M6@1min": 0.6364553887344402,
+      "B2": 0.9177416999934989
+    }
+  },
+  "params": {
+    "A_fit_T1_predict_T2": {
+      "M6_params_a_n_tau": [
+        0.022058136879267658,
+        16.096326871424232,
+        9.64878907685789
+      ],
+      "B1_coef_intercept": [
+        0.016175851076596904,
+        -0.19700728390897587
+      ]
+    },
+    "B_fit_T2_predict_T1": {
+      "M6_params_a_n_tau": [
+        0.07754881528871073,
+        12.071861641134674,
+        10.511862895246647
+      ],
+      "B1_coef_intercept": [
+        0.02935401506518138,
+        -0.028295777303351533
+      ]
+    }
+  },
+  "R1": {
+    "note": "kiểm code; PWP của M3 là hàm của θ, nên dự đoán PWP từ θ trên hộp đất không phải là kiểm chứng (m13_3, F5).",
+    "L-Z_holdout_40": 0.1390376507582184,
+    "L-Z_original_6": 0.15269296682542582,
+    "B0_holdout_40": 3.9997056800363104,
+    "B0_original_6": 1.3121094981849821,
+    "max_dU_holdout_kPa": 5.733098293170214,
+    "max_dU_original_kPa": 3.206746563247687,
+    "provenance": "SIMULATED_SENSOR"
+  },
+  "sim_to_real": {
+    "T2": {
+      "L-Z_RMSE": 1.1441502113672006,
+      "minus_R1_holdout": 1.0051125606089824,
+      "minus_R1_original": 0.9914572445417749,
+      "amplitude_ratio_mean_of_ranges": 2.679879262578989,
+      "amplitude_ratio_median_by_sensor": 4.864175495041741
+    },
+    "T1": {
+      "L-Z_RMSE": 4.3981750137649085,
+      "minus_R1_holdout": 4.25913736300669,
+      "minus_R1_original": 4.2454820469394825,
+      "amplitude_ratio_mean_of_ranges": 9.705590048228247,
+      "amplitude_ratio_median_by_sensor": 11.691107119868947
+    }
+  },
+  "kmin_calibration": [
+    {
+      "direction": "A_fit_T1_predict_T2",
+      "target": "T2",
+      "model": "L-Z",
+      "k_min": 5,
+      "RMSE_calibrated": 1.2007575781997941,
+      "RMSE_uncalibrated_same_cells": 1.1862990227440744,
+      "offset_1#": 0.026545234552950752,
+      "offset_2#": 0.025657126699576788,
+      "offset_3#": 0.02439998841894938,
+      "offset_4#": 0.02657498934139409,
+      "offset_5#": 0.028965969104007477,
+      "provenance": "THIRD_PARTY_SENSOR"
+    },
+    {
+      "direction": "A_fit_T1_predict_T2",
+      "target": "T2",
+      "model": "B1",
+      "k_min": 5,
+      "RMSE_calibrated": 0.46301464727039265,
+      "RMSE_uncalibrated_same_cells": 0.5606693012686816,
+      "offset_1#": 0.19829535467684653,
+      "offset_2#": 0.197312223563946,
+      "offset_3#": 0.1960003949666021,
+      "offset_4#": 0.19860069697946453,
+      "offset_5#": 0.19878026268764828,
+      "provenance": "THIRD_PARTY_SENSOR"
+    },
+    {
+      "direction": "A_fit_T1_predict_T2",
+      "target": "T2",
+      "model": "L-Z",
+      "k_min": 10,
+      "RMSE_calibrated": 1.2541696619984393,
+      "RMSE_uncalibrated_same_cells": 1.2334447936528479,
+      "offset_1#": 0.03018348975692397,
+      "offset_2#": 0.03291476544080672,
+      "offset_3#": 0.025304020444350817,
+      "offset_4#": 0.029928122507274474,
+      "offset_5#": 0.04737658751965851,
+      "provenance": "THIRD_PARTY_SENSOR"
+    },
+    {
+      "direction": "A_fit_T1_predict_T2",
+      "target": "T2",
+      "model": "B1",
+      "k_min": 10,
+      "RMSE_calibrated": 0.4819534355709801,
+      "RMSE_uncalibrated_same_cells": 0.580404950771605,
+      "offset_1#": 0.20238822165000303,
+      "offset_2#": 0.2051377176307771,
+      "offset_3#": 0.1978339617548354,
+      "offset_4#": 0.201408386846159,
+      "offset_5#": 0.15526340706694214,
+      "provenance": "THIRD_PARTY_SENSOR"
+    },
+    {
+      "direction": "A_fit_T1_predict_T2",
+      "target": "T2",
+      "model": "L-Z",
+      "k_min": 20,
+      "RMSE_calibrated": 1.343292983473215,
+      "RMSE_uncalibrated_same_cells": 1.3468548857734104,
+      "offset_1#": 0.03449200567073464,
+      "offset_2#": 0.015339803847073865,
+      "offset_3#": 0.024962778735077157,
+      "offset_4#": 0.03393008784205233,
+      "offset_5#": -0.059149298365798283,
+      "provenance": "THIRD_PARTY_SENSOR"
+    },
+    {
+      "direction": "A_fit_T1_predict_T2",
+      "target": "T2",
+      "model": "B1",
+      "k_min": 20,
+      "RMSE_calibrated": 0.5364720541541144,
+      "RMSE_uncalibrated_same_cells": 0.6288656795736339,
+      "offset_1#": 0.20829676571994016,
+      "offset_2#": 0.1471968914716297,
+      "offset_3#": 0.20140081346426136,
+      "offset_4#": 0.2024271943439436,
+      "offset_5#": 0.1501109567913556,
+      "provenance": "THIRD_PARTY_SENSOR"
+    },
+    {
+      "direction": "B_fit_T2_predict_T1",
+      "target": "T1",
+      "model": "L-Z",
+      "k_min": 5,
+      "RMSE_calibrated": 4.461958791354857,
+      "RMSE_uncalibrated_same_cells": 4.437833275391644,
+      "offset_1#": 0.024706182433796735,
+      "offset_2#": 0.027705212273075857,
+      "offset_3#": 0.030697819460214937,
+      "offset_4#": 0.02523759825048178,
+      "offset_5#": 0.02113675533860667,
+      "provenance": "THIRD_PARTY_SENSOR"
+    },
+    {
+      "direction": "B_fit_T2_predict_T1",
+      "target": "T1",
+      "model": "B1",
+      "k_min": 5,
+      "RMSE_calibrated": 0.5787315693797939,
+      "RMSE_uncalibrated_same_cells": 0.57012500176178,
+      "offset_1#": 0.026874427544265916,
+      "offset_2#": 0.029776021748742915,
+      "offset_3#": 0.03350546806394435,
+      "offset_4#": 0.027715021839143383,
+      "offset_5#": -0.03540055727724563,
+      "provenance": "THIRD_PARTY_SENSOR"
+    },
+    {
+      "direction": "B_fit_T2_predict_T1",
+      "target": "T1",
+      "model": "L-Z",
+      "k_min": 10,
+      "RMSE_calibrated": 4.490547620732804,
+      "RMSE_uncalibrated_same_cells": 4.478576808525765,
+      "offset_1#": 0.02319678480090933,
+      "offset_2#": 0.026687576426835353,
+      "offset_3#": 0.03654381512894775,
+      "offset_4#": 0.025772588313177285,
+      "offset_5#": -0.041589107373648876,
+      "provenance": "THIRD_PARTY_SENSOR"
+    },
+    {
+      "direction": "B_fit_T2_predict_T1",
+      "target": "T1",
+      "model": "B1",
+      "k_min": 10,
+      "RMSE_calibrated": 0.5311463248826209,
+      "RMSE_uncalibrated_same_cells": 0.5745253236650979,
+      "offset_1#": 0.0263904000161236,
+      "offset_2#": 0.02825721310529945,
+      "offset_3#": 0.04040464268994266,
+      "offset_4#": 0.022705379220451734,
+      "offset_5#": -0.26923471423678,
+      "provenance": "THIRD_PARTY_SENSOR"
+    },
+    {
+      "direction": "B_fit_T2_predict_T1",
+      "target": "T1",
+      "model": "L-Z",
+      "k_min": 20,
+      "RMSE_calibrated": 4.473497328074805,
+      "RMSE_uncalibrated_same_cells": 4.563016337383255,
+      "offset_1#": 0.007430579233588017,
+      "offset_2#": -0.0514255831228879,
+      "offset_3#": 0.032215440432028654,
+      "offset_4#": -0.06578759782088092,
+      "offset_5#": -0.3768223533600219,
+      "provenance": "THIRD_PARTY_SENSOR"
+    },
+    {
+      "direction": "B_fit_T2_predict_T1",
+      "target": "T1",
+      "model": "B1",
+      "k_min": 20,
+      "RMSE_calibrated": 0.4173254600956223,
+      "RMSE_uncalibrated_same_cells": 0.5797077303117191,
+      "offset_1#": -0.08005315640700043,
+      "offset_2#": -0.18637806019280917,
+      "offset_3#": -0.04813508016797856,
+      "offset_4#": -0.19254779150287066,
+      "offset_5#": -0.42344961615479104,
+      "provenance": "THIRD_PARTY_SENSOR"
+    }
+  ],
+  "M6_10s_reference": {
+    "A_fit_T1_predict_T2": 0.5355029565684668,
+    "B_fit_T2_predict_T1": 0.6213164511873391
+  },
+  "M6_1min_minus_10s": {
+    "A_fit_T1_predict_T2": 0.005051518291407819,
+    "B_fit_T2_predict_T1": 0.01513893754710105
+  },
+  "n_by_sensor": {
+    "A_fit_T1_predict_T2": {
+      "1#": 62,
+      "2#": 51,
+      "3#": 90,
+      "4#": 88,
+      "5#": 67
+    },
+    "B_fit_T2_predict_T1": {
+      "1#": 281,
+      "2#": 281,
+      "3#": 281,
+      "4#": 281,
+      "5#": 281
+    }
+  },
+  "provenance": "THIRD_PARTY_SENSOR"
+}
