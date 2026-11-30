@@ -1,0 +1,13 @@
+pair_id,target_col,vwc_col,array_assumed,depth_cm,dz_cm,n_target_raw_valid,n_target_outside_mps_range,n_target_wet_censored,n_vwc_outside_range,co_present_days,target_in_range_days,g0_pass
+BALT1|array1|S1|M1,S1,M1,1,20.0,0.0,148361,75836,11,71372,713,266,True
+BALT1|array1|S2|M2,S2,M2,1,40.0,0.0,148361,0,0,0,1103,318,True
+BALT1|array1|S3|M3,S3,M3,1,60.0,0.0,148361,153,0,0,1101,312,True
+BALT1|array1|S4|M4,S4,M4,1,80.0,0.0,148361,0,0,460,1103,279,True
+BALT1|array2|S5|M5,S5,M5,2,20.0,0.0,148361,102078,549,16101,360,278,True
+BALT1|array2|S6|M6,S6,M6,2,40.0,0.0,148361,94860,0,0,381,272,True
+BALT1|array2|S7|M7,S7,M7,2,60.0,0.0,148361,270,0,322,1099,305,True
+BALT1|array2|S8|M8,S8,M8,2,80.0,0.0,148361,0,0,0,1103,244,True
+BALT1|array3|S9|M9,S9,M9,3,20.0,0.0,148361,108511,0,12581,342,275,True
+BALT1|array3|S10|M10,S10,M10,3,40.0,0.0,148361,121238,0,0,264,222,True
+BALT1|array3|S11|M11,S11,M11,3,60.0,0.0,148361,37161,0,2168,713,288,True
+BALT1|array3|S12|M12,S12,M12,3,80.0,0.0,148361,102474,0,0,331,245,True

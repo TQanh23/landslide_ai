@@ -1,0 +1,151 @@
+{
+  "milestone": "pwp4_0",
+  "lambda": 0.25,
+  "lambda_selection": {
+    "selected": 0.25,
+    "rmse_k7_by_lambda": {
+      "0.0": 34.4717128117419,
+      "0.25": 33.64391950895968,
+      "0.5": 33.16742337311796,
+      "1.0": 33.41672681843799
+    },
+    "rule": "lowest RMSE at k = 7; < 0.5 kPa apart -> smaller lambda"
+  },
+  "G_dev": {
+    "rule": "RMSE(A-R, k = 7) < RMSE(B1, k = 7) on D2 and lambda != 0",
+    "rmse_A_R": 33.64391950895968,
+    "rmse_B1": 34.4717128117419,
+    "diff": -0.8277933027822257,
+    "diff_ci95_unit_bootstrap": [
+      -1.6132311701591289,
+      -0.3626912015951442
+    ],
+    "lambda": 0.25,
+    "pass": true
+  },
+  "ar_weights_sha256": {
+    "results/pwp3_1b/work/AR_s17.pt": "3e191aeb4b9910d7cf73968b08ec8c9c6b3a103bb6d5081f60de055d86ada128",
+    "results/pwp3_1b/work/AR_s29.pt": "1afd5433558786756a4312eb749abee0609abe1d978488e4be3a09d72dfa2c1d",
+    "results/pwp3_1b/work/AR_s41.pt": "81be68f30c74e28a73b9a654abfda9cd9cca6e4c7a7c7dd397d24f3f50068710",
+    "results/pwp3_1b/work/AR_s53.pt": "b590f129dd1cc1b150d9431e61e2da2e2aee14ec2d49f646855de528cdbfa99e",
+    "results/pwp3_1b/work/AR_s67.pt": "8215677803568e469a1e9209862cb48f7d1cae17168ad5e1c3d45ef2e90d499b"
+  },
+  "table_d": "artifacts/gates/pwp4_0_table_d.csv",
+  "table_d_sha256_lf": "972eee645f10b3b44f63cf3f57adb6be499e3bfbce897014e56c8f20de782b41",
+  "manifest": {
+    "training_dataset": "results/pwp3_1/sim",
+    "training_dataset_manifest": "results/pwp3_1/sim/pwp3_1_sim_manifest.json",
+    "training_dataset_manifest_sha256": "8c3504e8a4001a129f0dac7096e2a7c21b7a097c869d32f4e0af1e1232e0db73",
+    "training_split": "train (512 columns x 6 depths)",
+    "target": "psi - B1(k), kPa",
+    "b1_sim": {
+      "slope_kPa_per_m3m3": 59.66767384611705,
+      "vwc_mean": 0.24608219921704355,
+      "fit": "A7 fixed effects on the 512 training columns, full noise"
+    },
+    "inputs_ordered": [
+      "vwc",
+      "dvwc_1h",
+      "rain_1h",
+      "rain_24h",
+      "rain_72h",
+      "rain_168h",
+      "depth_cm",
+      "sensor_mps",
+      "b1_k"
+    ],
+    "input_check_per_seed": {
+      "17": {
+        "gru_input_size": 9,
+        "n_inputs": 9,
+        "inputs": [
+          "vwc",
+          "dvwc_1h",
+          "rain_1h",
+          "rain_24h",
+          "rain_72h",
+          "rain_168h",
+          "depth_cm",
+          "sensor_mps",
+          "b1_k"
+        ],
+        "head_in_features": 32,
+        "ok": true
+      },
+      "29": {
+        "gru_input_size": 9,
+        "n_inputs": 9,
+        "inputs": [
+          "vwc",
+          "dvwc_1h",
+          "rain_1h",
+          "rain_24h",
+          "rain_72h",
+          "rain_168h",
+          "depth_cm",
+          "sensor_mps",
+          "b1_k"
+        ],
+        "head_in_features": 32,
+        "ok": true
+      },
+      "41": {
+        "gru_input_size": 9,
+        "n_inputs": 9,
+        "inputs": [
+          "vwc",
+          "dvwc_1h",
+          "rain_1h",
+          "rain_24h",
+          "rain_72h",
+          "rain_168h",
+          "depth_cm",
+          "sensor_mps",
+          "b1_k"
+        ],
+        "head_in_features": 32,
+        "ok": true
+      },
+      "53": {
+        "gru_input_size": 9,
+        "n_inputs": 9,
+        "inputs": [
+          "vwc",
+          "dvwc_1h",
+          "rain_1h",
+          "rain_24h",
+          "rain_72h",
+          "rain_168h",
+          "depth_cm",
+          "sensor_mps",
+          "b1_k"
+        ],
+        "head_in_features": 32,
+        "ok": true
+      },
+      "67": {
+        "gru_input_size": 9,
+        "n_inputs": 9,
+        "inputs": [
+          "vwc",
+          "dvwc_1h",
+          "rain_1h",
+          "rain_24h",
+          "rain_72h",
+          "rain_168h",
+          "depth_cm",
+          "sensor_mps",
+          "b1_k"
+        ],
+        "head_in_features": 32,
+        "ok": true
+      }
+    },
+    "threshold_selection": "no threshold; lambda by the rule above on D2 (leave one station out)"
+  },
+  "code_sha256_lf": {
+    "experiments/pwp/pwp3_1b/ar.py": "15f9c1540bc98c8fd6d31c092447904049dda2a1936f6484d3988723bd855e8b",
+    "experiments/pwp/pwp3_1b/run_pwp3_1b.py": "888bdd0429ed4ed0b4c9c2aac30b4609c3580e5a7d9514b2edae8cda6beeacf6",
+    "experiments/pwp/pwp4_0/run_pwp4_0.py": "5022827a14e1c433848d4805fe00106d9b4a2eeb797a159e4108bf10e96cd74f"
+  }
+}

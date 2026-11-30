@@ -1,0 +1,168 @@
+{
+  "milestone": "pwp3_1b",
+  "analysis_type": "EXPLORATORY_DEV",
+  "plan_commit": "1aa55cea46dbb54945b0fbab98a0b1e3be413b66",
+  "amendment_commit": "971b5c4",
+  "reproduction": [
+    {
+      "check": "B1_WFIX14_K_pa2_cells",
+      "reference": 31.560450706345076,
+      "rerun": 31.560450706345076,
+      "rel_diff": 0.0,
+      "pass": true
+    },
+    {
+      "check": "B1_WFIX14_K_common_cells_day90",
+      "reference": 32.438923318686975,
+      "rerun": 32.43892331868697,
+      "rel_diff": 2.1904017244332532e-16,
+      "pass": true
+    },
+    {
+      "check": "n_common_cells",
+      "reference": 2940310,
+      "rerun": 2940310,
+      "rel_diff": 0.0,
+      "pass": true
+    }
+  ],
+  "reproduction_pass": true,
+  "G_sim": {
+    "pwp3_1_identity": {
+      "AK_clean": 7.027809621250421,
+      "AK_clean_pwp3_1": 7.027809621250421,
+      "match": true
+    },
+    "a": {
+      "check": "A-Z, true soil vector, noise off, k = 14",
+      "RMSE_kPa": 4.43066383436333,
+      "pass": true,
+      "RMSE_by_class": {
+        "clay": 12.035799499902309,
+        "clay_loam": 11.559852060282225,
+        "loam": 3.1638611189616492,
+        "loamy_sand": 1.2265925591304543,
+        "sand": 1.6808875736284905,
+        "sandy_clay": 4.126261157159026,
+        "sandy_clay_loam": 3.1250133828702813,
+        "sandy_loam": 1.9601120472966358,
+        "silt": 3.767928383015126,
+        "silt_loam": 5.888318457393227,
+        "silty_clay_loam": 8.257175787416477
+      }
+    },
+    "b": {
+      "check": "A-Z, soil vector found on the first 14 days (Nelder-Mead), noise off, k = 14",
+      "RMSE_kPa": 6.237282310547439,
+      "pass": false,
+      "RMSE_by_class": {
+        "clay": 11.641991535196224,
+        "clay_loam": 19.769277987846632,
+        "loam": 3.5385956576659217,
+        "loamy_sand": 2.1359849225407115,
+        "sand": 1.5181008213067946,
+        "sandy_clay": 5.385999067492486,
+        "sandy_clay_loam": 3.224833599091096,
+        "sandy_loam": 2.8115252215100144,
+        "silt": 5.712341432196763,
+        "silt_loam": 7.173551584084394,
+        "silty_clay_loam": 8.724739734706116
+      },
+      "share_series_soil_vector_at_bound": 0.6815718157181572,
+      "share_at_bound_by_parameter": {
+        "thr": 0.2778,
+        "ths": 0.5095,
+        "log10_alpha": 0.0501,
+        "n": 0.1775,
+        "log10_Ks": 0.0447
+      }
+    },
+    "c": {
+      "check": "A-R lambda = 1 vs B1 (simulation slope), noise off, k = 14, same cells",
+      "RMSE_kPa": 5.62758045851071,
+      "RMSE_B1_sim_kPa": 6.841447830200195,
+      "pass": true,
+      "RMSE_by_class": {
+        "clay": 13.533133020824362,
+        "clay_loam": 12.627554280427653,
+        "loam": 4.5075313213119435,
+        "loamy_sand": 3.6614764083664597,
+        "sand": 3.865114859611906,
+        "sandy_clay": 4.072544267400845,
+        "sandy_clay_loam": 4.513564172027431,
+        "sandy_loam": 3.8647956702555404,
+        "silt": 4.138123618883881,
+        "silt_loam": 6.131665365467577,
+        "silty_clay_loam": 11.576734393003234
+      },
+      "RMSE_B1_by_class": {
+        "clay": 18.63482093811035,
+        "clay_loam": 20.989028930664062,
+        "loam": 4.101919174194336,
+        "loamy_sand": 0.9621588587760925,
+        "sand": 1.9966994524002075,
+        "sandy_clay": 5.307641506195068,
+        "sandy_clay_loam": 3.5361487865448,
+        "sandy_loam": 2.0015530586242676,
+        "silt": 6.201670169830322,
+        "silt_loam": 7.727614879608154,
+        "silty_clay_loam": 12.36832046508789
+      }
+    },
+    "d": {
+      "A-R": {
+        "RMSE_permuted_kPa": 6.939136977499377,
+        "RMSE_unpermuted_kPa": 5.62758045851071,
+        "rise": 0.23305868812682573,
+        "pass": false,
+        "RMSE_by_class": {
+          "clay": 15.070537358162067,
+          "clay_loam": 16.044980254313522,
+          "loam": 5.8796883859525915,
+          "loamy_sand": 3.843520163765739,
+          "sand": 4.143433837162497,
+          "sandy_clay": 4.778997914727273,
+          "sandy_clay_loam": 5.730200100981716,
+          "sandy_loam": 4.246839106293511,
+          "silt": 6.220931490737724,
+          "silt_loam": 8.077157661549617,
+          "silty_clay_loam": 13.358852760855532
+        },
+        "info_net_inputs_only_permuted_RMSE_kPa": 6.289389247882606
+      }
+    },
+    "candidates": [],
+    "rule": "a: code check; a variant passes with (b)+(d) for A-Z or (c)+(d) for A-R (A1.2)"
+  },
+  "sim_B1": {
+    "slope_kPa_per_m3m3": 59.66767384611705,
+    "vwc_mean": 0.24608219921704355,
+    "fit": "A7 fixed effects on the 512 training columns, full noise"
+  },
+  "candidates_after_G_sim": [],
+  "G_dev": {
+    "pass": false,
+    "note": "no variant passed G-sim: AI branch SIM2REAL_STOPPED_SIM"
+  },
+  "G_dev_R": {
+    "rule": "RMSE(B1-R(7,3,60)) < RMSE(B1 W-fix(14)) on D2",
+    "rmse_B1_R": 26.356237227753088,
+    "rmse_B1_wfix14": 32.46999381225652,
+    "diff": -6.113756584503431,
+    "diff_ci95_unit_bootstrap": [
+      -12.466565363350371,
+      0.03182199258471973
+    ],
+    "pass": true
+  },
+  "H4_dev_exploratory": {
+    "delta": -6.113756584503431,
+    "ci95": [
+      -12.466565363350371,
+      0.03182199258471973
+    ],
+    "would_pass_m2": false
+  },
+  "conclusion_AI": "SIM2REAL_STOPPED_SIM",
+  "conclusion_recal": "PASSED_G_DEV_R"
+}

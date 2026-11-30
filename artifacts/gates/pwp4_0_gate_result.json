@@ -1,0 +1,433 @@
+{
+  "milestone": "pwp4_0",
+  "analysis_type": "EXPLORATORY",
+  "plan_sha256_lf": "759f05afae05da238c78a7d7c3514380368ac2e3fd446b31d6e9896c8db2533c",
+  "n_series_D2": 52,
+  "n_units_D2": 17,
+  "n_cells_D2": 2789093,
+  "lambda": {
+    "selected": 0.25,
+    "rmse_k7_by_lambda": {
+      "0.0": 34.4717128117419,
+      "0.25": 33.64391950895968,
+      "0.5": 33.16742337311796,
+      "1.0": 33.41672681843799
+    },
+    "rule": "lowest RMSE at k = 7; < 0.5 kPa apart -> smaller lambda"
+  },
+  "NoSim_R_lambda": {
+    "selected": 0.25,
+    "rmse_k7_by_lambda": {
+      "0.0": 34.4717128117419,
+      "0.25": 33.67858251034062,
+      "0.5": 33.354428422205,
+      "1.0": 34.500916942428724
+    },
+    "rule": "same rule"
+  },
+  "G_dev": {
+    "rule": "RMSE(A-R, k = 7) < RMSE(B1, k = 7) on D2 and lambda != 0",
+    "rmse_A_R": 33.64391950895968,
+    "rmse_B1": 34.4717128117419,
+    "diff": -0.8277933027822257,
+    "diff_ci95_unit_bootstrap": [
+      -1.6132311701591289,
+      -0.3626912015951442
+    ],
+    "lambda": 0.25,
+    "pass": true
+  },
+  "delta5_D2": {
+    "delta": -0.29837610416406335,
+    "ci95": [
+      -0.6845590471027079,
+      0.116008674730286
+    ],
+    "note": "optimistic: lambda was chosen on D2; description only"
+  },
+  "R1": {
+    "note": "cận trên trong mô phỏng (kiểm code); hold-out columns, k = 14, cells every 24 h from day 90",
+    "lambda": 0.25,
+    "noise_on": {
+      "A_R": 5.253568576416302,
+      "B1": 5.904835224151611,
+      "A_R_by_class": {
+        "clay": 14.243871573113996,
+        "clay_loam": 12.49587290697072,
+        "loam": 3.840920155147643,
+        "loamy_sand": 1.7828122753183837,
+        "sand": 2.6288167951433046,
+        "sandy_clay": 3.6492656608867584,
+        "sandy_clay_loam": 3.581021364366899,
+        "sandy_loam": 2.712570822448185,
+        "silt": 5.156986024110544,
+        "silt_loam": 7.017015353714153,
+        "silty_clay_loam": 11.999436592477219
+      },
+      "B1_by_class": {
+        "clay": 15.97219181060791,
+        "clay_loam": 14.518133163452148,
+        "loam": 4.416027069091797,
+        "loamy_sand": 2.1938490867614746,
+        "sand": 2.857271671295166,
+        "sandy_clay": 4.4403533935546875,
+        "sandy_clay_loam": 3.8892197608947754,
+        "sandy_loam": 3.0910582542419434,
+        "silt": 6.0728983879089355,
+        "silt_loam": 7.778419017791748,
+        "silty_clay_loam": 12.317658424377441
+      }
+    },
+    "noise_off": {
+      "A_R": 6.135370677559076,
+      "B1": 6.841447830200195,
+      "A_R_by_class": {
+        "clay": 16.851608594008663,
+        "clay_loam": 18.24707761296605,
+        "loam": 3.7534324195487416,
+        "loamy_sand": 1.2151752419452266,
+        "sand": 2.132570487338377,
+        "sandy_clay": 4.711932030846815,
+        "sandy_clay_loam": 3.4391401796336543,
+        "sandy_loam": 2.0692744524526336,
+        "silt": 5.295265956225283,
+        "silt_loam": 6.947562062820543,
+        "silty_clay_loam": 12.010659732573288
+      },
+      "B1_by_class": {
+        "clay": 18.63482093811035,
+        "clay_loam": 20.989028930664062,
+        "loam": 4.101919174194336,
+        "loamy_sand": 0.9621588587760925,
+        "sand": 1.9966994524002075,
+        "sandy_clay": 5.307641506195068,
+        "sandy_clay_loam": 3.5361487865448,
+        "sandy_loam": 2.0015530586242676,
+        "silt": 6.201670169830322,
+        "silt_loam": 7.727614879608154,
+        "silty_clay_loam": 12.36832046508789
+      }
+    }
+  },
+  "G_sim_d_rerun": {
+    "lambda": 0.25,
+    "RMSE_permuted_kPa": 7.785334339442961,
+    "RMSE_unpermuted_kPa": 6.135370677559076,
+    "rise": 0.26892648359761595,
+    "B1_permuted_kPa": 8.425973892211914,
+    "B1_rise": 0.23160683255043568
+  },
+  "R2": {
+    "A_R_wfix14": 31.31240086783724,
+    "AI_R_main": 26.057861123589024,
+    "B1_wfix14": 32.46999381225652,
+    "B1_R_main": 26.356237227753088
+  },
+  "reproduction": [
+    {
+      "check": "G-sim (c) A-R lambda=1 noise off",
+      "reference": 5.62758045851071,
+      "rerun": 5.62758045851071,
+      "rel_diff": 0.0,
+      "pass": true
+    },
+    {
+      "check": "G-sim (c) B1 sim",
+      "reference": 6.841447830200195,
+      "rerun": 6.841447830200195,
+      "rel_diff": 0.0,
+      "pass": true
+    },
+    {
+      "check": "B1 W-fix(14) on D2",
+      "reference": 32.46999381225652,
+      "rerun": 32.46999381225651,
+      "rel_diff": 2.1883057319582553e-16,
+      "pass": true
+    }
+  ],
+  "conclusion": "SIM_AI_NOT_BETTER",
+  "R3": {
+    "Mukilteo": {
+      "n_series": 5,
+      "n_cells": 112388,
+      "A_R_wfix14": 25.952005007640455,
+      "AI_R_main": 12.929793246692808,
+      "B1_wfix14": 26.250759019073843,
+      "B1_R_main": 12.987163791593764,
+      "delta5_pooled": -0.05737054490095517
+    },
+    "BALT1": {
+      "n_series": 12,
+      "n_cells": 1001148,
+      "A_R_wfix14": 33.16904533000493,
+      "AI_R_main": 19.8317257276307,
+      "B1_wfix14": 35.78968108722475,
+      "B1_R_main": 20.16297999126463,
+      "delta5_pooled": -0.3312542636339302
+    }
+  },
+  "step_E": {
+    "freeze_commit": "42c03c18286a2ac3460ca5cdfb42e0d11b82e2e8",
+    "lambda": 0.25,
+    "reproduction": [
+      {
+        "check": "Mukilteo B1-R R(7,3,60)",
+        "reference": 12.987163791593764,
+        "rerun": 12.987163791593764,
+        "rel_diff": 0.0,
+        "pass": true
+      },
+      {
+        "check": "Mukilteo B1 W-fix(14)",
+        "reference": 26.25075901907384,
+        "rerun": 26.25075901907384,
+        "rel_diff": 0.0,
+        "pass": true
+      },
+      {
+        "check": "BALT1 B1-R R(7,3,60)",
+        "reference": 20.16297999126463,
+        "rerun": 20.16297999126463,
+        "rel_diff": 0.0,
+        "pass": true
+      },
+      {
+        "check": "BALT1 B1 W-fix(14)",
+        "reference": 35.78968108722475,
+        "rerun": 35.78968108722475,
+        "rel_diff": 0.0,
+        "pass": true
+      }
+    ],
+    "series": [
+      {
+        "dataset": "Mukilteo",
+        "pair_id": "Mukilteo|LS|LS3|vwc_LS3b_115cm|swp_LS3a_134cm_kPa",
+        "n_series": 1,
+        "n_cells": 12725,
+        "RMSE B1 W-fix(14)": 7.858698741351415,
+        "RMSE A-R W-fix(14)": 8.25122111242893,
+        "RMSE B1-R(7,3,60)": 7.373250889371261,
+        "RMSE AI-R(7,3,60)": 6.807231471891636,
+        "delta5_i": -0.5660194174796249
+      },
+      {
+        "dataset": "Mukilteo",
+        "pair_id": "Mukilteo|LS|LS4|vwc_LS4b_115cm|swp_LS4a_139cm_kPa",
+        "n_series": 1,
+        "n_cells": 22352,
+        "RMSE B1 W-fix(14)": 29.568590142349077,
+        "RMSE A-R W-fix(14)": 28.57407862541458,
+        "RMSE B1-R(7,3,60)": 5.727737049277625,
+        "RMSE AI-R(7,3,60)": 5.554551824618298,
+        "delta5_i": -0.17318522465932684
+      },
+      {
+        "dataset": "Mukilteo",
+        "pair_id": "Mukilteo|VH|VH2|vwc_VH2_110cm|swp_VH2_122cm_kPa",
+        "n_series": 1,
+        "n_cells": 25897,
+        "RMSE B1 W-fix(14)": 42.303216215561804,
+        "RMSE A-R W-fix(14)": 42.31924804178862,
+        "RMSE B1-R(7,3,60)": 16.38411572018253,
+        "RMSE AI-R(7,3,60)": 16.329662203978238,
+        "delta5_i": -0.05445351620429051
+      },
+      {
+        "dataset": "Mukilteo",
+        "pair_id": "Mukilteo|VH|VH3|vwc_VH3_100cm|swp_VH3_122cm_kPa",
+        "n_series": 1,
+        "n_cells": 25781,
+        "RMSE B1 W-fix(14)": 10.670080921257213,
+        "RMSE A-R W-fix(14)": 10.93296216695384,
+        "RMSE B1-R(7,3,60)": 12.168925297145336,
+        "RMSE AI-R(7,3,60)": 12.011399899076709,
+        "delta5_i": -0.15752539806862664
+      },
+      {
+        "dataset": "Mukilteo",
+        "pair_id": "Mukilteo|VH|VH4|vwc_VH4_130cm|swp_VH4_122cm_kPa",
+        "n_series": 1,
+        "n_cells": 25633,
+        "RMSE B1 W-fix(14)": 17.48771577345167,
+        "RMSE A-R W-fix(14)": 16.66256219652636,
+        "RMSE B1-R(7,3,60)": 16.241332957047483,
+        "RMSE AI-R(7,3,60)": 16.388435904186153,
+        "delta5_i": 0.14710294713867
+      },
+      {
+        "dataset": "BALT1",
+        "pair_id": "BALT1|array1|S1|M1",
+        "n_series": 1,
+        "n_cells": 59131,
+        "RMSE B1 W-fix(14)": 20.42391720847524,
+        "RMSE A-R W-fix(14)": 19.578313265637174,
+        "RMSE B1-R(7,3,60)": 18.053788791897162,
+        "RMSE AI-R(7,3,60)": 18.197156028849022,
+        "delta5_i": 0.14336723695186038
+      },
+      {
+        "dataset": "BALT1",
+        "pair_id": "BALT1|array1|S2|M2",
+        "n_series": 1,
+        "n_cells": 134823,
+        "RMSE B1 W-fix(14)": 44.384981295888174,
+        "RMSE A-R W-fix(14)": 41.61490653758169,
+        "RMSE B1-R(7,3,60)": 17.242978503771763,
+        "RMSE AI-R(7,3,60)": 16.733550819032068,
+        "delta5_i": -0.5094276847396948
+      },
+      {
+        "dataset": "BALT1",
+        "pair_id": "BALT1|array1|S3|M3",
+        "n_series": 1,
+        "n_cells": 134670,
+        "RMSE B1 W-fix(14)": 40.88224144719259,
+        "RMSE A-R W-fix(14)": 37.50476466410248,
+        "RMSE B1-R(7,3,60)": 17.857421324705644,
+        "RMSE AI-R(7,3,60)": 17.171883131576536,
+        "delta5_i": -0.6855381931291085
+      },
+      {
+        "dataset": "BALT1",
+        "pair_id": "BALT1|array1|S4|M4",
+        "n_series": 1,
+        "n_cells": 134363,
+        "RMSE B1 W-fix(14)": 34.24924126176079,
+        "RMSE A-R W-fix(14)": 31.00430954697813,
+        "RMSE B1-R(7,3,60)": 14.57993357858366,
+        "RMSE AI-R(7,3,60)": 13.798121526005973,
+        "delta5_i": -0.7818120525776866
+      },
+      {
+        "dataset": "BALT1",
+        "pair_id": "BALT1|array2|S5|M5",
+        "n_series": 1,
+        "n_cells": 35572,
+        "RMSE B1 W-fix(14)": 46.33335511092669,
+        "RMSE A-R W-fix(14)": 45.49965701035643,
+        "RMSE B1-R(7,3,60)": 39.18060137420947,
+        "RMSE AI-R(7,3,60)": 39.45081643241045,
+        "delta5_i": 0.270215058200975
+      },
+      {
+        "dataset": "BALT1",
+        "pair_id": "BALT1|array2|S6|M6",
+        "n_series": 1,
+        "n_cells": 45003,
+        "RMSE B1 W-fix(14)": 28.361801967992317,
+        "RMSE A-R W-fix(14)": 26.65354873354083,
+        "RMSE B1-R(7,3,60)": 26.066368506441844,
+        "RMSE AI-R(7,3,60)": 25.685354661265386,
+        "delta5_i": -0.381013845176458
+      },
+      {
+        "dataset": "BALT1",
+        "pair_id": "BALT1|array2|S7|M7",
+        "n_series": 1,
+        "n_cells": 134393,
+        "RMSE B1 W-fix(14)": 40.548189302175295,
+        "RMSE A-R W-fix(14)": 37.2678426691065,
+        "RMSE B1-R(7,3,60)": 20.312787018273315,
+        "RMSE AI-R(7,3,60)": 20.151300895931843,
+        "delta5_i": -0.16148612234147208
+      },
+      {
+        "dataset": "BALT1",
+        "pair_id": "BALT1|array2|S8|M8",
+        "n_series": 1,
+        "n_cells": 134823,
+        "RMSE B1 W-fix(14)": 33.14379039410918,
+        "RMSE A-R W-fix(14)": 30.034969753909863,
+        "RMSE B1-R(7,3,60)": 12.664347736373584,
+        "RMSE AI-R(7,3,60)": 12.098196304960291,
+        "delta5_i": -0.5661514314132923
+      },
+      {
+        "dataset": "BALT1",
+        "pair_id": "BALT1|array3|S9|M9",
+        "n_series": 1,
+        "n_cells": 31935,
+        "RMSE B1 W-fix(14)": 27.26734924607029,
+        "RMSE A-R W-fix(14)": 25.948729700746874,
+        "RMSE B1-R(7,3,60)": 34.865605593505585,
+        "RMSE AI-R(7,3,60)": 34.427063589555466,
+        "delta5_i": -0.43854200395011844
+      },
+      {
+        "dataset": "BALT1",
+        "pair_id": "BALT1|array3|S10|M10",
+        "n_series": 1,
+        "n_cells": 19759,
+        "RMSE B1 W-fix(14)": 27.173094815063607,
+        "RMSE A-R W-fix(14)": 25.915943785634113,
+        "RMSE B1-R(7,3,60)": 31.171550682110084,
+        "RMSE AI-R(7,3,60)": 30.825312554366327,
+        "delta5_i": -0.3462381277437565
+      },
+      {
+        "dataset": "BALT1",
+        "pair_id": "BALT1|array3|S11|M11",
+        "n_series": 1,
+        "n_cells": 97642,
+        "RMSE B1 W-fix(14)": 26.728710113257588,
+        "RMSE A-R W-fix(14)": 24.96753649308956,
+        "RMSE B1-R(7,3,60)": 21.19546034034114,
+        "RMSE AI-R(7,3,60)": 21.163412226033063,
+        "delta5_i": -0.032048114308075526
+      },
+      {
+        "dataset": "BALT1",
+        "pair_id": "BALT1|array3|S12|M12",
+        "n_series": 1,
+        "n_cells": 39034,
+        "RMSE B1 W-fix(14)": 22.45732007916172,
+        "RMSE A-R W-fix(14)": 20.975979475736487,
+        "RMSE B1-R(7,3,60)": 17.534716369262966,
+        "RMSE AI-R(7,3,60)": 17.094252098669806,
+        "delta5_i": -0.44046427059316073
+      }
+    ],
+    "n_series_delta5_negative_mukilteo": 4,
+    "role": "Mukilteo: conclusion (descriptive, no CI); BALT1: report only (no rain, out of the training domain)"
+  },
+  "sim_to_real_gap": {
+    "R2_D2 - R1_noise_on": {
+      "A_R_wfix14": 26.058832291420938,
+      "AI_R_main": 20.80429254717272,
+      "B1_wfix14": 26.565158588104907,
+      "B1_R_main": 20.451402003601476
+    },
+    "R2_D2 - R1_noise_off": {
+      "A_R_wfix14": 25.177030190278163,
+      "AI_R_main": 19.922490446029947,
+      "B1_wfix14": 25.628545982056323,
+      "B1_R_main": 19.514789397552892
+    },
+    "R3_Mukilteo - R1_noise_on": {
+      "A_R_wfix14": 20.698436431224152,
+      "AI_R_main": 7.676224670276507,
+      "B1_wfix14": 20.345923794922232,
+      "B1_R_main": 7.082328567442152
+    },
+    "R3_Mukilteo - R1_noise_off": {
+      "A_R_wfix14": 19.816634330081378,
+      "AI_R_main": 6.794422569133732,
+      "B1_wfix14": 19.409311188873648,
+      "B1_R_main": 6.145715961393568
+    },
+    "R3_BALT1 - R1_noise_on": {
+      "A_R_wfix14": 27.915476753588624,
+      "AI_R_main": 14.578157151214398,
+      "B1_wfix14": 29.88484586307314,
+      "B1_R_main": 14.25814476711302
+    },
+    "R3_BALT1 - R1_noise_off": {
+      "A_R_wfix14": 27.03367465244585,
+      "AI_R_main": 13.696355050071624,
+      "B1_wfix14": 28.948233257024555,
+      "B1_R_main": 13.321532161064436
+    }
+  }
+}
