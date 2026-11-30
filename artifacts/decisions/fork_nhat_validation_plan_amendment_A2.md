@@ -49,13 +49,13 @@ Thư mục mới là `validation/guangdong/pwp4_L_box_pretrain/`. Mọi file l�
 
 - **H1:** 7 file chép khớp SHA256 của blob trên `db5141b`. `validation/reimpl/box_reimpl.py` vẫn có SHA256 `338ac72a…`.
 - **H2:** `rerun.py` PASS trên dữ liệu Zenodo. Nếu `conclusion` đổi, hoặc B0/B1/M6@1min lệch quá 1e-6: dừng, không mở PR, báo Quynh.
-- **H3:** `git diff upstream/main --stat` chỉ có file dưới `validation/`. Mọi file đã có trong `validation/` giữ nguyên, trừ ba file được phép thêm mục ở A2.4.
+- **H3:** `git diff upstream/main --stat` chỉ có file dưới `validation/`. Mọi file đã có trong `validation/` giữ nguyên, trừ bốn file được phép thêm mục ở A2.4.
 - **H4:** README có đủ phần A2.4, các câu chép nguyên đúng từng chữ. Không câu nào nói mô hình đã được kiểm chứng, dự báo được sạt lở hay dùng được ngoài thực địa.
 - **H5:** PR được mở nhưng không merge, kể cả từ tài khoản của Quynh. PR #1 đã bị merge từ tài khoản Quynh, trái với plan mục 4; lần này người merge phải là Anh Nhật.
 
-## A2.4 README, RERUN và requirements
+## A2.4 README, RERUN, requirements và DEVIATIONS
 
-Ba file `validation/README.md`, `validation/RERUN.md` và `validation/requirements.txt` chỉ được **thêm** mục, không sửa dòng nào đã có.
+Bốn file `validation/README.md`, `validation/RERUN.md`, `validation/requirements.txt` và `validation/DEVIATIONS.md` chỉ được **thêm** mục, không sửa dòng nào đã có. `DEVIATIONS.md` thêm mục "A2", ghi SHA256 của A2 và mọi deviation của lần chuyển này.
 
 **`README.md`** thêm mục "Huấn luyện trước trên mô phỏng hộp đất (pwp4_L)", gồm:
 - một dòng mục đích: GRU nhỏ học trên M1–M3, giữ nguyên hằng số (160 trong 200 kịch bản mưa thêm; 6 kịch bản gốc chỉ dùng để kiểm code), fine-tune trên một sườn, rồi chuyển giao mù sang sườn kia;
