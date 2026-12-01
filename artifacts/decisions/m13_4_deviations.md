@@ -66,3 +66,15 @@ Plan không bị sửa. D1–D7 được ghi **trước** khi chạy bất kỳ 
 - `m13_4_report.md` dựng từ các CSV và `m13_4_gate_result.json` bằng một script dùng một lần, không nằm trong repo. Script
   chạy chính không đổi sau khi chạy (SHA256 ghi trong `m13_4_environment.json`). Oracle, ma trận lỗi và quy tắc phân loại
   không đổi sau khi thấy kết quả.
+
+## D9. Script dựng báo cáo đã commit
+
+- **Script:** `experiments/iot/m13/build_m13_4_report.py`, SHA256 (LF) `31fa351bce73d6c5dce8980d9badc0a1e3ff074866b120e790baa6d9d35084c7`.
+- **Nguồn:** tìm được script cũ trong thư mục tạm của phiên chạy, chép nguyên. Sửa:
+  - thêm `import argparse` và tham số `--out`, mặc định là đường dẫn báo cáo hiện tại;
+  - lệnh ghi báo cáo dùng `--out`. Đường dẫn vào vốn đã tính từ gốc repo nên không đổi.
+- **So byte:** bản dựng lại trùng từng byte với `artifacts/results/m13_4/m13_4_report.md` (SHA256 `dbaddda42050bafcafa9c47e655f28161909b8f4b1412e02b71f492cc3cde9b5`).
+  `tests/iot/test_m13_4_5_report_build.py` so lại mỗi lần chạy test.
+- **Giới hạn của script:** bảng và phần lớn số lấy từ file kết quả, nhưng một phần lời văn có số viết cứng trong script. Test
+  trùng byte không phát hiện được số viết cứng lệch với CSV. Khi stdout bị chuyển hướng trên Windows, cần `PYTHONUTF8=1`.
+- Không đổi kết quả, nhãn phân loại hay báo cáo.

@@ -57,3 +57,19 @@ Plan không bị sửa. D1–D6 được ghi **trước** khi chạy `run_m13_5_
 - `m13_5_report.md` dựng từ các CSV và gate JSON bằng script dùng một lần, không nằm trong repo. Hai số hậu kiểm ở mục "Nên
   đọc kết quả này thế nào" (B trước mã hóa; A tính trên mọi mẫu) được tính khi viết báo cáo, sau khi thấy kết quả, và
   **không** dùng trong quy tắc. Quy tắc khuyến nghị và kết quả không đổi.
+
+## D8. Script dựng báo cáo đã commit
+
+- **Script:** `experiments/iot/m13/build_m13_5_report.py`, SHA256 (LF) `e924657171a179f00c149d571c0a92f598536520cdb47195206f85473478c7d2`.
+- **Nguồn:** tìm được script cũ trong thư mục tạm của phiên chạy, chép nguyên. Sửa:
+  - thêm `import argparse` và tham số `--out`, mặc định là đường dẫn báo cáo hiện tại;
+  - lệnh ghi báo cáo dùng `--out`. Đường dẫn vào vốn đã tính từ gốc repo nên không đổi.
+  - thêm hai dòng `print` cuối script, in hai số hậu kiểm kèm nhãn "hậu kiểm, không dùng trong quy tắc". Dòng này chỉ ra
+    màn hình, không vào báo cáo.
+- **So byte:** bản dựng lại trùng từng byte với `artifacts/results/m13_5/m13_5_report.md` (SHA256 `a3c1daa900ab50743cf134363eed4a28762eb416f1d08e61e8bfb4d02658c715`).
+  `tests/iot/test_m13_4_5_report_build.py` so lại mỗi lần chạy test.
+- **Hai số hậu kiểm tính lại** (hậu kiểm, không dùng trong quy tắc): B trước khi mã hóa 5,04 (DEFORMATION) và 37,8
+  (SLIDING); A tính trên mọi mẫu 4,69 (DEFORMATION) và 30,1 (SLIDING). Trùng với báo cáo.
+- **Giới hạn của script:** bảng và phần lớn số lấy từ file kết quả, nhưng một phần lời văn có số viết cứng trong script. Test
+  trùng byte không phát hiện được số viết cứng lệch với CSV. Khi stdout bị chuyển hướng trên Windows, cần `PYTHONUTF8=1`.
+- Không đổi kết quả, nhãn phân loại hay báo cáo.
