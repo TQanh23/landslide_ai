@@ -1,0 +1,33 @@
+{
+  "task": "m14_6",
+  "gates": {
+    "G2_HYDRUS": {
+      "gate_id": "G2_HYDRUS",
+      "status": "FAIL",
+      "observed": {
+        "reproduce_m14_2": {
+          "run": "MCC_ROSETTA3_Ks1_B1_ET0_2017",
+          "rows": 5136,
+          "max_abs_diff": 0.0,
+          "match": true
+        },
+        "confirm_runs": 198,
+        "confirm_status": {
+          "OK": 195,
+          "SATURATED": 3
+        },
+        "balance_rain_m14_2_G3": {
+          "n_runs": 198,
+          "n_converged": 198,
+          "max_abs_watbalr_pct_converged": 0.015,
+          "all_obs_complete": true,
+          "max_rain_diff_mm_gpm_daily": 5.000000413701855e-12,
+          "max_rain_diff_mm_id_total": null,
+          "tol_mm": 1e-06,
+          "limit_pct": 1.0
+        },
+        "balance_status": "PASS"
+      }
+    }
+  }
+}

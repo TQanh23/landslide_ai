@@ -41,3 +41,31 @@ D1–D11 do agent ghi ngày 2026-12-01, trước khi chạy bước nào của m
   - A3 cũng được chạy trên chuỗi không nhiễu (mô tả).
   - Trước các bước chính thức sau `dev`, một driver trong scratchpad chạy đường code `select`, `confirm`, `report` trên tập nhỏ của SELECT (đổi nhãn), như m14_5 D13. Không đọc CONFIRM; kết quả bỏ đi.
   - `TMP`/`TEMP` đặt trên D: (ổ C: gần đầy).
+
+## Bước `extend` (chạy chính thức một lần, 2026-12-01): G2 FAIL, dừng
+
+- **D12. G2 FAIL vì 3 lần chạy `SATURATED`.** Plan mục 7 yêu cầu mọi lần chạy CONFIRM `OK`. Kết quả:
+
+  | Kiểm | Kết quả |
+  | --- | --- |
+  | SHA256 đầu vào | 94/94 khớp |
+  | Mưa | 2001–2009 và 2024–2025 tải ở lần thử đầu; đủ ngày ở cả 11 mùa; SHA256 LF `gpm_MCC.csv` `5b1fd933…a3cd`, `gpm_TT.csv` `58c41b0b…a40f` |
+  | Tái lập MCC 2017 Rosetta Ks × 1 B1 | trùng `m14_2_hydrus_obs.parquet`, 5136 giờ, max \|Δ\| = 0 |
+  | Cân bằng nước, mưa (G3 của m14_2) | PASS; max \|WatBalR\| 0,015 %; sai số mưa ≤ 5e−12 mm |
+  | Trạng thái 198 lần chạy | 195 `OK`, **3 `SATURATED`** |
+
+  | r | Lần chạy | Bão hòa từ (giờ địa phương) | HYDRUS |
+  | --- | --- | --- | --- |
+  | 42 | `TT_ROSETTA3_Ks1_B2p_150_ET0_2024` | 8/9/2024 03:00 | chạy hết mùa, mã trả về 0, `OK` |
+  | 43 | `TT_ROSETTA3_Ks1_B2p_150_ET0_2025` | 30/9/2025 02:00 | chạy hết mùa, mã trả về 0, `OK` |
+  | 174 | `TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2024` | 8/9/2024 04:00 | chạy hết mùa, mã trả về 0, `OK` |
+
+  - Đây không phải lỗi hội tụ. `SATURATED` là quy tắc của m14_2 D16: h ≥ 0 ở mọi điểm quan trắc trong lớp đất ≥ 24 h liền; `execute` cắt chuỗi tại giờ đầu của đoạn bão hòa. Trong 2010–2023 không lần chạy nào của B1, B2′(150), B2′(300) với ET = 0 mà m14_3–m14_5 dùng bị như vậy, nên plan không có quy tắc cho trường hợp này.
+  - r = 42 là cấu hình chính của m14_2 ở TT trong bão Yagi, nên cách xử lý ảnh hưởng cả hình Yagi.
+  - Dừng trước `count`. Chưa tính FS, đợt nguy hiểm, chuỗi nút, đặc trưng hay báo động nào của CONFIRM. `m14_6_run_status.csv` và `m14_6_hydrus_obs_confirm.parquet` giữ nguyên (chuỗi của ba lần chạy dài đến giờ bão hòa). Chờ Quynh quyết định; không tự đổi G2.
+  - Các cách xử lý có thể:
+    1. **Nhận `SATURATED`, dùng chuỗi đến giờ bão hòa** (đúng m14_2 D16 và cách m14_3 xử lý cột B2). Không chạy lại HYDRUS, giữ 11 mùa và 22 lần chạy mỗi tầng. Mất phần mùa sau giờ bão hòa của 3 lần chạy, kể cả đợt nguy hiểm, báo sai và giờ bật ở phần đó; đường FS của TT trên hình Yagi dừng ở 8/9 03:00.
+    2. **Dùng cả chuỗi HYDRUS** của ba lần chạy (`Obs_Node.out` đủ 214 ngày). Giữ trọn mùa, nhưng bỏ quy tắc cắt của m14_2 D16, khác mọi bước m14 trước.
+    3. **Bỏ mùa 2024 và 2025 ở cả hai vị trí.** Còn 9 mùa (≥ 6), 18 lần chạy mỗi tầng; mất thời kỳ IMERG 2024–2025 và hình Yagi.
+  - Agent đề nghị cách 1, vì theo quy tắc đã có và không chọn bớt dữ liệu. Cần amendment commit trước khi chạy tiếp.
+- **D13. Kiểm đường code (D11) chưa xong.** Driver bắt đầu trong lúc `extend` chạy (sớm hơn "sau `dev`" ghi ở D11), chỉ đọc bảng TRAIN và SELECT. Phần `train_new` (RF 16 cây, XGB và LGBM 40 cây) chạy xong; `select` bị dừng ở 20/36 lần chạy vì giới hạn 590 s của lệnh; `confirm` và `report` chưa được kiểm. Kết quả đã xóa. Thời gian đo được (máy đang chạy HYDRUS): chấm lưới SELECT khoảng 17 s mỗi lần chạy, tức khoảng 20 phút cho cả 72 lần; RF 16 cây 89 s.
