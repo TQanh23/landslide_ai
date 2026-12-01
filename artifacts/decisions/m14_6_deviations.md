@@ -73,3 +73,15 @@ D1–D11 do agent ghi ngày 2026-12-01, trước khi chạy bước nào của m
 ## Sau amendment A3 (2026-12-01)
 
 - **D14. Amendment A3** (`artifacts/decisions/m14_6_plan_amendment_A3.md`, SHA256 LF `13dddf5ca92c0a7a88cf84275bceb6aee6a82d0ee0efd4a5a44281e0cbc47b33`): Quynh chọn cách 1 của D12. Script thêm bước `g2_a3` (chấm lại G2 từ kết quả đã lưu, chỉ nhận đúng ba lần chạy đã ghi tên) và hình Yagi có vạch ở giờ bão hòa. Driver kiểm đường code (D11, D13) được chạy lại trên SELECT đổi nhãn, có hai lần chạy bị cắt ngắn như ba lần chạy `SATURATED`.
+- **D15. Kết quả trước `train_new`.**
+
+  | Bước | Kết quả |
+  | --- | --- |
+  | `g2_a3` | PASS; số giờ dùng của ba lần chạy `SATURATED`: 3836, 4363, 3837 trên 5136 |
+  | `count` | 1063 đợt nguy hiểm theo ô (≥ 50), 84 ô, 469 sự kiện mưa (vị trí × ngày); TT 834, MCC 229 |
+  | dev G1 | PASS: SHA256 94/94; scikit-learn 1.8.0; A1 và WSR trùng `m14_5_cell_metrics.csv` trên EVAL (5832 dòng, ≤ 4e−15), gộp 0,6226 / 0,48; LR, GRU, HGB-60R cũng trùng; KTC bootstrap theo lần chạy trùng `m14_5_paired.csv` |
+  | dev G3 | PASS: 990 seed 160000–161974, không trùng |
+  | dev G4 | PASS: 21 tên; 40 giờ nhân quả trên SELECT, 0 thay đổi; fit thử RF 0,9 s, XGB 0,5 s, LGBM 0,6 s (9210 dòng); `Scorer6` rút gọn bằng bản đầy đủ |
+
+  - Kiểm đường code (D11) chạy lại trọn vẹn một lần: `select` trên SELECT 2017, "confirm" trên SELECT 2019, 2021, 2023 đổi nhãn với mô hình nhỏ và seed 170000+, hai lần chạy bị cắt ở 3836 giờ; `confirm` 227 s, không lỗi. Kết quả bỏ đi; không sửa code sau lần kiểm này. Agent đã thấy các chỉ số của lần kiểm này (chỉ SELECT, mô hình nhỏ).
+  - Bộ nhớ đỉnh 3,5 GB khi fit trên toàn bảng TRAIN.
