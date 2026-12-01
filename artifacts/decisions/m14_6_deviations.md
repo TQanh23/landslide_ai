@@ -85,3 +85,9 @@ D1–D11 do agent ghi ngày 2026-12-01, trước khi chạy bước nào của m
 
   - Kiểm đường code (D11) chạy lại trọn vẹn một lần: `select` trên SELECT 2017, "confirm" trên SELECT 2019, 2021, 2023 đổi nhãn với mô hình nhỏ và seed 170000+, hai lần chạy bị cắt ở 3836 giờ; `confirm` 227 s, không lỗi. Kết quả bỏ đi; không sửa code sau lần kiểm này. Agent đã thấy các chỉ số của lần kiểm này (chỉ SELECT, mô hình nhỏ).
   - Bộ nhớ đỉnh 3,5 GB khi fit trên toàn bảng TRAIN.
+- **D16. Kết quả `train_new` và `select` (mỗi bước chạy chính thức một lần), ghi trước `confirm`.**
+  - `train_new`: RF 808 s, XGB 168 s (5 seed), LGBM 88 s (5 seed). Cả ba có đủ 21 tên đặc trưng.
+  - `select`: WSR trên SELECT E_12 0,160, D 0,376, FA 0,330, H 5,89 giờ / 30 ngày. A1 E_12 0,294, FA 0,318, H 3,38. FA_WSR và báo sai của A1 trùng m14_5.
+  - **A2 chọn h = 0, τ = 0,006768750009458534, nên A2 trùng A1.** Đây là kết quả của quy tắc plan mục 3, không phải lỗi: mọi cặp có h > 0 đạt ràng buộc đều có E_12 không cao hơn. Vẫn giữ ba nhánh và KTC 98,33 % như amendment A2.
+  - RF τ 0,0079 (E_12 0,321), XGB τ 0,0079 (0,276), LGBM τ 0,0079 (0,307). **A3 = RF.**
+  - SHA256 LF `m14_6_selected.json`: `99968c83be2f4d1ea9cc7bdff2b206a9fd7372d7e19d409f37806be92853fa49`; số thứ tự log 53.
