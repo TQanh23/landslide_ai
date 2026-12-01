@@ -7,6 +7,8 @@ SHA256 (LF) của các văn bản đăng ký trước:
 | `artifacts/decisions/m14_6_plan.md` | `f9024b5f52b2bdc91e68b827b06e65a5428e0a947aba61e06263e9ca1a913ed7` |
 | `artifacts/decisions/m14_6_plan_amendment_A1.md` | `77ce6d7443823e5cda3fa00b863680c485129885f117ef535b24721511290028` |
 | `artifacts/decisions/m14_6_plan_amendment_A2.md` | `e341a48d1f418b9cf5be5a56b744798a122f6705bcc35b005284e033d8ab83c9` |
+| `artifacts/decisions/m14_6_plan_amendment_A3.md` (bản trên `main`) | `4011fe26d70192cf9f91baaefcdccee653f9de7ac2b1d33917d83ea6eb7e9618` |
+| `artifacts/decisions/m14_6_plan_amendment_A3_local.md` (bản agent viết, D18) | `13dddf5ca92c0a7a88cf84275bceb6aee6a82d0ee0efd4a5a44281e0cbc47b33` |
 
 Nhánh `m14_6` tạo từ `origin/main` tại `08f2da5` (đã có plan, A1 và A2). Prototype thử nghiệm, không tuyên bố vận hành. Sự thật ở đây là FS < 1 của mô hình, không phải sạt lở thật.
 
@@ -98,3 +100,13 @@ D1–D11 do agent ghi ngày 2026-12-01, trước khi chạy bước nào của m
   - `confirm` chạy chính thức một lần (chấm 198 lần chạy khoảng 9 phút), `report` một lần; mọi gate PASS sau A3. Verdict: Q14_6a `AI_EARLIER_CONFIRMED` (A1, A2 trùng A1), Q14_6b `REPLICATED`.
   - **Hậu kiểm, chỉ mô tả, không đổi verdict:** sau khi thấy lead trung vị 20 h của mọi mô hình và giờ bật 01:00 UTC trên hình Yagi, agent viết `experiments/temporal/m14/run_m14_6_posthoc_start_hour.py` (chỉ đọc `m14_6_episodes.csv`, ra `m14_6_posthoc_start_hour.csv`). 67,5 % lần phát hiện của A1 có đợt báo bắt đầu ở giờ đầu ngày UTC (WSR 5,3 %, đều là 4,2 %). Nguyên nhân có khả năng nhất: mưa GPM ngày chia đều theo giờ nên `rain_1h` giờ đầu ngày mang tổng mưa của cả ngày. Plan mục 11 có ghi mưa chia đều nhưng chưa nêu hệ quả này; report đưa lên ngay sau dòng verdict. Chưa chạy lại mô hình hay bước nào.
   - Phần văn của `m14_6_report.md` viết tay; các bảng chép từ `m14_6_report_tables.md` và CSV, giới hạn chép nguyên văn từ plan mục 11 và A3 mục 3. Script một lần ghép report không nằm trong repo.
+- **D18. Hai bản amendment A3 (lỗi quy trình của agent).**
+  - `main` đã có A3 (commit `c42ce4e`, 08:02 UTC; PR #80 merge 08:07 UTC). Khi Quynh bảo viết A3 và chạy tiếp, agent không `git fetch` lại và viết một bản A3 khác (commit `d7c9014`, 08:15 UTC), rồi chạy `g2_a3` đến `report` theo bản đó. Chỉ phát hiện khi PR #82 báo xung đột.
+  - Cả hai bản chọn cách 1 và cùng cách chấm (chuỗi dừng ở giờ s cho mọi bộ báo). G2 của `main` rộng hơn (nhận mọi `SATURATED`); với 198 lần chạy này kết quả giống nhau. Vì vậy verdict chính không đổi.
+  - Bản của `main` được giữ nguyên ở `m14_6_plan_amendment_A3.md` và là hợp đồng. Bản agent giữ ở `m14_6_plan_amendment_A3_local.md`, vì SHA256 của nó nằm trong `m14_6_experiment_config.json` và D14.
+  - **Làm bù sau `confirm`, tức sau khi đã thấy CONFIRM** (A3 đăng ký chúng trước, cách tính cố định trong A3):
+    - S1, S2: `experiments/temporal/m14/run_m14_6_a3_sensitivity.py`, chạy một lần. Chuỗi đo của CONFIRM được chấm lại với đúng cấu hình chính thức (không đổi gì) vì `confirm` không lưu số đếm theo lần chạy; kết quả trùng `m14_6_cell_metrics.csv`. Bootstrap theo lần chạy của S1 rút chỉ số lần lượt theo tầng từ một `rng(17)`, vì các tầng có 20, 21, 22 lần chạy.
+    - `tests/temporal/test_m14_6_saturated.py` (A3 mục 3) viết sau `confirm`; PASS.
+    - Kiểm điểm cắt giả trên SELECT (A3 mục 6.3) đã có trong lần kiểm đường code của D15 (hai lần chạy cắt ở giờ 3836), chạy trước `select` chính thức, nhưng không nằm trong bước `dev`.
+    - Hình Yagi vẽ lại từ dữ liệu đã lưu với nhãn "SATURATED from here (m14_2 D16)".
+  - Kết quả: S1 giữ nhãn của cả ba nhánh (A1, A2 `EARLY_BETTER`, A3 `EARLY_NOT_BETTER`); S2: 21/27 ô mỗi lần chạy có FS bão hòa < 1, trong đó 4–5 ô chưa < 1 tại giờ cắt.

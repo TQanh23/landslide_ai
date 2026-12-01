@@ -1,0 +1,13 @@
+#00076 2026-12-01T09:28:35+00:00 A3 sensitivity S1/S2 start (descriptive, after confirm)
+#00077 2026-12-01T09:29:55+00:00 CONFIRM (S1): 20/198 runs scored
+#00078 2026-12-01T09:30:57+00:00 CONFIRM (S1): 40/198 runs scored
+#00079 2026-12-01T09:31:59+00:00 CONFIRM (S1): 60/198 runs scored
+#00080 2026-12-01T09:33:09+00:00 CONFIRM (S1): 80/198 runs scored
+#00081 2026-12-01T09:34:18+00:00 CONFIRM (S1): 100/198 runs scored
+#00082 2026-12-01T09:35:05+00:00 CONFIRM (S1): 120/198 runs scored
+#00083 2026-12-01T09:36:03+00:00 CONFIRM (S1): 140/198 runs scored
+#00084 2026-12-01T09:37:05+00:00 CONFIRM (S1): 160/198 runs scored
+#00085 2026-12-01T09:38:05+00:00 CONFIRM (S1): 180/198 runs scored
+#00086 2026-12-01T09:39:05+00:00 CONFIRM (S1): 198 runs scored (990 nodes)
+#00087 2026-12-01T09:39:05+00:00 rescored measured series equal the official cell metrics: True
+#00088 2026-12-01T09:39:06+00:00 S1 AI_EARLIER_CONFIRMED {'A1': 'EARLY_BETTER', 'A2': 'EARLY_BETTER', 'A3': 'EARLY_NOT_BETTER'}; S2 [{"run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2024", "sat_hour": 3836, "n_cells": 27, "n_cells_fs_saturated_lt_1": 21, "n_cells_fs_lt_1_at_cut": 17, "n_cells_fs_saturated_lt_1_but_not_at_cut": 4, "n_cells_with_episode_before_cut": 17}, {"run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2025", "sat_hour": 4363, "n_cells": 27, "n_cells_fs_saturated_lt_1": 21, "n_cells_fs_lt_1_at_cut": 16, "n_cells_fs_saturated_lt_1_but_not_at_cut": 5, "n_cells_with_episode_before_cut": 16}, {"run": "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2024", "sat_hour": 3837, "n_cells": 27, "n_cells_fs_saturated_lt_1": 21, "n_cells_fs_lt_1_at_cut": 17, "n_cells_fs_saturated_lt_1_but_not_at_cut": 4, "n_cells_with_episode_before_cut": 17}]

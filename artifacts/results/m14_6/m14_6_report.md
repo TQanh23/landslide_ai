@@ -1,12 +1,12 @@
 # m14_6 report: AI có cảnh báo sớm hơn WSR không? Xác nhận trên 11 mùa mưa mới
 
-**Q14_6a là `AI_EARLIER_CONFIRMED` (nhánh A1 và A2 `EARLY_BETTER`; A2 trùng A1; A3 = RF `EARLY_NOT_BETTER`). Q14_6b là `REPLICATED`.**
+**Q14_6a là `AI_EARLIER_CONFIRMED` (nhánh A1 và A2 `EARLY_BETTER`; A2 trùng A1; A3 = RF `EARLY_NOT_BETTER`). Q14_6b là `REPLICATED`.** Phân tích độ nhạy S1 (bỏ 3 lần chạy `SATURATED`) cho cùng nhãn ở cả ba nhánh.
 
 **Cảnh báo khi đọc verdict (phát hiện hậu kiểm, không đổi verdict).** Phần lớn phần lợi về lead gắn với cách chia mưa ngày của mô phỏng. Mưa GPM ngày được chia đều cho 24 giờ, nên `rain_1h` của giờ đầu ngày UTC đã bằng 1/24 tổng mưa của cả ngày. Trong 3001 lần phát hiện của A1, 67,5 % có đợt báo bắt đầu ở đúng giờ đầu ngày UTC; nếu phân bố đều thì con số này là 4,2 %, và WSR là 5,3 %. Nếu bỏ các lần phát hiện đó, E_12 của A1 còn 0,152, của WSR còn 0,161. Vì vậy kết quả này chưa cho phép viết "AI cảnh báo sớm hơn" cho mưa thật. Chi tiết ở mục "Hậu kiểm".
 
 ## Dữ liệu
 
-CONFIRM gồm các mùa 2001–2009, 2024, 2025 ở MCC và TT. Có 198 lần chạy HYDRUS, 990 nút ảo. Bước `count` thấy 1063 đợt nguy hiểm theo ô ở 84 ô, từ 469 cặp (vị trí × ngày); 834 đợt ở TT và 229 đợt ở MCC. Ba lần chạy bị `SATURATED` và dùng chuỗi đến giờ bão hòa theo amendment A3. Mưa MCC của CONFIRM là lần tải mới ở tâm MCC, còn mưa MCC của SELECT và EVAL là file `YenBai_001` cũ; m14_2 D17 cho thấy collection đã đổi giá trị một số ngày, nên hai nguồn có thể khác nhau ở cách tải.
+CONFIRM gồm các mùa 2001–2009, 2024, 2025 ở MCC và TT. Có 198 lần chạy HYDRUS, 990 nút ảo. Bước `count` thấy 1063 đợt nguy hiểm theo ô ở 84 ô, từ 469 cặp (vị trí × ngày); 834 đợt ở TT và 229 đợt ở MCC. Ba lần chạy bị `SATURATED` và dùng chuỗi đến giờ bão hòa theo amendment A3 (TT, B2′(150): Rosetta Ks × 1 2024 từ 8/9/2024 03:00, Rosetta Ks × 1 2025 từ 30/9/2025 02:00, Carsel–Parrish Ks × 10 2024 từ 8/9/2024 04:00, giờ địa phương). Mưa MCC của CONFIRM là lần tải mới ở tâm MCC, còn mưa MCC của SELECT và EVAL là file `YenBai_001` cũ; m14_2 D17 cho thấy collection đã đổi giá trị một số ngày, nên hai nguồn có thể khác nhau ở cách tải.
 
 Ngưỡng của WSR (κ = 1, r = 80 mm) và τ của A1 được giữ nguyên từ m14_4 và m14_5. Trên SELECT, quy tắc của plan chọn τ = 0,0068 và h = 0 cho A2, nên A2 trùng hẳn A1. Cặp h = 6 cho cùng E_12 (0,294) và quy tắc hòa lấy h nhỏ hơn. Trong ba mô hình mới, RF có E_12 cao nhất trên SELECT (RF 0,321; LGBM 0,307; XGB 0,276), nên A3 là RF với τ = 0,0079.
 
@@ -62,6 +62,28 @@ Bốn điều kiện của `EARLY_BETTER`:
 D gộp: A1 0,565, WSR 0,450. Trung vị phát hiện qua ô: A1 1,00, WSR 0,78. Số ô được chấm: 84.
 
 Quy tắc Q14_5a đạt cả ba điều kiện, nên Q14_6b là `REPLICATED`. D gộp cũng cao hơn WSR trên CONFIRM, khác với SELECT ở m14_5a. Cảnh báo ở đầu report áp cho cả kết quả này.
+
+## Độ nhạy S1, S2 của amendment A3 (mô tả, không đổi verdict)
+
+**S1.** Q14_6a khi bỏ hẳn 3 lần chạy `SATURATED` (cùng τ, h, mô hình A3; hai tầng còn 20 và 21 lần chạy; 84 ô, 5010 đợt × nút). Chuỗi đo được chấm lại và trùng `m14_6_cell_metrics.csv` trước khi tính.
+
+| Nhánh | E_12 AI / WSR | ΔE_12 | KTC 98,33 % lần chạy | KTC 98,33 % ô | ΔD cận dưới | ΔFA | ΔH | Nhãn |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A1 | 0,502 / 0,193 | +0,308 | +0,230 … +0,386 | +0,209 … +0,457 | +0,070 | +0,18 | +1,15 | `EARLY_BETTER` |
+| A2 | 0,502 / 0,193 | +0,308 | +0,230 … +0,386 | +0,209 … +0,457 | +0,070 | +0,18 | +1,15 | `EARLY_BETTER` |
+| A3 | 0,517 / 0,193 | +0,324 | +0,244 … +0,407 | +0,223 … +0,481 | +0,089 | +0,21 | +1,58 | `EARLY_NOT_BETTER` |
+
+Không nhánh nào đổi nhãn; Q14_6a vẫn là `AI_EARLIER_CONFIRMED`.
+
+**S2.** FS giải tích khi đất bão hòa tới mặt (h(z) = z), 27 ô mỗi lần chạy. Không chấm bộ báo nào sau giờ cắt.
+
+| Lần chạy | Giờ cắt (giờ mùa) | Ô có FS bão hòa < 1 | Ô có FS < 1 tại giờ cắt | FS bão hòa < 1 nhưng chưa < 1 tại giờ cắt | Ô có đợt trước giờ cắt |
+| --- | --- | --- | --- | --- | --- |
+| `TT_ROSETTA3_Ks1_B2p_150_ET0_2024` | 3836 | 21 | 17 | 4 | 17 |
+| `TT_ROSETTA3_Ks1_B2p_150_ET0_2025` | 4363 | 21 | 16 | 5 | 16 |
+| `TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2024` | 3837 | 21 | 17 | 4 | 17 |
+
+Ở mỗi lần chạy có 4 hoặc 5 ô sẽ có FS < 1 khi bão hòa tới mặt nhưng chưa xuống dưới 1 tại giờ cắt. Đó là số ô có thể đã mất đợt nguy hiểm do cách cắt; bão hòa tới mặt là trường hợp cận trên, không phải trạng thái HYDRUS đã tính.
 
 ## So với dự đoán viết trước
 
@@ -168,9 +190,9 @@ Script `run_m14_6_posthoc_start_hour.py`, đọc `m14_6_episodes.csv`. "Giờ đ
 | G3 | PASS: không chung năm; 990 seed 160000–161974 không trùng |
 | G4 | PASS: 21 tên ở mọi mô hình; nhân quả 60 giờ của 3 nút CONFIRM không đổi (và 40 giờ SELECT ở `dev`) |
 | G5 | PASS: `m14_6_selected.json` ở số thứ tự log 53, ma trận CONFIRM sau đó |
-| G6 | PASS: `pytest tests/temporal`, 23 PASS |
+| G6 | PASS: `pytest tests/temporal`, 23 PASS ở bước `report`; 24 PASS sau khi thêm `test_m14_6_saturated.py` (D18) |
 
-Mỗi bước chính thức chạy một lần: `extend`, `g2_a3`, `count`, `dev`, `train_new`, `select`, `confirm`, `report`. Kiểm đường code trên SELECT đổi nhãn: một lần dở dang (D13) và một lần trọn vẹn (D15). Deviation D1–D17 trong `artifacts/decisions/m14_6_deviations.md`; amendment A1, A2, A3.
+Mỗi bước chính thức chạy một lần: `extend`, `g2_a3`, `count`, `dev`, `train_new`, `select`, `confirm`, `report`. Kiểm đường code trên SELECT đổi nhãn: một lần dở dang (D13) và một lần trọn vẹn (D15). Sau đó có một lần chấm lại chuỗi đo cho S1 (D18). Deviation D1–D18 trong `artifacts/decisions/m14_6_deviations.md`; amendment A1, A2, A3. Bản A3 trên `main` là hợp đồng; agent chạy `count` đến `confirm` với bản A3 tự viết (`m14_6_plan_amendment_A3_local.md`), cùng cách chấm nhưng thiếu S1, S2 và một test; phần thiếu làm bù sau `confirm` (D18).
 
 Nhãn dữ liệu: `SIMULATED` (h, θ, FS), `SIMULATED_SENSOR` (chuỗi nút), `HISTORICAL_REMOTE_SENSING` (mưa GPM), `THIRD_PARTY_SENSOR` (dải nhiễu), `HISTORICAL_EVENT` (ngày Yagi). Xác suất của AI là đầu ra mô hình.
 
@@ -182,7 +204,7 @@ Nhãn dữ liệu: `SIMULATED` (h, θ, FS), `SIMULATED_SENSOR` (chuỗi nút), `
 - L = 12 h được chọn sau khi thấy lead của m14_5 (mục 0).
 - Dải nhiễu từ hai nút Pukrongta mùa khô. Không QC, health, fusion hay độ nghiêng.
 
-Giới hạn thêm (amendment A3 mục 3, nguyên văn):
+Giới hạn thêm (A3_local mục 3, nguyên văn):
 
 - Ở ba lần chạy `SATURATED`, các đợt nguy hiểm, báo sai và giờ bật sau giờ bão hòa không được tính. Một đợt báo bắt đầu trước giờ bão hòa mà đợt nguy hiểm tương ứng nằm sau giờ đó sẽ bị tính là báo sai. Điều này áp như nhau cho mọi bộ báo.
 - Ba lần chạy đều ở TT, cột B2′(150), và đều thuộc thời kỳ 2024–2025. So sánh theo thời kỳ, vị trí và cột chịu ảnh hưởng của việc cắt này.

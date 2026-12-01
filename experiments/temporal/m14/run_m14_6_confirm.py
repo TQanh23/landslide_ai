@@ -1143,7 +1143,7 @@ def figures(v):
             if tt[-1] < np.datetime64(YAGI_WIN[1]):  # amendment A3: series cut at the saturation hour
                 ax.axvline(tt[-1], color="0.3", ls="--", lw=1)
                 if ax is a1:
-                    ax.annotate("series ends: soil layer saturated", (tt[-1], 0.9), xytext=(4, 0), fontsize=8,
+                    ax.annotate("SATURATED from here (m14_2 D16)", (tt[-1], 0.9), xytext=(4, 0), fontsize=8,
                                 xycoords=("data", "axes fraction"), textcoords="offset points", va="top")
     axes[-1, 0].xaxis.set_major_locator(mdates.DayLocator())
     axes[-1, 0].xaxis.set_major_formatter(mdates.DateFormatter("%d/%m"))
