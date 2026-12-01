@@ -1,0 +1,66 @@
+{
+  "n_cell_episodes": 1063,
+  "min_required": 50,
+  "n_distinct_rain_events_site_x_local_date": 469,
+  "n_cells_with_episode": 84,
+  "by_soil_column": [
+    {
+      "soil": "CARSEL_PARRISH_CL_Ks10",
+      "column": "B1",
+      "n": 196
+    },
+    {
+      "soil": "CARSEL_PARRISH_CL_Ks10",
+      "column": "B2p_150",
+      "n": 192
+    },
+    {
+      "soil": "CARSEL_PARRISH_CL_Ks10",
+      "column": "B2p_300",
+      "n": 119
+    },
+    {
+      "soil": "ROSETTA3_Ks1",
+      "column": "B1",
+      "n": 48
+    },
+    {
+      "soil": "ROSETTA3_Ks1",
+      "column": "B2p_150",
+      "n": 295
+    },
+    {
+      "soil": "ROSETTA3_Ks1",
+      "column": "B2p_300",
+      "n": 147
+    },
+    {
+      "soil": "ROSETTA3_Ks10",
+      "column": "B2p_150",
+      "n": 2
+    },
+    {
+      "soil": "ROSETTA3_Ks10",
+      "column": "B2p_300",
+      "n": 64
+    }
+  ],
+  "by_site": {
+    "MCC": 229,
+    "TT": 834
+  },
+  "by_year": {
+    "2001": 59,
+    "2002": 49,
+    "2003": 155,
+    "2004": 61,
+    "2005": 59,
+    "2006": 96,
+    "2007": 67,
+    "2008": 188,
+    "2009": 66,
+    "2024": 159,
+    "2025": 104
+  },
+  "status": "OK"
+}

@@ -91,3 +91,10 @@ D1–D11 do agent ghi ngày 2026-12-01, trước khi chạy bước nào của m
   - **A2 chọn h = 0, τ = 0,006768750009458534, nên A2 trùng A1.** Đây là kết quả của quy tắc plan mục 3, không phải lỗi: mọi cặp có h > 0 đạt ràng buộc đều có E_12 không cao hơn. Vẫn giữ ba nhánh và KTC 98,33 % như amendment A2.
   - RF τ 0,0079 (E_12 0,321), XGB τ 0,0079 (0,276), LGBM τ 0,0079 (0,307). **A3 = RF.**
   - SHA256 LF `m14_6_selected.json`: `99968c83be2f4d1ea9cc7bdff2b206a9fd7372d7e19d409f37806be92853fa49`; số thứ tự log 53.
+
+## Sau `confirm` (2026-12-01)
+
+- **D17. Lần chạy, hậu kiểm, report.**
+  - `confirm` chạy chính thức một lần (chấm 198 lần chạy khoảng 9 phút), `report` một lần; mọi gate PASS sau A3. Verdict: Q14_6a `AI_EARLIER_CONFIRMED` (A1, A2 trùng A1), Q14_6b `REPLICATED`.
+  - **Hậu kiểm, chỉ mô tả, không đổi verdict:** sau khi thấy lead trung vị 20 h của mọi mô hình và giờ bật 01:00 UTC trên hình Yagi, agent viết `experiments/temporal/m14/run_m14_6_posthoc_start_hour.py` (chỉ đọc `m14_6_episodes.csv`, ra `m14_6_posthoc_start_hour.csv`). 67,5 % lần phát hiện của A1 có đợt báo bắt đầu ở giờ đầu ngày UTC (WSR 5,3 %, đều là 4,2 %). Nguyên nhân có khả năng nhất: mưa GPM ngày chia đều theo giờ nên `rain_1h` giờ đầu ngày mang tổng mưa của cả ngày. Plan mục 11 có ghi mưa chia đều nhưng chưa nêu hệ quả này; report đưa lên ngay sau dòng verdict. Chưa chạy lại mô hình hay bước nào.
+  - Phần văn của `m14_6_report.md` viết tay; các bảng chép từ `m14_6_report_tables.md` và CSV, giới hạn chép nguyên văn từ plan mục 11 và A3 mục 3. Script một lần ghép report không nằm trong repo.
