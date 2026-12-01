@@ -1,0 +1,36 @@
+code,variant,channel,n_runs,caught_1min_variance,caught_1min_exact,caught_10min,result_1min,result_10min,caught_tilt_profile_direct,provenance,transmission
+E1,D5,soil_moisture_20cm,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E1,D5,rotation_x,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E1,D5,acceleration_z,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E1,D20,soil_moisture_20cm,12,12,12,12,bắt được,bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E1,D20,rotation_x,12,12,12,12,bắt được,bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E1,D20,acceleration_z,12,12,12,12,bắt được,bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E1,D60,soil_moisture_20cm,12,12,12,12,bắt được,bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E1,D60,rotation_x,12,12,12,12,bắt được,bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E1,D60,acceleration_z,12,12,12,12,bắt được,bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E2,120pct,soil_moisture_20cm,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E3,+20,soil_moisture_20cm,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E3,+3,soil_moisture_20cm,12,0,0,0,không bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E4,H30,soil_moisture_20cm,12,0,0,0,không bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E4,H90,soil_moisture_20cm,12,3,12,2,một phần,một phần,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E5,+5in120,soil_moisture_20cm,6,0,0,0,không bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E6,stuck90,rotation_x,12,0,0,0,không bắt được,không bắt được,12,SIMULATED_SENSOR,SIMULATED_REPLAY
+E6,spike30,rotation_x,12,0,0,0,không bắt được,không bắt được,12,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,hex,soil_moisture_20cm,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,hex,rotation_x,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,hex,acceleration_z,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,len31,soil_moisture_20cm,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,len31,rotation_x,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,len31,acceleration_z,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,ver3,soil_moisture_20cm,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,ver3,rotation_x,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,ver3,acceleration_z,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,unreg,soil_moisture_20cm,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,unreg,rotation_x,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,unreg,acceleration_z,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,prov,soil_moisture_20cm,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,prov,rotation_x,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E7,prov,acceleration_z,12,12,12,0,bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E8,resend,soil_moisture_20cm,12,0,0,0,không bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E8,resend,rotation_x,12,0,0,0,không bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY
+E8,resend,acceleration_z,12,0,0,0,không bắt được,không bắt được,,SIMULATED_SENSOR,SIMULATED_REPLAY

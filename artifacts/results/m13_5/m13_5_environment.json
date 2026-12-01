@@ -1,0 +1,19 @@
+{
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seed": 42,
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2"
+  },
+  "git_head_at_run": "b2135903b51a890181209bfaaf9c46d70e67d85d",
+  "sha256_lf": {
+    "artifacts/decisions/m13_5_plan.md": "cf6694824ac32923b2219118471f343794cbc2d29e96ed9b542794be70e2b9e5",
+    "artifacts/decisions/m13_5_deviations.md": "7110b0182ca0bda2a89c482f14411e47dd831787c4c4080e9dd3188ecb8acb9c",
+    "experiments/iot/m13/run_m13_5_edge_payload.py": "561adebc50b2b94a399c5df42fa766297dcfec5b63a956c15efd5687f637fafc",
+    "experiments/iot/m13/m13_5_edge.py": "6021ed7a723ebdb8b1117f375392ff52f0ed85c08c4b4ccf8a3406c41067485d",
+    "experiments/iot/m13/m13_3_box_reimpl.py": "338ac72a824834944f3191fa651533592dfe4a7fdf8b46fc72b4ebacedfa5dad",
+    "src/iot/ingestion/payload_v2.py": "22ed0b97acff681bd4bdceb1778030c4eeadaea7d92902c067dec00846697a12",
+    "src/iot/ingestion/lora_parser.py": "2dd4c35d8255961df338bdf7193a9cf5e6dad0084c32eee84c9c01d7c9962903"
+  }
+}

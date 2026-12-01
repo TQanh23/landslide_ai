@@ -1,0 +1,254 @@
+{
+  "milestone": "m13_4",
+  "verdict": "M13_4_FINDINGS",
+  "G1_pass": true,
+  "G2_pass": false,
+  "G3_pass": true,
+  "n_cases_run": 198,
+  "n_match": 190,
+  "n_mismatch": 8,
+  "n_not_run": 84,
+  "mismatch_by_class": {
+    "luật không bao phủ": 8
+  },
+  "by_code": [
+    {
+      "code": "E1",
+      "n_run": 36,
+      "n_match": 36,
+      "n_mismatch": 0,
+      "plan_slots_run": 20,
+      "plan_slots_mismatch": 0,
+      "alt_run": 16,
+      "alt_mismatch": 0,
+      "n_not_run": 16
+    },
+    {
+      "code": "E2",
+      "n_run": 12,
+      "n_match": 12,
+      "n_mismatch": 0,
+      "plan_slots_run": 8,
+      "plan_slots_mismatch": 0,
+      "alt_run": 4,
+      "alt_mismatch": 0,
+      "n_not_run": 4
+    },
+    {
+      "code": "E3",
+      "n_run": 24,
+      "n_match": 24,
+      "n_mismatch": 0,
+      "plan_slots_run": 16,
+      "plan_slots_mismatch": 0,
+      "alt_run": 8,
+      "alt_mismatch": 0,
+      "n_not_run": 8
+    },
+    {
+      "code": "E4",
+      "n_run": 24,
+      "n_match": 16,
+      "n_mismatch": 8,
+      "plan_slots_run": 12,
+      "plan_slots_mismatch": 3,
+      "alt_run": 12,
+      "alt_mismatch": 5,
+      "n_not_run": 12
+    },
+    {
+      "code": "E5",
+      "n_run": 6,
+      "n_match": 6,
+      "n_mismatch": 0,
+      "plan_slots_run": 2,
+      "plan_slots_mismatch": 0,
+      "alt_run": 4,
+      "alt_mismatch": 0,
+      "n_not_run": 10
+    },
+    {
+      "code": "E6",
+      "n_run": 24,
+      "n_match": 24,
+      "n_mismatch": 0,
+      "plan_slots_run": 14,
+      "plan_slots_mismatch": 0,
+      "alt_run": 10,
+      "alt_mismatch": 0,
+      "n_not_run": 10
+    },
+    {
+      "code": "E7",
+      "n_run": 60,
+      "n_match": 60,
+      "n_mismatch": 0,
+      "plan_slots_run": 40,
+      "plan_slots_mismatch": 0,
+      "alt_run": 20,
+      "alt_mismatch": 0,
+      "n_not_run": 20
+    },
+    {
+      "code": "E8",
+      "n_run": 12,
+      "n_match": 12,
+      "n_mismatch": 0,
+      "plan_slots_run": 8,
+      "plan_slots_mismatch": 0,
+      "alt_run": 4,
+      "alt_mismatch": 0,
+      "n_not_run": 4
+    }
+  ],
+  "clean_flags_on_data_channels": {
+    "10min": {
+      "MISSING": 0,
+      "OUTLIER": 0,
+      "STUCK": 0
+    },
+    "exact": {
+      "MISSING": 0,
+      "OUTLIER": 0,
+      "STUCK": 0
+    },
+    "variance": {
+      "MISSING": 0,
+      "OUTLIER": 0,
+      "STUCK": 0
+    }
+  },
+  "G1": [
+    {
+      "scenario_id": "HIGH_40mmh_10min",
+      "rows": {
+        "packets": 140,
+        "quarantine": 0,
+        "grid": 140,
+        "long": 1820,
+        "qc_health": 1820,
+        "features": 140
+      },
+      "expected": {
+        "packets": 140,
+        "quarantine": 0,
+        "grid": 140,
+        "long": 1820,
+        "qc_health": 1820,
+        "features": 140
+      },
+      "tags_ok": true,
+      "pass": true
+    },
+    {
+      "scenario_id": "HIGH_40mmh_20min",
+      "rows": {
+        "packets": 150,
+        "quarantine": 0,
+        "grid": 150,
+        "long": 1950,
+        "qc_health": 1950,
+        "features": 150
+      },
+      "expected": {
+        "packets": 150,
+        "quarantine": 0,
+        "grid": 150,
+        "long": 1950,
+        "qc_health": 1950,
+        "features": 150
+      },
+      "tags_ok": true,
+      "pass": true
+    },
+    {
+      "scenario_id": "HIGH_40mmh_30min",
+      "rows": {
+        "packets": 160,
+        "quarantine": 0,
+        "grid": 160,
+        "long": 2080,
+        "qc_health": 2080,
+        "features": 160
+      },
+      "expected": {
+        "packets": 160,
+        "quarantine": 0,
+        "grid": 160,
+        "long": 2080,
+        "qc_health": 2080,
+        "features": 160
+      },
+      "tags_ok": true,
+      "pass": true
+    },
+    {
+      "scenario_id": "LOW_20mmh_10min",
+      "rows": {
+        "packets": 140,
+        "quarantine": 0,
+        "grid": 140,
+        "long": 1820,
+        "qc_health": 1820,
+        "features": 140
+      },
+      "expected": {
+        "packets": 140,
+        "quarantine": 0,
+        "grid": 140,
+        "long": 1820,
+        "qc_health": 1820,
+        "features": 140
+      },
+      "tags_ok": true,
+      "pass": true
+    },
+    {
+      "scenario_id": "LOW_20mmh_20min",
+      "rows": {
+        "packets": 150,
+        "quarantine": 0,
+        "grid": 150,
+        "long": 1950,
+        "qc_health": 1950,
+        "features": 150
+      },
+      "expected": {
+        "packets": 150,
+        "quarantine": 0,
+        "grid": 150,
+        "long": 1950,
+        "qc_health": 1950,
+        "features": 150
+      },
+      "tags_ok": true,
+      "pass": true
+    },
+    {
+      "scenario_id": "LOW_20mmh_30min",
+      "rows": {
+        "packets": 160,
+        "quarantine": 0,
+        "grid": 160,
+        "long": 2080,
+        "qc_health": 2080,
+        "features": 160
+      },
+      "expected": {
+        "packets": 160,
+        "quarantine": 0,
+        "grid": 160,
+        "long": 2080,
+        "qc_health": 2080,
+        "features": 160
+      },
+      "tags_ok": true,
+      "pass": true
+    }
+  ],
+  "n_pipeline_runs_compared_G3": 612,
+  "thresholds": "PLACEHOLDER_UNCALIBRATED",
+  "provenance": "SIMULATED_SENSOR",
+  "transmission": "SIMULATED_REPLAY",
+  "plan_sha256": "8217cf9a8d1e39da25b0c4f8db51df6bd3c388c767b9626a1be5a35e4ac1441e"
+}
