@@ -2,7 +2,7 @@
 
 **Q14_6a là `AI_EARLIER_CONFIRMED` (nhánh A1 và A2 `EARLY_BETTER`; A2 trùng A1; A3 = RF `EARLY_NOT_BETTER`). Q14_6b là `REPLICATED`.** Phân tích độ nhạy S1 (bỏ 3 lần chạy `SATURATED`) cho cùng nhãn ở cả ba nhánh.
 
-**Cảnh báo khi đọc verdict (phát hiện hậu kiểm, không đổi verdict).** Phần lớn phần lợi về lead gắn với cách chia mưa ngày của mô phỏng. Mưa GPM ngày được chia đều cho 24 giờ, nên `rain_1h` của giờ đầu ngày UTC đã bằng 1/24 tổng mưa của cả ngày. Trong 3001 lần phát hiện của A1, 67,5 % có đợt báo bắt đầu ở đúng giờ đầu ngày UTC; nếu phân bố đều thì con số này là 4,2 %, và WSR là 5,3 %. Nếu bỏ các lần phát hiện đó, E_12 của A1 còn 0,152, của WSR còn 0,161. Vì vậy kết quả này chưa cho phép viết "AI cảnh báo sớm hơn" cho mưa thật. Chi tiết ở mục "Hậu kiểm".
+**Cảnh báo khi đọc verdict (phát hiện hậu kiểm, không đổi verdict).** Phần lớn phần lợi về lead gắn với cách chia mưa ngày của mô phỏng. Mưa GPM ngày được chia đều cho 24 giờ, nên `rain_1h` của giờ đầu ngày UTC đã bằng 1/24 tổng mưa của cả ngày. Trong 3001 lần phát hiện của A1, 67,5 % có đợt báo bắt đầu ở đúng giờ đầu ngày UTC; nếu phân bố đều thì con số này là 4,2 %, và WSR là 5,3 %. Nếu bỏ các lần phát hiện đó, E_12 của A1 còn 0,152, của WSR còn 0,161. Q14_6b cũng chịu ảnh hưởng: bỏ các lần bật ở giờ đầu ngày UTC, D của HGB còn 0,183 so với 0,426 của WSR. Vì vậy kết quả này chưa cho phép viết "AI cảnh báo sớm hơn" cho mưa thật. Chi tiết ở mục "Hậu kiểm".
 
 ## Dữ liệu
 

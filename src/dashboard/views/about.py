@@ -78,7 +78,9 @@ if card:
     st.markdown("**Verdict m14_5 (nguyên văn):**\n"
                 f"- Q14_5a: `{v['Q14_5a']['verdict']}`. {v['Q14_5a']['rule']}\n"
                 f"- Q14_5b: `{v['Q14_5b']['verdict']}`. {v['Q14_5b']['rule']}\n\n"
-                f"{card['statement_m14_5']}")
+                f"{card['statement_m14_5']}\n\n"
+                "Kết quả m14_5 dựa trên mưa ngày chia đều 24 giờ, nên AI biết trước tổng mưa trong ngày ở giờ đầu ngày "
+                "UTC; xem `artifacts/errata/m14_rain_shortcut.md`.")
     st.info(card["conclusion"])
     st.markdown("**Giới hạn (plan m16_5 mục 6, nguyên văn)**")
     st.markdown("\n".join(f"- {x}" for x in card["limits"]))
