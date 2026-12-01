@@ -80,3 +80,13 @@ def test_verdict_rules():
     assert M6.overall_verdict({"A1": "EARLY_WORSE", "A2": "NO_CANDIDATE"}) == "AI_EARLIER_WORSE"
     assert M6.overall_verdict({"A1": "EARLY_WORSE", "A2": "EARLY_NOT_BETTER"}) == "AI_EARLIER_NOT_CONFIRMED"
     assert M6.overall_verdict({"A1": "EARLY_WORSE", "A3": "EARLY_BETTER"}) == "AI_EARLIER_CONFIRMED"
+
+
+def test_g2_a3_accepts_only_the_listed_saturated_runs():
+    a, b = M6.A3_SATURATED[:2]
+    st, n, sat = {"x": "OK", a: "SATURATED", b: "OK"}, {"x": 5136, a: 3836, b: 5136}, {a: 3836}
+    assert M6.g2_a3_ok(st, n, sat)
+    assert not M6.g2_a3_ok({**st, "x": "SATURATED"}, {**n, "x": 10}, {**sat, "x": 10})  # not in amendment A3
+    assert not M6.g2_a3_ok({**st, a: "ERROR_MSG"}, n, sat)
+    assert not M6.g2_a3_ok(st, {**n, a: 5136}, sat)  # not cut at the saturation hour
+    assert not M6.g2_a3_ok(st, {**n, "x": 5000}, sat)

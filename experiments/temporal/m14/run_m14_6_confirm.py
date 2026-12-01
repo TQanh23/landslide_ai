@@ -1,6 +1,6 @@
 """m14_6: does the AI warn earlier than WSR? Confirmation on 11 rain seasons nobody has looked at (2001-2009, 2024, 2025).
 
-Plan: artifacts/decisions/m14_6_plan.md, amendments A1 and A2; deviations: artifacts/decisions/m14_6_deviations.md.
+Plan: artifacts/decisions/m14_6_plan.md, amendments A1, A2, A3; deviations: artifacts/decisions/m14_6_deviations.md.
 Imported, not copied: m14_2 (tasks, execute, crossings, fs_infinite_slope, crawl, gate_g3), m14_3 (make_node,
 truth_cells with danger_starts, cell_metrics), m14_4 (paired), m14_5 (features, Scorer, wsr_alarm, ai_alarm, models,
 duplicate) and m14_5a (TimeScorer: alarm on-time). New here: the CONFIRM HYDRUS runs, the h-hour alarm hold (branch
@@ -11,7 +11,7 @@ HISTORICAL_REMOTE_SENSING; Yagi landslide dates HISTORICAL_EVENT; AI probabiliti
 The truth is FS < 1 of a model, not a real landslide. Experimental prototype; no operational claim.
 
 Stages (run from the repo root, in this order; every log line carries an increasing sequence number):
-    python experiments/temporal/m14/run_m14_6_confirm.py extend | count | dev | train_new | select | confirm | report | mirror
+    python experiments/temporal/m14/run_m14_6_confirm.py extend | g2_a3 | count | dev | train_new | select | confirm | report | mirror
 """
 import argparse
 import importlib.util
@@ -47,7 +47,7 @@ sha256, jdump, git, log = M5.sha256, M5.jdump, M5.git, M5.log
 
 OUT, DATA, P = "results/m14_6", "data/m14_6", "m14_6_"
 PLAN = "artifacts/decisions/m14_6_plan.md"
-AMENDMENTS = ("artifacts/decisions/m14_6_plan_amendment_A1.md", "artifacts/decisions/m14_6_plan_amendment_A2.md")
+AMENDMENTS = tuple(f"artifacts/decisions/m14_6_plan_amendment_A{i}.md" for i in (1, 2, 3))
 DEV = "artifacts/decisions/m14_6_deviations.md"
 M145, M145_MAN = "results/m14_5", "artifacts/results/m14_5/m14_5_model_manifest.json"
 TRAIN_TABLE = "results/m14_5/m14_5_train_table.parquet"
@@ -60,6 +60,9 @@ RANGES = (("2001-01-01", "2009-12-31"), ("2024-01-01", "2025-12-31"))
 MIN_SEASONS, MIN_POSITIVES = 6, 50
 SEED_CONFIRM0 = 160000  # 160000 + 10 r + k
 G2_RUN, G2_TOL, G1_TOL = M5.G2_RUN, 1e-9, 1e-9
+# amendment A3: the only SATURATED runs accepted (series up to the saturation hour, m14_2 D16)
+A3_SATURATED = ("TT_ROSETTA3_Ks1_B2p_150_ET0_2024", "TT_ROSETTA3_Ks1_B2p_150_ET0_2025",
+                "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2024")
 # plan sections 2, 3
 TAU_A1 = 0.006768750009458534
 HOLD_H = (0, 6, 12, 24)
@@ -326,6 +329,35 @@ def stage_extend(exe):
               "confirm_runs": len(cf), "confirm_status": cf["status"].value_counts().to_dict(),
               "balance_rain_m14_2_G3": g3["observed"], "balance_status": g3["status"]})
     log("extend done")
+
+
+def g2_a3_ok(status, n_hours, sat_hour):
+    """Amendment A3: {run: status} is OK or one of A3_SATURATED; every series ends at the full season, or at the
+    saturation hour for a SATURATED run. n_hours, sat_hour: {run: int}."""
+    sat = {n for n, v in status.items() if v != "OK"}
+    full = max(n_hours.values())
+    return (set(status.values()) <= {"OK", "SATURATED"} and sat <= set(A3_SATURATED) and set(n_hours) == set(status)
+            and all(n_hours[n] == (sat_hour[n] if n in sat else full) for n in status))
+
+
+def stage_g2_a3():
+    """G2 re-evaluated from the saved extend outputs (amendment A3); no HYDRUS run, the first FAIL is kept."""
+    require("run_status.csv", "hydrus_obs_confirm.parquet", "gate_result.json")
+    first = read_json("gate_result.json")["gates"]["G2_HYDRUS"]
+    if first["status"] == "PASS":
+        raise SystemExit("G2 already PASS")
+    log("g2_a3 start (amendment A3)")
+    rs = pd.read_csv(path("run_status.csv")).set_index("name")
+    n = pd.read_parquet(path("hydrus_obs_confirm.parquet"), columns=["run"])["run"].value_counts().to_dict()
+    sat = {k: int(round(24 * v)) for k, v in rs["sat_start_time_day"].dropna().items()}
+    o = first["observed"]
+    update_json("experiment_config.json", "amendment_A3", {
+        "sha256": sha256(AMENDMENTS[2]), "saturated_runs_hours_used": {k: n[k] for k in sat}})
+    ok = (o["reproduce_m14_2"]["match"] and o["balance_status"] == "PASS" and bool(rs["obs_complete"].all())
+          and g2_a3_ok(rs["status"].to_dict(), n, sat))
+    set_gate("G2_HYDRUS", ok, {**o, "rule": "amendment A3", "saturated_runs_hours_used": {k: n[k] for k in sat},
+                               "full_season_hours": max(n.values()), "first_evaluation": "FAIL (plan section 7, D12)"})
+    log("g2_a3 done")
 
 
 def stage_count():
@@ -1107,7 +1139,12 @@ def figures(v):
             ax.axvline(np.datetime64(cfg["point"]["local_time"].replace(" ", "T")), color="#d03b3b", lw=1.2)
             d0, d1 = cfg["interval"]["local_dates"]
             ax.axvspan(np.datetime64(d0 + "T19:00"), np.datetime64(d1 + "T06:00"), color="0.5", alpha=0.15, lw=0)
-            ax.set_xlim(tb[0], tt[-1])
+            ax.set_xlim(np.datetime64(YAGI_WIN[0]), np.datetime64(YAGI_WIN[1]))
+            if tt[-1] < np.datetime64(YAGI_WIN[1]):  # amendment A3: series cut at the saturation hour
+                ax.axvline(tt[-1], color="0.3", ls="--", lw=1)
+                if ax is a1:
+                    ax.annotate("series ends: soil layer saturated", (tt[-1], 0.9), xytext=(4, 0), fontsize=8,
+                                xycoords=("data", "axes fraction"), textcoords="offset points", va="top")
     axes[-1, 0].xaxis.set_major_locator(mdates.DayLocator())
     axes[-1, 0].xaxis.set_major_formatter(mdates.DateFormatter("%d/%m"))
     axes[-1, 0].set_xlabel("local time, September 2024. Red line: reported landslide, Tan Phuong, Luc Yen, 9/9 15:30; "
@@ -1228,12 +1265,12 @@ def stage_mirror():
 if __name__ == "__main__":
     warnings.filterwarnings("ignore", category=RuntimeWarning, message="All-NaN slice")
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["extend", "count", "dev", "train_new", "select", "confirm", "report", "mirror"])
+    ap.add_argument("stage", choices=["extend", "g2_a3", "count", "dev", "train_new", "select", "confirm", "report", "mirror"])
     ap.add_argument("--exe", default=os.environ.get("HYDRUS_EXE", M1.DEFAULT_EXE))
     a = ap.parse_args()
     set_out(OUT)
     if a.stage == "extend":
         stage_extend(a.exe)
     else:
-        {"count": stage_count, "dev": stage_dev, "train_new": stage_train_new, "select": stage_select,
+        {"g2_a3": stage_g2_a3, "count": stage_count, "dev": stage_dev, "train_new": stage_train_new, "select": stage_select,
          "confirm": stage_confirm, "report": stage_report, "mirror": stage_mirror}[a.stage]()

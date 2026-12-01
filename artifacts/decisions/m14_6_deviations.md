@@ -69,3 +69,7 @@ D1–D11 do agent ghi ngày 2026-12-01, trước khi chạy bước nào của m
     3. **Bỏ mùa 2024 và 2025 ở cả hai vị trí.** Còn 9 mùa (≥ 6), 18 lần chạy mỗi tầng; mất thời kỳ IMERG 2024–2025 và hình Yagi.
   - Agent đề nghị cách 1, vì theo quy tắc đã có và không chọn bớt dữ liệu. Cần amendment commit trước khi chạy tiếp.
 - **D13. Kiểm đường code (D11) chưa xong.** Driver bắt đầu trong lúc `extend` chạy (sớm hơn "sau `dev`" ghi ở D11), chỉ đọc bảng TRAIN và SELECT. Phần `train_new` (RF 16 cây, XGB và LGBM 40 cây) chạy xong; `select` bị dừng ở 20/36 lần chạy vì giới hạn 590 s của lệnh; `confirm` và `report` chưa được kiểm. Kết quả đã xóa. Thời gian đo được (máy đang chạy HYDRUS): chấm lưới SELECT khoảng 17 s mỗi lần chạy, tức khoảng 20 phút cho cả 72 lần; RF 16 cây 89 s.
+
+## Sau amendment A3 (2026-12-01)
+
+- **D14. Amendment A3** (`artifacts/decisions/m14_6_plan_amendment_A3.md`, SHA256 LF `13dddf5ca92c0a7a88cf84275bceb6aee6a82d0ee0efd4a5a44281e0cbc47b33`): Quynh chọn cách 1 của D12. Script thêm bước `g2_a3` (chấm lại G2 từ kết quả đã lưu, chỉ nhận đúng ba lần chạy đã ghi tên) và hình Yagi có vạch ở giờ bão hòa. Driver kiểm đường code (D11, D13) được chạy lại trên SELECT đổi nhãn, có hai lần chạy bị cắt ngắn như ba lần chạy `SATURATED`.
