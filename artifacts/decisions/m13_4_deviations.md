@@ -60,3 +60,9 @@ Plan không bị sửa. D1–D7 được ghi **trước** khi chạy bất kỳ 
   kênh) và "kênh trống" (10 kênh); "cờ báo nhầm" chỉ tính trên kênh có dữ liệu.
 - "Bắt được" trong `m13_4_coverage.csv` = có ít nhất một dòng khác VALID trong [t0, mẫu ngay sau đoạn lỗi] mà lần chạy sạch
   không gắn ở dòng đó. Mỗi ô báo số ca bắt được trên số ca chạy.
+
+## D8. Sau khi chạy: báo cáo
+
+- `m13_4_report.md` dựng từ các CSV và `m13_4_gate_result.json` bằng một script dùng một lần, không nằm trong repo. Script
+  chạy chính không đổi sau khi chạy (SHA256 ghi trong `m13_4_environment.json`). Oracle, ma trận lỗi và quy tắc phân loại
+  không đổi sau khi thấy kết quả.

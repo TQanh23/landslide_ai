@@ -1,0 +1,25 @@
+{
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seed": 42,
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "pyyaml": "6.0.3"
+  },
+  "git_head_at_run": "48ca0db8d6bf27135187e1d5b0777487cc299dca",
+  "sha256_lf": {
+    "artifacts/decisions/m13_4_plan.md": "8217cf9a8d1e39da25b0c4f8db51df6bd3c388c767b9626a1be5a35e4ac1441e",
+    "artifacts/decisions/m13_4_deviations.md": "40dff3d6f3c8bdcb4dedbb902c2a5ae772ea5050f76d84614d2cba9e193186e3",
+    "experiments/iot/m13/run_m13_4_fault_injection.py": "9f1ff3243d21bf20848eed7b883616aa59a350ad62b4653b198ef061caa5f6fd",
+    "experiments/iot/m13/m13_3_box_reimpl.py": "338ac72a824834944f3191fa651533592dfe4a7fdf8b46fc72b4ebacedfa5dad",
+    "config/sensor_contract_v2.yaml": "6114e0b64fa9f5b75d769ba82c52951f9f982963e33cfd8c22b9a8870ae65a14",
+    "src/iot/pipeline.py": "6ab9978d4422b3e2c6cc9b4da59a11a0a70f99811f7acc8444c9495b844b17cf",
+    "src/iot/quality/qc_checks.py": "56c4911d52fe7be4e3b71dca53a7459a931f3e1f5bc780bfd888a7851622e040",
+    "src/iot/quality/qc_v2.py": "e95c4f8e640336b0acd9f58afc999d14676b662de49b83b8a96d0002bdafd863",
+    "src/iot/quality/thresholds.py": "1bbba40bf93497d19dd803b106c9a4c49dc12b45e35267fa9a604d7dd4cab927",
+    "src/iot/health/node_health.py": "9ecf47964d131060eeb25926854eb652d4f2f384fe001f9afe8122fb59bb934c",
+    "src/iot/ingestion/ingest.py": "745ccace66dc2120b98043c21ee36f44b3b7168cb6d2831c1e8f6e38a85dd567",
+    "src/iot/ingestion/regularize.py": "dcffb490fa2ff537d6e4f361a7f9a42646a450dc6153b2b59f88ba7cc7bbef86"
+  }
+}
