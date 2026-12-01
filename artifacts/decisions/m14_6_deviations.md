@@ -7,6 +7,8 @@ SHA256 (LF) của các văn bản đăng ký trước:
 | `artifacts/decisions/m14_6_plan.md` | `f9024b5f52b2bdc91e68b827b06e65a5428e0a947aba61e06263e9ca1a913ed7` |
 | `artifacts/decisions/m14_6_plan_amendment_A1.md` | `77ce6d7443823e5cda3fa00b863680c485129885f117ef535b24721511290028` |
 | `artifacts/decisions/m14_6_plan_amendment_A2.md` | `e341a48d1f418b9cf5be5a56b744798a122f6705bcc35b005284e033d8ab83c9` |
+| `artifacts/decisions/m14_6_plan_amendment_A3.md` (bản trên `main`) | `4011fe26d70192cf9f91baaefcdccee653f9de7ac2b1d33917d83ea6eb7e9618` |
+| `artifacts/decisions/m14_6_plan_amendment_A3_local.md` (bản agent viết, D18) | `13dddf5ca92c0a7a88cf84275bceb6aee6a82d0ee0efd4a5a44281e0cbc47b33` |
 
 Nhánh `m14_6` tạo từ `origin/main` tại `08f2da5` (đã có plan, A1 và A2). Prototype thử nghiệm, không tuyên bố vận hành. Sự thật ở đây là FS < 1 của mô hình, không phải sạt lở thật.
 
@@ -69,3 +71,42 @@ D1–D11 do agent ghi ngày 2026-12-01, trước khi chạy bước nào của m
     3. **Bỏ mùa 2024 và 2025 ở cả hai vị trí.** Còn 9 mùa (≥ 6), 18 lần chạy mỗi tầng; mất thời kỳ IMERG 2024–2025 và hình Yagi.
   - Agent đề nghị cách 1, vì theo quy tắc đã có và không chọn bớt dữ liệu. Cần amendment commit trước khi chạy tiếp.
 - **D13. Kiểm đường code (D11) chưa xong.** Driver bắt đầu trong lúc `extend` chạy (sớm hơn "sau `dev`" ghi ở D11), chỉ đọc bảng TRAIN và SELECT. Phần `train_new` (RF 16 cây, XGB và LGBM 40 cây) chạy xong; `select` bị dừng ở 20/36 lần chạy vì giới hạn 590 s của lệnh; `confirm` và `report` chưa được kiểm. Kết quả đã xóa. Thời gian đo được (máy đang chạy HYDRUS): chấm lưới SELECT khoảng 17 s mỗi lần chạy, tức khoảng 20 phút cho cả 72 lần; RF 16 cây 89 s.
+
+## Sau amendment A3 (2026-12-01)
+
+- **D14. Amendment A3** (`artifacts/decisions/m14_6_plan_amendment_A3.md`, SHA256 LF `13dddf5ca92c0a7a88cf84275bceb6aee6a82d0ee0efd4a5a44281e0cbc47b33`): Quynh chọn cách 1 của D12. Script thêm bước `g2_a3` (chấm lại G2 từ kết quả đã lưu, chỉ nhận đúng ba lần chạy đã ghi tên) và hình Yagi có vạch ở giờ bão hòa. Driver kiểm đường code (D11, D13) được chạy lại trên SELECT đổi nhãn, có hai lần chạy bị cắt ngắn như ba lần chạy `SATURATED`.
+- **D15. Kết quả trước `train_new`.**
+
+  | Bước | Kết quả |
+  | --- | --- |
+  | `g2_a3` | PASS; số giờ dùng của ba lần chạy `SATURATED`: 3836, 4363, 3837 trên 5136 |
+  | `count` | 1063 đợt nguy hiểm theo ô (≥ 50), 84 ô, 469 sự kiện mưa (vị trí × ngày); TT 834, MCC 229 |
+  | dev G1 | PASS: SHA256 94/94; scikit-learn 1.8.0; A1 và WSR trùng `m14_5_cell_metrics.csv` trên EVAL (5832 dòng, ≤ 4e−15), gộp 0,6226 / 0,48; LR, GRU, HGB-60R cũng trùng; KTC bootstrap theo lần chạy trùng `m14_5_paired.csv` |
+  | dev G3 | PASS: 990 seed 160000–161974, không trùng |
+  | dev G4 | PASS: 21 tên; 40 giờ nhân quả trên SELECT, 0 thay đổi; fit thử RF 0,9 s, XGB 0,5 s, LGBM 0,6 s (9210 dòng); `Scorer6` rút gọn bằng bản đầy đủ |
+
+  - Kiểm đường code (D11) chạy lại trọn vẹn một lần: `select` trên SELECT 2017, "confirm" trên SELECT 2019, 2021, 2023 đổi nhãn với mô hình nhỏ và seed 170000+, hai lần chạy bị cắt ở 3836 giờ; `confirm` 227 s, không lỗi. Kết quả bỏ đi; không sửa code sau lần kiểm này. Agent đã thấy các chỉ số của lần kiểm này (chỉ SELECT, mô hình nhỏ).
+  - Bộ nhớ đỉnh 3,5 GB khi fit trên toàn bảng TRAIN.
+- **D16. Kết quả `train_new` và `select` (mỗi bước chạy chính thức một lần), ghi trước `confirm`.**
+  - `train_new`: RF 808 s, XGB 168 s (5 seed), LGBM 88 s (5 seed). Cả ba có đủ 21 tên đặc trưng.
+  - `select`: WSR trên SELECT E_12 0,160, D 0,376, FA 0,330, H 5,89 giờ / 30 ngày. A1 E_12 0,294, FA 0,318, H 3,38. FA_WSR và báo sai của A1 trùng m14_5.
+  - **A2 chọn h = 0, τ = 0,006768750009458534, nên A2 trùng A1.** Đây là kết quả của quy tắc plan mục 3, không phải lỗi: mọi cặp có h > 0 đạt ràng buộc đều có E_12 không cao hơn. Vẫn giữ ba nhánh và KTC 98,33 % như amendment A2.
+  - RF τ 0,0079 (E_12 0,321), XGB τ 0,0079 (0,276), LGBM τ 0,0079 (0,307). **A3 = RF.**
+  - SHA256 LF `m14_6_selected.json`: `99968c83be2f4d1ea9cc7bdff2b206a9fd7372d7e19d409f37806be92853fa49`; số thứ tự log 53.
+
+## Sau `confirm` (2026-12-01)
+
+- **D17. Lần chạy, hậu kiểm, report.**
+  - `confirm` chạy chính thức một lần (chấm 198 lần chạy khoảng 9 phút), `report` một lần; mọi gate PASS sau A3. Verdict: Q14_6a `AI_EARLIER_CONFIRMED` (A1, A2 trùng A1), Q14_6b `REPLICATED`.
+  - **Hậu kiểm, chỉ mô tả, không đổi verdict:** sau khi thấy lead trung vị 20 h của mọi mô hình và giờ bật 01:00 UTC trên hình Yagi, agent viết `experiments/temporal/m14/run_m14_6_posthoc_start_hour.py` (chỉ đọc `m14_6_episodes.csv`, ra `m14_6_posthoc_start_hour.csv`). 67,5 % lần phát hiện của A1 có đợt báo bắt đầu ở giờ đầu ngày UTC (WSR 5,3 %, đều là 4,2 %). Nguyên nhân có khả năng nhất: mưa GPM ngày chia đều theo giờ nên `rain_1h` giờ đầu ngày mang tổng mưa của cả ngày. Plan mục 11 có ghi mưa chia đều nhưng chưa nêu hệ quả này; report đưa lên ngay sau dòng verdict. Chưa chạy lại mô hình hay bước nào.
+  - Phần văn của `m14_6_report.md` viết tay; các bảng chép từ `m14_6_report_tables.md` và CSV, giới hạn chép nguyên văn từ plan mục 11 và A3 mục 3. Script một lần ghép report không nằm trong repo.
+- **D18. Hai bản amendment A3 (lỗi quy trình của agent).**
+  - `main` đã có A3 (commit `c42ce4e`, 08:02 UTC; PR #80 merge 08:07 UTC). Khi Quynh bảo viết A3 và chạy tiếp, agent không `git fetch` lại và viết một bản A3 khác (commit `d7c9014`, 08:15 UTC), rồi chạy `g2_a3` đến `report` theo bản đó. Chỉ phát hiện khi PR #82 báo xung đột.
+  - Cả hai bản chọn cách 1 và cùng cách chấm (chuỗi dừng ở giờ s cho mọi bộ báo). G2 của `main` rộng hơn (nhận mọi `SATURATED`); với 198 lần chạy này kết quả giống nhau. Vì vậy verdict chính không đổi.
+  - Bản của `main` được giữ nguyên ở `m14_6_plan_amendment_A3.md` và là hợp đồng. Bản agent giữ ở `m14_6_plan_amendment_A3_local.md`, vì SHA256 của nó nằm trong `m14_6_experiment_config.json` và D14.
+  - **Làm bù sau `confirm`, tức sau khi đã thấy CONFIRM** (A3 đăng ký chúng trước, cách tính cố định trong A3):
+    - S1, S2: `experiments/temporal/m14/run_m14_6_a3_sensitivity.py`, chạy một lần. Chuỗi đo của CONFIRM được chấm lại với đúng cấu hình chính thức (không đổi gì) vì `confirm` không lưu số đếm theo lần chạy; kết quả trùng `m14_6_cell_metrics.csv`. Bootstrap theo lần chạy của S1 rút chỉ số lần lượt theo tầng từ một `rng(17)`, vì các tầng có 20, 21, 22 lần chạy.
+    - `tests/temporal/test_m14_6_saturated.py` (A3 mục 3) viết sau `confirm`; PASS.
+    - Kiểm điểm cắt giả trên SELECT (A3 mục 6.3) đã có trong lần kiểm đường code của D15 (hai lần chạy cắt ở giờ 3836), chạy trước `select` chính thức, nhưng không nằm trong bước `dev`.
+    - Hình Yagi vẽ lại từ dữ liệu đã lưu với nhãn "SATURATED from here (m14_2 D16)".
+  - Kết quả: S1 giữ nhãn của cả ba nhánh (A1, A2 `EARLY_BETTER`, A3 `EARLY_NOT_BETTER`); S2: 21/27 ô mỗi lần chạy có FS bão hòa < 1, trong đó 4–5 ô chưa < 1 tại giờ cắt.

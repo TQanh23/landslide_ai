@@ -1,0 +1,88 @@
+#00001 2026-12-01T07:45:04+00:00 extend start; plan commit 2aea179; exe D:\HYDRUS-1D\H1D_CALC.EXE sha256 63bc242cd4140c34acad088816aa43180d12616111ce42d64a825061a1634674
+#00002 2026-12-01T07:45:05+00:00 input SHA256: 94/94 match; mismatch []
+#00003 2026-12-01T07:48:40+00:00 rain: {"MCC": {"path": "data/m14_6/gpm_MCC.csv", "sha256": "5b1fd933a7a99e13fdfdd3c41d817324db915f2a82da92a50becab55063fa3cd", "rows": 4018}, "TT": {"path": "data/m14_6/gpm_TT.csv", "sha256": "58c41b0bcaaf73c657881a0f8750a22a59c396849c69f17d5031b16931cda40f", "rows": 4018}}; tries {'2001-01-01..2009-12-31': 1, '2024-01-01..2025-12-31': 1}; seasons used [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2024, 2025]
+#00004 2026-12-01T07:49:24+00:00 20/199 HYDRUS runs done
+#00005 2026-12-01T07:49:42+00:00 40/199 HYDRUS runs done
+#00006 2026-12-01T07:49:44+00:00 run TT_ROSETTA3_Ks1_B2p_150_ET0_2024: SATURATED; 
+#00007 2026-12-01T07:49:45+00:00 run TT_ROSETTA3_Ks1_B2p_150_ET0_2025: SATURATED; 
+#00008 2026-12-01T07:49:56+00:00 60/199 HYDRUS runs done
+#00009 2026-12-01T07:50:10+00:00 80/199 HYDRUS runs done
+#00010 2026-12-01T07:50:21+00:00 100/199 HYDRUS runs done
+#00011 2026-12-01T07:50:34+00:00 120/199 HYDRUS runs done
+#00012 2026-12-01T07:50:45+00:00 140/199 HYDRUS runs done
+#00013 2026-12-01T07:50:58+00:00 160/199 HYDRUS runs done
+#00014 2026-12-01T07:51:09+00:00 run TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2024: SATURATED; 
+#00015 2026-12-01T07:51:13+00:00 180/199 HYDRUS runs done
+#00016 2026-12-01T07:51:28+00:00 HYDRUS: 199 runs, status {'OK': 196, 'SATURATED': 3}, 168 s
+#00017 2026-12-01T07:51:29+00:00 G2_HYDRUS FAIL: {"reproduce_m14_2": {"run": "MCC_ROSETTA3_Ks1_B1_ET0_2017", "rows": 5136, "max_abs_diff": 0.0, "match": true}, "confirm_runs": 198, "confirm_status": {"OK": 195, "SATURATED": 3}, "balance_rain_m14_2_G3": {"n_runs": 198, "n_converged": 198, "max_abs_watbalr_pct_converged": 0.015, "all_obs_complete": true, "max_rain_diff_mm_gpm_daily": 5.000000413701855e-12, "max_rain_diff_mm_id_total": null, "tol_mm": 1e-06, "limit_pct": 1.0}, "balance_status": "PASS"}
+#00018 2026-12-01T08:16:04+00:00 g2_a3 start (amendment A3)
+#00019 2026-12-01T08:16:05+00:00 G2_HYDRUS PASS: {"reproduce_m14_2": {"run": "MCC_ROSETTA3_Ks1_B1_ET0_2017", "rows": 5136, "max_abs_diff": 0.0, "match": true}, "confirm_runs": 198, "confirm_status": {"OK": 195, "SATURATED": 3}, "balance_rain_m14_2_G3": {"n_runs": 198, "n_converged": 198, "max_abs_watbalr_pct_converged": 0.015, "all_obs_complete": true, "max_rain_diff_mm_gpm_daily": 5.000000413701855e-12, "max_rain_diff_mm_id_total": null, "tol_mm": 1e-06, "limit_pct": 1.0}, "balance_status": "PASS", "rule": "amendment A3", "saturated_runs_hours_used": {"TT_ROSETTA3_Ks1_B2p_150_ET0_2024": 3836, "TT_ROSETTA3_Ks1_B2p_150_ET0_2025": 4363, "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2024": 3837}, "full_season_hours": 5136, "first_evaluation": "FAIL (plan section 7, D12)"}
+#00020 2026-12-01T08:16:05+00:00 g2_a3 done
+#00021 2026-12-01T08:16:10+00:00 count start (truth only, no detector)
+#00022 2026-12-01T08:16:17+00:00 CONFIRM danger episodes by cell: {"n_cell_episodes": 1063, "min_required": 50, "n_distinct_rain_events_site_x_local_date": 469, "n_cells_with_episode": 84, "by_soil_column": [{"soil": "CARSEL_PARRISH_CL_Ks10", "column": "B1", "n": 196}, {"soil": "CARSEL_PARRISH_CL_Ks10", "column": "B2p_150", "n": 192}, {"soil": "CARSEL_PARRISH_CL_Ks10", "column": "B2p_300", "n": 119}, {"soil": "ROSETTA3_Ks1", "column": "B1", "n": 48}, {"soil": "ROSETTA3_Ks1", "column": "B2p_150", "n": 295}, {"soil": "ROSETTA3_Ks1", "column": "B2p_300", "n": 147}, {"soil": "ROSETTA3_Ks10", "column": "B2p_150", "n": 2}, {"soil": "ROSETTA3_Ks10", "column": "B2p_300", "n": 64}], "by_site": {"MCC": 229, "TT": 834}, "by_year": {"2001": 59, "2002": 49, "2003": 155, "2004": 61, "2005": 59, "2006": 96, "2007": 67, "2008": 188, "2009": 66, "2024": 159, "2025": 104}, "status": "OK"}
+#00023 2026-12-01T08:16:17+00:00 count done
+#00024 2026-12-01T08:43:36+00:00 dev start (EVAL reproduction, one SELECT run x 2 nodes, trial fits on TRAIN rows; no CONFIRM series is made)
+#00025 2026-12-01T08:45:20+00:00 EVAL: 20/54 runs scored
+#00026 2026-12-01T08:46:16+00:00 EVAL: 40/54 runs scored
+#00027 2026-12-01T08:46:46+00:00 EVAL: 54 runs scored (270 nodes)
+#00028 2026-12-01T08:46:47+00:00 G1_INPUTS_REPRODUCE PASS: {"sha256": {"n": 94, "mismatch": []}, "sklearn": {"run": "1.8.0", "manifest": "1.8.0"}, "tau_A1_equals_grid": true, "eval_cell_metrics_A1_WSR": {"rows_ref": 5832, "rows_rebuilt_matched": 5832, "max_abs_diff": {"n_episodes": 0.0, "n_detected": 0.0, "detection_rate": 1.1102230246251565e-16, "lead_median_h": 3.552713678800501e-15, "n_false_alarms": 0.0, "n_node_season_days": 0.0, "false_per_30d": 1.1102230246251565e-16}, "nan_pattern_equal": true}, "eval_pooled": {"WSR_k1_r80": 0.48, "HGB_t27": 0.6225806451612903}, "eval_pooled_equals_m14_5a": true, "run_bootstrap_equals_m14_5_paired": {"got": [0.06666666666666665, 0.23333333333333328, 0.01623641304347823, 0.27995923913043447], "want": [0.0666666666666666, 0.2333333333333332, 0.0162364130434782, 0.2799592391304344], "match": true}, "descriptive_models_equal_m14_5": {"LR_t26": true, "GRU_t25": true, "HGB60R_t28": true}, "eval_H_median_over_cells": {"WSR_k1_r80": 7.478260869565218, "HGB_t27": 8.217391304347826, "LR_t26": 12.309782608695652, "GRU_t25": 11.581521739130435, "HGB60R_t28": 8.304347826086957}}
+#00029 2026-12-01T08:46:47+00:00 G3_YEARS_SEEDS PASS: {"confirm_years": [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2024, 2025], "overlap_years": [], "seeds": {"n_new": 990, "unique": true, "min": 160000, "max": 161974, "n_used_checked": 3773, "overlap": [], "checked": "run_m13_1_port.used_seeds(), m13_1 seeds (M131_SEEDS of m13_2), m13_2 official and dev seeds, probe 99000-99059"}, "overlap_m14_3_m14_5_seeds": [], "constrain": "OK"}
+#00030 2026-12-01T08:46:48+00:00 SELECT dev: 1 runs scored (2 nodes)
+#00031 2026-12-01T08:46:48+00:00 dev A2 path: {"run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2017", "n_nodes": 2, "compact_equals_full": true, "early12_from_rows_equal": true, "lead_median_equal": true, "on_bins_grow_with_h": true, "n_episode_nodes": 48, "n_alarm_episodes": {"0": {"WSR_k1_r80": 2, "HGB_h00_t20": 23, "HGB_h00_t27": 7, "HGB_h00_t34": 1, "HGB_h06_t20": 22, "HGB_h06_t27": 7, "HGB_h06_t34": 1, "HGB_h12_t20": 22, "HGB_h12_t27": 7, "HGB_h12_t34": 1, "HGB_h24_t20": 21, "HGB_h24_t27": 7, "HGB_h24_t34": 1}, "1": {"WSR_k1_r80": 4, "HGB_h00_t20": 17, "HGB_h00_t27": 5, "HGB_h00_t34": 1, "HGB_h06_t20": 14, "HGB_h06_t27": 5, "HGB_h06_t34": 1, "HGB_h12_t20": 14, "HGB_h12_t27": 5, "HGB_h12_t34": 1, "HGB_h24_t20": 12, "HGB_h24_t27": 5, "HGB_h24_t34": 1}}}
+#00032 2026-12-01T08:46:52+00:00 G4_NAMES_CAUSAL_DEV PASS: {"frozen_names_equal_manifest": {"HGB": true, "LR": true, "HGB60R": true, "GRU": true}, "manifest_features_21": true, "causality_select_nodes": {"n_nodes": 2, "n_hours_checked": 40, "n_changed": 0, "changed": []}, "trial_fits_train_rows": {"run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2012", "RF": {"names_equal": true, "fit_s": 0.92, "rows": 9210, "p_max": 0.11953761851971992}, "XGB": {"names_equal": true, "fit_s": 0.47, "rows": 9210, "p_max": 0.7362722754478455}, "LGBM": {"names_equal": true, "fit_s": 0.55, "rows": 9210, "p_max": 0.6597008575251513}}, "dev_select_run": {"run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2017", "n_nodes": 2, "compact_equals_full": true, "early12_from_rows_equal": true, "lead_median_equal": true, "on_bins_grow_with_h": true, "n_episode_nodes": 48, "n_alarm_episodes": {"0": {"WSR_k1_r80": 2, "HGB_h00_t20": 23, "HGB_h00_t27": 7, "HGB_h00_t34": 1, "HGB_h06_t20": 22, "HGB_h06_t27": 7, "HGB_h06_t34": 1, "HGB_h12_t20": 22, "HGB_h12_t27": 7, "HGB_h12_t34": 1, "HGB_h24_t20": 21, "HGB_h24_t27": 7, "HGB_h24_t34": 1}, "1": {"WSR_k1_r80": 4, "HGB_h00_t20": 17, "HGB_h00_t27": 5, "HGB_h00_t34": 1, "HGB_h06_t20": 14, "HGB_h06_t27": 5, "HGB_h06_t34": 1, "HGB_h12_t20": 14, "HGB_h12_t27": 5, "HGB_h12_t34": 1, "HGB_h24_t20": 12, "HGB_h24_t27": 5, "HGB_h24_t34": 1}}}}
+#00033 2026-12-01T08:46:52+00:00 dev done
+#00034 2026-12-01T08:47:29+00:00 train_new start (m14_5 TRAIN table only)
+#00035 2026-12-01T08:47:34+00:00 TRAIN rows 2772000, with duplicated positives 2815805
+#00036 2026-12-01T09:01:02+00:00 RF seed 17 fitted (808 s)
+#00037 2026-12-01T09:01:39+00:00 XGB seed 17 fitted (37 s)
+#00038 2026-12-01T09:02:15+00:00 XGB seed 29 fitted (73 s)
+#00039 2026-12-01T09:02:48+00:00 XGB seed 41 fitted (105 s)
+#00040 2026-12-01T09:03:19+00:00 XGB seed 53 fitted (137 s)
+#00041 2026-12-01T09:03:50+00:00 XGB seed 67 fitted (168 s)
+#00042 2026-12-01T09:04:13+00:00 LGBM seed 17 fitted (23 s)
+#00043 2026-12-01T09:04:30+00:00 LGBM seed 29 fitted (40 s)
+#00044 2026-12-01T09:04:46+00:00 LGBM seed 41 fitted (56 s)
+#00045 2026-12-01T09:05:02+00:00 LGBM seed 53 fitted (72 s)
+#00046 2026-12-01T09:05:19+00:00 LGBM seed 67 fitted (88 s)
+#00047 2026-12-01T09:05:19+00:00 train_new done
+#00048 2026-12-01T09:05:24+00:00 select start (SELECT, measured series)
+#00049 2026-12-01T09:08:34+00:00 SELECT: 20/72 runs scored
+#00050 2026-12-01T09:10:44+00:00 SELECT: 40/72 runs scored
+#00051 2026-12-01T09:12:45+00:00 SELECT: 60/72 runs scored
+#00052 2026-12-01T09:14:00+00:00 SELECT: 72 runs scored (360 nodes)
+#00053 2026-12-01T09:14:00+00:00 writing m14_6_selected.json
+#00054 2026-12-01T09:14:00+00:00 m14_6_selected.json written (seq 53): A2 {"tau_i": 27, "tau": 0.006768750009458534, "h": 0, "E_12": 0.2937984496124031, "D": 0.32868217054263565, "FA": 0.3179347826086956, "H": 3.3790760869565215}; new {"RF": {"tau_i": 28, "tau": 0.007912342618981327, "h": 0, "E_12": 0.3209302325581395, "D": 0.3496124031007752, "FA": 0.28532608695652173, "H": 3.0203804347826084}, "XGB": {"tau_i": 28, "tau": 0.007912342618981327, "h": 0, "E_12": 0.27596899224806204, "D": 0.30077519379844964, "FA": 0.21195652173913043, "H": 2.7391304347826084}, "LGBM": {"tau_i": 28, "tau": 0.007912342618981327, "h": 0, "E_12": 0.30697674418604654, "D": 0.34186046511627904, "FA": 0.2975543478260869, "H": 2.4782608695652173}}; A3 RF; WSR {"detector": "WSR_k1_r80", "E_6": 0.2937984496124031, "E_12": 0.15968992248062017, "E_24": 0.11627906976744186, "D": 0.375968992248062, "FA": 0.33016304347826086, "H": 5.893342391304348}
+#00055 2026-12-01T09:14:00+00:00 Yagi landslide dates written to m14_6_experiment_config.json (before confirm)
+#00056 2026-12-01T09:14:00+00:00 select done
+#00057 2026-12-01T09:14:53+00:00 CONFIRM feature matrix build start
+#00058 2026-12-01T09:14:53+00:00 G5_SELECTED_BEFORE_CONFIRM PASS: {"selected_seq": 53, "confirm_matrix_seq": 57}
+#00059 2026-12-01T09:15:05+00:00 G4_NAMES_CAUSAL_CONFIRM PASS: {"causality": {"n_nodes": 3, "n_hours_checked": 60, "n_changed": 0, "changed": []}, "nodes": [["TT_ROSETTA3_Ks1_B1_ET0_2025", 1], ["TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2004", 2], ["TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2003", 0]], "names_equal": {"HGB": true, "LR": true, "HGB60R": true, "GRU": true, "RF": true, "XGB": true, "LGBM": true}}
+#00060 2026-12-01T09:16:05+00:00 CONFIRM: 20/198 runs scored
+#00061 2026-12-01T09:16:56+00:00 CONFIRM: 40/198 runs scored
+#00062 2026-12-01T09:17:47+00:00 CONFIRM: 60/198 runs scored
+#00063 2026-12-01T09:18:40+00:00 CONFIRM: 80/198 runs scored
+#00064 2026-12-01T09:19:33+00:00 CONFIRM: 100/198 runs scored
+#00065 2026-12-01T09:20:26+00:00 CONFIRM: 120/198 runs scored
+#00066 2026-12-01T09:21:17+00:00 CONFIRM: 140/198 runs scored
+#00067 2026-12-01T09:22:09+00:00 CONFIRM: 160/198 runs scored
+#00068 2026-12-01T09:23:01+00:00 CONFIRM: 180/198 runs scored
+#00069 2026-12-01T09:23:47+00:00 CONFIRM: 198 runs scored (990 nodes)
+#00070 2026-12-01T09:23:48+00:00 cell_metrics 18954 rows, episodes 52087 rows written
+#00071 2026-12-01T09:23:51+00:00 Q14_6a AI_EARLIER_CONFIRMED {"A1": "EARLY_BETTER", "A2": "EARLY_BETTER", "A3": "EARLY_NOT_BETTER"}; Q14_6b REPLICATED
+#00072 2026-12-01T09:23:51+00:00 confirm done
+#00073 2026-12-01T09:24:07+00:00 report start
+#00074 2026-12-01T09:24:12+00:00 G6_PYTEST PASS: 23 passed in 3.63s
+#00075 2026-12-01T09:24:18+00:00 report done: overall PASS; {"G2_HYDRUS": "PASS", "G1_INPUTS_REPRODUCE": "PASS", "G3_YEARS_SEEDS": "PASS", "G4_NAMES_CAUSAL_DEV": "PASS", "G5_SELECTED_BEFORE_CONFIRM": "PASS", "G4_NAMES_CAUSAL_CONFIRM": "PASS", "G6_PYTEST": "PASS"}
+#00076 2026-12-01T09:28:35+00:00 A3 sensitivity S1/S2 start (descriptive, after confirm)
+#00077 2026-12-01T09:29:55+00:00 CONFIRM (S1): 20/198 runs scored
+#00078 2026-12-01T09:30:57+00:00 CONFIRM (S1): 40/198 runs scored
+#00079 2026-12-01T09:31:59+00:00 CONFIRM (S1): 60/198 runs scored
+#00080 2026-12-01T09:33:09+00:00 CONFIRM (S1): 80/198 runs scored
+#00081 2026-12-01T09:34:18+00:00 CONFIRM (S1): 100/198 runs scored
+#00082 2026-12-01T09:35:05+00:00 CONFIRM (S1): 120/198 runs scored
+#00083 2026-12-01T09:36:03+00:00 CONFIRM (S1): 140/198 runs scored
+#00084 2026-12-01T09:37:05+00:00 CONFIRM (S1): 160/198 runs scored
+#00085 2026-12-01T09:38:05+00:00 CONFIRM (S1): 180/198 runs scored
+#00086 2026-12-01T09:39:05+00:00 CONFIRM (S1): 198 runs scored (990 nodes)
+#00087 2026-12-01T09:39:05+00:00 rescored measured series equal the official cell metrics: True
+#00088 2026-12-01T09:39:06+00:00 S1 AI_EARLIER_CONFIRMED {'A1': 'EARLY_BETTER', 'A2': 'EARLY_BETTER', 'A3': 'EARLY_NOT_BETTER'}; S2 [{"run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2024", "sat_hour": 3836, "n_cells": 27, "n_cells_fs_saturated_lt_1": 21, "n_cells_fs_lt_1_at_cut": 17, "n_cells_fs_saturated_lt_1_but_not_at_cut": 4, "n_cells_with_episode_before_cut": 17}, {"run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2025", "sat_hour": 4363, "n_cells": 27, "n_cells_fs_saturated_lt_1": 21, "n_cells_fs_lt_1_at_cut": 16, "n_cells_fs_saturated_lt_1_but_not_at_cut": 5, "n_cells_with_episode_before_cut": 16}, {"run": "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2024", "sat_hour": 3837, "n_cells": 27, "n_cells_fs_saturated_lt_1": 21, "n_cells_fs_lt_1_at_cut": 17, "n_cells_fs_saturated_lt_1_but_not_at_cut": 4, "n_cells_with_episode_before_cut": 17}]

@@ -1,0 +1,180 @@
+{
+  "S1": {
+    "overall": "AI_EARLIER_CONFIRMED",
+    "branches": {
+      "A1": {
+        "verdict": "EARLY_BETTER",
+        "detector": "A1",
+        "spec": [
+          "HGB",
+          0.006768750009458534,
+          0
+        ],
+        "conditions": {
+          "1_dE12": true,
+          "2_dD_not_lower": true,
+          "3_dFA": true,
+          "4_dH": true
+        },
+        "delta": {
+          "E_12": 0.3083832335329342,
+          "D": 0.1095808383233533,
+          "FA": 0.1837944664031621,
+          "H": 1.154137845849803
+        },
+        "E_12": [
+          0.19321357285429142,
+          0.5015968063872256
+        ],
+        "dE12_ci_run": [
+          0.22977443399183356,
+          0.3862251576268794
+        ],
+        "dE12_ci_cell": [
+          0.20915472022352827,
+          0.4567177812028118
+        ],
+        "dD_ci_run": [
+          0.06998317888853268,
+          0.14808133589236847
+        ]
+      },
+      "A2": {
+        "verdict": "EARLY_BETTER",
+        "detector": "A2",
+        "spec": [
+          "HGB",
+          0.006768750009458534,
+          0
+        ],
+        "conditions": {
+          "1_dE12": true,
+          "2_dD_not_lower": true,
+          "3_dFA": true,
+          "4_dH": true
+        },
+        "delta": {
+          "E_12": 0.3083832335329342,
+          "D": 0.1095808383233533,
+          "FA": 0.1837944664031621,
+          "H": 1.154137845849803
+        },
+        "E_12": [
+          0.19321357285429142,
+          0.5015968063872256
+        ],
+        "dE12_ci_run": [
+          0.22977443399183356,
+          0.3862251576268794
+        ],
+        "dE12_ci_cell": [
+          0.20915472022352827,
+          0.4567177812028118
+        ],
+        "dD_ci_run": [
+          0.06998317888853268,
+          0.14808133589236847
+        ]
+      },
+      "A3": {
+        "verdict": "EARLY_NOT_BETTER",
+        "detector": "RF",
+        "spec": [
+          "RF",
+          0.007912342618981327,
+          0
+        ],
+        "conditions": {
+          "1_dE12": true,
+          "2_dD_not_lower": true,
+          "3_dFA": false,
+          "4_dH": true
+        },
+        "delta": {
+          "E_12": 0.32375249500998005,
+          "D": 0.12475049900199597,
+          "FA": 0.21017786561264817,
+          "H": 1.5832386363636362
+        },
+        "E_12": [
+          0.19321357285429142,
+          0.5169660678642715
+        ],
+        "dE12_ci_run": [
+          0.24374763276810882,
+          0.4073802444930515
+        ],
+        "dE12_ci_cell": [
+          0.22254969629945068,
+          0.48148259133978855
+        ],
+        "dD_ci_run": [
+          0.08929657767885534,
+          0.15917613683489057
+        ]
+      }
+    },
+    "n_cells": 84,
+    "n_episode_nodes": 5010,
+    "runs_per_stratum": {
+      "ROSETTA3_Ks1|B1": 22,
+      "ROSETTA3_Ks1|B2p_150": 20,
+      "ROSETTA3_Ks1|B2p_300": 22,
+      "ROSETTA3_Ks10|B1": 22,
+      "ROSETTA3_Ks10|B2p_150": 22,
+      "ROSETTA3_Ks10|B2p_300": 22,
+      "CARSEL_PARRISH_CL_Ks10|B1": 22,
+      "CARSEL_PARRISH_CL_Ks10|B2p_150": 21,
+      "CARSEL_PARRISH_CL_Ks10|B2p_300": 22
+    },
+    "label_differs_from_main": {
+      "A1": false,
+      "A2": false,
+      "A3": false
+    }
+  },
+  "S2": [
+    {
+      "run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2024",
+      "sat_hour": 3836,
+      "n_cells": 27,
+      "n_cells_fs_saturated_lt_1": 21,
+      "n_cells_fs_lt_1_at_cut": 17,
+      "n_cells_fs_saturated_lt_1_but_not_at_cut": 4,
+      "n_cells_with_episode_before_cut": 17
+    },
+    {
+      "run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2025",
+      "sat_hour": 4363,
+      "n_cells": 27,
+      "n_cells_fs_saturated_lt_1": 21,
+      "n_cells_fs_lt_1_at_cut": 16,
+      "n_cells_fs_saturated_lt_1_but_not_at_cut": 5,
+      "n_cells_with_episode_before_cut": 16
+    },
+    {
+      "run": "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2024",
+      "sat_hour": 3837,
+      "n_cells": 27,
+      "n_cells_fs_saturated_lt_1": 21,
+      "n_cells_fs_lt_1_at_cut": 17,
+      "n_cells_fs_saturated_lt_1_but_not_at_cut": 4,
+      "n_cells_with_episode_before_cut": 17
+    }
+  ],
+  "rescore_equals_official": {
+    "rows_ref": 5832,
+    "rows_rebuilt_matched": 5832,
+    "max_abs_diff": {
+      "n_episodes": 0.0,
+      "n_detected": 0.0,
+      "detection_rate": 1.1102230246251565e-16,
+      "lead_median_h": 7.105427357601002e-15,
+      "n_false_alarms": 0.0,
+      "n_node_season_days": 0.0,
+      "false_per_30d": 9.71445146547012e-17
+    },
+    "nan_pattern_equal": true
+  },
+  "note": "descriptive; amendment A3 (main) section 4; after confirm, D18"
+}

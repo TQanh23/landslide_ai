@@ -3,7 +3,7 @@
   "gates": {
     "G2_HYDRUS": {
       "gate_id": "G2_HYDRUS",
-      "status": "FAIL",
+      "status": "PASS",
       "observed": {
         "reproduce_m14_2": {
           "run": "MCC_ROSETTA3_Ks1_B1_ET0_2017",
@@ -26,8 +26,247 @@
           "tol_mm": 1e-06,
           "limit_pct": 1.0
         },
-        "balance_status": "PASS"
+        "balance_status": "PASS",
+        "rule": "amendment A3",
+        "saturated_runs_hours_used": {
+          "TT_ROSETTA3_Ks1_B2p_150_ET0_2024": 3836,
+          "TT_ROSETTA3_Ks1_B2p_150_ET0_2025": 4363,
+          "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2024": 3837
+        },
+        "full_season_hours": 5136,
+        "first_evaluation": "FAIL (plan section 7, D12)"
+      }
+    },
+    "G1_INPUTS_REPRODUCE": {
+      "gate_id": "G1_INPUTS_REPRODUCE",
+      "status": "PASS",
+      "observed": {
+        "sha256": {
+          "n": 94,
+          "mismatch": []
+        },
+        "sklearn": {
+          "run": "1.8.0",
+          "manifest": "1.8.0"
+        },
+        "tau_A1_equals_grid": true,
+        "eval_cell_metrics_A1_WSR": {
+          "rows_ref": 5832,
+          "rows_rebuilt_matched": 5832,
+          "max_abs_diff": {
+            "n_episodes": 0.0,
+            "n_detected": 0.0,
+            "detection_rate": 1.1102230246251565e-16,
+            "lead_median_h": 3.552713678800501e-15,
+            "n_false_alarms": 0.0,
+            "n_node_season_days": 0.0,
+            "false_per_30d": 1.1102230246251565e-16
+          },
+          "nan_pattern_equal": true
+        },
+        "eval_pooled": {
+          "WSR_k1_r80": 0.48,
+          "HGB_t27": 0.6225806451612903
+        },
+        "eval_pooled_equals_m14_5a": true,
+        "run_bootstrap_equals_m14_5_paired": {
+          "got": [
+            0.06666666666666665,
+            0.23333333333333328,
+            0.01623641304347823,
+            0.27995923913043447
+          ],
+          "want": [
+            0.0666666666666666,
+            0.2333333333333332,
+            0.0162364130434782,
+            0.2799592391304344
+          ],
+          "match": true
+        },
+        "descriptive_models_equal_m14_5": {
+          "LR_t26": true,
+          "GRU_t25": true,
+          "HGB60R_t28": true
+        },
+        "eval_H_median_over_cells": {
+          "WSR_k1_r80": 7.478260869565218,
+          "HGB_t27": 8.217391304347826,
+          "LR_t26": 12.309782608695652,
+          "GRU_t25": 11.581521739130435,
+          "HGB60R_t28": 8.304347826086957
+        }
+      }
+    },
+    "G3_YEARS_SEEDS": {
+      "gate_id": "G3_YEARS_SEEDS",
+      "status": "PASS",
+      "observed": {
+        "confirm_years": [
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2024,
+          2025
+        ],
+        "overlap_years": [],
+        "seeds": {
+          "n_new": 990,
+          "unique": true,
+          "min": 160000,
+          "max": 161974,
+          "n_used_checked": 3773,
+          "overlap": [],
+          "checked": "run_m13_1_port.used_seeds(), m13_1 seeds (M131_SEEDS of m13_2), m13_2 official and dev seeds, probe 99000-99059"
+        },
+        "overlap_m14_3_m14_5_seeds": [],
+        "constrain": "OK"
+      }
+    },
+    "G4_NAMES_CAUSAL_DEV": {
+      "gate_id": "G4_NAMES_CAUSAL_DEV",
+      "status": "PASS",
+      "observed": {
+        "frozen_names_equal_manifest": {
+          "HGB": true,
+          "LR": true,
+          "HGB60R": true,
+          "GRU": true
+        },
+        "manifest_features_21": true,
+        "causality_select_nodes": {
+          "n_nodes": 2,
+          "n_hours_checked": 40,
+          "n_changed": 0,
+          "changed": []
+        },
+        "trial_fits_train_rows": {
+          "run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2012",
+          "RF": {
+            "names_equal": true,
+            "fit_s": 0.92,
+            "rows": 9210,
+            "p_max": 0.11953761851971992
+          },
+          "XGB": {
+            "names_equal": true,
+            "fit_s": 0.47,
+            "rows": 9210,
+            "p_max": 0.7362722754478455
+          },
+          "LGBM": {
+            "names_equal": true,
+            "fit_s": 0.55,
+            "rows": 9210,
+            "p_max": 0.6597008575251513
+          }
+        },
+        "dev_select_run": {
+          "run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2017",
+          "n_nodes": 2,
+          "compact_equals_full": true,
+          "early12_from_rows_equal": true,
+          "lead_median_equal": true,
+          "on_bins_grow_with_h": true,
+          "n_episode_nodes": 48,
+          "n_alarm_episodes": {
+            "0": {
+              "WSR_k1_r80": 2,
+              "HGB_h00_t20": 23,
+              "HGB_h00_t27": 7,
+              "HGB_h00_t34": 1,
+              "HGB_h06_t20": 22,
+              "HGB_h06_t27": 7,
+              "HGB_h06_t34": 1,
+              "HGB_h12_t20": 22,
+              "HGB_h12_t27": 7,
+              "HGB_h12_t34": 1,
+              "HGB_h24_t20": 21,
+              "HGB_h24_t27": 7,
+              "HGB_h24_t34": 1
+            },
+            "1": {
+              "WSR_k1_r80": 4,
+              "HGB_h00_t20": 17,
+              "HGB_h00_t27": 5,
+              "HGB_h00_t34": 1,
+              "HGB_h06_t20": 14,
+              "HGB_h06_t27": 5,
+              "HGB_h06_t34": 1,
+              "HGB_h12_t20": 14,
+              "HGB_h12_t27": 5,
+              "HGB_h12_t34": 1,
+              "HGB_h24_t20": 12,
+              "HGB_h24_t27": 5,
+              "HGB_h24_t34": 1
+            }
+          }
+        }
+      }
+    },
+    "G5_SELECTED_BEFORE_CONFIRM": {
+      "gate_id": "G5_SELECTED_BEFORE_CONFIRM",
+      "status": "PASS",
+      "observed": {
+        "selected_seq": 53,
+        "confirm_matrix_seq": 57
+      }
+    },
+    "G4_NAMES_CAUSAL_CONFIRM": {
+      "gate_id": "G4_NAMES_CAUSAL_CONFIRM",
+      "status": "PASS",
+      "observed": {
+        "causality": {
+          "n_nodes": 3,
+          "n_hours_checked": 60,
+          "n_changed": 0,
+          "changed": []
+        },
+        "nodes": [
+          [
+            "TT_ROSETTA3_Ks1_B1_ET0_2025",
+            1
+          ],
+          [
+            "TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2004",
+            2
+          ],
+          [
+            "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2003",
+            0
+          ]
+        ],
+        "names_equal": {
+          "HGB": true,
+          "LR": true,
+          "HGB60R": true,
+          "GRU": true,
+          "RF": true,
+          "XGB": true,
+          "LGBM": true
+        }
+      }
+    },
+    "G6_PYTEST": {
+      "gate_id": "G6_PYTEST",
+      "status": "PASS",
+      "observed": {
+        "returncode": 0,
+        "summary": "23 passed in 3.63s"
       }
     }
+  },
+  "overall_status": "PASS",
+  "plan_commit": "2aea179",
+  "deviations_commit": "f427c31",
+  "verdict": {
+    "Q14_6a": "AI_EARLIER_CONFIRMED",
+    "Q14_6b": "REPLICATED"
   }
 }

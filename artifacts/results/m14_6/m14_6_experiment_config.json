@@ -1,0 +1,182 @@
+{
+  "extend": {
+    "plan": {
+      "artifacts/decisions/m14_6_plan.md": "f9024b5f52b2bdc91e68b827b06e65a5428e0a947aba61e06263e9ca1a913ed7",
+      "artifacts/decisions/m14_6_plan_amendment_A1.md": "77ce6d7443823e5cda3fa00b863680c485129885f117ef535b24721511290028",
+      "artifacts/decisions/m14_6_plan_amendment_A2.md": "e341a48d1f418b9cf5be5a56b744798a122f6705bcc35b005284e033d8ab83c9"
+    },
+    "inputs_sha256": {
+      "m14_2/m14_2_hydrus_obs.parquet": "fbe5bc81dc210a469ab7971ec515a712c6d5deab1c3733fbd15f0f5bc739a8ae",
+      "m14_2/m14_2_fs_hourly.parquet": "1fb244d84af40bea301d77f18b0bf8924af38f596dc31fdff6ff0a27874a6f60",
+      "m14_2/m14_2_events.csv": "6d4261390a47db2bd78d4c5e03d9bbb9c5b41a91620821acde5f303382d0840b",
+      "m14_2/m14_2_w1_lead.csv": "f8f7816186605dcdc1e6eb8f6e528fff08b8e7b3ee5586f635a9e30d3d6934e1",
+      "m14_2/m14_2_run_status.csv": "eac865c36dc9c2058ed02ae86fa9186f74824f664509bd92b07692f1614b65a5",
+      "m14_2/m14_2_sites.csv": "6b5676afc52ce8f818af3d6e11afb765cb8b7a27c1fcf7eb58b2c54f0d43207e",
+      "m14_3/m14_3_cell_metrics.csv": "0021bc8e3327a2cc90c66fb2ba448e59877d57ead76e446a94328ba595d5ee21",
+      "m14_3/m14_3_environment.json": "62a7957d6c7eb868c73ac3ab414d6e96ad8268d397e00c4081472570dd7578e1",
+      "m14_3/m14_3_episodes.csv": "27b1164be02e84d3baef7cc53c089bd9daef1b1bd2360a92c0ac910d621e9f3d",
+      "m14_3/m14_3_experiment_config.json": "0bbc361a36b5e0b66c804ce43fc6cb196c85d5d750443e34bb0e3a7aa9a5a1d4",
+      "m14_3/m14_3_false_alarms.csv": "f977833313928cd2cf941d03f071fd62cf37d3d45c8c76b9e55faabf11fdf7b1",
+      "m14_3/m14_3_fig_episodes.pdf": "f15df4a69c5de0d2e29e84505a3cbf64b36b7be82ea1664c1df781ee5c180c34",
+      "m14_3/m14_3_fig_episodes.png": "31bbcd05df569d0e13b45b7b1e135be2169b6312010351b33fadac7df755aced",
+      "m14_3/m14_3_gate_result.json": "1999f8368c496fffc38a28972f0fe8f205cebfdd30c7cbb570f44792c5e46fb7",
+      "m14_3/m14_3_report.md": "8a1dd2b5c31c9ea4484901a525483bea5827f35111a93879f3e48619b8d6c7fc",
+      "m14_3/m14_3_run_log.txt": "b49212bedb1f6e7b9bac40015b22088513b33d66a1385ca689908d9146432ca1",
+      "m14_3/m14_3_selected.json": "84232328dd6bc6898bd8ec0f863aa118402698b0c5e362d9f97798fc5d47e04a",
+      "m14_3/m14_3_verdict.json": "1ebbc9253ea57a40c5e8ab46979aab57d4647b476f32db165193827390845bcd",
+      "m14_4/m14_4_cell_metrics.csv": "9fa8b62586acfe13a8dbb5567fdf391f36f59d07fa67902fbe7b3586dc749c30",
+      "m14_4/m14_4_environment.json": "59b2d37f44d810d49b78e99d93fca4d590d50f3cb8a6b4c8af8f2f5b1c810445",
+      "m14_4/m14_4_episodes.csv": "382d470f165479290f666ce2c9dde751e742236f52db72050e97f466d3532837",
+      "m14_4/m14_4_experiment_config.json": "673a4f43210b5ee83a2a4eb33d2f4a2bfa477c8e5b43fc2910bf517e3b378c77",
+      "m14_4/m14_4_false_alarms.csv": "028b6f7b99c49b5427316ee231929974495ef8354afc7f8bfe8e324498634ed5",
+      "m14_4/m14_4_fig_episodes.pdf": "b707a599ca0d2c5f3f1e55821ba0d5683f78970433747211d6223ce3ad8cb576",
+      "m14_4/m14_4_fig_episodes.png": "b0d38efdf57d73fe862315a0c4cb1bffd12716eacecf60da2f6a121b78118ac1",
+      "m14_4/m14_4_gate_result.json": "56161ff17d5c564b6a4aa9b15b2ccd4ec5b4db06ea64dcdd923133331f61c1ca",
+      "m14_4/m14_4_paired.csv": "6d2bcdf62fea78ab0ffc5798bf13b15b1df9188d94a8df88bb68e4287c7fdc85",
+      "m14_4/m14_4_report.md": "b5cd29e83eef86f4b3c9daa907590aef90e8769f3e1d7b437c77c393d660116a",
+      "m14_4/m14_4_run_log.txt": "e04d2742e53316f11968125d3c0b7e9365936606eb59563972f0cb36c3aad9b4",
+      "m14_4/m14_4_selected.json": "88c9719fb1098a145bc10b35c7b77cf944f5f4c2100b184344c82d537774b292",
+      "m14_4/m14_4_verdict.json": "a38b3bb5c0220a1bb18d42d9d7de05460d88d2d59316ca8fffafba99273d0d4b",
+      "gpm/YenBai_001 (config/simulator_v1.yaml)": null,
+      "m14_5/m14_5_cell_metrics.csv": "b6310e0bb9b70ec1eb638a2e6e1ffeef6d42aa17b7850f8d98cc144a8621edd6",
+      "m14_5/m14_5_cell_metrics_select.csv": "df233c819f88b18b61e6f16b966c39983016da4d0c221ccf8fea37485af903d0",
+      "m14_5/m14_5_environment.json": "394a82119674ed259711d50d4b7070eef6d00f0400bdc858a12f9f5b8d71ad21",
+      "m14_5/m14_5_episodes.csv": "fe5f244ddc67f5bb1ab74758167e33fce96a049110764b14f638bc7e649ca1dc",
+      "m14_5/m14_5_eval_stdout.txt": "88d2a5b8e9f65796a3196b0bd75dfd31a5ed44a1a4a9441b9c81cf5e61bdc670",
+      "m14_5/m14_5_eval_table.csv": "67d9cfdbfe704fc9374f8876a9f283ad947925b05d07ee3c41a5d3f3ac9067c6",
+      "m14_5/m14_5_experiment_config.json": "6f00d5911ad5a2c15a71538ff6e1f366b2568400d291c690136f036922f0cf5e",
+      "m14_5/m14_5_extend_stdout.txt": "3ea404849fafbbcde9794e5708ce9c8ee21cdaa64ef75411d9a266fde2131d7f",
+      "m14_5/m14_5_features.json": "7db536cbc33e53823b3544fe0cb0bcad31e96ef00fd39ef11d136df174cf10a5",
+      "m14_5/m14_5_fig_episodes.pdf": "dbe734d54ee118a5c3b6b2aebb977c538b28c4a7a58800bd6c9fca3774c40732",
+      "m14_5/m14_5_fig_episodes.png": "ba15d834e3f3bbd6a4b89ecb95421722f8b31159e825883dfb3f33168e49761d",
+      "m14_5/m14_5_fig_stash_eval.npz": "968a2cde57d07b0a25f1670a99f244a063bbc6d4e896f00e5fc2f8610ef69fed",
+      "m14_5/m14_5_fig_stash_select.npz": "c8970da64f2e4bfc434d4c44cd997216acbdb1069465d18f62cc9dd876c86450",
+      "m14_5/m14_5_gate_result.json": "2a4ee06b9d534cf652fc1bbe8062bbbec037fecdce736562dcc97562c06b89ff",
+      "m14_5/m14_5_hydrus_obs_train.parquet": "99471180d103b268cfc5f0bfc0f06fcf9e47c98e4d7fc1e493964e91275e1dc5",
+      "m14_5/m14_5_importance.csv": "795637537dd6108434d40d5922d4a39a765ecd3f14980dff7957848b1a30a8d2",
+      "m14_5/m14_5_loso.csv": "516c54253d84da1773d8c384cc798c8e7015629b886202058217baa0854ca860",
+      "m14_5/m14_5_main_config_episodes.csv": "00c7a0eafa2634ce1776b2180719bbf516a6980056e5798cd6edd2b53baff1b7",
+      "m14_5/m14_5_model_manifest.json": "2416fa6205738e7a977772442454718a5b130e5491336e88338a3eda44300ade",
+      "m14_5/m14_5_paired.csv": "35946bb8b0930aeef7481183bf82a6028a2863b2cba93964127f33850fdd4167",
+      "m14_5/m14_5_pr_auc.csv": "0de0314cd8fc63954631ef3c2652052cfdff4be8d2e274c6fd26679480892979",
+      "m14_5/m14_5_report.md": "cfb8f6d1528bfd7194106cfae14e83f022e4c66b4c14ebc3603e79509d6f78a2",
+      "m14_5/m14_5_run_log.txt": "ac2553856d096a39880b0e6e8ea6607229695822dfc60d6cdc63dea1954113b0",
+      "m14_5/m14_5_run_status.csv": "67777afac728789b6d9bc5410f26cb4f76f1fe6d5bcdf300616b2e54f4c2ab98",
+      "m14_5/m14_5_select_main_episodes.csv": "4d81cae6a292db3512cb06d8cb907bf65264836a6251c0715c42c7d3d3b0aa1b",
+      "m14_5/m14_5_select_stdout.txt": "13d943c6bcec0e74e528bec71698799c22cbef9295841c6419f0a5fbc15e4b7f",
+      "m14_5/m14_5_selected.json": "e34194d61c005da6f50a8a1c3f8241787a637ff620141e9fa24cad55e337a646",
+      "m14_5/m14_5_selection_grid.csv": "2a30fb0117d557f42568c9594b5f6711feb4beef0fa1c77526d8eb934d1c89c9",
+      "m14_5/m14_5_train_counts.json": "25d2ccaaccf6f45824bb9018d207d1669341eb21a9bfbb0380fdf49c48791e78",
+      "m14_5/m14_5_train_episodes.csv": "3ab117384471f35140f325f422e02dfa1cf7d73bee15d1e696298bb973fe3648",
+      "m14_5/m14_5_train_stdout.txt": "e015a4a1c51f65c79a44bc691e224fc7129acb460b61d47ad37f8d85955e57d1",
+      "m14_5/m14_5_train_table.parquet": "e540994a3c213a3b7c8f6c18cb917a2365fe6b6027d4aecb671db013a47e06a2",
+      "m14_5/m14_5_verdict.json": "5e3a52e1686cdd7bd65fff45c967ab3d6641aa3710d7255f2af8f4cd226d2057",
+      "m14_5/models/GRU_s17.pt": "66b9563d715dfd604ebea8adea7416e77754f8640e745c5f057b3052d180888d",
+      "m14_5/models/GRU_s29.pt": "fddd6710676f1c474641e48ea12c6beeb6ea605060d0fb3324a7dac109ba3a31",
+      "m14_5/models/GRU_s41.pt": "19421eeea5c06332f9947fb69e37e6cd7429cd03cc8c19137de13119ef38ccbc",
+      "m14_5/models/GRU_s53.pt": "540b82564652bbf5adb92f437ffc7c642169d5043e3591301d9e613a19db297d",
+      "m14_5/models/GRU_s67.pt": "4781d1d0593c1246b9de2b87ac63ada6e8f047c496c38d1c354c9306b6f96ca1",
+      "m14_5/models/HGB60R_s17.joblib": "ef5460c72fe2eae0c4229f3915a53fb2bbbfa98a52009743996601ae55e92c33",
+      "m14_5/models/HGB6h_s17.joblib": "cfb046581d87d859b1a287ca456dd2da65bc412c094ca5ec23750c9529f9f73c",
+      "m14_5/models/HGB_s17.joblib": "364e398052263c27275ad0aaf7597163326a8de97f5f55a39fe9c9e248e3311f",
+      "m14_5/models/HGB_s29.joblib": "07b70e16eccec2e63fcd5ccde79749fd38f4a10ca04423c8fdf1dc2e4c369e63",
+      "m14_5/models/HGB_s41.joblib": "bd426f3d2bc2d67e7ea738aefee4a09b025b34e5c06de25845002e42d86d5172",
+      "m14_5/models/HGB_s53.joblib": "2ed2905f786f8ddf3ad5fe75a1d461680007b65e5fd9b4851062879e6497ebba",
+      "m14_5/models/HGB_s67.joblib": "a5b9305d79658da50e1d52f97633ccb97fed9d46bf635aded5c8b71dfcb67480",
+      "m14_5/models/LOSO_CARSEL_PARRISH_CL_Ks10_s17.joblib": "ca2876fdea7506420384950c65d10d424e2aa27f0b49d4311a062b9189311ba9",
+      "m14_5/models/LOSO_CARSEL_PARRISH_CL_Ks10_s29.joblib": "f72a46cb28342d9cb69fe55819788c642455e8587a09e7284a290e8454479218",
+      "m14_5/models/LOSO_CARSEL_PARRISH_CL_Ks10_s41.joblib": "3fb36f2d05929ff130e85c52e4949462fd746c4be440b50018575ab088343117",
+      "m14_5/models/LOSO_CARSEL_PARRISH_CL_Ks10_s53.joblib": "d7f2882891fac4a19fa7cd4a6c25700393d509f8d711a21747fa01f599d2cd96",
+      "m14_5/models/LOSO_CARSEL_PARRISH_CL_Ks10_s67.joblib": "33eef46b130f32ae519fe349cea6a352c565d6e43022c63348d3bd22be0973f2",
+      "m14_5/models/LOSO_ROSETTA3_Ks10_s17.joblib": "95277600c66bb73a59b46a0e32f44af11f87d544220fdb787a4350e1892bedc2",
+      "m14_5/models/LOSO_ROSETTA3_Ks10_s29.joblib": "f0ea7474b22091fbee8ee6ddc00fed7a265c2c8d7aa2d12f48de982a10237385",
+      "m14_5/models/LOSO_ROSETTA3_Ks10_s41.joblib": "5a3f3f0698c0601cb1f3bfe01e0bd358fcb2f1e912b882b4af8a8acc45dc6d97",
+      "m14_5/models/LOSO_ROSETTA3_Ks10_s53.joblib": "66dc6423ee8394547d074b59bc5b51ab744b115ac03aa7f10028c5aceefd2687",
+      "m14_5/models/LOSO_ROSETTA3_Ks10_s67.joblib": "f447250eccaebb160857ea759cd9887b42427af12d26d7a6cb45868b351c38f2",
+      "m14_5/models/LOSO_ROSETTA3_Ks1_s17.joblib": "06c2163722a0ebeeb5cccfba81bd54d3274c30ff465fc903e26dd439941faa16",
+      "m14_5/models/LOSO_ROSETTA3_Ks1_s29.joblib": "e3d84746acef5491c6436ac1094eedf7b7439a3b114e893895336d83745cf9dd",
+      "m14_5/models/LOSO_ROSETTA3_Ks1_s41.joblib": "e19ff402a376b35d13ef4b38996f51fb502e3b9c3bbc2ca5177eb4d4bf4b1a8b",
+      "m14_5/models/LOSO_ROSETTA3_Ks1_s53.joblib": "d40fe770ddf279e1797d0bedeae2e4a2aff78591db2172a136e9b86e56607395",
+      "m14_5/models/LOSO_ROSETTA3_Ks1_s67.joblib": "6cff88836ef351f7fafbe69c6144905d008a5341121fcc70deb6beed593fdf4f",
+      "m14_5/models/LR_s0.joblib": "d154b55c204ec20359551258478804d6cecfe1fc792060363995adde96352208",
+      "m14_5_model_manifest mirror": "2416fa6205738e7a977772442454718a5b130e5491336e88338a3eda44300ade"
+    },
+    "rain": {
+      "MCC": {
+        "path": "data/m14_6/gpm_MCC.csv",
+        "sha256": "5b1fd933a7a99e13fdfdd3c41d817324db915f2a82da92a50becab55063fa3cd",
+        "rows": 4018
+      },
+      "TT": {
+        "path": "data/m14_6/gpm_TT.csv",
+        "sha256": "58c41b0bcaaf73c657881a0f8750a22a59c396849c69f17d5031b16931cda40f",
+        "rows": 4018
+      }
+    },
+    "rain_code": "m14_2 crawl() (m12_11), two date ranges; MCC = new download at the MCC centre",
+    "ranges": [
+      [
+        "2001-01-01",
+        "2009-12-31"
+      ],
+      [
+        "2024-01-01",
+        "2025-12-31"
+      ]
+    ],
+    "crawl_tries": {
+      "2001-01-01..2009-12-31": 1,
+      "2024-01-01..2025-12-31": 1
+    },
+    "years": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2024,
+      2025
+    ],
+    "years_dropped": [],
+    "n_runs": 198,
+    "order": "soil, column, site, year (r)",
+    "hydrus": {
+      "workers": 8,
+      "exe_sha256": "63bc242cd4140c34acad088816aa43180d12616111ce42d64a825061a1634674"
+    },
+    "node_seed": "160000 + 10 r + k"
+  },
+  "amendment_A3": {
+    "sha256": "13dddf5ca92c0a7a88cf84275bceb6aee6a82d0ee0efd4a5a44281e0cbc47b33",
+    "saturated_runs_hours_used": {
+      "TT_ROSETTA3_Ks1_B2p_150_ET0_2024": 3836,
+      "TT_ROSETTA3_Ks1_B2p_150_ET0_2025": 4363,
+      "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2024": 3837
+    }
+  },
+  "yagi": {
+    "point": {
+      "local_time": "2024-09-09 15:30",
+      "place": "T\u00e2n Ph\u01b0\u1ee3ng, L\u1ee5c Y\u00ean, Y\u00ean B\u00e1i",
+      "what": "\u0111\u1ea5t \u0111\u00e1 t\u1eeb qu\u1ea3 \u0111\u1ed3i s\u1ea1t xu\u1ed1ng khu d\u00e2n c\u01b0, v\u00f9i l\u1ea5p 5 ng\u00f4i nh\u00e0",
+      "source": "VnExpress, 'S\u1ea1t l\u1edf, ng\u1eadp l\u1ee5t c\u01b0\u1edbp \u0111i nhi\u1ec1u sinh m\u1ea1ng kh\u1eafp c\u00e1c t\u1ec9nh ph\u00eda B\u1eafc', 9/9/2024",
+      "url": "https://vnexpress.net/hau-qua-bao-yagi-4790589.html"
+    },
+    "interval": {
+      "local_dates": [
+        "2024-09-06",
+        "2024-09-08"
+      ],
+      "place": "Tr\u1ea1m T\u1ea5u v\u00e0 M\u00f9 Cang Ch\u1ea3i, Y\u00ean B\u00e1i",
+      "what": "s\u1ea1t taluy v\u00e0 s\u1ea1t l\u1edf \u0111\u01b0\u1eddng trong \u0111\u1ee3t m\u01b0a 19h 6/9 \u0111\u1ebfn 6h 8/9 (kh\u00f4ng c\u00f3 gi\u1edd c\u1ee7a t\u1eebng \u0111i\u1ec3m)",
+      "source": "B\u00e1o L\u00e0o Cai \u0111i\u1ec7n t\u1eed, 'Y\u00ean B\u00e1i \u0111\u00e3 c\u00f3 1 ng\u01b0\u1eddi ch\u1ebft; thi\u1ec7t h\u1ea1i tr\u00ean 400 nh\u00e0, tr\u00ean 600 ha c\u00e2y tr\u1ed3ng, nhi\u1ec1u tuy\u1ebfn giao th\u00f4ng', 8/9/2024",
+      "url": "https://baolaocai.vn/22/328433/Yen-Bai-da-co-1-nguoi-chet-thiet-hai-tren-400-nha-tren-600-ha-cay-trong-nhieu-tuyen-giao-thong.aspx"
+    },
+    "provenance": "HISTORICAL_EVENT",
+    "note": "ng\u00e0y c\u1ee7a khu v\u1ef1c, kh\u00f4ng ph\u1ea3i nh\u00e3n c\u1ee7a t\u1eebng n\u00fat"
+  }
+}

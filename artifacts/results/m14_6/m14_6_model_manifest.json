@@ -1,0 +1,241 @@
+{
+  "training_table": {
+    "path": "results/m14_5/m14_5_train_table.parquet",
+    "sha256": "e540994a3c213a3b7c8f6c18cb917a2365fe6b6027d4aecb671db013a47e06a2",
+    "rows": 2772000,
+    "predictor_columns": [
+      "x_20",
+      "x_40",
+      "x_60",
+      "d7_20",
+      "d7_40",
+      "d7_60",
+      "d30_20",
+      "d30_40",
+      "d30_60",
+      "r3_20",
+      "r3_40",
+      "r3_60",
+      "r24_20",
+      "r24_40",
+      "r24_60",
+      "valid24_20",
+      "valid24_40",
+      "valid24_60",
+      "rain_1h",
+      "rain_24h",
+      "rain_72h"
+    ],
+    "label": "f24 (soft) -> weights with m14_5 duplicate()"
+  },
+  "libraries": {
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "joblib": "1.5.3"
+  },
+  "tau_selection": "SELECT, plan section 3 rule with h = 0 (amendment A2 section 2); set by the select stage",
+  "models": {
+    "RF": {
+      "files": [
+        {
+          "path": "models/RF_s17.joblib",
+          "sha256": "4f07d9278f8c8b13238700b9c850c83c5809b0b10859b8ffd4492929e252d546",
+          "seed": 17
+        }
+      ],
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "seeds": [
+        17
+      ],
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 100,
+        "max_features": "sqrt",
+        "max_samples": 0.5,
+        "n_jobs": -1
+      },
+      "label": "f24",
+      "train_rows": "all TRAIN",
+      "feature_names_equal": true,
+      "score": "mean probability of the seeds",
+      "fit_s": 808.1,
+      "tau": 0.007912342618981327
+    },
+    "XGB": {
+      "files": [
+        {
+          "path": "models/XGB_s17.joblib",
+          "sha256": "bc28932f8d2ea8d2ad31cb877658f768da850e5a3ba1a392a1b155a7dc7a1d85",
+          "seed": 17
+        },
+        {
+          "path": "models/XGB_s29.joblib",
+          "sha256": "8c0d84f7e50644a873410a7fce087de7c32fcdbae11feec6a47af34b9c129e2e",
+          "seed": 29
+        },
+        {
+          "path": "models/XGB_s41.joblib",
+          "sha256": "c0f22074c3af374835a7b1ba69a8ffa07d8f0291cddebc267e6ec2d4109ff456",
+          "seed": 41
+        },
+        {
+          "path": "models/XGB_s53.joblib",
+          "sha256": "0b039264936a8c9f7c950c0df4fe20b2489d2c670f6788d2e166d970f432bd2e",
+          "seed": 53
+        },
+        {
+          "path": "models/XGB_s67.joblib",
+          "sha256": "29bcf2a26d2c07357e495cf108cedc12bdddd2c259ea4e927f8a120eb301cf74",
+          "seed": 67
+        }
+      ],
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "seeds": [
+        17,
+        29,
+        41,
+        53,
+        67
+      ],
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "min_child_weight": 10,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist"
+      },
+      "label": "f24",
+      "train_rows": "all TRAIN",
+      "feature_names_equal": true,
+      "score": "mean probability of the seeds",
+      "fit_s": 167.9,
+      "tau": 0.007912342618981327
+    },
+    "LGBM": {
+      "files": [
+        {
+          "path": "models/LGBM_s17.joblib",
+          "sha256": "7a46a9811194a80d4521e5363d32e0fe63482729814b9da89f22279c18dfaeda",
+          "seed": 17
+        },
+        {
+          "path": "models/LGBM_s29.joblib",
+          "sha256": "7daa208c6ba03490bc8dcccdd71e8487a5715250e04bcd8102ac489ad1bf3ba0",
+          "seed": 29
+        },
+        {
+          "path": "models/LGBM_s41.joblib",
+          "sha256": "f8c87e04239177077bcf26a3f8e94081126bbfc934da31e5987cde49bb14ab9a",
+          "seed": 41
+        },
+        {
+          "path": "models/LGBM_s53.joblib",
+          "sha256": "bb0f1c1066d52375a81f5256a9e05610cdd35ec005a3fe05df8c1cab9654599e",
+          "seed": 53
+        },
+        {
+          "path": "models/LGBM_s67.joblib",
+          "sha256": "ac65f054c3126cde7f7c3ad0af37acd3be68c2981a104ee88003950c0176af05",
+          "seed": 67
+        }
+      ],
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "seeds": [
+        17,
+        29,
+        41,
+        53,
+        67
+      ],
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "min_child_samples": 100,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "verbose": -1
+      },
+      "label": "f24",
+      "train_rows": "all TRAIN",
+      "feature_names_equal": true,
+      "score": "mean probability of the seeds",
+      "fit_s": 88.4,
+      "tau": 0.007912342618981327
+    }
+  }
+}
