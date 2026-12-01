@@ -49,3 +49,11 @@ Plan không bị sửa. D1–D6 được ghi **trước** khi chạy `run_m13_5_
   payload v2 (0x7FFF cho int16, 0xFFFF cho uint16); ngoài dải thì ném `PayloadError("VALUE_OUT_OF_RANGE")`.
 - "Sai lệch ≤ 0,5/hệ số" chấm với dung sai float 1e-9. `dyn_rms` của cửa sổ tính so với (sin φ̂, 0, cos φ̂) như M4-A2, với φ̂
   từ trung bình gia tốc của chính cửa sổ.
+
+## D7. Sau khi chạy: báo cáo và hai chỗ lệch nhỏ
+
+- `m13_5_uplinks.csv` ghi số byte của C nhưng không ghi số gói (D4 nói có). Số gói của C (1412 / 627 / 325) nằm trong
+  `m13_5_gate_result.json` và báo cáo.
+- `m13_5_report.md` dựng từ các CSV và gate JSON bằng script dùng một lần, không nằm trong repo. Hai số hậu kiểm ở mục "Nên
+  đọc kết quả này thế nào" (B trước mã hóa; A tính trên mọi mẫu) được tính khi viết báo cáo, sau khi thấy kết quả, và
+  **không** dùng trong quy tắc. Quy tắc khuyến nghị và kết quả không đổi.

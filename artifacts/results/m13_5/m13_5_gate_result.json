@@ -1,0 +1,67 @@
+{
+  "milestone": "m13_5",
+  "verdict": "M13_5_PASS",
+  "G1_pass": true,
+  "G2_pass": true,
+  "G3_pass": true,
+  "G4_pass": true,
+  "G1": {
+    "payload_max_err_over_half_step": 0.9848793057813943,
+    "block_max_err_over_half_step": 0.996882839775523,
+    "parsed": 24
+  },
+  "G3": {
+    "STABLE": {
+      "n_windows": 60,
+      "tilt_abs_diff_max_deg": 0.002927676092927989,
+      "dyn_rms_edge_median_g": 0.0004671839280940439,
+      "dyn_rms_m4_median_g": 0.00046131614188718237,
+      "dyn_rms_abs_diff_max_g": 1.6349780867511686e-05
+    },
+    "WATER_ACCUMULATION": {
+      "n_windows": 1020,
+      "tilt_abs_diff_max_deg": 0.004073741924482163,
+      "dyn_rms_edge_median_g": 0.0005281852761979959,
+      "dyn_rms_m4_median_g": 0.0005246627647531171,
+      "dyn_rms_abs_diff_max_g": 1.8719105338117943e-05
+    },
+    "DEFORMATION": {
+      "n_windows": 300,
+      "tilt_abs_diff_max_deg": 0.0037929761817573904,
+      "dyn_rms_edge_median_g": 0.0024485513130554073,
+      "dyn_rms_m4_median_g": 0.0024451729986518242,
+      "dyn_rms_abs_diff_max_g": 0.00010896171086059161
+    },
+    "SLIDING": {
+      "n_windows": 60,
+      "tilt_abs_diff_max_deg": 0.003706074394873582,
+      "dyn_rms_edge_median_g": 0.01743149972872777,
+      "dyn_rms_m4_median_g": 0.017428093420226328,
+      "dyn_rms_abs_diff_max_g": 0.0013294034214760136
+    }
+  },
+  "recommendation_rule": {
+    "rule_reading_main_D1a": "B ở mọi SF 7-10",
+    "B_fits_one_packet": true,
+    "cond1_all_sf_le_10": false,
+    "cond1_any_sf_le_10": true,
+    "cond2_visible_ratio_B_ge_A": false,
+    "recommendation": "KEEP_PAYLOAD_V2",
+    "recommendation_if_any_sf_reading": "KEEP_PAYLOAD_V2",
+    "max_sf_both_ok": {
+      "A": 9,
+      "B": 9,
+      "C": null
+    },
+    "A_both_ok_all_sf_le_10": false
+  },
+  "C_packets_per_10min": {
+    "51": 1412,
+    "115": 627,
+    "222": 325
+  },
+  "C_bytes_per_10min": 72000,
+  "provenance": "SIMULATED_SENSOR",
+  "transmission": "SIMULATED_REPLAY",
+  "plan_sha256": "cf6694824ac32923b2219118471f343794cbc2d29e96ed9b542794be70e2b9e5"
+}
