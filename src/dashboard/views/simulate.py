@@ -46,7 +46,7 @@ def label(fig, title):
         if not a.text.startswith(SIM):
             a.text = f"{SIM} · {a.text}"
     fig.update_layout(title=dict(text=f"{SIM} · {title}", x=0, font=dict(size=13)),
-                      margin=dict(l=10, r=10, t=90, b=10), legend=dict(orientation="h", y=1.0, yanchor="bottom"))
+                      margin=dict(l=10, r=10, t=90, b=10), legend=dict(orientation="h", y=-0.02, yanchor="top"))  # under the plot: above it covered the titles
     return fig
 
 
