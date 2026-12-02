@@ -1,0 +1,74 @@
+{
+  "source": "results/m16_6",
+  "files": {
+    "m16_6_environment.json": {
+      "sha256": "ff7ce31705044dc9231293eb0b0a70af339ba695e6f1bd8fc64e7ff0aa7e3628",
+      "bytes": 420
+    },
+    "m16_6_g1_mcc_s1.csv": {
+      "sha256": "0ca8863323baffc4d75370d9c11eb323b801ab43aa740f7f5beba0c555c56c45",
+      "bytes": 959
+    },
+    "m16_6_gate_result.json": {
+      "sha256": "35e2f611d9afe8e50e8bea24d51f219cf559834d3f031bd6198051ad16fea094",
+      "bytes": 13773
+    },
+    "m16_6_page_timing.csv": {
+      "sha256": "aeaa9a191c37e8bf5800615c593a14851a9815b6a67de769a247d29959e921e9",
+      "bytes": 721
+    },
+    "m16_6_report.md": {
+      "sha256": "475e52dc2f22a33107b3c8c75da4feaf0eb8c79611a4fa7a992d7a4717fa9db9",
+      "bytes": 3748
+    },
+    "m16_6_run_log.txt": {
+      "sha256": "40a7961d463c647764a9d6d2cdce922c9723a5659dca6ab6b3c20ad2e89cb07c",
+      "bytes": 3245
+    },
+    "screens/m16_6_01_map.png": {
+      "sha256": "dc62e84a857bf5d5c1bef90329d748f1b112e1ddc6a2015d8736370f1c449893",
+      "bytes": 329400
+    },
+    "screens/m16_6_02_node.png": {
+      "sha256": "fe97ec4610512d7b2db4e3c641de90d6e9988d5499692295feda08b53a4f3c32",
+      "bytes": 343642
+    },
+    "screens/m16_6_03_replay.png": {
+      "sha256": "65bed3896cd5f158e92a68742fc3933986ecc22c2dbaf14ca20699be3aec08cb",
+      "bytes": 314066
+    },
+    "screens/m16_6_04_about.png": {
+      "sha256": "f9dff1a748abec8a40ff7cade4308bf97272db69f76d6797dc2644c5a66683c3",
+      "bytes": 334224
+    },
+    "screens/m16_6_05_replay_step6_low.png": {
+      "sha256": "2b0b8e1aa20ef65d14a0fc48b38aa23d9da0b0432f30c9d3b15bcded2657d5ab",
+      "bytes": 328622
+    },
+    "screens/m16_6_06_map_mcc_s1.png": {
+      "sha256": "4014ad1f012397014526b9e5e266a33bfb63452270b47fd9aab01c99a655acd8",
+      "bytes": 328588
+    },
+    "screens/m16_6_07_node_mcc_s1.png": {
+      "sha256": "34b8b560307260a140d99fb3303be4858d21e80811373bb21b0e6145854451ab",
+      "bytes": 331449
+    },
+    "screens/m16_6_08_node_pukrongta.png": {
+      "sha256": "388749c735822eca56292fae8826c683dbc2b4bbd9df923cc94ce56df8d2d1aa",
+      "bytes": 290545
+    },
+    "screens/m16_6_09_map_placeholder.png": {
+      "sha256": "3487e7006d5a46ff2b8cb3cb29eb4bd4715c55bad05d480e531b2c690aeb504a",
+      "bytes": 327520
+    },
+    "screens/m16_6_10_simulate_reservoir.png": {
+      "sha256": "5155818d2601c0645ece9d6ad95492c5b404406187860a2094ede114b6fc19c4",
+      "bytes": 366929
+    },
+    "screens/m16_6_11_simulate_hydrus.png": {
+      "sha256": "045445c63f62c8e97ecdd72a3812bd3a71f5d76b1d3f54af9cb453a985906262",
+      "bytes": 396649
+    }
+  },
+  "not_mirrored": "pytest JUnit XML and *_full.png screenshots (kept in results/m16_6)"
+}

@@ -1,0 +1,35 @@
+2026-12-02T18:19:53+00:00 m16_6 start; plan LF SHA256 {'artifacts/decisions/m16_6_plan.md': '7189e950bd844ac24a183caffddc129798da5a7cf74fb8d23d5b582cbc968a8b', 'artifacts/decisions/m16_6_plan_amendment_A1.md': '94cb56ba214fcbbccadb945920a2f02496c1d76af9715c9aa9c15df86cbf5d5c'}; deviations 478753d; uncommitted: none
+2026-12-02T18:19:53+00:00 m16_1 pack SHA256: 13 files match
+2026-12-02T18:20:09+00:00 G1 PASS
+2026-12-02T18:20:16+00:00 A1-G1 PASS: [{"run": "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2003", "z_cm": 150, "starts_truth": [2714, 3285], "starts_page": [2714, 3285], "pass": true}, {"run": "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2005", "z_cm": 150, "starts_truth": [3003], "starts_page": [3003], "pass": true}, {"run": "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2006", "z_cm": 150, "starts_truth": [2592], "starts_page": [2592], "pass": true}]
+2026-12-02T18:20:21+00:00 A1-G2 PASS: {'p_R7_page_eq_table': True, 'wsr_alarm_src_eq_table': True, 'r7_alarm_early_eq_a_R7': True, 'r7_alarm_high_eq_a_R7C': True, 'p_R7_models7_eq_table_float32': True, 'models7_feature_names': True}
+2026-12-02T18:20:35+00:00 G3 PASS: {'reservoir_60d_seconds': [3.51, 3.93, 3.4], 'median_s': 3.51, 'limit_s': 10.0, 'hydrus_seconds_first_then_warm': [1.16, 1.15, 1.15], 'note': 'reservoir: one node, 60 days, run_simulation without the page cache; HYDRUS: first call loads the m14_7 script chain (D7), later calls reuse it', 'machine': 'Windows-11-10.0.26300-SP0'}
+2026-12-02T18:20:35+00:00 MARK 0 server start (port 63182)
+2026-12-02T18:20:48+00:00 page cold_start (first open of the app, not gated): 7.29 s
+2026-12-02T18:20:48+00:00 MARK 1 cold start done
+2026-12-02T18:20:56+00:00 page map: 3.35 s
+2026-12-02T18:21:05+00:00 page node: 5.20 s
+2026-12-02T18:21:13+00:00 page replay: 3.80 s
+2026-12-02T18:21:21+00:00 page about: 2.58 s
+2026-12-02T18:21:29+00:00 page replay_step6_low: 3.53 s
+2026-12-02T18:21:36+00:00 page map_mcc_s1: 2.79 s
+2026-12-02T18:21:44+00:00 page node_mcc_s1: 4.24 s
+2026-12-02T18:21:53+00:00 page node_pukrongta: 4.18 s
+2026-12-02T18:21:59+00:00 page map_placeholder: 2.76 s
+2026-12-02T18:22:01+00:00 MARK 2 server stopped
+2026-12-02T18:22:19+00:00 page simulate_reservoir: 12.95 s
+2026-12-02T18:22:40+00:00 page simulate_hydrus: 9.08 s
+2026-12-02T18:22:49+00:00 MARK 3 pytest start
+2026-12-02T18:25:46+00:00 pytest tests/dashboard: rc 0, 198 passed in 176.05s (0:02:56)
+2026-12-02T18:25:58+00:00 pytest tests/iot: rc 0, 144 passed in 10.34s
+2026-12-02T18:26:00+00:00 pytest tests/fusion: rc 0, 83 passed in 1.55s
+2026-12-02T18:26:04+00:00 pytest tests/temporal: rc 0, 37 passed in 2.66s
+2026-12-02T18:26:07+00:00 G1_MCC_S1_EQUALS_M16_1 PASS
+2026-12-02T18:26:07+00:00 A1_G1_FS_STARTS PASS
+2026-12-02T18:26:07+00:00 A1_G2_R7_WSR PASS
+2026-12-02T18:26:07+00:00 G3_TIME PASS
+2026-12-02T18:26:07+00:00 G2_NO_EFFECT PASS
+2026-12-02T18:26:07+00:00 G4_LABELS PASS
+2026-12-02T18:26:07+00:00 A1_G3_SENSOR_TRUTH_SPLIT PASS
+2026-12-02T18:26:07+00:00 A1_G4_SOURCES PASS
+2026-12-02T18:26:07+00:00 m16_6 done: [('A1_G1_FS_STARTS', 'PASS'), ('A1_G2_R7_WSR', 'PASS'), ('A1_G3_SENSOR_TRUTH_SPLIT', 'PASS'), ('A1_G4_SOURCES', 'PASS'), ('G1_MCC_S1_EQUALS_M16_1', 'PASS'), ('G2_NO_EFFECT', 'PASS'), ('G3_TIME', 'PASS'), ('G4_LABELS', 'PASS')]; overall PASS
