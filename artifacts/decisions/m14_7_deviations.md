@@ -34,3 +34,12 @@ D1–D11 do agent ghi ngày 2026-12-01, trước khi chạy bước nào của m
   - `dev`: lần chạy TRAIN nhiều đợt nhất, lần chạy SELECT của m14_6 (`TT_ROSETTA3_Ks1_B2p_150_ET0_2017`), 2 nút; nhân quả trên 3 nút × 20 giờ của lần chạy SELECT đó. Kiểm thêm: file đơn vị gộp lại bằng `Scorer6` chạy thẳng.
   - Sau `dev` và trước `train`, một driver tạm chạy đường code `train` → `select` → `confirm` → `report` trên vài lần chạy TRAIN và SELECT đổi nhãn với mô hình nhỏ, trong thư mục ngoài repo, có ngắt giữa chừng. Không đọc CONFIRM; kết quả bỏ đi.
   - `TMP`/`TEMP` đặt trên D: (ổ C: gần đầy).
+
+## Bước `rain` (chạy chính thức một lần, 2026-12-01): R1 FAIL, dừng
+
+- **D12. R1 FAIL vì cách tải của agent, không vì số liệu.**
+  - Tải xong 350/350 tháng ở lần khởi động đầu, không thiếu ảnh, không ảnh trống; số ngày chia đều dự phòng 0 (TRAIN, SELECT, CONFIRM) và 1 (EVAL), đạt ngưỡng 2 %.
+  - Phần khớp mưa ngày của cùng lần tải: gộp 96,6 % ngày trong 0,05 mm (cần ≥ 99 %); MCC CONFIRM 98,0 %, TT CONFIRM 96,2 %, TT 2010–2023 95,7 %; lệch lớn nhất 0,21 mm. MCC 2010–2023: 1262 ngày khác D(d) quá 0,05 mm.
+  - **Chẩn đoán (sau FAIL, chỉ đọc, thư mục tạm, ba tháng TT 7/2001, TT 8/2017, MCC 8/2024):** `imerg_month` gọi `reduceRegion(mean, scale=11132)` trên từng ảnh 30 phút, nên Earth Engine lấy mẫu trên lưới của phép chiếu gốc IMERG (0,1°, gốc −180, 90). `crawl` của m12_11 gọi `reduceRegion` trên ảnh tổng ngày (`.sum()`), ảnh này không còn phép chiếu gốc nên lấy mẫu trên lưới EPSG:4326 ở 11132 m. Hai lưới khác nhau nên trọng số điểm ảnh trong vùng đệm 15 km khác nhau. Thêm `crs="EPSG:4326"` vào `reduceRegion` của từng ảnh: tổng 30 phút × 0,5 trùng mưa ngày ở 100 % ngày của cả ba tháng, lệch lớn nhất 7e−15 mm (bản chính thức: 96,8 %, lệch tới 0,079 mm).
+  - Đúng như plan nói, R1 kiểm cách tải; cách tải của agent khác `crawl` ở phép chiếu. Code dừng trước bước `extend`; chưa chạy HYDRUS, chưa có FS, đợt nguy hiểm, nút hay báo động nào với mưa m14_7. Tệp `data/m14_7/` và `m14_7_rain_hourly.parquet` giữ nguyên để kiểm.
+  - **Agent đề nghị:** thêm `crs="EPSG:4326"` vào `imerg_month` (một dòng), xóa checkpoint của bước `rain` (và `data/m14_7/chunks/`), chạy lại `rain` từ đầu. Mọi ngưỡng của R1 giữ nguyên. Chờ Quynh quyết định; không tự đổi code.
