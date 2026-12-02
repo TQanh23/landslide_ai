@@ -47,3 +47,13 @@ D1–D11 do agent ghi ngày 2026-12-01, trước khi chạy bước nào của m
 ## Sau D12 (2026-12-02)
 
 - **D13. Quynh chọn đề nghị của D12.** `imerg_month` thêm `crs="EPSG:4326"` vào `reduceRegion` của từng ảnh 30 phút (một dòng, không đổi gì khác, ngưỡng R1 giữ nguyên). Checkpoint của bước `rain` bị xóa và bước chạy lại từ đầu; đây là lần chạy lại duy nhất của `rain`. Bằng chứng của lần đầu (checkpoint, gate R1 FAIL, config, stdout) chuyển sang `results/m14_7/d12_first_rain/`; `data/m14_7/` và `m14_7_rain_hourly.parquet` của lần đầu bị xóa. Nhánh đã merge `origin/main` (có PR #84); ngoại lệ của D8 giữ trong code nhưng không còn cần.
+- **D14. Kết quả trước `train` (mỗi bước chạy chính thức một lần, 2026-12-02).**
+
+  | Bước | Kết quả |
+  | --- | --- |
+  | `rain` (lần chạy lại của D13) | R1 PASS: tổng 30 phút khớp mưa ngày của cùng lần tải ở 100 % ngày (lệch tối đa 4e−14 mm); ngày chia đều dự phòng 0 (TRAIN, SELECT, CONFIRM), 1 (EVAL); không thiếu ảnh. MCC 2010–2023: 1326 ngày tổng IMERG mới khác D(d) > 0,05 mm (m14_2 D17), các ngày đó dùng D(d) |
+  | `extend` | G2 PASS: hai lần chạy với mưa chia đều trùng m14_2 và m14_6, sai số 0; cân bằng nước ≤ 0,029 %; sai số mưa ≤ 5e−12 mm. 441 `OK`, 0 `SATURATED`, 9 `ERROR_MSG` (HYDRUS không hội tụ 10 bước liền, đều cột B2′, Rosetta Ks × 1 hoặc Carsel–Parrish): CONFIRM 6/198 (3,0 %), EVAL 2/54, TRAIN 1/126, SELECT 0; các lần đó bị bỏ cho mọi bộ báo. Trong CONFIRM bị bỏ có `TT_ROSETTA3_Ks1_B2p_150_ET0_2003` (cấu hình chính ở TT) |
+  | `count` | TRAIN 728, CONFIRM 1228 đợt nguy hiểm theo ô (≥ 50) |
+  | `dev` | G1 PASS (147/147 SHA256; scikit-learn 1.8.0; m14_5 trên EVAL trùng, ≤ 4e−15; bootstrap trùng `m14_5_paired.csv`; `start_hours` trùng hậu kiểm m14_6). G3 PASS (2250 seed không trùng; 1550 so được với bảng cũ, 0 khác). G4 PASS (21 tên; nhân quả 60 giờ, 0 thay đổi; file đơn vị = `Scorer6` chạy thẳng; fit thử H7, R7 mỗi cái 1 s trên 8800 dòng) |
+
+  - Kiểm đường code (D11) chạy trọn một lần sau `dev`: 6 lần chạy TRAIN, SELECT 2017 để chọn τ, SELECT 2019/2021/2023 đổi nhãn CONFIRM (bỏ một lần chạy để có tầng không đều, một chuỗi cắt ở giờ 3836), HGB 40 vòng, RF 16 cây, seed nút 170000+. Ngắt có chủ ý ở `train` (sau 2/7 đơn vị), `select` (5/18), `confirm` (7/53); mỗi lần chạy tiếp bỏ qua đúng các đơn vị đã xong và đi hết `report`. Không lỗi; không sửa code sau lần kiểm này. Agent đã thấy các chỉ số của lần kiểm này (chỉ SELECT, mô hình nhỏ); kết quả bỏ đi.
