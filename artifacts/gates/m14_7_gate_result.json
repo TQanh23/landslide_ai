@@ -1,0 +1,328 @@
+{
+  "task": "m14_7",
+  "gates": {
+    "R1_RAIN": {
+      "gate_id": "R1_RAIN",
+      "status": "PASS",
+      "observed": {
+        "new_downloads_daily_match": {
+          "tol_mm": 0.05,
+          "pooled_share": 1.0,
+          "by_file": {
+            "MCC CONFIRM": {
+              "n_days": 2354,
+              "share_within_tol": 1.0,
+              "max_abs_diff_mm": 2.842170943040401e-14
+            },
+            "TT CONFIRM": {
+              "n_days": 2354,
+              "share_within_tol": 1.0,
+              "max_abs_diff_mm": 2.1316282072803006e-14
+            },
+            "TT 2010-2023": {
+              "n_days": 2996,
+              "share_within_tol": 1.0,
+              "max_abs_diff_mm": 4.263256414560601e-14
+            }
+          }
+        },
+        "even_fallback_days": {
+          "CONFIRM": {
+            "n_even": 0,
+            "n_rain_days": 4230,
+            "share": 0.0
+          },
+          "TRAIN": {
+            "n_even": 0,
+            "n_rain_days": 2643,
+            "share": 0.0
+          },
+          "SELECT": {
+            "n_even": 0,
+            "n_rain_days": 1482,
+            "share": 0.0
+          },
+          "EVAL": {
+            "n_even": 1,
+            "n_rain_days": 1158,
+            "share": 0.0008635578583765112
+          }
+        },
+        "mcc_2010_2023_days_differ_gt_tol": 1326,
+        "site_years_with_missing_or_nan_images": {}
+      }
+    },
+    "G2_HYDRUS": {
+      "gate_id": "G2_HYDRUS",
+      "status": "PASS",
+      "observed": {
+        "reproduce_with_even_rain": {
+          "tol": 1e-06,
+          "MCC_ROSETTA3_Ks1_B1_ET0_2017": {
+            "rows": [
+              5136,
+              5136
+            ],
+            "columns": 15,
+            "max_abs_diff": 0.0,
+            "nan_pattern_equal": true
+          },
+          "TT_ROSETTA3_Ks1_B2p_150_ET0_2001": {
+            "rows": [
+              5136,
+              5136
+            ],
+            "columns": 13,
+            "max_abs_diff": 0.0,
+            "nan_pattern_equal": true
+          }
+        },
+        "balance_rain_m14_2_G3": {
+          "n_runs": 450,
+          "n_converged": 441,
+          "max_abs_watbalr_pct_converged": 0.029,
+          "all_obs_complete": true,
+          "max_rain_diff_mm_gpm_daily": 5.002220859751105e-12,
+          "max_rain_diff_mm_id_total": null,
+          "tol_mm": 1e-06,
+          "limit_pct": 1.0
+        },
+        "balance_status": "PASS",
+        "status": {
+          "OK": 441,
+          "ERROR_MSG": 9
+        },
+        "unusable_share_by_split": {
+          "CONFIRM": 0.030303030303030304,
+          "EVAL": 0.037037037037037035,
+          "SELECT": 0.0,
+          "TRAIN": 0.007936507936507936
+        },
+        "unusable": {
+          "CONFIRM": [
+            "MCC_ROSETTA3_Ks1_B2p_150_ET0_2008",
+            "MCC_ROSETTA3_Ks1_B2p_150_ET0_2009",
+            "MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2024",
+            "TT_ROSETTA3_Ks1_B2p_150_ET0_2003",
+            "TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2005",
+            "TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2008"
+          ],
+          "EVAL": [
+            "MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2018",
+            "MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2022"
+          ],
+          "SELECT": [],
+          "TRAIN": [
+            "MCC_ROSETTA3_Ks1_B2p_150_ET0_2013"
+          ]
+        }
+      }
+    },
+    "G1_INPUTS_REPRODUCE": {
+      "gate_id": "G1_INPUTS_REPRODUCE",
+      "status": "PASS",
+      "observed": {
+        "sha256": {
+          "n": 147,
+          "mismatch": []
+        },
+        "sklearn": {
+          "run": "1.8.0",
+          "manifest": "1.8.0"
+        },
+        "eval_cell_metrics_WSR_HGB_m14_5": {
+          "rows_ref": 5832,
+          "rows_rebuilt_matched": 5832,
+          "max_abs_diff": {
+            "n_episodes": 0.0,
+            "n_detected": 0.0,
+            "detection_rate": 1.1102230246251565e-16,
+            "lead_median_h": 3.552713678800501e-15,
+            "n_false_alarms": 0.0,
+            "n_node_season_days": 0.0,
+            "false_per_30d": 1.1102230246251565e-16
+          },
+          "nan_pattern_equal": true
+        },
+        "run_bootstrap_equals_m14_5_paired": {
+          "got": [
+            0.06666666666666665,
+            0.23333333333333328,
+            0.01623641304347823,
+            0.27995923913043447
+          ],
+          "want": [
+            0.0666666666666666,
+            0.2333333333333332,
+            0.0162364130434782,
+            0.2799592391304344
+          ],
+          "match": true
+        },
+        "start_hours_equal_m14_6_posthoc": true
+      }
+    },
+    "G3_YEARS_SEEDS": {
+      "gate_id": "G3_YEARS_SEEDS",
+      "status": "PASS",
+      "observed": {
+        "overlap_years": [],
+        "years": {
+          "CONFIRM": [
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2024,
+            2025
+          ],
+          "EVAL": [
+            2018,
+            2020,
+            2022
+          ],
+          "SELECT": [
+            2017,
+            2019,
+            2021,
+            2023
+          ],
+          "TRAIN": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016
+          ]
+        },
+        "n_seeds": 2250,
+        "unique": true,
+        "n_compared_with_old_tables": {
+          "CONFIRM": 570,
+          "EVAL": 150,
+          "SELECT": 200,
+          "TRAIN": 630
+        },
+        "n_differ": 0,
+        "constrain": "OK"
+      }
+    },
+    "G4_NAMES_CAUSAL_DEV": {
+      "gate_id": "G4_NAMES_CAUSAL_DEV",
+      "status": "PASS",
+      "observed": {
+        "features_21": [
+          "x_20",
+          "x_40",
+          "x_60",
+          "d7_20",
+          "d7_40",
+          "d7_60",
+          "d30_20",
+          "d30_40",
+          "d30_60",
+          "r3_20",
+          "r3_40",
+          "r3_60",
+          "r24_20",
+          "r24_40",
+          "r24_60",
+          "valid24_20",
+          "valid24_40",
+          "valid24_60",
+          "rain_1h",
+          "rain_24h",
+          "rain_72h"
+        ],
+        "model_names_equal": {
+          "H5": true,
+          "H7": true,
+          "R7": true
+        },
+        "causality_select": {
+          "n_nodes": 3,
+          "n_hours_checked": 60,
+          "n_changed": 0,
+          "changed": []
+        },
+        "select_run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2017",
+        "unit_files_equal_direct_scorer": true,
+        "n_episode_nodes": 54,
+        "trial_fits": {
+          "train_run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2012",
+          "H7": {
+            "names_equal": true,
+            "fit_s": 1.0,
+            "rows": 8800
+          },
+          "R7": {
+            "names_equal": true,
+            "fit_s": 1.0,
+            "rows": 8800
+          }
+        }
+      }
+    },
+    "G5_SELECTED_BEFORE_CONFIRM": {
+      "gate_id": "G5_SELECTED_BEFORE_CONFIRM",
+      "status": "PASS",
+      "observed": {
+        "selected_seq": 1266,
+        "confirm_matrix_seq": 1272
+      }
+    },
+    "G4_NAMES_CAUSAL_CONFIRM": {
+      "gate_id": "G4_NAMES_CAUSAL_CONFIRM",
+      "status": "PASS",
+      "observed": {
+        "causality": {
+          "n_nodes": 3,
+          "n_hours_checked": 60,
+          "n_changed": 0,
+          "changed": []
+        },
+        "nodes": [
+          [
+            "MCC_ROSETTA3_Ks1_B2p_300_ET0_2003",
+            3
+          ],
+          [
+            "TT_ROSETTA3_Ks1_B2p_300_ET0_2006",
+            4
+          ],
+          [
+            "TT_ROSETTA3_Ks10_B2p_300_ET0_2008",
+            0
+          ]
+        ],
+        "names_equal": {
+          "H5": true,
+          "H7": true,
+          "R7": true
+        }
+      }
+    },
+    "G6_PYTEST": {
+      "gate_id": "G6_PYTEST",
+      "status": "PASS",
+      "observed": {
+        "returncode": 0,
+        "summary": "32 passed in 5.22s"
+      }
+    }
+  },
+  "overall_status": "PASS",
+  "plan_commit": "d6a7c97",
+  "deviations_commit": "5a86682",
+  "verdict": {
+    "Q14_7a": "AI_EARLIER_CONFIRMED",
+    "Q14_7b": "NOT_REPLICATED"
+  }
+}

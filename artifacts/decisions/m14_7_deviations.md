@@ -64,3 +64,7 @@ D1–D11 do agent ghi ngày 2026-12-01, trước khi chạy bước nào của m
     - R7: τ = 0,0275853 (i = 36), E_12 0,220, D 0,509, FA 0,367, H 1,34 (24 τ đạt ràng buộc).
     - Quy tắc Q14_7b (m14_5) chọn cùng τ, nên `H7b` trùng H7 (D10).
   - SHA256 `m14_7_selected.json`: `0eba2299e54ffc5f70765fbcfaacf9b05dfb5b204de27a55f7bb5ebf742f3df8`; số thứ tự log 1266.
+
+## Sau `confirm` (2026-12-02)
+
+- **D16. `confirm`, `report`, report.** `confirm` chạy một lần khởi động (192/192 lần chạy, khoảng 10 phút), `report` một lần; mọi gate PASS. Verdict: Q14_7a `AI_EARLIER_CONFIRMED` (R7 `EARLY_BETTER`, H7 `EARLY_NOT_BETTER`, không hậu tố), Q14_7b `NOT_REPLICATED`, L1 đạt (H7 8,3 %, R7 7,4 %). R7 đạt điều kiện 1 với ΔE_12 = +0,0502 (ngưỡng +0,05); report nêu điều này ngay sau dòng verdict. Phần văn của `m14_7_report.md` viết tay; các bảng chép từ `m14_7_report_tables.md` và CSV, giới hạn chép nguyên văn plan mục 9. Bảng mô tả trong report rút gọn (bỏ H7 ở một số nhóm); đủ trong `m14_7_report_tables.md`. Thư mục `results/m14_7/d12_first_rain/` không nằm trong mirror (chỉ mirror file ở thư mục gốc). Không chạy thêm phân tích nào sau `confirm`.

@@ -1,0 +1,710 @@
+#00354 2026-12-02T03:56:38+00:00 checkpoint rain lock
+#00355 2026-12-02T03:56:38+00:00 checkpoint rain start
+rain: launch 1, 0/350 units already done
+#00356 2026-12-02T03:56:53+00:00 checkpoint rain unit MCC_2001_07
+rain: 1/350 units done
+#00357 2026-12-02T03:56:53+00:00 checkpoint rain unit MCC_2001_06
+rain: 2/350 units done
+#00358 2026-12-02T03:56:58+00:00 checkpoint rain unit MCC_2001_09
+rain: 3/350 units done
+#00359 2026-12-02T03:56:59+00:00 checkpoint rain unit MCC_2001_04
+rain: 4/350 units done
+#00360 2026-12-02T03:56:59+00:00 checkpoint rain unit MCC_2001_05
+rain: 5/350 units done
+#00361 2026-12-02T03:57:03+00:00 checkpoint rain unit MCC_2001_08
+rain: 6/350 units done
+#00362 2026-12-02T03:57:08+00:00 checkpoint rain unit MCC_2002_06
+rain: 7/350 units done
+#00363 2026-12-02T03:57:10+00:00 checkpoint rain unit MCC_2001_10
+rain: 8/350 units done
+#00364 2026-12-02T03:57:11+00:00 checkpoint rain unit MCC_2002_05
+rain: 9/350 units done
+#00365 2026-12-02T03:57:13+00:00 checkpoint rain unit MCC_2002_04
+rain: 10/350 units done
+#00366 2026-12-02T03:57:15+00:00 checkpoint rain unit MCC_2002_07
+rain: 11/350 units done
+#00367 2026-12-02T03:57:17+00:00 checkpoint rain unit MCC_2002_08
+rain: 12/350 units done
+#00368 2026-12-02T03:57:18+00:00 checkpoint rain unit MCC_2002_09
+rain: 13/350 units done
+#00369 2026-12-02T03:57:24+00:00 checkpoint rain unit MCC_2002_10
+rain: 14/350 units done
+#00370 2026-12-02T03:57:24+00:00 checkpoint rain unit MCC_2003_06
+rain: 15/350 units done
+#00371 2026-12-02T03:57:27+00:00 checkpoint rain unit MCC_2003_04
+rain: 16/350 units done
+#00372 2026-12-02T03:57:29+00:00 checkpoint rain unit MCC_2003_07
+rain: 17/350 units done
+#00373 2026-12-02T03:57:30+00:00 checkpoint rain unit MCC_2003_05
+rain: 18/350 units done
+#00374 2026-12-02T03:57:31+00:00 checkpoint rain unit MCC_2003_08
+rain: 19/350 units done
+#00375 2026-12-02T03:57:34+00:00 checkpoint rain unit MCC_2003_09
+rain: 20/350 units done
+#00376 2026-12-02T03:57:40+00:00 checkpoint rain unit MCC_2003_10
+rain: 21/350 units done
+#00377 2026-12-02T03:57:41+00:00 checkpoint rain unit MCC_2004_06
+rain: 22/350 units done
+#00378 2026-12-02T03:57:41+00:00 checkpoint rain unit MCC_2004_04
+rain: 23/350 units done
+#00379 2026-12-02T03:57:44+00:00 checkpoint rain unit MCC_2004_05
+rain: 24/350 units done
+#00380 2026-12-02T03:57:46+00:00 checkpoint rain unit MCC_2004_08
+rain: 25/350 units done
+#00381 2026-12-02T03:57:47+00:00 checkpoint rain unit MCC_2004_09
+rain: 26/350 units done
+#00382 2026-12-02T03:57:47+00:00 checkpoint rain unit MCC_2004_07
+rain: 27/350 units done
+#00383 2026-12-02T03:57:54+00:00 checkpoint rain unit MCC_2005_06
+rain: 28/350 units done
+#00384 2026-12-02T03:57:56+00:00 checkpoint rain unit MCC_2004_10
+rain: 29/350 units done
+#00385 2026-12-02T03:57:58+00:00 checkpoint rain unit MCC_2005_05
+rain: 30/350 units done
+#00386 2026-12-02T03:57:58+00:00 checkpoint rain unit MCC_2005_04
+rain: 31/350 units done
+#00387 2026-12-02T03:58:00+00:00 checkpoint rain unit MCC_2005_07
+rain: 32/350 units done
+#00388 2026-12-02T03:58:03+00:00 checkpoint rain unit MCC_2005_08
+rain: 33/350 units done
+#00389 2026-12-02T03:58:04+00:00 checkpoint rain unit MCC_2005_09
+rain: 34/350 units done
+#00390 2026-12-02T03:58:09+00:00 checkpoint rain unit MCC_2006_06
+rain: 35/350 units done
+#00391 2026-12-02T03:58:10+00:00 checkpoint rain unit MCC_2005_10
+rain: 36/350 units done
+#00392 2026-12-02T03:58:11+00:00 checkpoint rain unit MCC_2006_04
+rain: 37/350 units done
+#00393 2026-12-02T03:58:15+00:00 checkpoint rain unit MCC_2006_05
+rain: 38/350 units done
+#00394 2026-12-02T03:58:15+00:00 checkpoint rain unit MCC_2006_07
+rain: 39/350 units done
+#00395 2026-12-02T03:58:16+00:00 checkpoint rain unit MCC_2006_09
+rain: 40/350 units done
+#00396 2026-12-02T03:58:18+00:00 checkpoint rain unit MCC_2006_08
+rain: 41/350 units done
+#00397 2026-12-02T03:58:23+00:00 checkpoint rain unit MCC_2007_06
+rain: 42/350 units done
+#00398 2026-12-02T03:58:26+00:00 checkpoint rain unit MCC_2006_10
+rain: 43/350 units done
+#00399 2026-12-02T03:58:27+00:00 checkpoint rain unit MCC_2007_04
+rain: 44/350 units done
+#00400 2026-12-02T03:58:29+00:00 checkpoint rain unit MCC_2007_07
+rain: 45/350 units done
+#00401 2026-12-02T03:58:29+00:00 checkpoint rain unit MCC_2007_05
+rain: 46/350 units done
+#00402 2026-12-02T03:58:31+00:00 checkpoint rain unit MCC_2007_08
+rain: 47/350 units done
+#00403 2026-12-02T03:58:33+00:00 checkpoint rain unit MCC_2007_09
+rain: 48/350 units done
+#00404 2026-12-02T03:58:39+00:00 checkpoint rain unit MCC_2008_06
+rain: 49/350 units done
+#00405 2026-12-02T03:58:40+00:00 checkpoint rain unit MCC_2008_04
+rain: 50/350 units done
+#00406 2026-12-02T03:58:40+00:00 checkpoint rain unit MCC_2007_10
+rain: 51/350 units done
+#00407 2026-12-02T03:58:43+00:00 checkpoint rain unit MCC_2008_05
+rain: 52/350 units done
+#00408 2026-12-02T03:58:45+00:00 checkpoint rain unit MCC_2008_09
+rain: 53/350 units done
+#00409 2026-12-02T03:58:46+00:00 checkpoint rain unit MCC_2008_07
+rain: 54/350 units done
+#00410 2026-12-02T03:58:53+00:00 checkpoint rain unit MCC_2008_08
+rain: 55/350 units done
+#00411 2026-12-02T03:58:54+00:00 checkpoint rain unit MCC_2009_05
+rain: 56/350 units done
+#00412 2026-12-02T03:58:56+00:00 checkpoint rain unit MCC_2009_04
+rain: 57/350 units done
+#00413 2026-12-02T03:58:56+00:00 checkpoint rain unit MCC_2008_10
+rain: 58/350 units done
+#00414 2026-12-02T03:59:01+00:00 checkpoint rain unit MCC_2009_07
+rain: 59/350 units done
+#00415 2026-12-02T03:59:01+00:00 checkpoint rain unit MCC_2009_08
+rain: 60/350 units done
+#00416 2026-12-02T03:59:02+00:00 checkpoint rain unit MCC_2009_09
+rain: 61/350 units done
+#00417 2026-12-02T03:59:02+00:00 checkpoint rain unit MCC_2009_06
+rain: 62/350 units done
+#00418 2026-12-02T03:59:08+00:00 checkpoint rain unit MCC_2010_06
+rain: 63/350 units done
+#00419 2026-12-02T03:59:10+00:00 checkpoint rain unit MCC_2009_10
+rain: 64/350 units done
+#00420 2026-12-02T03:59:11+00:00 checkpoint rain unit MCC_2010_05
+rain: 65/350 units done
+#00421 2026-12-02T03:59:12+00:00 checkpoint rain unit MCC_2010_04
+rain: 66/350 units done
+#00422 2026-12-02T03:59:16+00:00 checkpoint rain unit MCC_2010_08
+rain: 67/350 units done
+#00423 2026-12-02T03:59:16+00:00 checkpoint rain unit MCC_2010_07
+rain: 68/350 units done
+#00424 2026-12-02T03:59:17+00:00 checkpoint rain unit MCC_2010_09
+rain: 69/350 units done
+#00425 2026-12-02T03:59:22+00:00 checkpoint rain unit MCC_2011_06
+rain: 70/350 units done
+#00426 2026-12-02T03:59:23+00:00 checkpoint rain unit MCC_2010_10
+rain: 71/350 units done
+#00427 2026-12-02T03:59:24+00:00 checkpoint rain unit MCC_2011_05
+rain: 72/350 units done
+#00428 2026-12-02T03:59:25+00:00 checkpoint rain unit MCC_2011_04
+rain: 73/350 units done
+#00429 2026-12-02T03:59:29+00:00 checkpoint rain unit MCC_2011_09
+rain: 74/350 units done
+#00430 2026-12-02T03:59:30+00:00 checkpoint rain unit MCC_2011_08
+rain: 75/350 units done
+#00431 2026-12-02T03:59:35+00:00 checkpoint rain unit MCC_2011_10
+rain: 76/350 units done
+#00432 2026-12-02T03:59:39+00:00 checkpoint rain unit MCC_2012_04
+rain: 77/350 units done
+#00433 2026-12-02T03:59:41+00:00 checkpoint rain unit MCC_2012_06
+rain: 78/350 units done
+#00434 2026-12-02T03:59:43+00:00 checkpoint rain unit MCC_2012_05
+rain: 79/350 units done
+#00435 2026-12-02T03:59:45+00:00 checkpoint rain unit MCC_2012_07
+rain: 80/350 units done
+#00436 2026-12-02T03:59:47+00:00 checkpoint rain unit MCC_2011_07
+rain: 81/350 units done
+#00437 2026-12-02T03:59:48+00:00 checkpoint rain unit MCC_2012_08
+rain: 82/350 units done
+#00438 2026-12-02T03:59:49+00:00 checkpoint rain unit MCC_2012_09
+rain: 83/350 units done
+#00439 2026-12-02T03:59:52+00:00 checkpoint rain unit MCC_2012_10
+rain: 84/350 units done
+#00440 2026-12-02T03:59:55+00:00 checkpoint rain unit MCC_2013_06
+rain: 85/350 units done
+#00441 2026-12-02T03:59:55+00:00 checkpoint rain unit MCC_2013_05
+rain: 86/350 units done
+#00442 2026-12-02T03:59:58+00:00 checkpoint rain unit MCC_2013_04
+rain: 87/350 units done
+#00443 2026-12-02T03:59:59+00:00 checkpoint rain unit MCC_2013_07
+rain: 88/350 units done
+#00444 2026-12-02T04:00:00+00:00 checkpoint rain unit MCC_2013_08
+rain: 89/350 units done
+#00445 2026-12-02T04:00:00+00:00 checkpoint rain unit MCC_2013_09
+rain: 90/350 units done
+#00446 2026-12-02T04:00:05+00:00 checkpoint rain unit MCC_2014_06
+rain: 91/350 units done
+#00447 2026-12-02T04:00:05+00:00 checkpoint rain unit MCC_2013_10
+rain: 92/350 units done
+#00448 2026-12-02T04:00:06+00:00 checkpoint rain unit MCC_2014_05
+rain: 93/350 units done
+#00449 2026-12-02T04:00:08+00:00 checkpoint rain unit MCC_2014_04
+rain: 94/350 units done
+#00450 2026-12-02T04:00:10+00:00 checkpoint rain unit MCC_2014_08
+rain: 95/350 units done
+#00451 2026-12-02T04:00:10+00:00 checkpoint rain unit MCC_2014_07
+rain: 96/350 units done
+#00452 2026-12-02T04:00:13+00:00 checkpoint rain unit MCC_2014_09
+rain: 97/350 units done
+#00453 2026-12-02T04:00:17+00:00 checkpoint rain unit MCC_2014_10
+rain: 98/350 units done
+#00454 2026-12-02T04:00:19+00:00 checkpoint rain unit MCC_2015_04
+rain: 99/350 units done
+#00455 2026-12-02T04:00:19+00:00 checkpoint rain unit MCC_2015_06
+rain: 100/350 units done
+#00456 2026-12-02T04:00:19+00:00 checkpoint rain unit MCC_2015_05
+rain: 101/350 units done
+#00457 2026-12-02T04:00:23+00:00 checkpoint rain unit MCC_2015_07
+rain: 102/350 units done
+#00458 2026-12-02T04:00:24+00:00 checkpoint rain unit MCC_2015_08
+rain: 103/350 units done
+#00459 2026-12-02T04:00:25+00:00 checkpoint rain unit MCC_2015_09
+rain: 104/350 units done
+#00460 2026-12-02T04:00:27+00:00 checkpoint rain unit MCC_2015_10
+rain: 105/350 units done
+#00461 2026-12-02T04:00:32+00:00 checkpoint rain unit MCC_2016_06
+rain: 106/350 units done
+#00462 2026-12-02T04:00:33+00:00 checkpoint rain unit MCC_2016_07
+rain: 107/350 units done
+#00463 2026-12-02T04:00:35+00:00 checkpoint rain unit MCC_2016_05
+rain: 108/350 units done
+#00464 2026-12-02T04:00:39+00:00 checkpoint rain unit MCC_2016_08
+rain: 109/350 units done
+#00465 2026-12-02T04:00:40+00:00 checkpoint rain unit MCC_2016_09
+rain: 110/350 units done
+#00466 2026-12-02T04:00:43+00:00 checkpoint rain unit MCC_2016_04
+rain: 111/350 units done
+#00467 2026-12-02T04:00:45+00:00 checkpoint rain unit MCC_2016_10
+rain: 112/350 units done
+#00468 2026-12-02T04:00:48+00:00 checkpoint rain unit MCC_2017_05
+rain: 113/350 units done
+#00469 2026-12-02T04:00:49+00:00 checkpoint rain unit MCC_2017_04
+rain: 114/350 units done
+#00470 2026-12-02T04:00:50+00:00 checkpoint rain unit MCC_2017_06
+rain: 115/350 units done
+#00471 2026-12-02T04:00:53+00:00 checkpoint rain unit MCC_2017_07
+rain: 116/350 units done
+#00472 2026-12-02T04:00:53+00:00 checkpoint rain unit MCC_2017_08
+rain: 117/350 units done
+#00473 2026-12-02T04:00:56+00:00 checkpoint rain unit MCC_2017_09
+rain: 118/350 units done
+#00474 2026-12-02T04:00:59+00:00 checkpoint rain unit MCC_2017_10
+rain: 119/350 units done
+#00475 2026-12-02T04:01:01+00:00 checkpoint rain unit MCC_2018_04
+rain: 120/350 units done
+#00476 2026-12-02T04:01:01+00:00 checkpoint rain unit MCC_2018_06
+rain: 121/350 units done
+#00477 2026-12-02T04:01:02+00:00 checkpoint rain unit MCC_2018_05
+rain: 122/350 units done
+#00478 2026-12-02T04:01:05+00:00 checkpoint rain unit MCC_2018_07
+rain: 123/350 units done
+#00479 2026-12-02T04:01:06+00:00 checkpoint rain unit MCC_2018_08
+rain: 124/350 units done
+#00480 2026-12-02T04:01:08+00:00 checkpoint rain unit MCC_2018_09
+rain: 125/350 units done
+#00481 2026-12-02T04:01:12+00:00 checkpoint rain unit MCC_2018_10
+rain: 126/350 units done
+#00482 2026-12-02T04:01:12+00:00 checkpoint rain unit MCC_2019_06
+rain: 127/350 units done
+#00483 2026-12-02T04:01:14+00:00 checkpoint rain unit MCC_2019_04
+rain: 128/350 units done
+#00484 2026-12-02T04:01:17+00:00 checkpoint rain unit MCC_2019_08
+rain: 129/350 units done
+#00485 2026-12-02T04:01:17+00:00 checkpoint rain unit MCC_2019_05
+rain: 130/350 units done
+#00486 2026-12-02T04:01:19+00:00 checkpoint rain unit MCC_2019_09
+rain: 131/350 units done
+#00487 2026-12-02T04:01:19+00:00 checkpoint rain unit MCC_2019_07
+rain: 132/350 units done
+#00488 2026-12-02T04:01:25+00:00 checkpoint rain unit MCC_2020_06
+rain: 133/350 units done
+#00489 2026-12-02T04:01:27+00:00 checkpoint rain unit MCC_2020_04
+rain: 134/350 units done
+#00490 2026-12-02T04:01:30+00:00 checkpoint rain unit MCC_2020_07
+rain: 135/350 units done
+#00491 2026-12-02T04:01:30+00:00 checkpoint rain unit MCC_2020_05
+rain: 136/350 units done
+#00492 2026-12-02T04:01:33+00:00 checkpoint rain unit MCC_2019_10
+rain: 137/350 units done
+#00493 2026-12-02T04:01:35+00:00 checkpoint rain unit MCC_2020_08
+rain: 138/350 units done
+#00494 2026-12-02T04:01:37+00:00 checkpoint rain unit MCC_2020_09
+rain: 139/350 units done
+#00495 2026-12-02T04:01:41+00:00 checkpoint rain unit MCC_2020_10
+rain: 140/350 units done
+#00496 2026-12-02T04:01:41+00:00 checkpoint rain unit MCC_2021_04
+rain: 141/350 units done
+#00497 2026-12-02T04:01:44+00:00 checkpoint rain unit MCC_2021_05
+rain: 142/350 units done
+#00498 2026-12-02T04:01:44+00:00 checkpoint rain unit MCC_2021_06
+rain: 143/350 units done
+#00499 2026-12-02T04:01:45+00:00 checkpoint rain unit MCC_2021_07
+rain: 144/350 units done
+#00500 2026-12-02T04:01:50+00:00 checkpoint rain unit MCC_2021_09
+rain: 145/350 units done
+#00501 2026-12-02T04:01:52+00:00 checkpoint rain unit MCC_2021_08
+rain: 146/350 units done
+#00502 2026-12-02T04:01:52+00:00 checkpoint rain unit MCC_2021_10
+rain: 147/350 units done
+#00503 2026-12-02T04:01:55+00:00 checkpoint rain unit MCC_2022_04
+rain: 148/350 units done
+#00504 2026-12-02T04:01:58+00:00 checkpoint rain unit MCC_2022_05
+rain: 149/350 units done
+#00505 2026-12-02T04:01:59+00:00 checkpoint rain unit MCC_2022_07
+rain: 150/350 units done
+#00506 2026-12-02T04:02:00+00:00 checkpoint rain unit MCC_2022_08
+rain: 151/350 units done
+#00507 2026-12-02T04:02:01+00:00 checkpoint rain unit MCC_2022_06
+rain: 152/350 units done
+#00508 2026-12-02T04:02:02+00:00 checkpoint rain unit MCC_2022_09
+rain: 153/350 units done
+#00509 2026-12-02T04:02:08+00:00 checkpoint rain unit MCC_2023_06
+rain: 154/350 units done
+#00510 2026-12-02T04:02:08+00:00 checkpoint rain unit MCC_2022_10
+rain: 155/350 units done
+#00511 2026-12-02T04:02:09+00:00 checkpoint rain unit MCC_2023_04
+rain: 156/350 units done
+#00512 2026-12-02T04:02:09+00:00 checkpoint rain unit MCC_2023_05
+rain: 157/350 units done
+#00513 2026-12-02T04:02:15+00:00 checkpoint rain unit MCC_2023_07
+rain: 158/350 units done
+#00514 2026-12-02T04:02:15+00:00 checkpoint rain unit MCC_2023_08
+rain: 159/350 units done
+#00515 2026-12-02T04:02:15+00:00 checkpoint rain unit MCC_2023_09
+rain: 160/350 units done
+#00516 2026-12-02T04:02:19+00:00 checkpoint rain unit MCC_2023_10
+rain: 161/350 units done
+#00517 2026-12-02T04:02:22+00:00 checkpoint rain unit MCC_2024_05
+rain: 162/350 units done
+#00518 2026-12-02T04:02:22+00:00 checkpoint rain unit MCC_2024_04
+rain: 163/350 units done
+#00519 2026-12-02T04:02:22+00:00 checkpoint rain unit MCC_2024_06
+rain: 164/350 units done
+#00520 2026-12-02T04:02:26+00:00 checkpoint rain unit MCC_2024_07
+rain: 165/350 units done
+#00521 2026-12-02T04:02:26+00:00 checkpoint rain unit MCC_2024_08
+rain: 166/350 units done
+#00522 2026-12-02T04:02:30+00:00 checkpoint rain unit MCC_2024_09
+rain: 167/350 units done
+#00523 2026-12-02T04:02:34+00:00 checkpoint rain unit MCC_2025_05
+rain: 168/350 units done
+#00524 2026-12-02T04:02:34+00:00 checkpoint rain unit MCC_2024_10
+rain: 169/350 units done
+#00525 2026-12-02T04:02:36+00:00 checkpoint rain unit MCC_2025_04
+rain: 170/350 units done
+#00526 2026-12-02T04:02:38+00:00 checkpoint rain unit MCC_2025_06
+rain: 171/350 units done
+#00527 2026-12-02T04:02:39+00:00 checkpoint rain unit MCC_2025_08
+rain: 172/350 units done
+#00528 2026-12-02T04:02:40+00:00 checkpoint rain unit MCC_2025_07
+rain: 173/350 units done
+#00529 2026-12-02T04:02:43+00:00 checkpoint rain unit MCC_2025_09
+rain: 174/350 units done
+#00530 2026-12-02T04:02:44+00:00 checkpoint rain unit TT_2001_05
+rain: 175/350 units done
+#00531 2026-12-02T04:02:46+00:00 checkpoint rain unit TT_2001_07
+rain: 176/350 units done
+#00532 2026-12-02T04:02:49+00:00 checkpoint rain unit TT_2001_06
+rain: 177/350 units done
+#00533 2026-12-02T04:02:49+00:00 checkpoint rain unit MCC_2025_10
+rain: 178/350 units done
+#00534 2026-12-02T04:02:51+00:00 checkpoint rain unit TT_2001_04
+rain: 179/350 units done
+#00535 2026-12-02T04:02:52+00:00 checkpoint rain unit TT_2001_08
+rain: 180/350 units done
+#00536 2026-12-02T04:02:55+00:00 checkpoint rain unit TT_2001_09
+rain: 181/350 units done
+#00537 2026-12-02T04:02:56+00:00 checkpoint rain unit TT_2002_05
+rain: 182/350 units done
+#00538 2026-12-02T04:03:01+00:00 checkpoint rain unit TT_2001_10
+rain: 183/350 units done
+#00539 2026-12-02T04:03:02+00:00 checkpoint rain unit TT_2002_07
+rain: 184/350 units done
+#00540 2026-12-02T04:03:02+00:00 checkpoint rain unit TT_2002_06
+rain: 185/350 units done
+#00541 2026-12-02T04:03:03+00:00 checkpoint rain unit TT_2002_04
+rain: 186/350 units done
+#00542 2026-12-02T04:03:06+00:00 checkpoint rain unit TT_2002_08
+rain: 187/350 units done
+#00543 2026-12-02T04:03:07+00:00 checkpoint rain unit TT_2002_09
+rain: 188/350 units done
+#00544 2026-12-02T04:03:11+00:00 checkpoint rain unit TT_2003_05
+rain: 189/350 units done
+#00545 2026-12-02T04:03:14+00:00 checkpoint rain unit TT_2003_04
+rain: 190/350 units done
+#00546 2026-12-02T04:03:14+00:00 checkpoint rain unit TT_2003_06
+rain: 191/350 units done
+#00547 2026-12-02T04:03:15+00:00 checkpoint rain unit TT_2002_10
+rain: 192/350 units done
+#00548 2026-12-02T04:03:17+00:00 checkpoint rain unit TT_2003_07
+rain: 193/350 units done
+#00549 2026-12-02T04:03:19+00:00 checkpoint rain unit TT_2003_09
+rain: 194/350 units done
+#00550 2026-12-02T04:03:22+00:00 checkpoint rain unit TT_2003_08
+rain: 195/350 units done
+#00551 2026-12-02T04:03:27+00:00 checkpoint rain unit TT_2004_05
+rain: 196/350 units done
+#00552 2026-12-02T04:03:27+00:00 checkpoint rain unit TT_2004_06
+rain: 197/350 units done
+#00553 2026-12-02T04:03:28+00:00 checkpoint rain unit TT_2003_10
+rain: 198/350 units done
+#00554 2026-12-02T04:03:29+00:00 checkpoint rain unit TT_2004_04
+rain: 199/350 units done
+#00555 2026-12-02T04:03:32+00:00 checkpoint rain unit TT_2004_08
+rain: 200/350 units done
+#00556 2026-12-02T04:03:33+00:00 checkpoint rain unit TT_2004_07
+rain: 201/350 units done
+#00557 2026-12-02T04:03:34+00:00 checkpoint rain unit TT_2004_10
+rain: 202/350 units done
+#00558 2026-12-02T04:03:35+00:00 checkpoint rain unit TT_2004_09
+rain: 203/350 units done
+#00559 2026-12-02T04:03:38+00:00 checkpoint rain unit TT_2005_06
+rain: 204/350 units done
+#00560 2026-12-02T04:03:38+00:00 checkpoint rain unit TT_2005_05
+rain: 205/350 units done
+#00561 2026-12-02T04:03:41+00:00 checkpoint rain unit TT_2005_07
+rain: 206/350 units done
+#00562 2026-12-02T04:03:43+00:00 checkpoint rain unit TT_2005_09
+rain: 207/350 units done
+#00563 2026-12-02T04:03:44+00:00 checkpoint rain unit TT_2005_04
+rain: 208/350 units done
+#00564 2026-12-02T04:03:45+00:00 checkpoint rain unit TT_2005_08
+rain: 209/350 units done
+#00565 2026-12-02T04:03:47+00:00 checkpoint rain unit TT_2005_10
+rain: 210/350 units done
+#00566 2026-12-02T04:03:48+00:00 checkpoint rain unit TT_2006_04
+rain: 211/350 units done
+#00567 2026-12-02T04:03:52+00:00 checkpoint rain unit TT_2006_06
+rain: 212/350 units done
+#00568 2026-12-02T04:03:52+00:00 checkpoint rain unit TT_2006_07
+rain: 213/350 units done
+#00569 2026-12-02T04:03:54+00:00 checkpoint rain unit TT_2006_08
+rain: 214/350 units done
+#00570 2026-12-02T04:03:56+00:00 checkpoint rain unit TT_2006_05
+rain: 215/350 units done
+#00571 2026-12-02T04:03:57+00:00 checkpoint rain unit TT_2006_09
+rain: 216/350 units done
+#00572 2026-12-02T04:03:57+00:00 checkpoint rain unit TT_2006_10
+rain: 217/350 units done
+#00573 2026-12-02T04:03:59+00:00 checkpoint rain unit TT_2007_04
+rain: 218/350 units done
+#00574 2026-12-02T04:04:01+00:00 checkpoint rain unit TT_2007_06
+rain: 219/350 units done
+#00575 2026-12-02T04:04:02+00:00 checkpoint rain unit TT_2007_07
+rain: 220/350 units done
+#00576 2026-12-02T04:04:06+00:00 checkpoint rain unit TT_2007_09
+rain: 221/350 units done
+#00577 2026-12-02T04:04:08+00:00 checkpoint rain unit TT_2007_10
+rain: 222/350 units done
+#00578 2026-12-02T04:04:08+00:00 checkpoint rain unit TT_2007_08
+rain: 223/350 units done
+#00579 2026-12-02T04:04:09+00:00 checkpoint rain unit TT_2007_05
+rain: 224/350 units done
+#00580 2026-12-02T04:04:13+00:00 checkpoint rain unit TT_2008_05
+rain: 225/350 units done
+#00581 2026-12-02T04:04:14+00:00 checkpoint rain unit TT_2008_07
+rain: 226/350 units done
+#00582 2026-12-02T04:04:16+00:00 checkpoint rain unit TT_2008_06
+rain: 227/350 units done
+#00583 2026-12-02T04:04:18+00:00 checkpoint rain unit TT_2008_08
+rain: 228/350 units done
+#00584 2026-12-02T04:04:18+00:00 checkpoint rain unit TT_2008_04
+rain: 229/350 units done
+#00585 2026-12-02T04:04:19+00:00 checkpoint rain unit TT_2008_09
+rain: 230/350 units done
+#00586 2026-12-02T04:04:23+00:00 checkpoint rain unit TT_2009_06
+rain: 231/350 units done
+#00587 2026-12-02T04:04:27+00:00 checkpoint rain unit TT_2009_04
+rain: 232/350 units done
+#00588 2026-12-02T04:04:27+00:00 checkpoint rain unit TT_2008_10
+rain: 233/350 units done
+#00589 2026-12-02T04:04:28+00:00 checkpoint rain unit TT_2009_07
+rain: 234/350 units done
+#00590 2026-12-02T04:04:28+00:00 checkpoint rain unit TT_2009_05
+rain: 235/350 units done
+#00591 2026-12-02T04:04:31+00:00 checkpoint rain unit TT_2009_09
+rain: 236/350 units done
+#00592 2026-12-02T04:04:32+00:00 checkpoint rain unit TT_2010_04
+rain: 237/350 units done
+#00593 2026-12-02T04:04:32+00:00 checkpoint rain unit TT_2009_10
+rain: 238/350 units done
+#00594 2026-12-02T04:04:36+00:00 checkpoint rain unit TT_2009_08
+rain: 239/350 units done
+#00595 2026-12-02T04:04:37+00:00 checkpoint rain unit TT_2010_06
+rain: 240/350 units done
+#00596 2026-12-02T04:04:38+00:00 checkpoint rain unit TT_2010_07
+rain: 241/350 units done
+#00597 2026-12-02T04:04:39+00:00 checkpoint rain unit TT_2010_05
+rain: 242/350 units done
+#00598 2026-12-02T04:04:42+00:00 checkpoint rain unit TT_2010_08
+rain: 243/350 units done
+#00599 2026-12-02T04:04:42+00:00 checkpoint rain unit TT_2010_10
+rain: 244/350 units done
+#00600 2026-12-02T04:04:43+00:00 checkpoint rain unit TT_2010_09
+rain: 245/350 units done
+#00601 2026-12-02T04:04:45+00:00 checkpoint rain unit TT_2011_04
+rain: 246/350 units done
+#00602 2026-12-02T04:04:47+00:00 checkpoint rain unit TT_2011_05
+rain: 247/350 units done
+#00603 2026-12-02T04:04:47+00:00 checkpoint rain unit TT_2011_06
+rain: 248/350 units done
+#00604 2026-12-02T04:04:48+00:00 checkpoint rain unit TT_2011_07
+rain: 249/350 units done
+#00605 2026-12-02T04:04:50+00:00 checkpoint rain unit TT_2011_08
+rain: 250/350 units done
+#00606 2026-12-02T04:04:51+00:00 checkpoint rain unit TT_2011_09
+rain: 251/350 units done
+#00607 2026-12-02T04:04:53+00:00 checkpoint rain unit TT_2012_04
+rain: 252/350 units done
+#00608 2026-12-02T04:04:56+00:00 checkpoint rain unit TT_2011_10
+rain: 253/350 units done
+#00609 2026-12-02T04:04:57+00:00 checkpoint rain unit TT_2012_07
+rain: 254/350 units done
+#00610 2026-12-02T04:04:58+00:00 checkpoint rain unit TT_2012_05
+rain: 255/350 units done
+#00611 2026-12-02T04:04:58+00:00 checkpoint rain unit TT_2012_06
+rain: 256/350 units done
+#00612 2026-12-02T04:05:02+00:00 checkpoint rain unit TT_2012_09
+rain: 257/350 units done
+#00613 2026-12-02T04:05:03+00:00 checkpoint rain unit TT_2012_08
+rain: 258/350 units done
+#00614 2026-12-02T04:05:04+00:00 checkpoint rain unit TT_2013_04
+rain: 259/350 units done
+#00615 2026-12-02T04:05:08+00:00 checkpoint rain unit TT_2012_10
+rain: 260/350 units done
+#00616 2026-12-02T04:05:08+00:00 checkpoint rain unit TT_2013_06
+rain: 261/350 units done
+#00617 2026-12-02T04:05:08+00:00 checkpoint rain unit TT_2013_07
+rain: 262/350 units done
+#00618 2026-12-02T04:05:08+00:00 checkpoint rain unit TT_2013_05
+rain: 263/350 units done
+#00619 2026-12-02T04:05:13+00:00 checkpoint rain unit TT_2013_10
+rain: 264/350 units done
+#00620 2026-12-02T04:05:14+00:00 checkpoint rain unit TT_2013_09
+rain: 265/350 units done
+#00621 2026-12-02T04:05:15+00:00 checkpoint rain unit TT_2013_08
+rain: 266/350 units done
+#00622 2026-12-02T04:05:16+00:00 checkpoint rain unit TT_2014_04
+rain: 267/350 units done
+#00623 2026-12-02T04:05:20+00:00 checkpoint rain unit TT_2014_08
+rain: 268/350 units done
+#00624 2026-12-02T04:05:21+00:00 checkpoint rain unit TT_2014_07
+rain: 269/350 units done
+#00625 2026-12-02T04:05:22+00:00 checkpoint rain unit TT_2014_05
+rain: 270/350 units done
+#00626 2026-12-02T04:05:22+00:00 checkpoint rain unit TT_2014_06
+rain: 271/350 units done
+#00627 2026-12-02T04:05:26+00:00 checkpoint rain unit TT_2014_10
+rain: 272/350 units done
+#00628 2026-12-02T04:05:26+00:00 checkpoint rain unit TT_2014_09
+rain: 273/350 units done
+#00629 2026-12-02T04:05:27+00:00 checkpoint rain unit TT_2015_04
+rain: 274/350 units done
+#00630 2026-12-02T04:05:31+00:00 checkpoint rain unit TT_2015_05
+rain: 275/350 units done
+#00631 2026-12-02T04:05:31+00:00 checkpoint rain unit TT_2015_06
+rain: 276/350 units done
+#00632 2026-12-02T04:05:32+00:00 checkpoint rain unit TT_2015_07
+rain: 277/350 units done
+#00633 2026-12-02T04:05:33+00:00 checkpoint rain unit TT_2015_08
+rain: 278/350 units done
+#00634 2026-12-02T04:05:36+00:00 checkpoint rain unit TT_2015_09
+rain: 279/350 units done
+#00635 2026-12-02T04:05:37+00:00 checkpoint rain unit TT_2016_04
+rain: 280/350 units done
+#00636 2026-12-02T04:05:41+00:00 checkpoint rain unit TT_2015_10
+rain: 281/350 units done
+#00637 2026-12-02T04:05:41+00:00 checkpoint rain unit TT_2016_06
+rain: 282/350 units done
+#00638 2026-12-02T04:05:43+00:00 checkpoint rain unit TT_2016_05
+rain: 283/350 units done
+#00639 2026-12-02T04:05:43+00:00 checkpoint rain unit TT_2016_07
+rain: 284/350 units done
+#00640 2026-12-02T04:05:46+00:00 checkpoint rain unit TT_2016_08
+rain: 285/350 units done
+#00641 2026-12-02T04:05:48+00:00 checkpoint rain unit TT_2017_04
+rain: 286/350 units done
+#00642 2026-12-02T04:05:48+00:00 checkpoint rain unit TT_2016_10
+rain: 287/350 units done
+#00643 2026-12-02T04:05:49+00:00 checkpoint rain unit TT_2016_09
+rain: 288/350 units done
+#00644 2026-12-02T04:05:51+00:00 checkpoint rain unit TT_2017_05
+rain: 289/350 units done
+#00645 2026-12-02T04:05:52+00:00 checkpoint rain unit TT_2017_08
+rain: 290/350 units done
+#00646 2026-12-02T04:05:57+00:00 checkpoint rain unit TT_2017_07
+rain: 291/350 units done
+#00647 2026-12-02T04:05:57+00:00 checkpoint rain unit TT_2017_06
+rain: 292/350 units done
+#00648 2026-12-02T04:05:57+00:00 checkpoint rain unit TT_2017_09
+rain: 293/350 units done
+#00649 2026-12-02T04:06:03+00:00 checkpoint rain unit TT_2018_04
+rain: 294/350 units done
+#00650 2026-12-02T04:06:03+00:00 checkpoint rain unit TT_2018_06
+rain: 295/350 units done
+#00651 2026-12-02T04:06:03+00:00 checkpoint rain unit TT_2017_10
+rain: 296/350 units done
+#00652 2026-12-02T04:06:07+00:00 checkpoint rain unit TT_2018_05
+rain: 297/350 units done
+#00653 2026-12-02T04:06:08+00:00 checkpoint rain unit TT_2018_07
+rain: 298/350 units done
+#00654 2026-12-02T04:06:08+00:00 checkpoint rain unit TT_2018_09
+rain: 299/350 units done
+#00655 2026-12-02T04:06:09+00:00 checkpoint rain unit TT_2018_08
+rain: 300/350 units done
+#00656 2026-12-02T04:06:13+00:00 checkpoint rain unit TT_2019_06
+rain: 301/350 units done
+#00657 2026-12-02T04:06:14+00:00 checkpoint rain unit TT_2018_10
+rain: 302/350 units done
+#00658 2026-12-02T04:06:17+00:00 checkpoint rain unit TT_2019_04
+rain: 303/350 units done
+#00659 2026-12-02T04:06:17+00:00 checkpoint rain unit TT_2019_05
+rain: 304/350 units done
+#00660 2026-12-02T04:06:18+00:00 checkpoint rain unit TT_2019_07
+rain: 305/350 units done
+#00661 2026-12-02T04:06:19+00:00 checkpoint rain unit TT_2019_08
+rain: 306/350 units done
+#00662 2026-12-02T04:06:22+00:00 checkpoint rain unit TT_2019_09
+rain: 307/350 units done
+#00663 2026-12-02T04:06:22+00:00 checkpoint rain unit TT_2019_10
+rain: 308/350 units done
+#00664 2026-12-02T04:06:23+00:00 checkpoint rain unit TT_2020_04
+rain: 309/350 units done
+#00665 2026-12-02T04:06:25+00:00 checkpoint rain unit TT_2020_05
+rain: 310/350 units done
+#00666 2026-12-02T04:06:26+00:00 checkpoint rain unit TT_2020_06
+rain: 311/350 units done
+#00667 2026-12-02T04:06:28+00:00 checkpoint rain unit TT_2020_08
+rain: 312/350 units done
+#00668 2026-12-02T04:06:29+00:00 checkpoint rain unit TT_2020_07
+rain: 313/350 units done
+#00669 2026-12-02T04:06:30+00:00 checkpoint rain unit TT_2020_09
+rain: 314/350 units done
+#00670 2026-12-02T04:06:35+00:00 checkpoint rain unit TT_2021_04
+rain: 315/350 units done
+#00671 2026-12-02T04:06:35+00:00 checkpoint rain unit TT_2021_06
+rain: 316/350 units done
+#00672 2026-12-02T04:06:38+00:00 checkpoint rain unit TT_2020_10
+rain: 317/350 units done
+#00673 2026-12-02T04:06:39+00:00 checkpoint rain unit TT_2021_05
+rain: 318/350 units done
+#00674 2026-12-02T04:06:39+00:00 checkpoint rain unit TT_2021_07
+rain: 319/350 units done
+#00675 2026-12-02T04:06:39+00:00 checkpoint rain unit TT_2021_08
+rain: 320/350 units done
+2021-09 attempt 1 failed: The read operation timed out
+2021-10 attempt 1 failed: The read operation timed out
+2022-04 attempt 1 failed: The read operation timed out
+2022-05 attempt 1 failed: The read operation timed out
+#00676 2026-12-02T04:16:52+00:00 checkpoint rain unit TT_2022_05
+rain: 321/350 units done
+#00677 2026-12-02T04:16:52+00:00 checkpoint rain unit TT_2021_10
+rain: 322/350 units done
+#00678 2026-12-02T04:16:52+00:00 checkpoint rain unit TT_2022_04
+rain: 323/350 units done
+#00679 2026-12-02T04:16:53+00:00 checkpoint rain unit TT_2021_09
+rain: 324/350 units done
+#00680 2026-12-02T04:16:57+00:00 checkpoint rain unit TT_2022_06
+rain: 325/350 units done
+#00681 2026-12-02T04:16:57+00:00 checkpoint rain unit TT_2022_08
+rain: 326/350 units done
+#00682 2026-12-02T04:16:58+00:00 checkpoint rain unit TT_2022_07
+rain: 327/350 units done
+#00683 2026-12-02T04:17:01+00:00 checkpoint rain unit TT_2022_09
+rain: 328/350 units done
+#00684 2026-12-02T04:17:05+00:00 checkpoint rain unit TT_2022_10
+rain: 329/350 units done
+#00685 2026-12-02T04:17:07+00:00 checkpoint rain unit TT_2023_05
+rain: 330/350 units done
+#00686 2026-12-02T04:17:07+00:00 checkpoint rain unit TT_2023_06
+rain: 331/350 units done
+#00687 2026-12-02T04:17:08+00:00 checkpoint rain unit TT_2023_04
+rain: 332/350 units done
+#00688 2026-12-02T04:17:10+00:00 checkpoint rain unit TT_2023_07
+rain: 333/350 units done
+#00689 2026-12-02T04:17:12+00:00 checkpoint rain unit TT_2023_09
+rain: 334/350 units done
+#00690 2026-12-02T04:17:13+00:00 checkpoint rain unit TT_2023_08
+rain: 335/350 units done
+#00691 2026-12-02T04:17:15+00:00 checkpoint rain unit TT_2023_10
+rain: 336/350 units done
+#00692 2026-12-02T04:17:16+00:00 checkpoint rain unit TT_2024_04
+rain: 337/350 units done
+#00693 2026-12-02T04:17:19+00:00 checkpoint rain unit TT_2024_06
+rain: 338/350 units done
+#00694 2026-12-02T04:17:21+00:00 checkpoint rain unit TT_2024_08
+rain: 339/350 units done
+#00695 2026-12-02T04:17:21+00:00 checkpoint rain unit TT_2024_07
+rain: 340/350 units done
+#00696 2026-12-02T04:17:22+00:00 checkpoint rain unit TT_2024_05
+rain: 341/350 units done
+#00697 2026-12-02T04:17:24+00:00 checkpoint rain unit TT_2024_09
+rain: 342/350 units done
+#00698 2026-12-02T04:17:26+00:00 checkpoint rain unit TT_2025_04
+rain: 343/350 units done
+#00699 2026-12-02T04:17:27+00:00 checkpoint rain unit TT_2025_05
+rain: 344/350 units done
+#00700 2026-12-02T04:17:31+00:00 checkpoint rain unit TT_2025_06
+rain: 345/350 units done
+#00701 2026-12-02T04:17:31+00:00 checkpoint rain unit TT_2024_10
+rain: 346/350 units done
+#00702 2026-12-02T04:17:32+00:00 checkpoint rain unit TT_2025_07
+rain: 347/350 units done
+#00703 2026-12-02T04:17:33+00:00 checkpoint rain unit TT_2025_08
+rain: 348/350 units done
+#00704 2026-12-02T04:17:36+00:00 checkpoint rain unit TT_2025_09
+rain: 349/350 units done
+#00705 2026-12-02T04:17:37+00:00 checkpoint rain unit TT_2025_10
+rain: 350/350 units done
+#00706 2026-12-02T04:17:39+00:00 R1_RAIN PASS: {"new_downloads_daily_match": {"tol_mm": 0.05, "pooled_share": 1.0, "by_file": {"MCC CONFIRM": {"n_days": 2354, "share_within_tol": 1.0, "max_abs_diff_mm": 2.842170943040401e-14}, "TT CONFIRM": {"n_days": 2354, "share_within_tol": 1.0, "max_abs_diff_mm": 2.1316282072803006e-14}, "TT 2010-2023": {"n_days": 2996, "share_within_tol": 1.0, "max_abs_diff_mm": 4.263256414560601e-14}}}, "even_fallback_days": {"CONFIRM": {"n_even": 0, "n_rain_days": 4230, "share": 0.0}, "TRAIN": {"n_even": 0, "n_rain_days": 2643, "share": 0.0}, "SELECT": {"n_even": 0, "n_rain_days": 1482, "share": 0.0}, "EVAL": {"n_even": 1, "n_rain_days": 1158, "share": 0.0008635578583765112}}, "mcc_2010_2023_days_differ_gt_tol": 1326, "site_years_with_missing_or_nan_images": {}}
+#00707 2026-12-02T04:17:39+00:00 checkpoint rain stage_done
+#00708 2026-12-02T04:17:39+00:00 rain done

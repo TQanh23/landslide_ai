@@ -1,0 +1,22 @@
+{
+  "train_run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2012",
+  "select_run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2017",
+  "fits": {
+    "H7": {
+      "names_equal": true,
+      "fit_s": 1.0,
+      "rows": 8800
+    },
+    "R7": {
+      "names_equal": true,
+      "fit_s": 1.0,
+      "rows": 8800
+    }
+  },
+  "causality": {
+    "n_nodes": 3,
+    "n_hours_checked": 60,
+    "n_changed": 0,
+    "changed": []
+  }
+}

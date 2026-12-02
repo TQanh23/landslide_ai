@@ -1,0 +1,131 @@
+{
+  "TRAIN": {
+    "n_runs": 125,
+    "n_cell_episodes": 728,
+    "min_required": 50,
+    "n_distinct_rain_events_site_x_local_date": 272,
+    "n_cells_with_episode": 73,
+    "by_site": {
+      "MCC": 159,
+      "TT": 569
+    },
+    "by_soil_column": [
+      {
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B1",
+        "n": 110
+      },
+      {
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2p_150",
+        "n": 175
+      },
+      {
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2p_300",
+        "n": 91
+      },
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B1",
+        "n": 31
+      },
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_150",
+        "n": 199
+      },
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_300",
+        "n": 87
+      },
+      {
+        "soil": "ROSETTA3_Ks10",
+        "column": "B2p_150",
+        "n": 3
+      },
+      {
+        "soil": "ROSETTA3_Ks10",
+        "column": "B2p_300",
+        "n": 32
+      }
+    ],
+    "by_year": {
+      "2010": 52,
+      "2011": 43,
+      "2012": 185,
+      "2013": 141,
+      "2014": 86,
+      "2015": 96,
+      "2016": 125
+    }
+  },
+  "CONFIRM": {
+    "n_runs": 192,
+    "n_cell_episodes": 1228,
+    "min_required": 50,
+    "n_distinct_rain_events_site_x_local_date": 473,
+    "n_cells_with_episode": 85,
+    "by_site": {
+      "MCC": 251,
+      "TT": 977
+    },
+    "by_soil_column": [
+      {
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B1",
+        "n": 216
+      },
+      {
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2p_150",
+        "n": 285
+      },
+      {
+        "soil": "CARSEL_PARRISH_CL_Ks10",
+        "column": "B2p_300",
+        "n": 117
+      },
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B1",
+        "n": 50
+      },
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_150",
+        "n": 334
+      },
+      {
+        "soil": "ROSETTA3_Ks1",
+        "column": "B2p_300",
+        "n": 155
+      },
+      {
+        "soil": "ROSETTA3_Ks10",
+        "column": "B2p_150",
+        "n": 4
+      },
+      {
+        "soil": "ROSETTA3_Ks10",
+        "column": "B2p_300",
+        "n": 67
+      }
+    ],
+    "by_year": {
+      "2001": 72,
+      "2002": 79,
+      "2003": 111,
+      "2004": 76,
+      "2005": 104,
+      "2006": 130,
+      "2007": 90,
+      "2008": 206,
+      "2009": 65,
+      "2024": 166,
+      "2025": 129
+    }
+  },
+  "status": "OK"
+}

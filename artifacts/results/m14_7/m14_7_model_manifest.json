@@ -1,0 +1,190 @@
+{
+  "training_table": {
+    "path": "results/m14_7/m14_7_train_table.parquet",
+    "sha256": "44d0d1fc93f852fe4cd4f5811726733a285cb348770e951caf8744d5dab5eb50",
+    "rows": 2750000,
+    "f24_positive_share": 0.01736909090909091,
+    "predictor_columns": [
+      "x_20",
+      "x_40",
+      "x_60",
+      "d7_20",
+      "d7_40",
+      "d7_60",
+      "d30_20",
+      "d30_40",
+      "d30_60",
+      "r3_20",
+      "r3_40",
+      "r3_60",
+      "r24_20",
+      "r24_40",
+      "r24_60",
+      "valid24_20",
+      "valid24_40",
+      "valid24_60",
+      "rain_1h",
+      "rain_24h",
+      "rain_72h"
+    ],
+    "label": "f24 (soft) -> weights with m14_5 duplicate()"
+  },
+  "libraries": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "joblib": "1.5.3"
+  },
+  "tau_selection": "SELECT (m14_7 rain), plan section 3; set by the select stage",
+  "models": {
+    "H7": {
+      "files": [
+        {
+          "path": "models/H7_s17.joblib",
+          "seed": 17,
+          "sha256": "67dca9016af97f55a4f9d9ce9b0e20ce581fc9e99557ffd02d21e052e99dcc94"
+        },
+        {
+          "path": "models/H7_s29.joblib",
+          "seed": 29,
+          "sha256": "93aaa6078a582f2e26fe8c11b3ce68f84a73802a81ffd2ffc39259a16af8e7c7"
+        },
+        {
+          "path": "models/H7_s41.joblib",
+          "seed": 41,
+          "sha256": "655738c0dcf30a8a9bef96ba0259945cdc308361c1802a06cade8f6e7eeef798"
+        },
+        {
+          "path": "models/H7_s53.joblib",
+          "seed": 53,
+          "sha256": "de8405242a23408614d56a204841762e0dddf0b9925e122cfb5affbc499d7410"
+        },
+        {
+          "path": "models/H7_s67.joblib",
+          "seed": 67,
+          "sha256": "0394097ba73008013d844c9c16814fe457294adc0257f3fef4452c4fdf3bebfd"
+        }
+      ],
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "feature_names_in_equal": true,
+      "seeds": [
+        17,
+        29,
+        41,
+        53,
+        67
+      ],
+      "label": "f24",
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0,
+        "max_features": 0.8,
+        "early_stopping": false
+      },
+      "train_rows": "all TRAIN",
+      "score": "mean probability of the seeds",
+      "tau": {
+        "Q14_7a": {
+          "tau_i": 38,
+          "tau": 0.0376939097538836,
+          "h": 0,
+          "E_12": 0.1286153846153846,
+          "D": 0.43815384615384617,
+          "FA": 0.3668478260869565,
+          "H": 0.9252717391304347
+        },
+        "Q14_7b": {
+          "tau_i": 38,
+          "tau": 0.0376939097538836
+        }
+      }
+    },
+    "R7": {
+      "files": [
+        {
+          "path": "models/R7_s17.joblib",
+          "seed": 17,
+          "sha256": "b6997766a87ddcf59057d543310439ff69a924ee26f995902a7c7febe1bd60ab"
+        }
+      ],
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "feature_names_in_equal": true,
+      "seeds": [
+        17
+      ],
+      "label": "f24",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 100,
+        "max_features": "sqrt",
+        "max_samples": 0.5,
+        "n_jobs": -1
+      },
+      "train_rows": "all TRAIN",
+      "score": "mean probability of the seeds",
+      "tau": {
+        "Q14_7a": {
+          "tau_i": 36,
+          "tau": 0.02758531617629184,
+          "h": 0,
+          "E_12": 0.2196923076923077,
+          "D": 0.5089230769230769,
+          "FA": 0.3668478260869565,
+          "H": 1.341032608695652
+        },
+        "Q14_7b": {
+          "tau_i": 36,
+          "tau": 0.02758531617629184
+        }
+      }
+    }
+  },
+  "selected_sha256": "0eba2299e54ffc5f70765fbcfaacf9b05dfb5b204de27a55f7bb5ebf742f3df8"
+}
