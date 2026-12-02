@@ -1,0 +1,114 @@
+{
+  "task": "m14_8",
+  "gates": {
+    "G1_SELECT_WSR": {
+      "gate_id": "G1_SELECT_WSR",
+      "status": "PASS",
+      "observed": {
+        "equal_to_m14_7_wsr_select": {
+          "E_12": true,
+          "D": true,
+          "FA": true,
+          "H": true
+        }
+      }
+    },
+    "G2_MODELS": {
+      "gate_id": "G2_MODELS",
+      "status": "PASS",
+      "observed": {
+        "sha256_equal_manifest": true,
+        "names_equal_21": {
+          "H7": true,
+          "R7": true
+        },
+        "files": [
+          "models/H7_s17.joblib",
+          "models/H7_s29.joblib",
+          "models/H7_s41.joblib",
+          "models/H7_s53.joblib",
+          "models/H7_s67.joblib",
+          "models/R7_s17.joblib"
+        ]
+      }
+    },
+    "G4_CAUSAL": {
+      "gate_id": "G4_CAUSAL",
+      "status": "PASS",
+      "observed": {
+        "features": {
+          "n_nodes": 3,
+          "n_hours_checked": 60,
+          "n_changed": 0,
+          "changed": []
+        },
+        "rain_6h": {
+          "n_hours_checked": 60,
+          "n_changed": 0,
+          "changed": []
+        },
+        "nodes": [
+          [
+            "MCC_ROSETTA3_Ks1_B2p_300_ET0_2003",
+            3
+          ],
+          [
+            "TT_ROSETTA3_Ks1_B2p_300_ET0_2006",
+            4
+          ],
+          [
+            "TT_ROSETTA3_Ks10_B2p_300_ET0_2008",
+            0
+          ]
+        ]
+      }
+    },
+    "G3_SELECTED_BEFORE_CONFIRM": {
+      "gate_id": "G3_SELECTED_BEFORE_CONFIRM",
+      "status": "PASS",
+      "observed": {
+        "selected_seq": 77,
+        "confirm_build_seq": 85
+      }
+    },
+    "G1_REPRODUCE": {
+      "gate_id": "G1_REPRODUCE",
+      "status": "PASS",
+      "observed": {
+        "n_runs": 192,
+        "detectors": [
+          "WSR_k1_r80",
+          "H7",
+          "R7"
+        ],
+        "compared": [
+          "mode",
+          "node_k",
+          "soil",
+          "column",
+          "z_cm",
+          "c_kpa",
+          "phi_deg",
+          "beta_q",
+          "n_ep",
+          "n_det",
+          "n_false",
+          "n_days",
+          "n_early6",
+          "n_early12",
+          "n_early24",
+          "on_bins"
+        ]
+      }
+    },
+    "G5_PYTEST": {
+      "gate_id": "G5_PYTEST",
+      "status": "PASS",
+      "observed": {
+        "target": "tests/temporal",
+        "returncode": 0,
+        "summary": "37 passed in 4.36s"
+      }
+    }
+  }
+}
