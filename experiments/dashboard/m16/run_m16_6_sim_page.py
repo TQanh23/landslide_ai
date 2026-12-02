@@ -152,7 +152,7 @@ def pytest_dirs():
         xml = os.path.join(OUT, f"{P}pytest_{d.split('/')[-1]}.xml")
         r = subprocess.run([sys.executable, "-X", "faulthandler", "-m", "pytest", d, "-q", "-rf", "-p",
                             "no:cacheprovider", f"--junitxml={xml}"], capture_output=True, text=True,
-                           env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+                           encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         lines = r.stdout.strip().splitlines() or [""]
         c = M162.junit_cases(xml) if os.path.exists(xml) else []
         cases += [{**x, "dir": d} for x in c]
