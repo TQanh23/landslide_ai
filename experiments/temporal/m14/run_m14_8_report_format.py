@@ -533,8 +533,143 @@ def summaries(rs, spec, sel):
 
 
 # ----------------------------------------------------------------------------- report, mirror
+LABEL = {WSR: "WSR", "H7": "H7 sớm", "H7C": "H7 cao", "R7": "R7 sớm", "R7C": "R7 cao", "RAIN6": "Mưa 6 h",
+         "RAIN24": "Mưa 24 h", "RAIN72": "Mưa 72 h", "M60": "Độ ẩm 60 cm"}
+UNIT = {"RAIN6": "mm", "RAIN24": "mm", "RAIN72": "mm", "M60": "%"}
+
+
+def report_text():
+    vn, md = M6.vn, M6.md_table
+    sel, v, g = read_json("selected.json"), read_json("verdict.json"), gates()
+    v7 = M7.read_json("verdict.json")
+    ev = pd.read_csv(path("event_table.csv"))
+    sm = pd.read_csv(path("sample_table.csv"))
+    dl = pd.read_csv(path("delta_rules.csv"))
+    best = sel["best_rule"]
+    E = ev[ev["mode"] == "measured"].set_index("detector")
+    cols = [d for d in (WSR, "H7", "H7C", "R7", "R7C", best) if d in E.index]
+
+    def thr(d):
+        if d == WSR:
+            return "κ = 1, r = 80"
+        if d in RULES:
+            return f"≥ {vn(sel['rules'][d]['tau'], 1)} {UNIT[d]}"
+        m, lv = (d[:2], "high") if d.endswith("C") else (d, "early")
+        return f"p ≥ {vn(sel[lv][m]['tau'], 4)}"
+
+    def samp(mode, H, d, k):
+        s = sm[(sm["mode"] == mode) & (sm["H_h"] == H)]
+        if k in ("AUROC", "PR_AUC"):
+            col = {"H7": "p_H7", "H7C": "p_H7", "R7": "p_R7", "R7C": "p_R7"}.get(d, d)
+            x = s[(s["kind"] == "score") & (s["name"] == col)]
+        else:
+            x = s[(s["kind"] == "alarm") & (s["name"] == d)]
+        return "—" if x.empty or pd.isna(x[k].iloc[0]) else vn(float(x[k].iloc[0]), 3)
+
+    def ev_rows(E_, ds, mode):
+        return [["Ngưỡng", *(thr(d) for d in ds)],
+                ["Event Recall (D)", *(f"{vn(E_.loc[d, 'D'], 3)}" for d in ds)],
+                ["E_12 (báo trước ≥ 12 h)", *(vn(E_.loc[d, "E_12"], 3) for d in ds)],
+                ["Lead trung vị (p10–p90), h", *(f"{vn(E_.loc[d, 'lead_median_h'], 1)} ({vn(E_.loc[d, 'lead_p10_h'], 1)}–"
+                                                 f"{vn(E_.loc[d, 'lead_p90_h'], 1)})" for d in ds)],
+                ["FA / 30 ngày", *(vn(E_.loc[d, "FA"]) for d in ds)],
+                ["H / 30 ngày (giờ bật)", *(vn(E_.loc[d, "H"], 1) for d in ds)],
+                ["Nút-mùa ổn định bị báo nhầm", *(vn(100 * E_.loc[d, "stable_false_share"], 1) + " %" for d in ds)]]
+
+    def samp_rows(mode, H, ds):
+        return [[f"{n} (H = {H} h)", *(samp(mode, H, d, k) for d in ds)] for n, k in (
+            ("AUROC", "AUROC"), ("PR-AUC", "PR_AUC"), ("Precision", "precision"), ("Recall", "recall"), ("F1", "F1"))]
+
+    head = ["Chỉ tiêu", *(LABEL[d] + (" (B*)" if d == best else "") for d in cols)]
+    main = md(head, ev_rows(E, cols, "measured") + samp_rows("measured", H_MAIN, cols))
+    sub_h = md(head, samp_rows("measured", 6, cols) + samp_rows("measured", 24, cols))
+    N = ev[ev["mode"] == "noiseless"].set_index("detector")
+    sub_nl = md(head, ev_rows(N, cols, "noiseless") + samp_rows("noiseless", H_MAIN, cols))
+    rl = [r for r in RULES if r in E.index]
+    sub_rules = md(["Chỉ tiêu", *(LABEL[r] for r in rl)], ev_rows(E, rl, "measured") + samp_rows("measured", H_MAIN, rl))
+    nocand = [LABEL[r] for r, x in sel["rules"].items() if x == "NO_CANDIDATE"]
+    s12 = sm[(sm["mode"] == "measured") & (sm["H_h"] == H_MAIN) & (sm["kind"] == "score")].set_index("name")
+    auc_rules = ", ".join(f"{LABEL[r]} {vn(s12.loc[r, 'AUROC'], 3)}" for r in RULES)
+    sel_rows = [[LABEL[r], "không có ứng viên" if x == "NO_CANDIDATE" else f"{vn(x['tau'], 2)} {UNIT[r]}",
+                 *(("—",) * 4 if x == "NO_CANDIDATE" else (vn(x["E_12"], 3), vn(x["D"], 3), vn(x["FA"]), vn(x["H"], 1)))]
+                for r, x in sel["rules"].items()]
+    sel_rows += [[f"{LABEL[n + 'C']} (sớm: τ {vn(sel['early'][n]['tau'], 4)})",
+                  "không có ứng viên" if x == "NO_CANDIDATE" else f"τ = {vn(x['tau'], 4)}",
+                  *(("—",) * 4 if x == "NO_CANDIDATE" else (vn(x["E_12"], 3), vn(x["D"], 3), vn(x["FA"]), vn(x["H"], 1)))]
+                 for n, x in sel["high"].items()]
+    sel_tab = md(["Bộ báo", "Ngưỡng chọn", "E_12", "D", "FA", "H"], sel_rows)
+    q = v["Q14_8a"]
+    if "label" in q:
+        qtxt = f"**Q14_8a: `{q['label']}`** (không luật nào có ứng viên trên SELECT; chỉ có bảng mô tả)."
+        dtab = ""
+    else:
+        qtxt = "**Q14_8a (so với luật một biến tốt nhất B* = " + LABEL[best] + "):** " + "; ".join(
+            f"{LABEL[x]} `{y['label']}` (ΔD = {vn(y['dD'], 3, True)}, KTC 97,5 % theo lần chạy "
+            f"{vn(y['dD_ci_run'][0], 3, True)} … {vn(y['dD_ci_run'][1], 3, True)}; ΔFA = {vn(y['dFA'], 2, True)})"
+            for x, y in q.items()) + "."
+        dtab = md([f"Bộ báo − {LABEL[best]}", "ΔD (KTC theo lần chạy; theo ô)", "ΔE_12 (KTC theo lần chạy)", "ΔFA (KTC theo lần chạy)",
+                   "ΔH"], [[LABEL[r["detector"]],
+                             f"{vn(r['d_D'], 3, True)} ({vn(r['d_D_ci_run_low'], 3, True)} … {vn(r['d_D_ci_run_high'], 3, True)};"
+                             f" {vn(r['d_D_ci_cell_low'], 3, True)} … {vn(r['d_D_ci_cell_high'], 3, True)})",
+                             f"{vn(r['d_E_12'], 3, True)} ({vn(r['d_E_12_ci_run_low'], 3, True)} … {vn(r['d_E_12_ci_run_high'], 3, True)})",
+                             f"{vn(r['d_FA'], 2, True)} ({vn(r['d_FA_ci_run_low'], 2, True)} … {vn(r['d_FA_ci_run_high'], 2, True)})",
+                             vn(r["d_H"], 1, True)] for r in dl.to_dict("records")])
+    beats = [x for x, y in q.items() if isinstance(y, dict) and y.get("label") == "BEATS_RULES"]
+    allowed = ("“" + ", ".join(LABEL[x] for x in beats) + " hơn luật một biến chọn cùng tiêu chí (Event Recall cao hơn, "
+               "báo sai không tăng quá 0,10 / 30 ngày) trên CONFIRM, chuỗi đo, in-silico.”") if beats else ""
+    notb = [LABEL[x] for x, y in q.items() if isinstance(y, dict) and y.get("label") == "NOT_BETTER_THAN_RULES"]
+    gl = ", ".join(f"{k} {x['status']}" for k, x in g.items())
+    return f"""# m14_8 report: kết quả m14_7 theo khuôn bảng của GVHD, luật một biến, mức AI cao
+
+m14_8 trình bày lại m14_7 theo khuôn của GVHD; không huấn luyện mới; verdict m14_7 giữ nguyên (Q14_7a `{v7['Q14_7a']['verdict']}`, Q14_7b `{v7['Q14_7b']['verdict']}`). Mọi bộ báo được chấm lại trên CONFIRM ({v['n_runs']} lần chạy, {v['n_cells_scored']} ô có đợt, 5 nút) bằng đúng code m14_7; đếm của WSR, H7, R7 trùng m14_7 từng giá trị (G1). {STATEMENT}
+
+{qtxt} Dự đoán ghi trước: WSR và R7 sớm `BEATS_RULES`, H7 sớm không chắc.
+
+## Ngưỡng chọn trên SELECT (trước khi chấm CONFIRM, G3)
+
+Luật: θ trong 60 phân vị TRAIN, quy tắc a của m14_7 (FA ≤ FA_WSR = {vn(sel['fa_ref'])}, H ≤ H_WSR + 2 = {vn(sel['h_ref'], 1)} giờ / 30 ngày, tối đa E_12). Mức cao: lưới τ m14_7, FA ≤ FA_WSR / 2, cùng biên H, tối đa D, τ ≥ τ sớm. Luật tốt nhất B* = **{LABEL[best] if best else 'không có'}**{(' (không có ứng viên: ' + ', '.join(nocand) + ')') if nocand else ''}.
+
+{sel_tab}
+
+## Bảng chính: CONFIRM, chuỗi đo (khuôn của GVHD)
+
+{main}
+
+Theo sự kiện là chính; theo mẫu (H = 12 h, mẫu = lần chạy × ô × nút × giờ, bỏ giờ trong đợt và 12 h cuối mùa) là phụ. Mẫu cùng đợt, cùng lần chạy phụ thuộc nhau nên chỉ số theo mẫu không có KTC và không thay kết luận theo sự kiện. WSR chỉ có trạng thái báo/không nên không có AUROC. AUROC của 4 biến luật (H = 12 h): {auc_rules}.
+
+{dtab}
+
+## Bảng phụ
+
+Theo mẫu, H = 6 và 24 h, chuỗi đo:
+
+{sub_h}
+
+Chuỗi không nhiễu (mô tả):
+
+{sub_nl}
+
+Bốn luật một biến, CONFIRM, chuỗi đo:
+
+{sub_rules}
+
+## Câu được và không được viết
+
+- Được viết: {allowed or '(không bộ báo nào `BEATS_RULES`)'}{(' ' + ', '.join(notb) + ' không hơn luật một biến tốt nhất theo tiêu chí trên.') if notb else ''}
+- Không được viết từ m14_8: "AI hơn WSR". So AI với WSR vẫn theo m14_7. Không được dùng AUROC, F1 theo mẫu thay cho kết luận theo sự kiện.
+
+## Giới hạn
+
+Mọi kết quả là in-silico; sự thật là FS < 1 của HYDRUS, không phải sạt lở thật. CONFIRM là các mùa đã dùng ở m14_6, m14_7. Mức cao được chọn từ lưới SELECT đã thấy (tiêu chí chốt trước khi xem CONFIRM ở τ đó). Luật một biến chỉ là mốc dưới; WSR vẫn là luật chính, AI chỉ chạy song song. Prototype thử nghiệm, không tuyên bố vận hành.
+
+Gate: {gl}. Deviation: `artifacts/decisions/m14_8_deviations.md`.
+"""
+
+
 def stage_report():
-    raise SystemExit("report: written after confirm (see the deviations)")
+    require_gates("G1_SELECT_WSR", "G1_REPRODUCE", "G2_MODELS", "G3_SELECTED_BEFORE_CONFIRM", "G4_CAUSAL", "G5_PYTEST")
+    M1.write_text(path("report.md"), report_text())
+    log("report written")
 
 
 def stage_pytest():

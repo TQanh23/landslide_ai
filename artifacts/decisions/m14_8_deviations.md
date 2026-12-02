@@ -24,3 +24,7 @@ D1–D12 do agent ghi ngày 2026-12-02, trước khi chạy `select`. Chưa qua 
 - **D10. Nút-mùa ổn định.** Đếm trên mọi ô của mỗi lần chạy (không chỉ ô được chấm điểm theo sự kiện): các dòng (lần chạy, ô, nút) có `n_ep` = 0, tỷ lệ có `n_false` ≥ 1. Chuỗi đo là chính, chuỗi không nhiễu là mô tả.
 - **D11. Đầu ra thêm.** `m14_8_theta_grid.json`, `m14_8_select_rules_grid.csv`, `score/{SELECT,CONFIRM}/{run}*.parquet` (đếm, dòng đợt, bảng theo giờ, nhãn), `m14_8_checkpoint.jsonl`. Bước `pytest` đặt gate G5. Code dựng `m14_8_report.md` viết sau `confirm` (chỉ trình bày, không đổi số) và commit trước khi chạy bước `report`.
 - **D12. Môi trường.** Cùng phiên bản m14_7: numpy 2.4.4, pandas 3.0.2, scikit-learn 1.8.0, joblib 1.5.3, pyarrow 25.0.1, Python 3.12.7.
+
+## Sau `select`, trước `confirm`
+
+- **D13. Kết quả `select` (ghi trước khi chấm CONFIRM).** `G1_SELECT_WSR` PASS. `m14_8_selected.json` ghi ở log số 77. Luật (θ, E_12 / D / FA / H trên SELECT): RAIN6 36,89 mm (0,234 / 0,428 / 0,387 / 1,65), RAIN24 60,73 mm (0,203 / 0,477 / 0,306 / 4,61), RAIN72 102,14 mm (0,062 / 0,277 / 0,143 / 5,42), M60 49,0 % (0,090 / 0,135 / 0,346 / 2,24). B* = RAIN6 (E_12 cao nhất; D của nó thấp hơn RAIN24, nhưng plan chọn B* theo E_12). Mức cao: H7-C τ = 0,0602 (tau_i 41; D 0,207, FA 0,159), R7-C τ = 0,0377 (tau_i 38; D 0,422, FA 0,192). Code dựng report (`report_text`, `stage_report`) ghép vào script trong cùng commit này; chỉ đọc CSV/JSON của `confirm`, không tính lại số.
