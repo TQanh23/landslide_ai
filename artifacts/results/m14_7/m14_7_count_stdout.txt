@@ -1,0 +1,3 @@
+#01166 2026-12-02T04:43:14+00:00 count start (truth only, no detector)
+#01167 2026-12-02T04:43:27+00:00 danger episodes by cell: {"TRAIN": 728, "CONFIRM": 1228}
+#01168 2026-12-02T04:43:27+00:00 count done
