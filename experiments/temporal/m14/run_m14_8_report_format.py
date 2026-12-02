@@ -566,7 +566,7 @@ def write_env_config():
     write_json("environment.json", {"python": sys.version, "platform": platform.platform(), "git_head": M5.git(),
                                     "libraries": {p: metadata.version(p) for p in ("numpy", "pandas", "scikit-learn",
                                                                                    "pyarrow", "joblib")},
-                                    "m14_7_environment": M7.read_json("environment.json")["libraries"]})
+                                    "m14_7_environment": M7.read_json("environment.json")["packages"]})
     write_json("experiment_config.json", {
         "plan": PLAN, "plan_sha256_lf": M7.sha_lf(PLAN), "inputs": M7.OUT, "rules": RULES, "q_grid": Q_GRID.tolist(),
         "ai": list(AI), "wsr": WSR, "horizons_h": H_SAMPLE, "h_main": H_MAIN, "ci_percentiles": CI, "dFA_max": DFA_MAX,
