@@ -25,12 +25,13 @@ VIEWS = Path(__file__).resolve().parent / "views"
 PAGES = [st.Page(str(VIEWS / "map.py"), title="Bản đồ", url_path="ban-do", default=True),
          st.Page(str(VIEWS / "node.py"), title="Nút", url_path="nut"),
          st.Page(str(VIEWS / "replay.py"), title="Phát lại TT 10/2017", url_path="phat-lai"),
-         st.Page(str(VIEWS / "about.py"), title="Về hệ thống", url_path="he-thong")]
+         st.Page(str(VIEWS / "about.py"), title="Về hệ thống", url_path="he-thong"),
+         st.Page(str(VIEWS / "simulate.py"), title="Mô phỏng", url_path="mo-phong")]  # m16_6: calls src/ functions
 
 st.set_page_config(page_title="LandslideAI · dashboard thử nghiệm", layout="wide")
 nav = st.navigation(PAGES)
 ui.banner()
-sel = ui.sidebar()
+sel = ui.sidebar() if nav.url_path != "mo-phong" else {"t_end": True}  # m16_6 D4: that page has its own sidebar
 nav.run()
 if st.session_state.get("playing") and not sel["t_end"]:
     time.sleep(0.5)

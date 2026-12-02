@@ -450,8 +450,8 @@ def run_hydrus(params: dict) -> dict:
         for name, tau in r7_selected().items():
             hourly[f"r7_alarm_{name}"] = hourly["p_R7"].to_numpy() >= tau
     mode = "noiseless" if p["node_k"] < 0 else "measured"
-    bins = pd.date_range(hourly["timestamp_utc"].iloc[0] - pd.Timedelta(minutes=10 * (m7.BPH - 1)), periods=len(X),
-                         freq="10min")
+    # bin 0 = season start 00:00 UTC; the hour-end bin of hour k is labelled ts[k] - 10 min (m15_2 hydrus_node)
+    bins = pd.date_range(hourly["timestamp_utc"].iloc[0] - pd.Timedelta(hours=1), periods=len(X), freq="10min")
     sensor = pd.DataFrame({"run": t["name"], "node_k": p["node_k"], "timestamp_utc": bins,
                            "soil_moisture_20cm": X[:, 0], "soil_moisture_40cm": X[:, 1], "soil_moisture_60cm": X[:, 2],
                            "provenance": PROV_SIM, "mode": mode})

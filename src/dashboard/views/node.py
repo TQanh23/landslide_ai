@@ -26,6 +26,7 @@ model = None
 if data.model_available() and sel["scenario"] == data.SHADOW_SCENARIO:
     if "node_shadow" not in st.session_state:
         st.session_state["node_shadow"] = st.query_params.get("hgb") == "1"
+    st.caption("HGB (H5) là mô hình đã biết hưởng lợi từ rò rỉ mưa (m14_6 D17): mưa ngày chia đều lộ tổng ngày ở giờ 0 UTC.")  # m16_6
     if st.toggle("Hiện HGB chạy song song", key="node_shadow",
                  help="Tầng so sánh, không dùng cho mức hiển thị; WSR là luật chính."):
         model = data.model_scores(sel["scenario"], sel["node"])
