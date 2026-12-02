@@ -615,15 +615,25 @@ def report_text():
                              f"{vn(r['d_FA'], 2, True)} ({vn(r['d_FA_ci_run_low'], 2, True)} … {vn(r['d_FA_ci_run_high'], 2, True)})",
                              vn(r["d_H"], 1, True)] for r in dl.to_dict("records")])
     beats = [x for x, y in q.items() if isinstance(y, dict) and y.get("label") == "BEATS_RULES"]
-    allowed = ("“" + ", ".join(LABEL[x] for x in beats) + " hơn luật một biến chọn cùng tiêu chí (Event Recall cao hơn, "
+    allowed = ("“Bộ báo " + ", ".join(LABEL[x] for x in beats) + " vượt luật một biến chọn cùng tiêu chí (Event Recall cao hơn, "
                "báo sai không tăng quá 0,10 / 30 ngày) trên CONFIRM, chuỗi đo, in-silico.”") if beats else ""
     notb = [LABEL[x] for x, y in q.items() if isinstance(y, dict) and y.get("label") == "NOT_BETTER_THAN_RULES"]
     gl = ", ".join(f"{k} {x['status']}" for k, x in g.items())
+    prev = sm[(sm["mode"] == "measured") & (sm["H_h"] == H_MAIN)].iloc[0]
+    alt = max((r for r in rl if r != best), key=lambda r: E.loc[r, "D"], default=None)
+    read = (f"**Cách đọc.** B* là luật có E_12 SELECT cao nhất (plan mục 2), không phải luật tốt nhất trên CONFIRM. "
+            + (f"Trên CONFIRM, {LABEL[alt]} (không được chọn) có D {vn(E.loc[alt, 'D'], 3)}, E_12 {vn(E.loc[alt, 'E_12'], 3)}, "
+               f"FA {vn(E.loc[alt, 'FA'])}, so với WSR D {vn(E.loc[WSR, 'D'], 3)}, FA {vn(E.loc[WSR, 'FA'])}; con số này chỉ "
+               f"mô tả, không đổi nhãn. " if alt is not None and E.loc[alt, "D"] > E.loc[best, "D"] else "")
+            + f"Tỷ lệ mẫu dương rất nhỏ ({vn(100 * prev['prevalence'], 3)} % ở H = {H_MAIN} h, {int(prev['n_positive'])} / "
+            f"{int(prev['n_samples'])} mẫu theo ô) nên PR-AUC, Precision, F1 theo mẫu đều thấp với mọi bộ báo.")
     return f"""# m14_8 report: kết quả m14_7 theo khuôn bảng của GVHD, luật một biến, mức AI cao
 
 m14_8 trình bày lại m14_7 theo khuôn của GVHD; không huấn luyện mới; verdict m14_7 giữ nguyên (Q14_7a `{v7['Q14_7a']['verdict']}`, Q14_7b `{v7['Q14_7b']['verdict']}`). Mọi bộ báo được chấm lại trên CONFIRM ({v['n_runs']} lần chạy, {v['n_cells_scored']} ô có đợt, 5 nút) bằng đúng code m14_7; đếm của WSR, H7, R7 trùng m14_7 từng giá trị (G1). {STATEMENT}
 
 {qtxt} Dự đoán ghi trước: WSR và R7 sớm `BEATS_RULES`, H7 sớm không chắc.
+
+{read}
 
 ## Ngưỡng chọn trên SELECT (trước khi chấm CONFIRM, G3)
 
