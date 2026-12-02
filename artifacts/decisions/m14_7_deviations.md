@@ -57,3 +57,10 @@ D1–D11 do agent ghi ngày 2026-12-01, trước khi chạy bước nào của m
   | `dev` | G1 PASS (147/147 SHA256; scikit-learn 1.8.0; m14_5 trên EVAL trùng, ≤ 4e−15; bootstrap trùng `m14_5_paired.csv`; `start_hours` trùng hậu kiểm m14_6). G3 PASS (2250 seed không trùng; 1550 so được với bảng cũ, 0 khác). G4 PASS (21 tên; nhân quả 60 giờ, 0 thay đổi; file đơn vị = `Scorer6` chạy thẳng; fit thử H7, R7 mỗi cái 1 s trên 8800 dòng) |
 
   - Kiểm đường code (D11) chạy trọn một lần sau `dev`: 6 lần chạy TRAIN, SELECT 2017 để chọn τ, SELECT 2019/2021/2023 đổi nhãn CONFIRM (bỏ một lần chạy để có tầng không đều, một chuỗi cắt ở giờ 3836), HGB 40 vòng, RF 16 cây, seed nút 170000+. Ngắt có chủ ý ở `train` (sau 2/7 đơn vị), `select` (5/18), `confirm` (7/53); mỗi lần chạy tiếp bỏ qua đúng các đơn vị đã xong và đi hết `report`. Không lỗi; không sửa code sau lần kiểm này. Agent đã thấy các chỉ số của lần kiểm này (chỉ SELECT, mô hình nhỏ); kết quả bỏ đi.
+- **D15. Kết quả `train` và `select` (mỗi bước một lần khởi động), ghi trước `confirm`.**
+  - `train`: bảng TRAIN 2 750 000 dòng (125 lần chạy, 1,74 % dòng f24 > 0); H7 5 seed 27–47 s mỗi seed; R7 1017 s. Mọi mô hình có đủ 21 tên đặc trưng.
+  - `select` (72 lần chạy SELECT, chuỗi đo): WSR E_12 0,155, D 0,446, FA 0,395, H 5,10 giờ / 30 ngày.
+    - H7: τ = 0,0376939 (i = 38), E_12 0,129, D 0,438, FA 0,367, H 0,93 (22 τ đạt ràng buộc).
+    - R7: τ = 0,0275853 (i = 36), E_12 0,220, D 0,509, FA 0,367, H 1,34 (24 τ đạt ràng buộc).
+    - Quy tắc Q14_7b (m14_5) chọn cùng τ, nên `H7b` trùng H7 (D10).
+  - SHA256 `m14_7_selected.json`: `0eba2299e54ffc5f70765fbcfaacf9b05dfb5b204de27a55f7bb5ebf742f3df8`; số thứ tự log 1266.
