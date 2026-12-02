@@ -265,7 +265,8 @@ def imerg_month(ee, lat, lon, y, m):
     col = ee.ImageCollection(EE_COLLECTION).filterBounds(roi).filterDate(a, b).select("precipitation")
 
     def feat(im):
-        r = im.reduceRegion(reducer=ee.Reducer.mean(), geometry=roi, scale=11132, maxPixels=1e13)
+        # crs: the grid of crawl's daily sum image (EPSG:4326), not the native IMERG grid (D12, D13)
+        r = im.reduceRegion(reducer=ee.Reducer.mean(), geometry=roi, crs="EPSG:4326", scale=11132, maxPixels=1e13)
         return ee.Feature(None, {"t_ms": im.date().millis(), "mm_h": r.get("precipitation")})
 
     fc = ee.FeatureCollection(col.map(feat))
