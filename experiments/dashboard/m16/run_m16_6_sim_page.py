@@ -171,10 +171,48 @@ def from_cases(gid, cases, cls):
                          "source": f"tests/dashboard/test_simulate.py {cls}"}}
 
 
+def sim_screens(out_dir, first):
+    """The two modes of Mô phỏng (D17): same server and readiness helpers as m16_2; the viewport picture at scale 2,
+    the full-height picture at scale 1 (Chromium could not capture this long page at 1440 x 6000 x 2)."""
+    from playwright.sync_api import sync_playwright
+    shots = os.path.join(out_dir, "screens")
+    port = M162.free_port()
+    proc = M162.start_server(port)
+    rows = []
+    try:
+        with sync_playwright() as pw:
+            br = pw.chromium.launch()
+            for i, (name, url, sel) in enumerate(SIM_PAGES):
+                for full in (False, True):
+                    ctx = br.new_context(viewport=M162.VIEW, device_scale_factor=1 if full else 2)
+                    page = ctx.new_page()
+                    t0 = time.perf_counter()
+                    page.goto(f"http://localhost:{port}/{url}")
+                    M162.wait_ready(page, sel)
+                    dt = time.perf_counter() - t0
+                    page.wait_for_timeout(1500)
+                    if full:
+                        h = page.evaluate("() => Math.max(...[...document.querySelectorAll('[data-testid=stMain], "
+                                          "[data-testid=stMainBlockContainer]')].map(e => e.scrollHeight), 900)")
+                        page.set_viewport_size({"width": M162.VIEW["width"], "height": min(int(h) + 80, 6000)})
+                        page.wait_for_timeout(1500)
+                    page.screenshot(path=os.path.join(shots, f"{P}{first + i:02d}_{name}{'_full' if full else ''}.png"))
+                    if not full:
+                        rows.append({"order": first + i, "page": name, "url": f"/{url}", "seconds_to_chart": round(dt, 2),
+                                     "timed_gate": False, "cold_cache": False, "limit_s": M162.LIMIT_S,
+                                     "pass": dt <= M162.LIMIT_S})
+                        log(f"page {name}: {dt:.2f} s")
+                    ctx.close()
+            br.close()
+    finally:
+        proc.terminate()
+        proc.wait(timeout=30)
+    return rows
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     M162.P = P  # screenshot names m16_6_NN_<page>.png
-    M162.EXTRA = M162.EXTRA + SIM_PAGES
     plan_sha = {PLAN: sha_lf(PLAN), A1: sha_lf(A1)}
     dev_commit = git("log", "-1", "--format=%h", "--", DEV) or "uncommitted"
     dirty = git("status", "--porcelain", "--", "src", "tests", "experiments/dashboard", "config")
@@ -194,6 +232,7 @@ def main():
     gates.append(gate_g3())
     log(f"G3 {gates[-1]['status']}: {gates[-1]['observed']}")
     rows, external, seq = M162.screens(OUT)
+    rows += sim_screens(OUT, len(M162.TIMED + M162.EXTRA) + 1)
     pd.DataFrame(rows).to_csv(os.path.join(OUT, P + "page_timing.csv"), index=False, lineterminator="\n")
     shots = sorted(os.listdir(os.path.join(OUT, "screens")))
     seq_t = mark("pytest start")
@@ -202,7 +241,7 @@ def main():
     golden = [c for c in cases if "m13_1" in c["classname"]]
     ok2 = (all(r["completed"] and r["returncode"] == 0 for r in runs) and all(c["pass"] for c in cases)
            and sm.returncode == 0 and golden and all(c["pass"] for c in golden)
-           and len(shots) == 2 * len(M162.TIMED + M162.EXTRA))
+           and len(shots) == 2 * len(M162.TIMED + M162.EXTRA + SIM_PAGES))
     gates.append({"gate_id": "G2_NO_EFFECT", "status": "PASS" if ok2 else "FAIL",
                   "observed": {"pytest": runs, "n_tests": len(cases), "n_pass": sum(c["pass"] for c in cases),
                                "n_skipped": sum(c["skipped"] for c in cases),
