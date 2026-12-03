@@ -1,0 +1,157 @@
+{
+  "task": "m14_9",
+  "gates": {
+    "G1_MODELS": {
+      "gate_id": "G1_MODELS",
+      "status": "PASS",
+      "observed": {
+        "A1": {
+          "files": {
+            "results/m14_5\\models/HGB_s17.joblib": {
+              "manifest": "364e398052263c27275ad0aaf7597163326a8de97f5f55a39fe9c9e248e3311f",
+              "got": "364e398052263c27275ad0aaf7597163326a8de97f5f55a39fe9c9e248e3311f",
+              "match": true
+            },
+            "results/m14_5\\models/HGB_s29.joblib": {
+              "manifest": "07b70e16eccec2e63fcd5ccde79749fd38f4a10ca04423c8fdf1dc2e4c369e63",
+              "got": "07b70e16eccec2e63fcd5ccde79749fd38f4a10ca04423c8fdf1dc2e4c369e63",
+              "match": true
+            },
+            "results/m14_5\\models/HGB_s41.joblib": {
+              "manifest": "bd426f3d2bc2d67e7ea738aefee4a09b025b34e5c06de25845002e42d86d5172",
+              "got": "bd426f3d2bc2d67e7ea738aefee4a09b025b34e5c06de25845002e42d86d5172",
+              "match": true
+            },
+            "results/m14_5\\models/HGB_s53.joblib": {
+              "manifest": "2ed2905f786f8ddf3ad5fe75a1d461680007b65e5fd9b4851062879e6497ebba",
+              "got": "2ed2905f786f8ddf3ad5fe75a1d461680007b65e5fd9b4851062879e6497ebba",
+              "match": true
+            },
+            "results/m14_5\\models/HGB_s67.joblib": {
+              "manifest": "a5b9305d79658da50e1d52f97633ccb97fed9d46bf635aded5c8b71dfcb67480",
+              "got": "a5b9305d79658da50e1d52f97633ccb97fed9d46bf635aded5c8b71dfcb67480",
+              "match": true
+            }
+          },
+          "manifest_features_equal": true,
+          "tau": 0.006768750009458534
+        },
+        "RF6": {
+          "files": {
+            "results/m14_6\\models/RF_s17.joblib": {
+              "manifest": "4f07d9278f8c8b13238700b9c850c83c5809b0b10859b8ffd4492929e252d546",
+              "got": "4f07d9278f8c8b13238700b9c850c83c5809b0b10859b8ffd4492929e252d546",
+              "match": true
+            }
+          },
+          "manifest_features_equal": true,
+          "tau": 0.007912342618981327
+        },
+        "R7": {
+          "files": {
+            "results/m14_7\\models/R7_s17.joblib": {
+              "manifest": "b6997766a87ddcf59057d543310439ff69a924ee26f995902a7c7febe1bd60ab",
+              "got": "b6997766a87ddcf59057d543310439ff69a924ee26f995902a7c7febe1bd60ab",
+              "match": true
+            }
+          },
+          "manifest_features_equal": true,
+          "tau": 0.02758531617629184
+        },
+        "H7": {
+          "files": {
+            "results/m14_7\\models/H7_s17.joblib": {
+              "manifest": "67dca9016af97f55a4f9d9ce9b0e20ce581fc9e99557ffd02d21e052e99dcc94",
+              "got": "67dca9016af97f55a4f9d9ce9b0e20ce581fc9e99557ffd02d21e052e99dcc94",
+              "match": true
+            },
+            "results/m14_7\\models/H7_s29.joblib": {
+              "manifest": "93aaa6078a582f2e26fe8c11b3ce68f84a73802a81ffd2ffc39259a16af8e7c7",
+              "got": "93aaa6078a582f2e26fe8c11b3ce68f84a73802a81ffd2ffc39259a16af8e7c7",
+              "match": true
+            },
+            "results/m14_7\\models/H7_s41.joblib": {
+              "manifest": "655738c0dcf30a8a9bef96ba0259945cdc308361c1802a06cade8f6e7eeef798",
+              "got": "655738c0dcf30a8a9bef96ba0259945cdc308361c1802a06cade8f6e7eeef798",
+              "match": true
+            },
+            "results/m14_7\\models/H7_s53.joblib": {
+              "manifest": "de8405242a23408614d56a204841762e0dddf0b9925e122cfb5affbc499d7410",
+              "got": "de8405242a23408614d56a204841762e0dddf0b9925e122cfb5affbc499d7410",
+              "match": true
+            },
+            "results/m14_7\\models/H7_s67.joblib": {
+              "manifest": "0394097ba73008013d844c9c16814fe457294adc0257f3fef4452c4fdf3bebfd",
+              "got": "0394097ba73008013d844c9c16814fe457294adc0257f3fef4452c4fdf3bebfd",
+              "match": true
+            }
+          },
+          "manifest_features_equal": true,
+          "tau": 0.0376939097538836
+        },
+        "A1_feature_names_in": true,
+        "RF6_feature_names_in": true,
+        "H7_feature_names_in": true,
+        "R7_feature_names_in": true
+      }
+    },
+    "G2_ONSETS": {
+      "gate_id": "G2_ONSETS",
+      "status": "PASS",
+      "observed": {
+        "per_set": {
+          "A1_0": {
+            "share": 1.0,
+            "n": 397
+          },
+          "A1_other": {
+            "share": 1.0,
+            "n": 474
+          },
+          "H7_all": {
+            "share": 1.0,
+            "n": 822
+          },
+          "R7_all": {
+            "share": 1.0,
+            "n": 1000
+          },
+          "RF6_0": {
+            "share": 1.0,
+            "n": 445
+          },
+          "RF6_other": {
+            "share": 1.0,
+            "n": 438
+          }
+        },
+        "n_fail": 0,
+        "min_share": 0.99
+      }
+    },
+    "G3_ADDITIVITY": {
+      "gate_id": "G3_ADDITIVITY",
+      "status": "PASS",
+      "observed": {
+        "max_abs": 1.9539925233402755e-14,
+        "tol": 1e-06,
+        "rows": 27152,
+        "by_model": {
+          "A1": 1.9539925233402755e-14,
+          "H7": 1.4654943925052066e-14,
+          "R7": 2.2343238370581275e-15,
+          "RF6": 7.646661082105766e-15
+        }
+      }
+    },
+    "G4_TESTS": {
+      "gate_id": "G4_TESTS",
+      "status": "PASS",
+      "observed": {
+        "pytest": "tests/temporal/test_m14_9_shap.py",
+        "summary": "5 passed in 12.54s"
+      }
+    }
+  },
+  "status": "PASS"
+}

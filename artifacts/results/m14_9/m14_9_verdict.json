@@ -1,0 +1,47 @@
+{
+  "Q14_9a": {
+    "verdict": "SHORTCUT_VISIBLE",
+    "s_rain1h": {
+      "A1_0": 0.8777186665225226,
+      "RF6_0": 0.9458445596035233
+    },
+    "flip_rain1h": {
+      "A1_0": 0.9924433249370277,
+      "RF6_0": 0.9865168539325843
+    },
+    "rule": "SHORTCUT_VISIBLE if both models s >= 0.5 and flip >= 0.5; NOT_VISIBLE if both miss both"
+  },
+  "Q14_9b": {
+    "verdict": "CONTRAST_CONFIRMED",
+    "m": 0.8777186665225226,
+    "half_m": 0.4388593332612613,
+    "s_rain1h": {
+      "R7_all": 0.35070976633517903,
+      "H7_all": 0.2084966765739518
+    },
+    "rule": "CONTRAST_CONFIRMED if s_rain1h of R7 and H7 <= min(s A1_0, s RF6_0) / 2"
+  },
+  "prediction_registered": {
+    "Q14_9a": "SHORTCUT_VISIBLE (about 70 %)",
+    "Q14_9b": "CONTRAST_CONFIRMED"
+  },
+  "all_sets": {
+    "s_rain1h": {
+      "A1_0": 0.8777186665225226,
+      "A1_other": 0.20437748947499176,
+      "RF6_0": 0.9458445596035233,
+      "RF6_other": -0.12409904956808379,
+      "R7_all": 0.35070976633517903,
+      "H7_all": 0.2084966765739518
+    },
+    "flip_rain1h": {
+      "A1_0": 0.9924433249370277,
+      "A1_other": 0.0,
+      "RF6_0": 0.9865168539325843,
+      "RF6_other": 0.0,
+      "R7_all": 0.321,
+      "H7_all": 0.3381995133819951
+    }
+  },
+  "statement": "S\u1ef1 th\u1eadt \u1edf \u0111\u00e2y l\u00e0 FS < 1 c\u1ee7a m\u00f4 h\u00ecnh HYDRUS, kh\u00f4ng ph\u1ea3i s\u1ea1t l\u1edf th\u1eadt. SHAP l\u00e0 gi\u1ea3i th\u00edch c\u1ee7a m\u00f4 h\u00ecnh, kh\u00f4ng ph\u1ea3i nguy\u00ean nh\u00e2n v\u1eadt l\u00fd."
+}

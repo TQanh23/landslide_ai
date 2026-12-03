@@ -1,0 +1,127 @@
+{
+  "onsets": {
+    "plan_sha256_lf": "2503945a27364b7888353933acc7cc407cff874033941876a6876307c1c47345",
+    "deviations_sha256_lf": "9e32ccd5e15e951ebb6fd799d335dd46f605639ffe42d8bc1721542c6842bcaa",
+    "tau": {
+      "A1": 0.006768750009458534,
+      "RF6": 0.007912342618981327,
+      "R7": 0.02758531617629184,
+      "H7": 0.0376939097538836
+    },
+    "n_max": 1000,
+    "n_global": 5000,
+    "seed": 17,
+    "sources": {
+      "m14_6": {
+        "onsets": {
+          "A1": {
+            "n_detected_rows": 3001,
+            "share_rows_start_hour0": 0.6754415194935022,
+            "n_onsets": 871,
+            "n_onsets_hour0": 397,
+            "share_onsets_hour0": 0.45579793340987373
+          },
+          "RF6": {
+            "n_detected_rows": 3077,
+            "share_rows_start_hour0": 0.7491062723431914,
+            "n_onsets": 883,
+            "n_onsets_hour0": 445,
+            "share_onsets_hour0": 0.5039637599093998
+          }
+        },
+        "sets": {
+          "A1_0": 397,
+          "A1_other": 474,
+          "RF6_0": 445,
+          "RF6_other": 438
+        },
+        "n_runs": 198,
+        "n_global_runs": 198,
+        "n_onset_at_series_start": 0
+      },
+      "m14_7": {
+        "onsets": {
+          "H7": {
+            "n_detected_rows": 3242,
+            "share_rows_start_hour0": 0.08328192473781616,
+            "n_onsets": 822,
+            "n_onsets_hour0": 85,
+            "share_onsets_hour0": 0.10340632603406326
+          },
+          "R7": {
+            "n_detected_rows": 3771,
+            "share_rows_start_hour0": 0.07372049854150092,
+            "n_onsets": 1007,
+            "n_onsets_hour0": 80,
+            "share_onsets_hour0": 0.07944389275074479
+          }
+        },
+        "sets": {
+          "H7_all": 822,
+          "R7_all": 1000
+        },
+        "n_runs": 192,
+        "n_global_runs": 192,
+        "n_onset_at_series_start": 0
+      }
+    },
+    "inputs": {
+      "results/m14_6\\m14_6_episodes.csv": "0811a61d9035fed1f2fed2e0d23d676da604057378b9b265065e93aff5fdd396",
+      "results/m14_7\\m14_7_episodes.csv": "e116bb50b6e36fc6bf963329ae5aad55ae12740ad15f0f3fcab0a63ae878d715",
+      "results/m14_6\\m14_6_hydrus_obs_confirm.parquet": "0b8bb81f95504085b8a8eebafe858a2b54c33069c56c0a70c08a2bb1fb010776",
+      "results/m14_7\\m14_7_hydrus_obs_confirm.parquet": "cc7f5af4d8a8a504a6f96b995276e9d0efead810a0679e99b4538ab13c296d7d",
+      "results/m14_7\\m14_7_rain_hourly.parquet": "04fc1958637012f62dc3ff7bdec099f4fc3be44014d44a70eb30eaaf30d6c011"
+    },
+    "g2_rule": "every set >= 0.99 of its onsets with p(b) >= tau and p(b-) < tau (stricter than the pooled share)",
+    "provenance": {
+      "hydrus": "SIMULATED",
+      "nodes": "SIMULATED_SENSOR",
+      "noise": "THIRD_PARTY_SENSOR",
+      "rain": "HISTORICAL_REMOTE_SENSING",
+      "shap": "model output"
+    }
+  },
+  "explain_timing_20261203T140714": {
+    "RF6": {
+      "rows": 6766,
+      "seconds": 2654.7911438941956,
+      "s_per_row": 0.39237232395716753
+    },
+    "R7": {
+      "rows": 7000,
+      "seconds": 3468.3462047576904,
+      "s_per_row": 0.49547802925109863
+    },
+    "H7": {
+      "rows": 6644,
+      "seconds": 56.756081104278564,
+      "s_per_row": 0.008542456517802312
+    }
+  },
+  "sentences": {
+    "n": 1000,
+    "s_per_sentence": 0.0004412744000001112,
+    "examples_idx": [
+      15,
+      35,
+      49,
+      90,
+      105,
+      158,
+      212,
+      363,
+      382,
+      425,
+      451,
+      452,
+      549,
+      608,
+      634,
+      726,
+      734,
+      751,
+      829,
+      908
+    ]
+  }
+}
