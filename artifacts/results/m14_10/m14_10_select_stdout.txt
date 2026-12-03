@@ -1,0 +1,151 @@
+#00037 2026-12-03T08:15:54+00:00 checkpoint select lock
+#00038 2026-12-03T08:15:54+00:00 checkpoint select start
+select: launch 1, 0/72 units already done
+#00039 2026-12-03T08:16:15+00:00 checkpoint select unit MCC_ROSETTA3_Ks1_B1_ET0_2017
+select: 1/72 units done
+#00040 2026-12-03T08:16:26+00:00 checkpoint select unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2017
+select: 2/72 units done
+#00041 2026-12-03T08:16:36+00:00 checkpoint select unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2017
+select: 3/72 units done
+#00042 2026-12-03T08:16:48+00:00 checkpoint select unit MCC_ROSETTA3_Ks10_B1_ET0_2017
+select: 4/72 units done
+#00043 2026-12-03T08:16:58+00:00 checkpoint select unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2017
+select: 5/72 units done
+#00044 2026-12-03T08:17:06+00:00 checkpoint select unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2017
+select: 6/72 units done
+#00045 2026-12-03T08:17:14+00:00 checkpoint select unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2017
+select: 7/72 units done
+#00046 2026-12-03T08:17:22+00:00 checkpoint select unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2017
+select: 8/72 units done
+#00047 2026-12-03T08:17:31+00:00 checkpoint select unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2017
+select: 9/72 units done
+#00048 2026-12-03T08:17:39+00:00 checkpoint select unit MCC_ROSETTA3_Ks1_B1_ET0_2019
+select: 10/72 units done
+#00049 2026-12-03T08:17:46+00:00 checkpoint select unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2019
+select: 11/72 units done
+#00050 2026-12-03T08:17:54+00:00 checkpoint select unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2019
+select: 12/72 units done
+#00051 2026-12-03T08:18:05+00:00 checkpoint select unit MCC_ROSETTA3_Ks10_B1_ET0_2019
+select: 13/72 units done
+#00052 2026-12-03T08:18:12+00:00 checkpoint select unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2019
+select: 14/72 units done
+#00053 2026-12-03T08:18:18+00:00 checkpoint select unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2019
+select: 15/72 units done
+#00054 2026-12-03T08:18:27+00:00 checkpoint select unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2019
+select: 16/72 units done
+#00055 2026-12-03T08:18:33+00:00 checkpoint select unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2019
+select: 17/72 units done
+#00056 2026-12-03T08:18:39+00:00 checkpoint select unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2019
+select: 18/72 units done
+#00057 2026-12-03T08:18:47+00:00 checkpoint select unit MCC_ROSETTA3_Ks1_B1_ET0_2021
+select: 19/72 units done
+#00058 2026-12-03T08:18:54+00:00 checkpoint select unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2021
+select: 20/72 units done
+#00059 2026-12-03T08:19:00+00:00 checkpoint select unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2021
+select: 21/72 units done
+#00060 2026-12-03T08:19:06+00:00 checkpoint select unit MCC_ROSETTA3_Ks10_B1_ET0_2021
+select: 22/72 units done
+#00061 2026-12-03T08:19:13+00:00 checkpoint select unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2021
+select: 23/72 units done
+#00062 2026-12-03T08:19:20+00:00 checkpoint select unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2021
+select: 24/72 units done
+#00063 2026-12-03T08:19:27+00:00 checkpoint select unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2021
+select: 25/72 units done
+#00064 2026-12-03T08:19:35+00:00 checkpoint select unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2021
+select: 26/72 units done
+#00065 2026-12-03T08:19:42+00:00 checkpoint select unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2021
+select: 27/72 units done
+#00066 2026-12-03T08:19:52+00:00 checkpoint select unit MCC_ROSETTA3_Ks1_B1_ET0_2023
+select: 28/72 units done
+#00067 2026-12-03T08:20:00+00:00 checkpoint select unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2023
+select: 29/72 units done
+#00068 2026-12-03T08:20:06+00:00 checkpoint select unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2023
+select: 30/72 units done
+#00069 2026-12-03T08:20:15+00:00 checkpoint select unit MCC_ROSETTA3_Ks10_B1_ET0_2023
+select: 31/72 units done
+#00070 2026-12-03T08:20:21+00:00 checkpoint select unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2023
+select: 32/72 units done
+#00071 2026-12-03T08:20:27+00:00 checkpoint select unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2023
+select: 33/72 units done
+#00072 2026-12-03T08:20:36+00:00 checkpoint select unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2023
+select: 34/72 units done
+#00073 2026-12-03T08:20:43+00:00 checkpoint select unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2023
+select: 35/72 units done
+#00074 2026-12-03T08:20:51+00:00 checkpoint select unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2023
+select: 36/72 units done
+#00075 2026-12-03T08:20:59+00:00 checkpoint select unit TT_ROSETTA3_Ks1_B1_ET0_2017
+select: 37/72 units done
+#00076 2026-12-03T08:21:09+00:00 checkpoint select unit TT_ROSETTA3_Ks1_B2p_150_ET0_2017
+select: 38/72 units done
+#00077 2026-12-03T08:21:17+00:00 checkpoint select unit TT_ROSETTA3_Ks1_B2p_300_ET0_2017
+select: 39/72 units done
+#00078 2026-12-03T08:21:28+00:00 checkpoint select unit TT_ROSETTA3_Ks10_B1_ET0_2017
+select: 40/72 units done
+#00079 2026-12-03T08:21:38+00:00 checkpoint select unit TT_ROSETTA3_Ks10_B2p_150_ET0_2017
+select: 41/72 units done
+#00080 2026-12-03T08:21:50+00:00 checkpoint select unit TT_ROSETTA3_Ks10_B2p_300_ET0_2017
+select: 42/72 units done
+#00081 2026-12-03T08:22:05+00:00 checkpoint select unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2017
+select: 43/72 units done
+#00082 2026-12-03T08:22:17+00:00 checkpoint select unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2017
+select: 44/72 units done
+#00083 2026-12-03T08:22:29+00:00 checkpoint select unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2017
+select: 45/72 units done
+#00084 2026-12-03T08:22:45+00:00 checkpoint select unit TT_ROSETTA3_Ks1_B1_ET0_2019
+select: 46/72 units done
+#00085 2026-12-03T08:22:58+00:00 checkpoint select unit TT_ROSETTA3_Ks1_B2p_150_ET0_2019
+select: 47/72 units done
+#00086 2026-12-03T08:23:12+00:00 checkpoint select unit TT_ROSETTA3_Ks1_B2p_300_ET0_2019
+select: 48/72 units done
+#00087 2026-12-03T08:23:25+00:00 checkpoint select unit TT_ROSETTA3_Ks10_B1_ET0_2019
+select: 49/72 units done
+#00088 2026-12-03T08:23:35+00:00 checkpoint select unit TT_ROSETTA3_Ks10_B2p_150_ET0_2019
+select: 50/72 units done
+#00089 2026-12-03T08:23:47+00:00 checkpoint select unit TT_ROSETTA3_Ks10_B2p_300_ET0_2019
+select: 51/72 units done
+#00090 2026-12-03T08:24:04+00:00 checkpoint select unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2019
+select: 52/72 units done
+#00091 2026-12-03T08:24:17+00:00 checkpoint select unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2019
+select: 53/72 units done
+#00092 2026-12-03T08:24:29+00:00 checkpoint select unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2019
+select: 54/72 units done
+#00093 2026-12-03T08:24:43+00:00 checkpoint select unit TT_ROSETTA3_Ks1_B1_ET0_2021
+select: 55/72 units done
+#00094 2026-12-03T08:24:54+00:00 checkpoint select unit TT_ROSETTA3_Ks1_B2p_150_ET0_2021
+select: 56/72 units done
+#00095 2026-12-03T08:25:07+00:00 checkpoint select unit TT_ROSETTA3_Ks1_B2p_300_ET0_2021
+select: 57/72 units done
+#00096 2026-12-03T08:25:20+00:00 checkpoint select unit TT_ROSETTA3_Ks10_B1_ET0_2021
+select: 58/72 units done
+#00097 2026-12-03T08:25:30+00:00 checkpoint select unit TT_ROSETTA3_Ks10_B2p_150_ET0_2021
+select: 59/72 units done
+#00098 2026-12-03T08:25:41+00:00 checkpoint select unit TT_ROSETTA3_Ks10_B2p_300_ET0_2021
+select: 60/72 units done
+#00099 2026-12-03T08:25:56+00:00 checkpoint select unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2021
+select: 61/72 units done
+#00100 2026-12-03T08:26:05+00:00 checkpoint select unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2021
+select: 62/72 units done
+#00101 2026-12-03T08:26:14+00:00 checkpoint select unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2021
+select: 63/72 units done
+#00102 2026-12-03T08:26:23+00:00 checkpoint select unit TT_ROSETTA3_Ks1_B1_ET0_2023
+select: 64/72 units done
+#00103 2026-12-03T08:26:32+00:00 checkpoint select unit TT_ROSETTA3_Ks1_B2p_150_ET0_2023
+select: 65/72 units done
+#00104 2026-12-03T08:26:41+00:00 checkpoint select unit TT_ROSETTA3_Ks1_B2p_300_ET0_2023
+select: 66/72 units done
+#00105 2026-12-03T08:26:50+00:00 checkpoint select unit TT_ROSETTA3_Ks10_B1_ET0_2023
+select: 67/72 units done
+#00106 2026-12-03T08:26:57+00:00 checkpoint select unit TT_ROSETTA3_Ks10_B2p_150_ET0_2023
+select: 68/72 units done
+#00107 2026-12-03T08:27:05+00:00 checkpoint select unit TT_ROSETTA3_Ks10_B2p_300_ET0_2023
+select: 69/72 units done
+#00108 2026-12-03T08:27:17+00:00 checkpoint select unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2023
+select: 70/72 units done
+#00109 2026-12-03T08:27:25+00:00 checkpoint select unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2023
+select: 71/72 units done
+#00110 2026-12-03T08:27:33+00:00 checkpoint select unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2023
+select: 72/72 units done
+#00111 2026-12-03T08:27:43+00:00 writing m14_10_selected.json
+#00112 2026-12-03T08:27:43+00:00 m14_10_selected.json written (seq 111): WSR* {"M": "WSR_k1_r80", "S1": "WSR_k0_r80", "S0": "WSR_k0_r80"}; tau {"H_S1": 40, "R_S1": 37, "H_S0": 41, "R_S0": 37, "RR": 37, "H7": 38, "R7": 36}
+#00113 2026-12-03T08:27:43+00:00 checkpoint select stage_done
+#00114 2026-12-03T08:27:43+00:00 select done

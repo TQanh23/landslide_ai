@@ -1,0 +1,357 @@
+{
+  "libraries": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "joblib": "1.5.3"
+  },
+  "provenance": "SIMULATED_SENSOR",
+  "tau_selection": "SELECT of the training level, rule a (plan section 2); set by the select stage",
+  "models": {
+    "H_S1": {
+      "files": [
+        {
+          "path": "models/H_S1_s17.joblib",
+          "seed": 17,
+          "sha256": "9e501aebe6bf79256d9e2115ba50378511c1bc9295cdbb710b1ebd673802944f"
+        },
+        {
+          "path": "models/H_S1_s29.joblib",
+          "seed": 29,
+          "sha256": "892d85eaceb9ef9c84786c0af4903dc8be2416545d081f7eca918a9905d715fb"
+        },
+        {
+          "path": "models/H_S1_s41.joblib",
+          "seed": 41,
+          "sha256": "5a12c658b854d427f85a4054fa60824e444e1ffb37136f38ab8e1e04aba9e4bb"
+        },
+        {
+          "path": "models/H_S1_s53.joblib",
+          "seed": 53,
+          "sha256": "bcb88707a70909b6c0b4c41c2a9a8269c724f11419c9200faceec80bb91bbee2"
+        },
+        {
+          "path": "models/H_S1_s67.joblib",
+          "seed": 67,
+          "sha256": "f6e52d9a3270185b7b18cc534ebd8c39c6547391001a869cebf03c10f2769374"
+        }
+      ],
+      "formula": "HGB of H7",
+      "sensor_level": "S1",
+      "training_table": {
+        "path": "results/m14_10/m14_10_train_table_S1.parquet",
+        "sha256": "4fe216a3a822542a04bcab0c2fb287a507c7e45d761bac985b94bd42a4792f03",
+        "rows": 2750000,
+        "f24_positive_share": 0.01736909090909091
+      },
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "feature_names_in_equal": true,
+      "seeds": [
+        17,
+        29,
+        41,
+        53,
+        67
+      ],
+      "label": "f24 (soft) -> weights with m14_5 duplicate()",
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0,
+        "max_features": 0.8,
+        "early_stopping": false
+      },
+      "score": "mean probability of the seeds",
+      "tau": {
+        "tau_i": 40,
+        "tau": 0.05150678076168122,
+        "h": 0,
+        "E_12": 0.10646153846153845,
+        "D": 0.4036923076923077,
+        "FA": 0.3444293478260869,
+        "H": 0.6888586956521738
+      }
+    },
+    "R_S1": {
+      "files": [
+        {
+          "path": "models/R_S1_s17.joblib",
+          "seed": 17,
+          "sha256": "ae57127e20b8e810c89bc2a3ab8bc6f48240c2d78930776c325d304ac84e6f92"
+        }
+      ],
+      "formula": "RF of R7",
+      "sensor_level": "S1",
+      "training_table": {
+        "path": "results/m14_10/m14_10_train_table_S1.parquet",
+        "sha256": "4fe216a3a822542a04bcab0c2fb287a507c7e45d761bac985b94bd42a4792f03",
+        "rows": 2750000,
+        "f24_positive_share": 0.01736909090909091
+      },
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "feature_names_in_equal": true,
+      "seeds": [
+        17
+      ],
+      "label": "f24 (soft) -> weights with m14_5 duplicate()",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 100,
+        "max_features": "sqrt",
+        "max_samples": 0.5,
+        "n_jobs": -1
+      },
+      "score": "mean probability of the seeds",
+      "tau": {
+        "tau_i": 37,
+        "tau": 0.03224590545296395,
+        "h": 0,
+        "E_12": 0.152,
+        "D": 0.45415384615384613,
+        "FA": 0.264945652173913,
+        "H": 0.9008152173913043
+      }
+    },
+    "H_S0": {
+      "files": [
+        {
+          "path": "models/H_S0_s17.joblib",
+          "seed": 17,
+          "sha256": "0a7d2cf8eeaa083f072753d19d2f0647d0be77aaf33daccdf9354893aa859517"
+        },
+        {
+          "path": "models/H_S0_s29.joblib",
+          "seed": 29,
+          "sha256": "4af83421b3e5330f795a1a6c6dfe49136c3302f1f914c3abaea8e910bec584a0"
+        },
+        {
+          "path": "models/H_S0_s41.joblib",
+          "seed": 41,
+          "sha256": "dcd6ec63d18c0a636c9dd417ecf841a149c6ed9dde466c8d207f5c57ff7fa9c0"
+        },
+        {
+          "path": "models/H_S0_s53.joblib",
+          "seed": 53,
+          "sha256": "435b090ac5a838893c643645451d341943866382401a8f6df1f14816ce4583e0"
+        },
+        {
+          "path": "models/H_S0_s67.joblib",
+          "seed": 67,
+          "sha256": "f732aed15ffe71028250826442b67e5996bef80a797d4dc06c4658c58e72331b"
+        }
+      ],
+      "formula": "HGB of H7",
+      "sensor_level": "S0",
+      "training_table": {
+        "path": "results/m14_10/m14_10_train_table_S0.parquet",
+        "sha256": "9659cebcb400ec78591d75e5bc8d59da2bc1d14f154f94ae07ffa3c74a3fd1bd",
+        "rows": 550000,
+        "f24_positive_share": 0.01736909090909091
+      },
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "feature_names_in_equal": true,
+      "seeds": [
+        17,
+        29,
+        41,
+        53,
+        67
+      ],
+      "label": "f24 (soft) -> weights with m14_5 duplicate()",
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0,
+        "max_features": 0.8,
+        "early_stopping": false
+      },
+      "score": "mean probability of the seeds",
+      "tau": {
+        "tau_i": 41,
+        "tau": 0.06020894493336132,
+        "h": 0,
+        "E_12": 0.06769230769230769,
+        "D": 0.20923076923076922,
+        "FA": 0.3872282608695652,
+        "H": 0.733695652173913
+      }
+    },
+    "R_S0": {
+      "files": [
+        {
+          "path": "models/R_S0_s17.joblib",
+          "seed": 17,
+          "sha256": "0abded2de36e34addfe25a91dce19b0ffefda45d7ba005022151067bab32ab6d"
+        }
+      ],
+      "formula": "RF of R7",
+      "sensor_level": "S0",
+      "training_table": {
+        "path": "results/m14_10/m14_10_train_table_S0.parquet",
+        "sha256": "9659cebcb400ec78591d75e5bc8d59da2bc1d14f154f94ae07ffa3c74a3fd1bd",
+        "rows": 550000,
+        "f24_positive_share": 0.01736909090909091
+      },
+      "features": [
+        "x_20",
+        "x_40",
+        "x_60",
+        "d7_20",
+        "d7_40",
+        "d7_60",
+        "d30_20",
+        "d30_40",
+        "d30_60",
+        "r3_20",
+        "r3_40",
+        "r3_60",
+        "r24_20",
+        "r24_40",
+        "r24_60",
+        "valid24_20",
+        "valid24_40",
+        "valid24_60",
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "feature_names_in_equal": true,
+      "seeds": [
+        17
+      ],
+      "label": "f24 (soft) -> weights with m14_5 duplicate()",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 100,
+        "max_features": "sqrt",
+        "max_samples": 0.5,
+        "n_jobs": -1
+      },
+      "score": "mean probability of the seeds",
+      "tau": {
+        "tau_i": 37,
+        "tau": 0.03224590545296395,
+        "h": 0,
+        "E_12": 0.2676923076923077,
+        "D": 0.49846153846153846,
+        "FA": 0.3464673913043478,
+        "H": 1.40625
+      }
+    },
+    "RR": {
+      "files": [
+        {
+          "path": "models/RR_s17.joblib",
+          "seed": 17,
+          "sha256": "3e05fc17a16bff873100f69b19a9c5f55901d36f2e33c06b97de9434c7e7c285"
+        }
+      ],
+      "formula": "RF of R7",
+      "sensor_level": "S0",
+      "training_table": {
+        "path": "results/m14_10/m14_10_train_table_S0.parquet",
+        "sha256": "9659cebcb400ec78591d75e5bc8d59da2bc1d14f154f94ae07ffa3c74a3fd1bd",
+        "rows": 550000,
+        "f24_positive_share": 0.01736909090909091
+      },
+      "features": [
+        "rain_1h",
+        "rain_24h",
+        "rain_72h"
+      ],
+      "feature_names_in_equal": true,
+      "seeds": [
+        17
+      ],
+      "label": "f24 (soft) -> weights with m14_5 duplicate()",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 100,
+        "max_features": "sqrt",
+        "max_samples": 0.5,
+        "n_jobs": -1
+      },
+      "score": "mean probability of the seeds",
+      "tau": {
+        "tau_i": 37,
+        "tau": 0.03224590545296395,
+        "h": 0,
+        "E_12": 0.21846153846153846,
+        "D": 0.5107692307692308,
+        "FA": 0.32608695652173914,
+        "H": 0.9374999999999999
+      }
+    }
+  },
+  "selected_sha256": "e4f545bcc31b536ea5122bb663c5afca5368a38ab781837ff314c798bc025337"
+}
