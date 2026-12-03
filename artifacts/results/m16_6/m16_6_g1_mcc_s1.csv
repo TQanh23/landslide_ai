@@ -1,0 +1,13 @@
+qc_thresholds,rule,spatial_class,n_bins_pack,n_bins_page,timestamp,level,health_ok,temporal_class,pass
+PLACEHOLDER_UNCALIBRATED,wsr,High,8640,8640,True,True,True,True,True
+PLACEHOLDER_UNCALIBRATED,wsr,Medium,8640,8640,True,True,True,True,True
+PLACEHOLDER_UNCALIBRATED,wsr,Low,8640,8640,True,True,True,True,True
+PLACEHOLDER_UNCALIBRATED,w1,High,8640,8640,True,True,True,True,True
+PLACEHOLDER_UNCALIBRATED,w1,Medium,8640,8640,True,True,True,True,True
+PLACEHOLDER_UNCALIBRATED,w1,Low,8640,8640,True,True,True,True,True
+CALIBRATED_THIRD_PARTY_M12_30,wsr,High,8640,8640,True,True,True,True,True
+CALIBRATED_THIRD_PARTY_M12_30,wsr,Medium,8640,8640,True,True,True,True,True
+CALIBRATED_THIRD_PARTY_M12_30,wsr,Low,8640,8640,True,True,True,True,True
+CALIBRATED_THIRD_PARTY_M12_30,w1,High,8640,8640,True,True,True,True,True
+CALIBRATED_THIRD_PARTY_M12_30,w1,Medium,8640,8640,True,True,True,True,True
+CALIBRATED_THIRD_PARTY_M12_30,w1,Low,8640,8640,True,True,True,True,True

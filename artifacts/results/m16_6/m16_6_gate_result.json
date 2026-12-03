@@ -1,0 +1,486 @@
+{
+  "task": "m16_6",
+  "part": "A + A1 (part B not run)",
+  "overall_status": "PASS",
+  "plan_sha256_lf": {
+    "artifacts/decisions/m16_6_plan.md": "7189e950bd844ac24a183caffddc129798da5a7cf74fb8d23d5b582cbc968a8b",
+    "artifacts/decisions/m16_6_plan_amendment_A1.md": "94cb56ba214fcbbccadb945920a2f02496c1d76af9715c9aa9c15df86cbf5d5c"
+  },
+  "deviations_commit": "478753d",
+  "m16_1_pack": {
+    "dir": "D:\\landslide_ai\\artifacts\\results\\m16_1",
+    "sha256_checked": 13
+  },
+  "gates": [
+    {
+      "gate_id": "A1_G1_FS_STARTS",
+      "status": "PASS",
+      "observed": {
+        "cell": {
+          "c_kpa": 5.0,
+          "phi_deg": 30.0,
+          "beta_q": 50
+        },
+        "runs": [
+          {
+            "run": "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2003",
+            "z_cm": 150,
+            "starts_truth": [
+              2714,
+              3285
+            ],
+            "starts_page": [
+              2714,
+              3285
+            ],
+            "pass": true
+          },
+          {
+            "run": "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2005",
+            "z_cm": 150,
+            "starts_truth": [
+              3003
+            ],
+            "starts_page": [
+              3003
+            ],
+            "pass": true
+          },
+          {
+            "run": "TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2006",
+            "z_cm": 150,
+            "starts_truth": [
+              2592
+            ],
+            "starts_page": [
+              2592
+            ],
+            "pass": true
+          }
+        ],
+        "rule": "first 3 CONFIRM runs (sorted by name) with a main-cell episode"
+      }
+    },
+    {
+      "gate_id": "A1_G2_R7_WSR",
+      "status": "PASS",
+      "observed": {
+        "run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2008",
+        "node_k": 0,
+        "n_hours": 5136,
+        "checks": {
+          "p_R7_page_eq_table": true,
+          "wsr_alarm_src_eq_table": true,
+          "r7_alarm_early_eq_a_R7": true,
+          "r7_alarm_high_eq_a_R7C": true,
+          "p_R7_models7_eq_table_float32": true,
+          "models7_feature_names": true
+        },
+        "n_wsr_on_hours": 98,
+        "tau": {
+          "sớm": 0.02758531617629184,
+          "cao": 0.0376939097538836
+        },
+        "r7_source_on_page": "m14_8 TT_ROSETTA3_Ks1_B2p_150_ET0_2008_hourly.parquet"
+      }
+    },
+    {
+      "gate_id": "A1_G3_SENSOR_TRUTH_SPLIT",
+      "status": "PASS",
+      "observed": {
+        "tests": [
+          "test_g3_sensor_truth_split_reservoir",
+          "test_g3_g4_hydrus_and_sapa"
+        ],
+        "n_pass": 2,
+        "source": "tests/dashboard/test_simulate.py TestA1"
+      }
+    },
+    {
+      "gate_id": "A1_G4_SOURCES",
+      "status": "PASS",
+      "observed": {
+        "tests": [
+          "test_g4_sources_reservoir",
+          "test_references_listed",
+          "test_g3_g4_hydrus_and_sapa"
+        ],
+        "n_pass": 3,
+        "source": "tests/dashboard/test_simulate.py TestA1"
+      }
+    },
+    {
+      "gate_id": "G1_MCC_S1_EQUALS_M16_1",
+      "status": "PASS",
+      "observed": {
+        "rows": [
+          {
+            "qc_thresholds": "PLACEHOLDER_UNCALIBRATED",
+            "rule": "wsr",
+            "spatial_class": "High",
+            "n_bins_pack": 8640,
+            "n_bins_page": 8640,
+            "timestamp": true,
+            "level": true,
+            "health_ok": true,
+            "temporal_class": true
+          },
+          {
+            "qc_thresholds": "PLACEHOLDER_UNCALIBRATED",
+            "rule": "wsr",
+            "spatial_class": "Medium",
+            "n_bins_pack": 8640,
+            "n_bins_page": 8640,
+            "timestamp": true,
+            "level": true,
+            "health_ok": true,
+            "temporal_class": true
+          },
+          {
+            "qc_thresholds": "PLACEHOLDER_UNCALIBRATED",
+            "rule": "wsr",
+            "spatial_class": "Low",
+            "n_bins_pack": 8640,
+            "n_bins_page": 8640,
+            "timestamp": true,
+            "level": true,
+            "health_ok": true,
+            "temporal_class": true
+          },
+          {
+            "qc_thresholds": "PLACEHOLDER_UNCALIBRATED",
+            "rule": "w1",
+            "spatial_class": "High",
+            "n_bins_pack": 8640,
+            "n_bins_page": 8640,
+            "timestamp": true,
+            "level": true,
+            "health_ok": true,
+            "temporal_class": true
+          },
+          {
+            "qc_thresholds": "PLACEHOLDER_UNCALIBRATED",
+            "rule": "w1",
+            "spatial_class": "Medium",
+            "n_bins_pack": 8640,
+            "n_bins_page": 8640,
+            "timestamp": true,
+            "level": true,
+            "health_ok": true,
+            "temporal_class": true
+          },
+          {
+            "qc_thresholds": "PLACEHOLDER_UNCALIBRATED",
+            "rule": "w1",
+            "spatial_class": "Low",
+            "n_bins_pack": 8640,
+            "n_bins_page": 8640,
+            "timestamp": true,
+            "level": true,
+            "health_ok": true,
+            "temporal_class": true
+          },
+          {
+            "qc_thresholds": "CALIBRATED_THIRD_PARTY_M12_30",
+            "rule": "wsr",
+            "spatial_class": "High",
+            "n_bins_pack": 8640,
+            "n_bins_page": 8640,
+            "timestamp": true,
+            "level": true,
+            "health_ok": true,
+            "temporal_class": true
+          },
+          {
+            "qc_thresholds": "CALIBRATED_THIRD_PARTY_M12_30",
+            "rule": "wsr",
+            "spatial_class": "Medium",
+            "n_bins_pack": 8640,
+            "n_bins_page": 8640,
+            "timestamp": true,
+            "level": true,
+            "health_ok": true,
+            "temporal_class": true
+          },
+          {
+            "qc_thresholds": "CALIBRATED_THIRD_PARTY_M12_30",
+            "rule": "wsr",
+            "spatial_class": "Low",
+            "n_bins_pack": 8640,
+            "n_bins_page": 8640,
+            "timestamp": true,
+            "level": true,
+            "health_ok": true,
+            "temporal_class": true
+          },
+          {
+            "qc_thresholds": "CALIBRATED_THIRD_PARTY_M12_30",
+            "rule": "w1",
+            "spatial_class": "High",
+            "n_bins_pack": 8640,
+            "n_bins_page": 8640,
+            "timestamp": true,
+            "level": true,
+            "health_ok": true,
+            "temporal_class": true
+          },
+          {
+            "qc_thresholds": "CALIBRATED_THIRD_PARTY_M12_30",
+            "rule": "w1",
+            "spatial_class": "Medium",
+            "n_bins_pack": 8640,
+            "n_bins_page": 8640,
+            "timestamp": true,
+            "level": true,
+            "health_ok": true,
+            "temporal_class": true
+          },
+          {
+            "qc_thresholds": "CALIBRATED_THIRD_PARTY_M12_30",
+            "rule": "w1",
+            "spatial_class": "Low",
+            "n_bins_pack": 8640,
+            "n_bins_page": 8640,
+            "timestamp": true,
+            "level": true,
+            "health_ok": true,
+            "temporal_class": true
+          }
+        ],
+        "node": "S1_9974 (seed 9974, i 24, GPM YenBai_001 from 2017-06-15, 60 d)",
+        "pack": "D:\\landslide_ai\\artifacts\\results\\m16_1"
+      }
+    },
+    {
+      "gate_id": "G2_NO_EFFECT",
+      "status": "PASS",
+      "observed": {
+        "pytest": [
+          {
+            "dir": "tests/dashboard",
+            "returncode": 0,
+            "summary": "198 passed in 176.05s (0:02:56)",
+            "completed": true,
+            "failed": []
+          },
+          {
+            "dir": "tests/iot",
+            "returncode": 0,
+            "summary": "144 passed in 10.34s",
+            "completed": true,
+            "failed": []
+          },
+          {
+            "dir": "tests/fusion",
+            "returncode": 0,
+            "summary": "83 passed in 1.55s",
+            "completed": true,
+            "failed": []
+          },
+          {
+            "dir": "tests/temporal",
+            "returncode": 0,
+            "summary": "37 passed in 2.66s",
+            "completed": true,
+            "failed": []
+          }
+        ],
+        "n_tests": 462,
+        "n_pass": 462,
+        "n_skipped": 0,
+        "m13_1_tests": {
+          "n": 15,
+          "n_pass": 15
+        },
+        "smoke_returncode": 0,
+        "screens": [
+          "m16_6_01_map.png",
+          "m16_6_01_map_full.png",
+          "m16_6_02_node.png",
+          "m16_6_02_node_full.png",
+          "m16_6_03_replay.png",
+          "m16_6_03_replay_full.png",
+          "m16_6_04_about.png",
+          "m16_6_04_about_full.png",
+          "m16_6_05_replay_step6_low.png",
+          "m16_6_05_replay_step6_low_full.png",
+          "m16_6_06_map_mcc_s1.png",
+          "m16_6_06_map_mcc_s1_full.png",
+          "m16_6_07_node_mcc_s1.png",
+          "m16_6_07_node_mcc_s1_full.png",
+          "m16_6_08_node_pukrongta.png",
+          "m16_6_08_node_pukrongta_full.png",
+          "m16_6_09_map_placeholder.png",
+          "m16_6_09_map_placeholder_full.png",
+          "m16_6_10_simulate_reservoir.png",
+          "m16_6_10_simulate_reservoir_full.png",
+          "m16_6_11_simulate_hydrus.png",
+          "m16_6_11_simulate_hydrus_full.png"
+        ],
+        "page_timing": [
+          {
+            "order": 0,
+            "page": "cold_start",
+            "url": "/he-thong",
+            "seconds_to_chart": 7.29,
+            "timed_gate": false,
+            "cold_cache": true,
+            "limit_s": 5.0,
+            "pass": false
+          },
+          {
+            "order": 1,
+            "page": "map",
+            "url": "/",
+            "seconds_to_chart": 3.35,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 2,
+            "page": "node",
+            "url": "/nut",
+            "seconds_to_chart": 5.2,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": false
+          },
+          {
+            "order": 3,
+            "page": "replay",
+            "url": "/phat-lai",
+            "seconds_to_chart": 3.8,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 4,
+            "page": "about",
+            "url": "/he-thong",
+            "seconds_to_chart": 2.58,
+            "timed_gate": true,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 5,
+            "page": "replay_step6_low",
+            "url": "/phat-lai?step=5",
+            "seconds_to_chart": 3.53,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 6,
+            "page": "map_mcc_s1",
+            "url": "/?scenario=MCC_S1",
+            "seconds_to_chart": 2.79,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 7,
+            "page": "node_mcc_s1",
+            "url": "/nut?scenario=MCC_S1",
+            "seconds_to_chart": 4.24,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 8,
+            "page": "node_pukrongta",
+            "url": "/nut?scenario=PUKRONGTA",
+            "seconds_to_chart": 4.18,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 9,
+            "page": "map_placeholder",
+            "url": "/?qc=PLACEHOLDER_UNCALIBRATED",
+            "seconds_to_chart": 2.76,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": true
+          },
+          {
+            "order": 10,
+            "page": "simulate_reservoir",
+            "url": "/mo-phong",
+            "seconds_to_chart": 12.95,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": false
+          },
+          {
+            "order": 11,
+            "page": "simulate_hydrus",
+            "url": "/mo-phong?mode=hydrus",
+            "seconds_to_chart": 9.08,
+            "timed_gate": false,
+            "cold_cache": false,
+            "limit_s": 5.0,
+            "pass": false
+          }
+        ],
+        "requests_leaving_localhost": [],
+        "order": {
+          "screens_done": 2,
+          "pytest_start": 3
+        }
+      }
+    },
+    {
+      "gate_id": "G3_TIME",
+      "status": "PASS",
+      "observed": {
+        "reservoir_60d_seconds": [
+          3.51,
+          3.93,
+          3.4
+        ],
+        "median_s": 3.51,
+        "limit_s": 10.0,
+        "hydrus_seconds_first_then_warm": [
+          1.16,
+          1.15,
+          1.15
+        ],
+        "note": "reservoir: one node, 60 days, run_simulation without the page cache; HYDRUS: first call loads the m14_7 script chain (D7), later calls reuse it",
+        "machine": "Windows-11-10.0.26300-SP0"
+      }
+    },
+    {
+      "gate_id": "G4_LABELS",
+      "status": "PASS",
+      "observed": {
+        "n_tests": 4,
+        "n_pass": 4,
+        "tests": [
+          "test_every_chart_says_simulation[0]",
+          "test_texts[0]",
+          "test_every_chart_says_simulation[1]",
+          "test_texts[1]"
+        ],
+        "failed": [],
+        "source": "tests/dashboard/test_simulate.py TestLabels"
+      }
+    }
+  ]
+}

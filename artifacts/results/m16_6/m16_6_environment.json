@@ -1,0 +1,15 @@
+{
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "streamlit": "1.66.1",
+    "plotly": "6.7.0",
+    "playwright": "1.64.1",
+    "pandas": "3.0.2",
+    "pyarrow": "25.0.1",
+    "numpy": "2.4.4",
+    "pytest": "9.1.1",
+    "scikit-learn": "1.8.0"
+  },
+  "git_head": "478753d14988bb1cfed613006fae0245d54a8484"
+}
