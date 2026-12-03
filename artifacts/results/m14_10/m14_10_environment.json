@@ -1,0 +1,13 @@
+{
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scikit-learn": "1.8.0",
+    "pyarrow": "25.0.1",
+    "matplotlib": "3.10.8",
+    "joblib": "1.5.3"
+  },
+  "git_head": "e76a0f9c81d831fe880b50f21b63be00b7c4d541"
+}
