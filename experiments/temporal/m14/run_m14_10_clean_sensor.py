@@ -10,7 +10,7 @@ IMERG rain HISTORICAL_REMOTE_SENSING; probabilities are model output. Truth = FS
 Experimental prototype; no operational claim.
 
 Stages (run from the repo root, in this order; a stage that was stopped goes on with the same command):
-    python experiments/temporal/m14/run_m14_10_clean_sensor.py dev | train | select | confirm | report | mirror
+    python experiments/temporal/m14/run_m14_10_clean_sensor.py dev | train | select | confirm | xai | report | mirror
 """
 import argparse
 import copy
@@ -741,8 +741,58 @@ def summary(rs, sel, specs):
         f"{qa['S0']['verdict']} {jdump({b: v['label'] for b, v in qa['S0']['branches'].items()})}; Q14_10c {qc['S0']['verdict']}")
 
 
+# ----------------------------------------------------------------------------- Q14_10f (descriptive, optional; D14)
+XAI_MODELS, XAI_N = ("R_S1", "R_S0"), 1000
+
+
+def stage_xai():
+    """Share of the mean |phi| by feature group at the detected onsets of R_S1 (on S1) and R_S0 (on S0), next to R7 of
+    m14_9. Onset = one turn-on of a series, (run, node, t_on), as m14_9 D3; at most 1000 by default_rng(17); TreeSHAP and
+    the groups of m14_9 (imported)."""
+    import joblib
+    import shap
+    s9 = importlib.util.spec_from_file_location("run_m14_9_xai", os.path.join(HERE, "run_m14_9_xai.py"))
+    X9 = importlib.util.module_from_spec(s9)
+    s9.loader.exec_module(X9)
+    man, ctx, rs = read_json("model_manifest.json")["models"], M7.context7(), M7.runs_of("CONFIRM")
+    ep = pd.read_csv(path("episodes.csv"), usecols=["run", "mode", "detector", "node_k", "detected", "t_fs_utc", "lead_h"])
+    rows = []
+    for n in XAI_MODELS:
+        lv, (f,) = NEW[n][1], man[n]["files"]
+        x = ep[(ep["mode"] == lv) & (ep["detector"] == n) & ep["detected"].astype(bool)]
+        t_on = (pd.to_datetime(x["t_fs_utc"]) - pd.to_timedelta(x["lead_h"].astype(float), unit="h")).dt.round("10min")
+        o = pd.DataFrame({"run": x["run"], "node_k": x["node_k"].astype(int), "t_on": t_on}).drop_duplicates()
+        o = o.sort_values(["run", "node_k", "t_on"]).reset_index(drop=True)
+        o = o.iloc[np.sort(np.random.default_rng(M6.BOOT_SEED).choice(len(o), min(len(o), XAI_N), replace=False))]
+        obs, F = M7.obs_of("CONFIRM", sorted(set(o["run"]))), []
+        for t in rs[rs["name"].isin(o["run"])].to_dict("records"):
+            nodes = {s["k"]: s["F"] for s in M5.run_rows(t, obs[t["name"]], {**ctx, "level": lv})[0]}
+            g = o[o["run"] == t["name"]]
+            k = M2.season_axis(int(t["year"]), len(obs[t["name"]]))[0].get_indexer(pd.DatetimeIndex(g["t_on"]))
+            assert (k >= 0).all(), "t_on not on the hourly decision grid"
+            F += [nodes[nk].iloc[[kk]] for nk, kk in zip(g["node_k"], k)]
+        X = pd.concat(F, ignore_index=True)[FEATURES]
+        if sha256(os.path.join(OUT, f["path"])) != f["sha256"]:
+            raise SystemExit(f"model file SHA256 mismatch: {f['path']}")
+        m = joblib.load(os.path.join(OUT, f["path"]))
+        t0 = time.time()
+        phi, _ = X9.tree_shap(shap.TreeExplainer(m), X)  # check_additivity=True inside
+        a = np.abs(phi).mean(0)
+        log(f"{n}: SHAP of {len(X)} onsets in {time.time() - t0:.0f} s")
+        rows += [{"model": n, "sensor_level": lv, "n_onsets": len(X), "group": gname,
+                  "share": float(sum(a[j] for j, c in enumerate(FEATURES) if c.startswith(p)) / a.sum())}
+                 for gname, p in X9.GROUPS.items()]
+        del m
+    g9 = pd.read_csv("results/m14_9/m14_9_global_importance.csv")
+    g9 = g9[(g9["model"] == "R7") & (g9["where"] == "onset_b") & (g9["level"] == "group")]
+    rows += [{"model": "R7 (m14_9)", "sensor_level": "M", "n_onsets": 1000, "group": r["name"], "share": r["share"]}
+             for r in g9.to_dict("records")]
+    write_csv(pd.DataFrame(rows), "xai_group_shares.csv")
+    log("xai done")
+
+
 # ----------------------------------------------------------------------------- report
-LABEL_LV = {"M": "M (đo)", "S1": "S1 (không lỗi)", "S0": "S0 (hoàn hảo)"}
+LABEL_LV ={"M": "M (đo)", "S1": "S1 (không lỗi)", "S0": "S0 (hoàn hảo)"}
 COLORS = {"WSR": "#4a3aa7", "WSR*": "#8a7fd0", "HGB": "#e34948", "RF": "#1baf7a", "RR": "#eda100"}
 
 
@@ -836,6 +886,10 @@ def report_tables(v, sel):
     out["select_wsr_grid"] = md(["Mức", "Ô WSR", "E_12", "D", "FA", "H", "Đủ điều kiện"], [
         [r["sensor_level"], r["detector"], vn(r["E_12"], 3), vn(r["D"], 3), vn(r["FA"]), vn(r["H"], 1),
          "có" if r["eligible_rule_a"] else "không"] for r in g[g["model"] == "WSR"].to_dict("records")])
+    if os.path.exists(path("xai_group_shares.csv")):
+        x = pd.read_csv(path("xai_group_shares.csv")).pivot(index=["model", "n_onsets"], columns="group", values="share")
+        out["xai"] = md(["Mô hình", "Lần bật", *x.columns], [[m, n, *(vn(100 * v, 0) + " %" for v in r)]
+                                                             for (m, n), r in zip(x.index, x.to_numpy())])
     with open(path("checkpoint.jsonl"), encoding="utf-8") as f:
         starts = [x for x in map(json.loads, f) if x["type"] == "start"]
     out["launches"] = md(["Bước", "Lần khởi động", "Đơn vị", "Đơn vị bỏ qua khi khởi động (theo lần)"], [
@@ -890,8 +944,8 @@ def stage_mirror():
 if __name__ == "__main__":
     warnings.filterwarnings("ignore", category=RuntimeWarning, message="All-NaN slice")
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["dev", "train", "select", "confirm", "report", "mirror"])
+    ap.add_argument("stage", choices=["dev", "train", "select", "confirm", "xai", "report", "mirror"])
     a_ = ap.parse_args()
     set_out(OUT)
-    {"dev": stage_dev, "train": stage_train, "select": stage_select, "confirm": stage_confirm, "report": stage_report,
+    {"dev": stage_dev, "train": stage_train, "select": stage_select, "confirm": stage_confirm, "xai": stage_xai, "report": stage_report,
      "mirror": stage_mirror}[a_.stage]()
