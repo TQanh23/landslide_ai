@@ -16,3 +16,7 @@ Nhánh `m14_10b` tạo từ `origin/main` tại `3595487` (đã có m14_10, PR #
 - **D6. Điểm liên tục.** AUROC, PR-AUC cho mọi mô hình được chấm ở mức đó (M: H7, R7, H_S1, R_S1, H_S0, R_S0, RR; S1: H_S1, R_S1, RR; S0: H_S0, R_S0, RR). WSR và WSRℓ* chỉ có Precision, Recall, F1.
 - **D7. Tên gate.** `G1_REPRODUCE` (và `G1_REPRODUCE_DEV`), `G2_MODELS`, `G3_PYTEST` (ở bước `report`).
 - **D8. Bảng sự kiện.** Chép từ `m14_10_main_table.csv` (D, E_12, lead trung vị, FA, thêm H, vai trò, τ, số đợt × chuỗi) và ghép tỷ lệ nút-mùa ổn định bị báo nhầm.
+
+## Bước `confirm`
+
+- **D9. Chạy lại `confirm` từ đầu sau lỗi ở phần tổng hợp** (ghi 2026-12-03). Lần chạy chính thức đầu tiên chấm đủ 192 lần chạy, `G1_REPRODUCE` PASS (mọi file chấm m14_10 trùng từng giá trị), rồi dừng ở dòng đầu của phần tổng hợp: `level_hourly` bỏ cột `run` của bảng nhãn, nhưng bảng nhãn từ `sample_labels` không có cột đó (`score_run8` của m14_8 mới gắn thêm). Không bảng, chỉ số tổng hợp nào được ghi hay in ra trước lỗi. Lần chạy thử `report` ngay sau đó cũng dừng vì thiếu `m14_10b_event_table.csv`, chỉ kịp ghi `G3_PYTEST` và `environment.json` (sẽ ghi lại ở bước `report`). Sửa: không bỏ cột `run`. Vì khóa cấu hình đổi (SHA256 script), theo m14_7 mục 6a: xóa `m14_10b_checkpoint.jsonl` (chỉ có bước `confirm`) và thư mục `score/` của m14_10b, chạy lại `confirm` từ đầu. Các đơn vị tất định nên kết quả không phụ thuộc lần chạy. Report ghi số lần như vậy.

@@ -212,7 +212,7 @@ def level_hourly(rs, lv):
     hs = []
     for t in rs.to_dict("records"):
         p = os.path.join(OUT, "score", "CONFIRM", t["name"])
-        lab = pd.read_parquet(p + "_labels.parquet").drop(columns="run")
+        lab = pd.read_parquet(p + "_labels.parquet")  # columns hour, npos_H, nneg_H (no run: D9)
         hs.append(pd.read_parquet(f"{p}_{lv}_hourly.parquet").merge(lab, on="hour", how="left"))
     return pd.concat(hs, ignore_index=True)
 
