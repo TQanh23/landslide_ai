@@ -1,0 +1,77 @@
+{
+  "source": "results/m14_9",
+  "hash_only": [
+    "m14_9_onset_shap.parquet",
+    "m14_9_rows.parquet"
+  ],
+  "files": {
+    "m14_9_environment.json": {
+      "sha256": "0f4f30bbe42dacf5b215785d25ba24b51d922d0a92c453fa0cd221c571338e9e",
+      "bytes": 423
+    },
+    "m14_9_experiment_config.json": {
+      "sha256": "c63cc988a61b65deac3060f0c09a949d8d3120dc58e145abffeac57656db070a",
+      "bytes": 3560
+    },
+    "m14_9_explain_stderr2.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "m14_9_explain_stdout.txt": {
+      "sha256": "6764084bd86891e2a36b68bbda226db28568abda20dba4793359b23186bee045",
+      "bytes": 633
+    },
+    "m14_9_explain_stdout2.txt": {
+      "sha256": "d1b9b47764f54ae59b0e575cec1856ff9ff59ced337112e49dc78651086057da",
+      "bytes": 3091
+    },
+    "m14_9_fig_sj.pdf": {
+      "sha256": "2d6eb12dc33f72608b826a750437b27e357813906710506579361eda76f166a5",
+      "bytes": 22902
+    },
+    "m14_9_fig_sj.png": {
+      "sha256": "fc577406469655a908fb6d85ffc90402ea369fa1f11760b03689f7616d6ef6af",
+      "bytes": 49703
+    },
+    "m14_9_gate_result.json": {
+      "sha256": "02403c001ad98a7a6cb5c3b15e2cb4fc43c0d95bfcfaaea120618c4fec1a91ef",
+      "bytes": 5507
+    },
+    "m14_9_global_importance.csv": {
+      "sha256": "07ea64dee303d0860d50ba713f78182586207cb034958c719d4f4096c82aad3c",
+      "bytes": 13787
+    },
+    "m14_9_onset_shap.parquet": {
+      "sha256": "9e468db62dd2f94dba3cfee0e4e6293d998059c82980c2e56dd4462f1656f826",
+      "bytes": 1836446
+    },
+    "m14_9_onset_summary.csv": {
+      "sha256": "28c0d77ee848be00b6d308ef54c0e4faa35eb65758a84f24bfc192f918132a41",
+      "bytes": 4540
+    },
+    "m14_9_r7_sentences.md": {
+      "sha256": "989b1f1d5ee4f6d8ff994913b020523c30f8d5659c0298ecd99bc821c2c1dbb8",
+      "bytes": 8170
+    },
+    "m14_9_r7_top3.csv": {
+      "sha256": "2ff7e93632a878be88d7ec28bee6bb81c0f8bacb67d8ab4ba0e59326a9d80b8e",
+      "bytes": 1178
+    },
+    "m14_9_report.md": {
+      "sha256": "5b7b0cfedc74822e397d36c2648b90f886403a0631b5dda54f6e4a2fecc6b49f",
+      "bytes": 6377
+    },
+    "m14_9_rows.parquet": {
+      "sha256": "df1b7cc5869127b1c24537fd39115bd7f3946a11196958c2be1802ffe3a2f990",
+      "bytes": 676211
+    },
+    "m14_9_run_log.txt": {
+      "sha256": "f81400362b54fb90257fd3ea0878b16c5da97d4ab672505fb366766ae00c8164",
+      "bytes": 9710
+    },
+    "m14_9_verdict.json": {
+      "sha256": "b4c9fa51e8c3c47625e9cb1ad5a3a0975133972fa05dd5ea3298cf882c62b5c3",
+      "bytes": 1513
+    }
+  }
+}

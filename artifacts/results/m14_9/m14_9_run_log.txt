@@ -1,0 +1,77 @@
+#00001 2026-12-03T04:36:55+00:00 onsets start; plan sha256 LF 2503945a27364b7888353933acc7cc407cff874033941876a6876307c1c47345; plan commit d0b4715; deviations commit 9cc3f73
+#00002 2026-12-03T04:36:56+00:00 G1_MODELS PASS: {"A1": {"files": {"results/m14_5\\models/HGB_s17.joblib": {"manifest": "364e398052263c27275ad0aaf7597163326a8de97f5f55a39fe9c9e248e3311f", "got": "364e398052263c27275ad0aaf7597163326a8de97f5f55a39fe9c9e248e3311f", "match": true}, "results/m14_5\\models/HGB_s29.joblib": {"manifest": "07b70e16eccec2e63fcd5ccde79749fd38f4a10ca04423c8fdf1dc2e4c369e63", "got": "07b70e16eccec2e63fcd5ccde79749fd38f4a10ca04423c8fdf1dc2e4c369e63", "match": true}, "results/m14_5\\models/HGB_s41.joblib": {"manifest": "bd426f3d2bc2d67e7ea738aefee4a09b025b34e5c06de25845002e42d86d5172", "got": "bd426f3d2bc2d67e7ea738aefee4a09b025b34e5c06de25845002e42d86d5172", "match": true}, "results/m14_5\\models/HGB_s53.joblib": {"manifest": "2ed2905f786f8ddf3ad5fe75a1d461680007b65e5fd9b4851062879e6497ebba", "got": "2ed2905f786f8ddf3ad5fe75a1d461680007b65e5fd9b4851062879e6497ebba", "match": true}, "results/m14_5\\models/HGB_s67.joblib": {"manifest": "a5b9305d79658da50e1d52f97633ccb97fed9d46bf635aded5c8b71dfcb67480", "got": "a5b9305d79658da50e1d52f97633ccb97fed9d46bf635aded5c8b71dfcb67480", "match": true}}, "manifest_features_equal": true, "tau": 0.006768750009458534}, "RF6": {"files": {"results/m14_6\\models/RF_s17.joblib": {"manifest": "4f07d9278f8c8b13238700b9c850c83c5809b0b10859b8ffd4492929e252d546", "got": "4f07d9278f8c8b13238700b9c850c83c5809b0b10859b8ffd4492929e252d546", "match": true}}, "manifest_features_equal": true, "tau": 0.007912342618981327}, "R7": {"files": {"results/m14_7\\models/R7_s17.joblib": {"manifes
+#00003 2026-12-03T04:36:58+00:00 m14_6: onsets {"A1": {"n_detected_rows": 3001, "share_rows_start_hour0": 0.6754415194935022, "n_onsets": 871, "n_onsets_hour0": 397, "share_onsets_hour0": 0.45579793340987373}, "RF6": {"n_detected_rows": 3077, "share_rows_start_hour0": 0.7491062723431914, "n_onsets": 883, "n_onsets_hour0": 445, "share_onsets_hour0": 0.5039637599093998}}; sets {"A1_0": 397, "A1_other": 474, "RF6_0": 445, "RF6_other": 438}; 198 runs
+#00004 2026-12-03T04:37:27+00:00 m14_6: rows of 20/198 runs rebuilt
+#00005 2026-12-03T04:37:52+00:00 m14_6: rows of 40/198 runs rebuilt
+#00006 2026-12-03T04:38:10+00:00 m14_6: rows of 60/198 runs rebuilt
+#00007 2026-12-03T04:38:30+00:00 m14_6: rows of 80/198 runs rebuilt
+#00008 2026-12-03T04:38:49+00:00 m14_6: rows of 100/198 runs rebuilt
+#00009 2026-12-03T04:39:07+00:00 m14_6: rows of 120/198 runs rebuilt
+#00010 2026-12-03T04:39:33+00:00 m14_6: rows of 140/198 runs rebuilt
+#00011 2026-12-03T04:39:59+00:00 m14_6: rows of 160/198 runs rebuilt
+#00012 2026-12-03T04:40:19+00:00 m14_6: rows of 180/198 runs rebuilt
+#00013 2026-12-03T04:40:56+00:00 m14_7: onsets {"H7": {"n_detected_rows": 3242, "share_rows_start_hour0": 0.08328192473781616, "n_onsets": 822, "n_onsets_hour0": 85, "share_onsets_hour0": 0.10340632603406326}, "R7": {"n_detected_rows": 3771, "share_rows_start_hour0": 0.07372049854150092, "n_onsets": 1007, "n_onsets_hour0": 80, "share_onsets_hour0": 0.07944389275074479}}; sets {"H7_all": 822, "R7_all": 1000}; 192 runs
+#00014 2026-12-03T04:41:14+00:00 m14_7: rows of 20/192 runs rebuilt
+#00015 2026-12-03T04:41:32+00:00 m14_7: rows of 40/192 runs rebuilt
+#00016 2026-12-03T04:41:48+00:00 m14_7: rows of 60/192 runs rebuilt
+#00017 2026-12-03T04:42:06+00:00 m14_7: rows of 80/192 runs rebuilt
+#00018 2026-12-03T04:42:24+00:00 m14_7: rows of 100/192 runs rebuilt
+#00019 2026-12-03T04:42:42+00:00 m14_7: rows of 120/192 runs rebuilt
+#00020 2026-12-03T04:43:01+00:00 m14_7: rows of 140/192 runs rebuilt
+#00021 2026-12-03T04:43:20+00:00 m14_7: rows of 160/192 runs rebuilt
+#00022 2026-12-03T04:43:38+00:00 m14_7: rows of 180/192 runs rebuilt
+#00023 2026-12-03T04:43:50+00:00 G1_MODELS PASS: {"A1": {"files": {"results/m14_5\\models/HGB_s17.joblib": {"manifest": "364e398052263c27275ad0aaf7597163326a8de97f5f55a39fe9c9e248e3311f", "got": "364e398052263c27275ad0aaf7597163326a8de97f5f55a39fe9c9e248e3311f", "match": true}, "results/m14_5\\models/HGB_s29.joblib": {"manifest": "07b70e16eccec2e63fcd5ccde79749fd38f4a10ca04423c8fdf1dc2e4c369e63", "got": "07b70e16eccec2e63fcd5ccde79749fd38f4a10ca04423c8fdf1dc2e4c369e63", "match": true}, "results/m14_5\\models/HGB_s41.joblib": {"manifest": "bd426f3d2bc2d67e7ea738aefee4a09b025b34e5c06de25845002e42d86d5172", "got": "bd426f3d2bc2d67e7ea738aefee4a09b025b34e5c06de25845002e42d86d5172", "match": true}, "results/m14_5\\models/HGB_s53.joblib": {"manifest": "2ed2905f786f8ddf3ad5fe75a1d461680007b65e5fd9b4851062879e6497ebba", "got": "2ed2905f786f8ddf3ad5fe75a1d461680007b65e5fd9b4851062879e6497ebba", "match": true}, "results/m14_5\\models/HGB_s67.joblib": {"manifest": "a5b9305d79658da50e1d52f97633ccb97fed9d46bf635aded5c8b71dfcb67480", "got": "a5b9305d79658da50e1d52f97633ccb97fed9d46bf635aded5c8b71dfcb67480", "match": true}}, "manifest_features_equal": true, "tau": 0.006768750009458534}, "RF6": {"files": {"results/m14_6\\models/RF_s17.joblib": {"manifest": "4f07d9278f8c8b13238700b9c850c83c5809b0b10859b8ffd4492929e252d546", "got": "4f07d9278f8c8b13238700b9c850c83c5809b0b10859b8ffd4492929e252d546", "match": true}}, "manifest_features_equal": true, "tau": 0.007912342618981327}, "R7": {"files": {"results/m14_7\\models/R7_s17.joblib": {"manifes
+#00024 2026-12-03T04:43:50+00:00 G2_ONSETS PASS: {"per_set": {"A1_0": {"share": 1.0, "n": 397}, "A1_other": {"share": 1.0, "n": 474}, "H7_all": {"share": 1.0, "n": 822}, "R7_all": {"share": 1.0, "n": 1000}, "RF6_0": {"share": 1.0, "n": 445}, "RF6_other": {"share": 1.0, "n": 438}}, "n_fail": 0, "min_share": 0.99}
+#00025 2026-12-03T04:43:50+00:00 onsets done
+#00026 2026-12-03T04:44:10+00:00 A1: SHAP on 6742 rows (HGB)
+#00027 2026-12-03T04:45:04+00:00 A1: done {"rows": 6742, "seconds": 53.94209337234497, "s_per_row": 0.008000903792990947}
+#00028 2026-12-03T04:45:04+00:00 RF6: SHAP on 6766 rows (RF)
+#00029 2026-12-03T04:49:38+00:00 RF6: SHAP chunk 5/68 (273 s)
+#00030 2026-12-03T04:52:14+00:00 RF6: SHAP chunk 10/68 (428 s)
+#00031 2026-12-03T04:58:27+00:00 RF6: SHAP chunk 15/68 (801 s)
+#00032 2026-12-03T05:03:47+00:00 RF6: SHAP chunk 20/68 (1122 s)
+#00033 2026-12-03T05:11:32+00:00 RF6: SHAP chunk 25/68 (1586 s)
+#00034 2026-12-03T05:17:03+00:00 RF6: SHAP chunk 30/68 (1917 s)
+#00035 2026-12-03T05:24:14+00:00 RF6: SHAP on 6766 rows (RF)
+#00036 2026-12-03T05:29:04+00:00 RF6: SHAP chunk 5/68 (286 s)
+#00037 2026-12-03T05:32:15+00:00 RF6: SHAP chunk 10/68 (477 s)
+#00038 2026-12-03T05:36:26+00:00 RF6: SHAP chunk 15/68 (728 s)
+#00039 2026-12-03T05:38:50+00:00 RF6: SHAP chunk 20/68 (872 s)
+#00040 2026-12-03T05:42:18+00:00 RF6: SHAP chunk 25/68 (1080 s)
+#00041 2026-12-03T05:44:48+00:00 RF6: SHAP chunk 30/68 (1230 s)
+#00042 2026-12-03T05:48:45+00:00 RF6: SHAP chunk 35/68 (1467 s)
+#00043 2026-12-03T05:51:36+00:00 RF6: SHAP chunk 40/68 (1638 s)
+#00044 2026-12-03T05:55:14+00:00 RF6: SHAP chunk 45/68 (1856 s)
+#00045 2026-12-03T05:57:39+00:00 RF6: SHAP chunk 50/68 (2001 s)
+#00046 2026-12-03T06:01:12+00:00 RF6: SHAP chunk 55/68 (2214 s)
+#00047 2026-12-03T06:03:43+00:00 RF6: SHAP chunk 60/68 (2365 s)
+#00048 2026-12-03T06:07:13+00:00 RF6: SHAP chunk 65/68 (2575 s)
+#00049 2026-12-03T06:08:27+00:00 RF6: SHAP chunk 68/68 (2649 s)
+#00050 2026-12-03T06:08:29+00:00 RF6: done {"rows": 6766, "seconds": 2654.7911438941956, "s_per_row": 0.39237232395716753}
+#00051 2026-12-03T06:08:29+00:00 R7: SHAP on 7000 rows (RF)
+#00052 2026-12-03T06:13:30+00:00 R7: SHAP chunk 5/70 (301 s)
+#00053 2026-12-03T06:16:44+00:00 R7: SHAP chunk 10/70 (495 s)
+#00054 2026-12-03T06:22:15+00:00 R7: SHAP chunk 15/70 (825 s)
+#00055 2026-12-03T06:26:02+00:00 R7: SHAP chunk 20/70 (1052 s)
+#00056 2026-12-03T06:30:33+00:00 R7: SHAP chunk 25/70 (1324 s)
+#00057 2026-12-03T06:34:18+00:00 R7: SHAP chunk 30/70 (1548 s)
+#00058 2026-12-03T06:40:08+00:00 R7: SHAP chunk 35/70 (1898 s)
+#00059 2026-12-03T06:43:30+00:00 R7: SHAP chunk 40/70 (2101 s)
+#00060 2026-12-03T06:47:34+00:00 R7: SHAP chunk 45/70 (2345 s)
+#00061 2026-12-03T06:50:21+00:00 R7: SHAP chunk 50/70 (2512 s)
+#00062 2026-12-03T06:54:51+00:00 R7: SHAP chunk 55/70 (2781 s)
+#00063 2026-12-03T06:58:10+00:00 R7: SHAP chunk 60/70 (2981 s)
+#00064 2026-12-03T07:02:59+00:00 R7: SHAP chunk 65/70 (3269 s)
+#00065 2026-12-03T07:06:17+00:00 R7: SHAP chunk 70/70 (3467 s)
+#00066 2026-12-03T07:06:17+00:00 R7: done {"rows": 7000, "seconds": 3468.3462047576904, "s_per_row": 0.49547802925109863}
+#00067 2026-12-03T07:06:17+00:00 H7: SHAP on 6644 rows (HGB)
+#00068 2026-12-03T07:07:14+00:00 H7: done {"rows": 6644, "seconds": 56.756081104278564, "s_per_row": 0.008542456517802312}
+#00069 2026-12-03T07:07:14+00:00 G3_ADDITIVITY PASS: {"max_abs": 1.9539925233402755e-14, "tol": 1e-06, "rows": 27152, "by_model": {"A1": 1.9539925233402755e-14, "H7": 1.4654943925052066e-14, "R7": 2.2343238370581275e-15, "RF6": 7.646661082105766e-15}}
+#00070 2026-12-03T07:07:15+00:00 Q14_9a SHORTCUT_VISIBLE; Q14_9b CONTRAST_CONFIRMED (m 0.878); s_rain1h {"A1_0": 0.8777186665225226, "A1_other": 0.20437748947499176, "RF6_0": 0.9458445596035233, "RF6_other": -0.12409904956808379, "R7_all": 0.35070976633517903, "H7_all": 0.2084966765739518}; flip {"A1_0": 0.9924433249370277, "A1_other": 0.0, "RF6_0": 0.9865168539325843, "RF6_other": 0.0, "R7_all": 0.321, "H7_all": 0.3381995133819951}
+#00071 2026-12-03T07:07:15+00:00 explain done
+#00072 2026-12-03T07:07:30+00:00 report done
+#00073 2026-12-03T07:08:17+00:00 report done
+#00074 2026-12-03T07:08:36+00:00 report done
+#00075 2026-12-03T07:08:51+00:00 report done
+#00076 2026-12-03T07:09:18+00:00 G4_TESTS PASS: 5 passed in 12.54s
+#00077 2026-12-03T07:09:20+00:00 report done

@@ -18,6 +18,7 @@ import importlib.util
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -573,11 +574,15 @@ def stage_report():
     imp, cfg = pd.read_csv(path("global_importance.csv")), read_json("experiment_config.json")
     figure(tab)
     vn = M6.vn
+    gd = read_json("gate_result.json")["gates"]
+    gates = ", ".join(f"{k.split('_')[0]} {g['status']}" for k, g in gd.items()) + ("" if "G4_TESTS" in gd else ", G4 chưa chạy")
+    n_dev = max(int(x) for x in re.findall(r"\*\*D(\d+)\.", open("artifacts/decisions/m14_9_deviations.md", encoding="utf-8").read()))
+    r7_s = [v for k, v in cfg.items() if k.startswith("explain_timing") and "R7" in v][-1]["R7"]["s_per_row"]
     on6, on7 = cfg["onsets"]["sources"]["m14_6"]["onsets"], cfg["onsets"]["sources"]["m14_7"]["onsets"]
     t1 = M6.md_table(["Tập", "n onset", "n bỏ (Δ ≤ 0)", "s_rain1h (IQR)", "flip_rain1h", "top-3 (trung vị s_j)"],
                      [[r["set"], r["n_explained"], r["n_dropped_delta_le0"],
                        f"{vn(r['s_rain1h'])} ({' … '.join(vn(x) for x in json.loads(r['s_rain1h_iqr']))})",
-                       vn(r["flip_rain1h"]), r["top3"].replace("; ", ", ")] for r in tab.to_dict("records")])
+                       vn(r["flip_rain1h"]), r["top3"].replace(".", ",")] for r in tab.to_dict("records")])
     g = imp[imp["level"] == "group"]
     t2 = M6.md_table(["Mô hình", "Chỗ đo"] + list(GROUPS),
                      [[m, "5 000 ô ngẫu nhiên" if w == "global" else "tại onset (b)"]
@@ -597,7 +602,7 @@ def stage_report():
 
 m14_9 kiểm tra hồi cứu: lối tắt mưa 0h UTC đã được phát hiện ở m14_6 bằng phân tích giờ bắt đầu; m14_9 hỏi SHAP có thấy lại nó không.
 
-Plan `artifacts/decisions/m14_9_plan.md` (SHA256 LF `{cfg['onsets']['plan_sha256_lf'][:12]}…`), deviation D1–D9. Không huấn luyện, không đổi τ, WSR hay đặc trưng; chỉ đọc mô hình đã lưu (SHA256 và 21 tên khớp manifest, G1). SHAP `TreeExplainer` mặc định (path-dependent); A1, H7 trên log-odds trung bình 5 seed, RF6, R7 trên xác suất. Onset = một lần bật của một nút (D3): A1 {on6['A1']['n_onsets']} ({vn(100 * on6['A1']['share_onsets_hour0'], 1)} % giờ 0; theo dòng episodes {vn(100 * on6['A1']['share_rows_start_hour0'], 1)} %), RF6 {on6['RF6']['n_onsets']} ({vn(100 * on6['RF6']['share_onsets_hour0'], 1)} %; {vn(100 * on6['RF6']['share_rows_start_hour0'], 1)} %), R7 {on7['R7']['n_onsets']} (lấy 1 000), H7 {on7['H7']['n_onsets']}. Gate G1–G4 PASS (G2: mọi onset dựng lại có điểm ≥ τ ở b và < τ ở b⁻; G3: sai số cộng tối đa ≤ 1e−6).
+Plan `artifacts/decisions/m14_9_plan.md` (SHA256 LF `{cfg['onsets']['plan_sha256_lf'][:12]}…`), deviation D1–D{n_dev}. Không huấn luyện, không đổi τ, WSR hay đặc trưng; chỉ đọc mô hình đã lưu (SHA256 và 21 tên khớp manifest, G1). SHAP `TreeExplainer` mặc định (path-dependent); A1, H7 trên log-odds trung bình 5 seed, RF6, R7 trên xác suất. Onset = một lần bật của một nút (D3): A1 {on6['A1']['n_onsets']} ({vn(100 * on6['A1']['share_onsets_hour0'], 1)} % giờ 0; theo dòng episodes {vn(100 * on6['A1']['share_rows_start_hour0'], 1)} %), RF6 {on6['RF6']['n_onsets']} ({vn(100 * on6['RF6']['share_onsets_hour0'], 1)} %; {vn(100 * on6['RF6']['share_rows_start_hour0'], 1)} %), R7 {on7['R7']['n_onsets']} (lấy 1 000), H7 {on7['H7']['n_onsets']}. Gate: {gates} (G2: mọi onset dựng lại có điểm ≥ τ ở b và < τ ở b⁻; G3: sai số cộng tối đa ≤ 1e−6).
 
 ## Kết quả theo tập onset
 
@@ -615,7 +620,7 @@ Nhóm đặc trưng, tỷ lệ của trung bình |φ| (D6):
 
 - **Q14_9a: `{a['verdict']}`.** A1 giờ 0: s_rain1h {vn(a['s_rain1h']['A1_0'])}, flip {vn(a['flip_rain1h']['A1_0'])}; RF6 giờ 0: s_rain1h {vn(a['s_rain1h']['RF6_0'])}, flip {vn(a['flip_rain1h']['RF6_0'])} (ngưỡng 0,5 cho cả hai). Dự đoán ghi trước: `SHORTCUT_VISIBLE`.
 - **Q14_9b: `{b['verdict']}`.** m = {vn(b['m'])}, m / 2 = {vn(b['half_m'])}; R7 s_rain1h {vn(b['s_rain1h']['R7_all'])}, H7 {vn(b['s_rain1h']['H7_all'])}. Dự đoán ghi trước: `CONTRAST_CONFIRMED`.
-- **Q14_9c (mô tả).** Yếu tố hay vào top-3 φ(b) của R7: {t3}. Ghép một câu khi đã có φ mất {vn(cfg['sentences']['s_per_sentence'] * 1e6, 0)} µs; SHAP của một hàng R7 khoảng 1 s (RF 300 cây sâu), nên muốn đưa lên dashboard cần tính trước vào gói, không tính khi mở trang. Năm câu ví dụ (đủ 20 câu trong `m14_9_r7_sentences.md`):
+- **Q14_9c (mô tả).** Yếu tố hay vào top-3 φ(b) của R7: {t3}. Ghép một câu khi đã có φ mất {vn(cfg['sentences']['s_per_sentence'] * 1e6, 0)} µs; SHAP của một hàng R7 khoảng 1 s trên một tiến trình (đo {vn(r7_s, 2)} s/hàng với {WORKERS} tiến trình; RF 300 cây sâu), nên muốn đưa lên dashboard cần tính trước vào gói, không tính khi mở trang. Năm câu ví dụ (đủ 20 câu trong `m14_9_r7_sentences.md`):
 
 {(chr(10) + '>' + chr(10)).join('> ' + s[3:] for s in sent)}
 
@@ -642,6 +647,7 @@ def stage_mirror():
     d["status"] = "PASS" if all(g["status"] == "PASS" for g in d["gates"].values()) else "FAIL"
     write_json("gate_result.json", d)
     log(f"G4_TESTS {d['gates']['G4_TESTS']['status']}: {last}")
+    stage_report()  # report states the gates, so rewrite it once G4 is known
     dst = "artifacts/results/m14_9"
     os.makedirs(dst, exist_ok=True)
     files = [f for f in sorted(os.listdir(OUT)) if os.path.isfile(os.path.join(OUT, f))]

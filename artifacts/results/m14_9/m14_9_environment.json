@@ -1,0 +1,15 @@
+{
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "git_head": "9cc3f73c3ac3cc9c0ca7c99fc41d21451f0c7d61",
+  "libraries": {
+    "shap": "0.52.0",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "numba": "0.67.0",
+    "joblib": "1.5.3"
+  },
+  "shap_imported": "0.52.0",
+  "sklearn_imported": "1.8.0"
+}
