@@ -22,3 +22,7 @@ D1–D9 do agent ghi ngày 2026-12-03, trước khi chạy bước nào của m1
 - **D8. File trung gian.** Bước `onsets` ghi `results/m14_9/m14_9_rows.parquet` (hàng đặc trưng dựng lại ở b, b⁻ và 5 000 ô toàn cục, cùng điểm của mô hình và điểm sau khi đổi `rain_1h`) để bước `explain` không phải dựng lại. File này không có trong danh sách đầu ra của plan, chỉ ghi hash khi mirror.
 - **D10. Chạy thử trước khi chạy chính thức.** Code được chạy thử với đầu ra ghi vào thư mục tạm, không phải `results/m14_9`, trên 2 lần chạy CONFIRM của mỗi nguồn (110 và 120 hàng), để bắt lỗi. Lần thử chỉ ghi nhận: G2 = 1,0 trên các onset đó, số onset của mỗi tập (như D3), và RF/HGB qua đường SHAP của script trên 4 hàng với sai số cộng ≤ 1e−14. Không in giá trị SHAP nào, cũng không tính s_j. Lần thử có thấy tỷ lệ flip trên 30 và 34 onset của 2 lần chạy đó (0,73 cho m14_6, 0,41 cho m14_7), nhưng không dùng con số này để đổi gì.
 - **D9. Gate G4.** Bước `mirror` chạy `pytest tests/temporal/test_m14_9_shap.py` và ghi G4 vào `m14_9_gate_result.json` trước khi chép sang `artifacts/`.
+
+## Trong khi chạy
+
+- **D11. Chạy lại bước `explain`.** Lần chạy `explain` đầu tiên bị dừng lúc 05:17 UTC (RF6 ở phần 30/68) khi phiên của agent kết thúc, không có lỗi trong log. Phần A1 đã ghi xong (`parts/m14_9_shap_A1.parquet`) được giữ; RF6 chạy lại từ đầu với cùng code, dữ liệu và cách chia. Mỗi hàng được giải thích độc lập nên kết quả không phụ thuộc lần chạy. Không có giá trị SHAP nào được xem trước khi chạy lại. Lần chạy lại dùng tiến trình tách khỏi phiên agent.
