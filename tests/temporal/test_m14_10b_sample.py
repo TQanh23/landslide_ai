@@ -46,3 +46,16 @@ def test_levels_pool_series():
     assert s0["tp"] == 10 and s0["fp"] == 10 and s0["fn"] == 14  # hours 20..29: 10 positives of cell 1, 10 negatives of cell 2
     assert (s1["tp"], s1["fp"], s1["fn"]) == (3 * s0["tp"], 3 * s0["fp"], 3 * s0["fn"])
     assert p0 == p1 and s0["precision"] == s1["precision"] == 0.5 and np.isclose(s0["recall"], 10 / 24)
+
+
+def test_zero_weight_rows_change_nothing():
+    """D10: level_hourly keeps only rows with a sample at H; auc_ap and prf are the same with or without the others."""
+    rng = np.random.default_rng(17)
+    s = rng.random(400)
+    s[rng.random(400) < 0.1] = np.nan
+    s[:5] = -3.0  # below every kept score: the NaN fill value differs, the ranking does not
+    wp, wn = rng.integers(0, 3, 400), rng.integers(0, 4, 400)
+    wp[:5] = wn[:5] = 0
+    a, k = s > 0.5, (wp + wn) > 0
+    assert M8.auc_ap(s, wp, wn) == M8.auc_ap(s[k], wp[k], wn[k])
+    assert M10B.prf(a, wp, wn) == M10B.prf(a[k], wp[k], wn[k])

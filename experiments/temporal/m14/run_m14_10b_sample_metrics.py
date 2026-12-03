@@ -191,7 +191,7 @@ def stage_confirm():
     cp.require_all()  # no summary before every CONFIRM run is scored
     set_gate("G1_REPRODUCE", all(u.get("g1_equal") for u in cp.units.values()),
              {"n_runs": len(cp.units), "levels": list(LEVELS), "compared": "whole m14_10 score file, exact"})
-    del obs
+    del obs, models  # free the forests before the summaries (D10)
     summaries(rs, specs)
     cp.stage_done()
     log("confirm done")
@@ -207,13 +207,14 @@ def prf(a, wp, wn):
             "fn": fn}
 
 
-def level_hourly(rs, lv):
-    """Hourly tables of a level with the per-hour labels (every series of a run has the same labels)."""
-    hs = []
+def level_hourly(rs, lv, H):
+    """Hourly table of a level at horizon H with the per-hour labels (every series of a run has the same labels). Only
+    rows with a sample at H are kept: a zero-weight row changes no count, and auc_ap drops it (D10, memory)."""
+    hs, wp, wn = [], f"npos_{H}", f"nneg_{H}"
     for t in rs.to_dict("records"):
         p = os.path.join(OUT, "score", "CONFIRM", t["name"])
-        lab = pd.read_parquet(p + "_labels.parquet")  # columns hour, npos_H, nneg_H (no run: D9)
-        hs.append(pd.read_parquet(f"{p}_{lv}_hourly.parquet").merge(lab, on="hour", how="left"))
+        lab = pd.read_parquet(p + "_labels.parquet", columns=["hour", wp, wn])  # no run column: D9
+        hs.append(pd.read_parquet(f"{p}_{lv}_hourly.parquet").merge(lab[(lab[wp] + lab[wn]) > 0], on="hour"))
     return pd.concat(hs, ignore_index=True)
 
 
@@ -221,8 +222,8 @@ def sample_table(rs, specs):
     """Addendum: AUROC, PR-AUC of every model probability (auc_ap of m14_8); precision, recall, F1 of every detector."""
     rows = []
     for lv in LEVELS:
-        h = level_hourly(rs, lv)
         for H in H_SAMPLE:
+            h = level_hourly(rs, lv, H)
             wp, wn = h[f"npos_{H}"].to_numpy(np.int64), h[f"nneg_{H}"].to_numpy(np.int64)
             base = {"sensor_level": lv, "H_h": H, "n_samples": int((wp + wn).sum()), "n_positive": int(wp.sum()),
                     "prevalence": float(wp.sum() / (wp + wn).sum())}
@@ -231,7 +232,7 @@ def sample_table(rs, specs):
                 rows.append({**base, "kind": "score", "name": col[2:], "AUROC": auc, "PR_AUC": ap, "n_nan_score": nn})
             for d in [WSR, *specs[lv]]:
                 rows.append({**base, "kind": "alarm", "name": d, **prf(h[f"a_{d}"].to_numpy(bool), wp, wn)})
-        del h
+            del h, wp, wn
     return pd.DataFrame(rows)
 
 
