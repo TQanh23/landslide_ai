@@ -1,0 +1,6 @@
+#00398 2026-12-03T11:46:36+00:00 checkpoint confirm lock
+#00399 2026-12-03T11:46:36+00:00 checkpoint confirm start
+confirm: launch 1, 0/192 units already done
+#00400 2026-12-03T11:46:38+00:00 G2_MODELS PASS: {"sha256_equal_manifests": true, "feature_names_equal": {"H7": true, "R7": true, "H_S1": true, "R_S1": true, "H_S0": true, "R_S0": true, "RR": true}, "n_features": {"H7": 21, "R7": 21, "H_S1": 21, "R_S1": 21, "H_S0": 21, "R_S0": 21, "RR": 3}}
+#00401 2026-12-03T11:46:48+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B1_ET0_2001
+confirm: 1/192 units done

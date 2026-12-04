@@ -1,0 +1,431 @@
+#00202 2026-12-03T11:24:23+00:00 checkpoint confirm lock
+#00203 2026-12-03T11:24:23+00:00 checkpoint confirm start
+confirm: launch 1, 0/192 units already done
+#00204 2026-12-03T11:24:25+00:00 G2_MODELS PASS: {"sha256_equal_manifests": true, "feature_names_equal": {"H7": true, "R7": true, "H_S1": true, "R_S1": true, "H_S0": true, "R_S0": true, "RR": true}, "n_features": {"H7": 21, "R7": 21, "H_S1": 21, "R_S1": 21, "H_S0": 21, "R_S0": 21, "RR": 3}}
+#00205 2026-12-03T11:24:33+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B1_ET0_2001
+confirm: 1/192 units done
+#00206 2026-12-03T11:24:39+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2001
+confirm: 2/192 units done
+#00207 2026-12-03T11:24:44+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2001
+confirm: 3/192 units done
+#00208 2026-12-03T11:24:49+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B1_ET0_2001
+confirm: 4/192 units done
+#00209 2026-12-03T11:24:55+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2001
+confirm: 5/192 units done
+#00210 2026-12-03T11:25:00+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2001
+confirm: 6/192 units done
+#00211 2026-12-03T11:25:06+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2001
+confirm: 7/192 units done
+#00212 2026-12-03T11:25:11+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2001
+confirm: 8/192 units done
+#00213 2026-12-03T11:25:16+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2001
+confirm: 9/192 units done
+#00214 2026-12-03T11:25:21+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B1_ET0_2002
+confirm: 10/192 units done
+#00215 2026-12-03T11:25:27+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2002
+confirm: 11/192 units done
+#00216 2026-12-03T11:25:32+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2002
+confirm: 12/192 units done
+#00217 2026-12-03T11:25:37+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B1_ET0_2002
+confirm: 13/192 units done
+#00218 2026-12-03T11:25:43+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2002
+confirm: 14/192 units done
+#00219 2026-12-03T11:25:48+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2002
+confirm: 15/192 units done
+#00220 2026-12-03T11:25:53+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2002
+confirm: 16/192 units done
+#00221 2026-12-03T11:25:59+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2002
+confirm: 17/192 units done
+#00222 2026-12-03T11:26:04+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2002
+confirm: 18/192 units done
+#00223 2026-12-03T11:26:09+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B1_ET0_2003
+confirm: 19/192 units done
+#00224 2026-12-03T11:26:14+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2003
+confirm: 20/192 units done
+#00225 2026-12-03T11:26:20+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2003
+confirm: 21/192 units done
+#00226 2026-12-03T11:26:25+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B1_ET0_2003
+confirm: 22/192 units done
+#00227 2026-12-03T11:26:30+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2003
+confirm: 23/192 units done
+#00228 2026-12-03T11:26:36+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2003
+confirm: 24/192 units done
+#00229 2026-12-03T11:26:41+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2003
+confirm: 25/192 units done
+#00230 2026-12-03T11:26:46+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2003
+confirm: 26/192 units done
+#00231 2026-12-03T11:26:51+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2003
+confirm: 27/192 units done
+#00232 2026-12-03T11:26:57+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B1_ET0_2004
+confirm: 28/192 units done
+#00233 2026-12-03T11:27:02+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2004
+confirm: 29/192 units done
+#00234 2026-12-03T11:27:07+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2004
+confirm: 30/192 units done
+#00235 2026-12-03T11:27:13+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B1_ET0_2004
+confirm: 31/192 units done
+#00236 2026-12-03T11:27:19+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2004
+confirm: 32/192 units done
+#00237 2026-12-03T11:27:24+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2004
+confirm: 33/192 units done
+#00238 2026-12-03T11:27:29+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2004
+confirm: 34/192 units done
+#00239 2026-12-03T11:27:35+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2004
+confirm: 35/192 units done
+#00240 2026-12-03T11:27:40+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2004
+confirm: 36/192 units done
+#00241 2026-12-03T11:27:45+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B1_ET0_2005
+confirm: 37/192 units done
+#00242 2026-12-03T11:27:51+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2005
+confirm: 38/192 units done
+#00243 2026-12-03T11:27:56+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2005
+confirm: 39/192 units done
+#00244 2026-12-03T11:28:01+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B1_ET0_2005
+confirm: 40/192 units done
+#00245 2026-12-03T11:28:07+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2005
+confirm: 41/192 units done
+#00246 2026-12-03T11:28:12+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2005
+confirm: 42/192 units done
+#00247 2026-12-03T11:28:17+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2005
+confirm: 43/192 units done
+#00248 2026-12-03T11:28:23+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2005
+confirm: 44/192 units done
+#00249 2026-12-03T11:28:28+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2005
+confirm: 45/192 units done
+#00250 2026-12-03T11:28:33+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B1_ET0_2006
+confirm: 46/192 units done
+#00251 2026-12-03T11:28:38+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2006
+confirm: 47/192 units done
+#00252 2026-12-03T11:28:44+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2006
+confirm: 48/192 units done
+#00253 2026-12-03T11:28:49+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B1_ET0_2006
+confirm: 49/192 units done
+#00254 2026-12-03T11:28:54+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2006
+confirm: 50/192 units done
+#00255 2026-12-03T11:28:59+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2006
+confirm: 51/192 units done
+#00256 2026-12-03T11:29:05+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2006
+confirm: 52/192 units done
+#00257 2026-12-03T11:29:10+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2006
+confirm: 53/192 units done
+#00258 2026-12-03T11:29:15+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2006
+confirm: 54/192 units done
+#00259 2026-12-03T11:29:21+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B1_ET0_2007
+confirm: 55/192 units done
+#00260 2026-12-03T11:29:26+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2007
+confirm: 56/192 units done
+#00261 2026-12-03T11:29:31+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2007
+confirm: 57/192 units done
+#00262 2026-12-03T11:29:37+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B1_ET0_2007
+confirm: 58/192 units done
+#00263 2026-12-03T11:29:42+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2007
+confirm: 59/192 units done
+#00264 2026-12-03T11:29:47+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2007
+confirm: 60/192 units done
+#00265 2026-12-03T11:29:53+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2007
+confirm: 61/192 units done
+#00266 2026-12-03T11:29:59+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2007
+confirm: 62/192 units done
+#00267 2026-12-03T11:30:05+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2007
+confirm: 63/192 units done
+#00268 2026-12-03T11:30:13+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B1_ET0_2008
+confirm: 64/192 units done
+#00269 2026-12-03T11:30:19+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2008
+confirm: 65/192 units done
+#00270 2026-12-03T11:30:25+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B1_ET0_2008
+confirm: 66/192 units done
+#00271 2026-12-03T11:30:30+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2008
+confirm: 67/192 units done
+#00272 2026-12-03T11:30:36+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2008
+confirm: 68/192 units done
+#00273 2026-12-03T11:30:41+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2008
+confirm: 69/192 units done
+#00274 2026-12-03T11:30:47+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2008
+confirm: 70/192 units done
+#00275 2026-12-03T11:30:52+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2008
+confirm: 71/192 units done
+#00276 2026-12-03T11:30:57+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B1_ET0_2009
+confirm: 72/192 units done
+#00277 2026-12-03T11:31:03+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2009
+confirm: 73/192 units done
+#00278 2026-12-03T11:31:08+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B1_ET0_2009
+confirm: 74/192 units done
+#00279 2026-12-03T11:31:13+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2009
+confirm: 75/192 units done
+#00280 2026-12-03T11:31:19+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2009
+confirm: 76/192 units done
+#00281 2026-12-03T11:31:24+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2009
+confirm: 77/192 units done
+#00282 2026-12-03T11:31:30+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2009
+confirm: 78/192 units done
+#00283 2026-12-03T11:31:35+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2009
+confirm: 79/192 units done
+#00284 2026-12-03T11:31:40+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B1_ET0_2024
+confirm: 80/192 units done
+#00285 2026-12-03T11:31:46+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2024
+confirm: 81/192 units done
+#00286 2026-12-03T11:31:51+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2024
+confirm: 82/192 units done
+#00287 2026-12-03T11:31:57+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B1_ET0_2024
+confirm: 83/192 units done
+#00288 2026-12-03T11:32:02+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2024
+confirm: 84/192 units done
+#00289 2026-12-03T11:32:08+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2024
+confirm: 85/192 units done
+#00290 2026-12-03T11:32:14+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2024
+confirm: 86/192 units done
+#00291 2026-12-03T11:32:20+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2024
+confirm: 87/192 units done
+#00292 2026-12-03T11:32:26+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B1_ET0_2025
+confirm: 88/192 units done
+#00293 2026-12-03T11:32:31+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_150_ET0_2025
+confirm: 89/192 units done
+#00294 2026-12-03T11:32:37+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks1_B2p_300_ET0_2025
+confirm: 90/192 units done
+#00295 2026-12-03T11:32:42+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B1_ET0_2025
+confirm: 91/192 units done
+#00296 2026-12-03T11:32:48+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_150_ET0_2025
+confirm: 92/192 units done
+#00297 2026-12-03T11:32:53+00:00 checkpoint confirm unit MCC_ROSETTA3_Ks10_B2p_300_ET0_2025
+confirm: 93/192 units done
+#00298 2026-12-03T11:32:59+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B1_ET0_2025
+confirm: 94/192 units done
+#00299 2026-12-03T11:33:04+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2025
+confirm: 95/192 units done
+#00300 2026-12-03T11:33:10+00:00 checkpoint confirm unit MCC_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2025
+confirm: 96/192 units done
+#00301 2026-12-03T11:33:15+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B1_ET0_2001
+confirm: 97/192 units done
+#00302 2026-12-03T11:33:21+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_150_ET0_2001
+confirm: 98/192 units done
+#00303 2026-12-03T11:33:26+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_300_ET0_2001
+confirm: 99/192 units done
+#00304 2026-12-03T11:33:32+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B1_ET0_2001
+confirm: 100/192 units done
+#00305 2026-12-03T11:33:37+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_150_ET0_2001
+confirm: 101/192 units done
+#00306 2026-12-03T11:33:43+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_300_ET0_2001
+confirm: 102/192 units done
+#00307 2026-12-03T11:33:48+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2001
+confirm: 103/192 units done
+#00308 2026-12-03T11:33:54+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2001
+confirm: 104/192 units done
+#00309 2026-12-03T11:34:00+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2001
+confirm: 105/192 units done
+#00310 2026-12-03T11:34:06+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B1_ET0_2002
+confirm: 106/192 units done
+#00311 2026-12-03T11:34:11+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_150_ET0_2002
+confirm: 107/192 units done
+#00312 2026-12-03T11:34:16+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_300_ET0_2002
+confirm: 108/192 units done
+#00313 2026-12-03T11:34:22+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B1_ET0_2002
+confirm: 109/192 units done
+#00314 2026-12-03T11:34:27+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_150_ET0_2002
+confirm: 110/192 units done
+#00315 2026-12-03T11:34:33+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_300_ET0_2002
+confirm: 111/192 units done
+#00316 2026-12-03T11:34:38+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2002
+confirm: 112/192 units done
+#00317 2026-12-03T11:34:44+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2002
+confirm: 113/192 units done
+#00318 2026-12-03T11:34:50+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2002
+confirm: 114/192 units done
+#00319 2026-12-03T11:34:55+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B1_ET0_2003
+confirm: 115/192 units done
+#00320 2026-12-03T11:35:01+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_300_ET0_2003
+confirm: 116/192 units done
+#00321 2026-12-03T11:35:06+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B1_ET0_2003
+confirm: 117/192 units done
+#00322 2026-12-03T11:35:12+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_150_ET0_2003
+confirm: 118/192 units done
+#00323 2026-12-03T11:35:17+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_300_ET0_2003
+confirm: 119/192 units done
+#00324 2026-12-03T11:35:22+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2003
+confirm: 120/192 units done
+#00325 2026-12-03T11:35:28+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2003
+confirm: 121/192 units done
+#00326 2026-12-03T11:35:33+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2003
+confirm: 122/192 units done
+#00327 2026-12-03T11:35:39+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B1_ET0_2004
+confirm: 123/192 units done
+#00328 2026-12-03T11:35:45+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_150_ET0_2004
+confirm: 124/192 units done
+#00329 2026-12-03T11:35:50+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_300_ET0_2004
+confirm: 125/192 units done
+#00330 2026-12-03T11:35:56+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B1_ET0_2004
+confirm: 126/192 units done
+#00331 2026-12-03T11:36:02+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_150_ET0_2004
+confirm: 127/192 units done
+#00332 2026-12-03T11:36:08+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_300_ET0_2004
+confirm: 128/192 units done
+#00333 2026-12-03T11:36:14+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2004
+confirm: 129/192 units done
+#00334 2026-12-03T11:36:20+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2004
+confirm: 130/192 units done
+#00335 2026-12-03T11:36:25+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2004
+confirm: 131/192 units done
+#00336 2026-12-03T11:36:31+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B1_ET0_2005
+confirm: 132/192 units done
+#00337 2026-12-03T11:36:36+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_150_ET0_2005
+confirm: 133/192 units done
+#00338 2026-12-03T11:36:42+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_300_ET0_2005
+confirm: 134/192 units done
+#00339 2026-12-03T11:36:47+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B1_ET0_2005
+confirm: 135/192 units done
+#00340 2026-12-03T11:36:53+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_150_ET0_2005
+confirm: 136/192 units done
+#00341 2026-12-03T11:36:59+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_300_ET0_2005
+confirm: 137/192 units done
+#00342 2026-12-03T11:37:04+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2005
+confirm: 138/192 units done
+#00343 2026-12-03T11:37:10+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2005
+confirm: 139/192 units done
+#00344 2026-12-03T11:37:16+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B1_ET0_2006
+confirm: 140/192 units done
+#00345 2026-12-03T11:37:21+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_150_ET0_2006
+confirm: 141/192 units done
+#00346 2026-12-03T11:37:27+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_300_ET0_2006
+confirm: 142/192 units done
+#00347 2026-12-03T11:37:32+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B1_ET0_2006
+confirm: 143/192 units done
+#00348 2026-12-03T11:37:38+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_150_ET0_2006
+confirm: 144/192 units done
+#00349 2026-12-03T11:37:43+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_300_ET0_2006
+confirm: 145/192 units done
+#00350 2026-12-03T11:37:49+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2006
+confirm: 146/192 units done
+#00351 2026-12-03T11:37:54+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2006
+confirm: 147/192 units done
+#00352 2026-12-03T11:38:00+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2006
+confirm: 148/192 units done
+#00353 2026-12-03T11:38:05+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B1_ET0_2007
+confirm: 149/192 units done
+#00354 2026-12-03T11:38:10+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_150_ET0_2007
+confirm: 150/192 units done
+#00355 2026-12-03T11:38:16+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_300_ET0_2007
+confirm: 151/192 units done
+#00356 2026-12-03T11:38:21+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B1_ET0_2007
+confirm: 152/192 units done
+#00357 2026-12-03T11:38:27+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_150_ET0_2007
+confirm: 153/192 units done
+#00358 2026-12-03T11:38:32+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_300_ET0_2007
+confirm: 154/192 units done
+#00359 2026-12-03T11:38:38+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2007
+confirm: 155/192 units done
+#00360 2026-12-03T11:38:43+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2007
+confirm: 156/192 units done
+#00361 2026-12-03T11:38:49+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2007
+confirm: 157/192 units done
+#00362 2026-12-03T11:38:54+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B1_ET0_2008
+confirm: 158/192 units done
+#00363 2026-12-03T11:39:00+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_150_ET0_2008
+confirm: 159/192 units done
+#00364 2026-12-03T11:39:05+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_300_ET0_2008
+confirm: 160/192 units done
+#00365 2026-12-03T11:39:11+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B1_ET0_2008
+confirm: 161/192 units done
+#00366 2026-12-03T11:39:16+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_150_ET0_2008
+confirm: 162/192 units done
+#00367 2026-12-03T11:39:22+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_300_ET0_2008
+confirm: 163/192 units done
+#00368 2026-12-03T11:39:27+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2008
+confirm: 164/192 units done
+#00369 2026-12-03T11:39:33+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2008
+confirm: 165/192 units done
+#00370 2026-12-03T11:39:38+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B1_ET0_2009
+confirm: 166/192 units done
+#00371 2026-12-03T11:39:45+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_150_ET0_2009
+confirm: 167/192 units done
+#00372 2026-12-03T11:39:50+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_300_ET0_2009
+confirm: 168/192 units done
+#00373 2026-12-03T11:39:55+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B1_ET0_2009
+confirm: 169/192 units done
+#00374 2026-12-03T11:40:00+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_150_ET0_2009
+confirm: 170/192 units done
+#00375 2026-12-03T11:40:06+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_300_ET0_2009
+confirm: 171/192 units done
+#00376 2026-12-03T11:40:12+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2009
+confirm: 172/192 units done
+#00377 2026-12-03T11:40:17+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2009
+confirm: 173/192 units done
+#00378 2026-12-03T11:40:22+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2009
+confirm: 174/192 units done
+#00379 2026-12-03T11:40:28+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B1_ET0_2024
+confirm: 175/192 units done
+#00380 2026-12-03T11:40:33+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_150_ET0_2024
+confirm: 176/192 units done
+#00381 2026-12-03T11:40:39+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_300_ET0_2024
+confirm: 177/192 units done
+#00382 2026-12-03T11:40:44+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B1_ET0_2024
+confirm: 178/192 units done
+#00383 2026-12-03T11:40:50+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_150_ET0_2024
+confirm: 179/192 units done
+#00384 2026-12-03T11:40:55+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_300_ET0_2024
+confirm: 180/192 units done
+#00385 2026-12-03T11:41:01+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2024
+confirm: 181/192 units done
+#00386 2026-12-03T11:41:06+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2024
+confirm: 182/192 units done
+#00387 2026-12-03T11:41:11+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2024
+confirm: 183/192 units done
+#00388 2026-12-03T11:41:17+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B1_ET0_2025
+confirm: 184/192 units done
+#00389 2026-12-03T11:41:22+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_150_ET0_2025
+confirm: 185/192 units done
+#00390 2026-12-03T11:41:27+00:00 checkpoint confirm unit TT_ROSETTA3_Ks1_B2p_300_ET0_2025
+confirm: 186/192 units done
+#00391 2026-12-03T11:41:33+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B1_ET0_2025
+confirm: 187/192 units done
+#00392 2026-12-03T11:41:38+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_150_ET0_2025
+confirm: 188/192 units done
+#00393 2026-12-03T11:41:43+00:00 checkpoint confirm unit TT_ROSETTA3_Ks10_B2p_300_ET0_2025
+confirm: 189/192 units done
+#00394 2026-12-03T11:41:49+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B1_ET0_2025
+confirm: 190/192 units done
+#00395 2026-12-03T11:41:54+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_150_ET0_2025
+confirm: 191/192 units done
+#00396 2026-12-03T11:42:00+00:00 checkpoint confirm unit TT_CARSEL_PARRISH_CL_Ks10_B2p_300_ET0_2025
+confirm: 192/192 units done
+#00397 2026-12-03T11:42:00+00:00 G1_REPRODUCE PASS: {"n_runs": 192, "levels": ["M", "S1", "S0"], "compared": "whole m14_10 score file, exact"}
+Traceback (most recent call last):
+  File "d:\landslide_ai\experiments\temporal\m14\run_m14_10b_sample_metrics.py", line 327, in <module>
+    {"dev": stage_dev, "confirm": stage_confirm, "report": stage_report, "mirror": stage_mirror}[a_.stage]()
+  File "d:\landslide_ai\experiments\temporal\m14\run_m14_10b_sample_metrics.py", line 195, in stage_confirm
+    summaries(rs, specs)
+  File "d:\landslide_ai\experiments\temporal\m14\run_m14_10b_sample_metrics.py", line 239, in summaries
+    write_csv(sample_table(rs, specs), "sample_table.csv")
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\landslide_ai\experiments\temporal\m14\run_m14_10b_sample_metrics.py", line 230, in sample_table
+    auc, ap, nn = M8.auc_ap(h[col].to_numpy(), wp, wn)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\landslide_ai\experiments\temporal\m14\run_m14_8_report_format.py", line 460, in auc_ap
+    return (float(roc_auc_score(y[m], ss, sample_weight=w[m])), float(average_precision_score(y[m], ss, sample_weight=w[m])),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\landslide_ai\.venv\Lib\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\landslide_ai\.venv\Lib\site-packages\sklearn\metrics\_ranking.py", line 704, in roc_auc_score
+    return _average_binary_score(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\landslide_ai\.venv\Lib\site-packages\sklearn\metrics\_base.py", line 69, in _average_binary_score
+    return binary_metric(y_true, y_score, sample_weight=sample_weight)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\landslide_ai\.venv\Lib\site-packages\sklearn\metrics\_ranking.py", line 451, in _binary_roc_auc_score
+    fpr, tpr, _ = roc_curve(y_true, y_score, sample_weight=sample_weight)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\landslide_ai\.venv\Lib\site-packages\sklearn\utils\_param_validation.py", line 191, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\landslide_ai\.venv\Lib\site-packages\sklearn\metrics\_ranking.py", line 1258, in roc_curve
+    _, fps, _, tps, thresholds = confusion_matrix_at_thresholds(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\landslide_ai\.venv\Lib\site-packages\sklearn\utils\_param_validation.py", line 191, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\landslide_ai\.venv\Lib\site-packages\sklearn\metrics\_ranking.py", line 973, in confusion_matrix_at_thresholds
+    y_true = xp.astype(y_true, max_float_dtype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\landslide_ai\.venv\Lib\site-packages\sklearn\externals\array_api_compat\numpy\_aliases.py", line 125, in astype
+    return x.astype(dtype=dtype, copy=copy)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 32.5 MiB for an array with shape (4256470,) and data type float64

@@ -1,0 +1,85 @@
+{
+  "task": "m14_10b",
+  "gates": {
+    "G2_MODELS": {
+      "gate_id": "G2_MODELS",
+      "status": "PASS",
+      "observed": {
+        "sha256_equal_manifests": true,
+        "feature_names_equal": {
+          "H7": true,
+          "R7": true,
+          "H_S1": true,
+          "R_S1": true,
+          "H_S0": true,
+          "R_S0": true,
+          "RR": true
+        },
+        "n_features": {
+          "H7": 21,
+          "R7": 21,
+          "H_S1": 21,
+          "R_S1": 21,
+          "H_S0": 21,
+          "R_S0": 21,
+          "RR": 3
+        }
+      }
+    },
+    "G1_REPRODUCE_DEV": {
+      "gate_id": "G1_REPRODUCE_DEV",
+      "status": "PASS",
+      "observed": {
+        "MCC_ROSETTA3_Ks1_B1_ET0_2001_M": {
+          "counts_equal": true,
+          "hourly_rows": 25680
+        },
+        "MCC_ROSETTA3_Ks1_B1_ET0_2001_S1": {
+          "counts_equal": true,
+          "hourly_rows": 25680
+        },
+        "MCC_ROSETTA3_Ks1_B1_ET0_2001_S0": {
+          "counts_equal": true,
+          "hourly_rows": 5136
+        },
+        "MCC_ROSETTA3_Ks1_B2p_150_ET0_2001_M": {
+          "counts_equal": true,
+          "hourly_rows": 25680
+        },
+        "MCC_ROSETTA3_Ks1_B2p_150_ET0_2001_S1": {
+          "counts_equal": true,
+          "hourly_rows": 25680
+        },
+        "MCC_ROSETTA3_Ks1_B2p_150_ET0_2001_S0": {
+          "counts_equal": true,
+          "hourly_rows": 5136
+        }
+      }
+    },
+    "G1_REPRODUCE": {
+      "gate_id": "G1_REPRODUCE",
+      "status": "PASS",
+      "observed": {
+        "n_runs": 192,
+        "levels": [
+          "M",
+          "S1",
+          "S0"
+        ],
+        "compared": "whole m14_10 score file, exact"
+      }
+    },
+    "G3_PYTEST": {
+      "gate_id": "G3_PYTEST",
+      "status": "PASS",
+      "observed": {
+        "returncode": 0,
+        "summary": "51 passed in 18.78s"
+      }
+    }
+  },
+  "overall_status": "PASS",
+  "addendum_commit": "e17ca9f",
+  "deviations_commit": "42d4bb0",
+  "statement": "S\u1ef1 th\u1eadt \u1edf \u0111\u00e2y l\u00e0 FS < 1 c\u1ee7a m\u00f4 h\u00ecnh, kh\u00f4ng ph\u1ea3i s\u1ea1t l\u1edf th\u1eadt. Prototype th\u1eed nghi\u1ec7m, kh\u00f4ng tuy\u00ean b\u1ed1 v\u1eadn h\u00e0nh. m14_10b l\u00e0 ph\u1ee5 l\u1ee5c m\u00f4 t\u1ea3; k\u1ebft qu\u1ea3 ch\u00ednh l\u00e0 m14_7."
+}
