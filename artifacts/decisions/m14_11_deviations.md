@@ -1,0 +1,15 @@
+# m14_11 deviations
+
+Plan: `artifacts/decisions/m14_11_plan.md` (SHA256 LF `5cad937e…8cde`, commit `93db775`). Các deviation dưới đây ghi sau khi viết code, trước khi chạy bất kỳ bước nào trên máy Quynh. Không deviation nào đổi nhãn, ngưỡng hay đơn vị của plan mục 4.
+
+**D1 (3.5, đơn vị thời gian suy luận).** Plan viết "(a) một bin 10 phút của một nút (1 dòng)" và "(b) một nút-mùa (mọi bin 10 phút)". Khi viết code mới thấy: mô hình m14_5–m14_10 chấm theo giờ (`run_rows` trả một dòng đặc trưng mỗi giờ; xác suất đặt ở bin cuối giờ, `ai_alarm`). Vì vậy (a) = một dòng đặc trưng (một giờ của một nút), (b) = mọi dòng giờ của một nút-mùa (khoảng 5 100 dòng, không phải 30 816). Ngưỡng 1,0 s và 60 s của Q14_11b giữ nguyên; ngân sách thật còn rộng hơn (3 600 s giữa hai lần chấm).
+
+**D2 (G1, dung sai).** Số nguyên (số đợt × chuỗi, số bắt được, số bắt sớm 12 h, số nút-mùa ổn định) so đúng. Số thực (E_L, D, lead trung vị, p10, p90) so với dung sai 1e−9: lead trung vị của bảng chính m14_10 tính từ histogram 10 phút (`hist_median`), m14_11 tính bằng `quantile` trên giá trị lead; hai cách khác nhau ở mức sai số làm tròn.
+
+**D3 (import).** Plan mục 6 ghi import m14_8. Script không import m14_8: tỷ lệ nút-mùa ổn định bị báo nhầm tính trực tiếp (n_ep = 0, n_false ≥ 1) và G1 kiểm nó trùng `m14_10b_stable_false.csv` (file m14_10b tính bằng `stable_false` của m14_8).
+
+**D4 (gate thêm).** Thêm `G0_INPUTS` ở bước `dev`: đủ 192 lần chạy CONFIRM và đủ file chấm (`<run>_<lv>[_ep].parquet` của m14_10, `<run>[_ep].parquet` của m14_7). Không có trong plan; chỉ dừng sớm khi thiếu file.
+
+**D5 (G1 ở `dev`).** `dev` chỉ so phân bố lead của WSR, H7, R7, H5 (mức M) trên 2 lần chạy CONFIRM đầu với `m14_7_episodes.csv`; G1 đầy đủ (bảng chính m14_10, H5 của m14_7, nút-mùa ổn định m14_10b) chạy ở đầu `summarize`, trước khi ghi bất kỳ bảng tổng hợp nào.
+
+**D6 (kiểm trên mirror trước khi chạy).** Trong lúc viết test, đã chạy `lead_stats` trên `m14_7_episodes.csv` (chế độ `measured`) cho WSR, H7, R7, H5 và chỉ kiểm nó trùng bảng chính m14_7, m14_10 (D, E_6/12/24, lead trung vị, p10, p90, số bắt được): trùng cả bốn. Không in hay xem tứ phân vị, tỷ lệ lead ≥ L hay bất kỳ chỉ số mới nào.
