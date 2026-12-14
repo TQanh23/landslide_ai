@@ -13,3 +13,5 @@ Plan: `artifacts/decisions/m14_11_plan.md` (SHA256 LF `5cad937e…8cde`, commit 
 **D5 (G1 ở `dev`).** `dev` chỉ so phân bố lead của WSR, H7, R7, H5 (mức M) trên 2 lần chạy CONFIRM đầu với `m14_7_episodes.csv`; G1 đầy đủ (bảng chính m14_10, H5 của m14_7, nút-mùa ổn định m14_10b) chạy ở đầu `summarize`, trước khi ghi bất kỳ bảng tổng hợp nào.
 
 **D6 (kiểm trên mirror trước khi chạy).** Trong lúc viết test, đã chạy `lead_stats` trên `m14_7_episodes.csv` (chế độ `measured`) cho WSR, H7, R7, H5 và chỉ kiểm nó trùng bảng chính m14_7, m14_10 (D, E_6/12/24, lead trung vị, p10, p90, số bắt được): trùng cả bốn. Không in hay xem tứ phân vị, tỷ lệ lead ≥ L hay bất kỳ chỉ số mới nào.
+
+**D7 (`dev` dừng vì hết bộ nhớ, chạy lại).** Lần chạy `dev` đầu tiên (2026-12-14 03:50 UTC) qua `G0_INPUTS` PASS rồi dừng ở `MemoryError` khi đọc file mô hình của m14_7 để tính SHA256 (trước G2). Nguyên nhân là máy: ổ C còn 0 byte nên pagefile không nở được, bộ nhớ cấp phát còn khoảng 1,0 GB. G1, G2 chưa chạy, chưa thấy số nào. Máy đã khởi động lại (ổ C còn 4,0 GB, bộ nhớ cấp phát còn 2,2 GB trước khi chạy lại). Không sửa code, plan, ngưỡng hay đầu vào; chạy lại `dev` từ đầu.
