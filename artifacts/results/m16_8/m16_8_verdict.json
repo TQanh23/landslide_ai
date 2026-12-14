@@ -1,0 +1,8 @@
+{
+  "overall": "FREEZE_EVIDENCE_COMPLETE",
+  "failed_gates": [],
+  "page_time": "PAGE_TIME_WITHIN_5S",
+  "page_time_detail": [],
+  "page_time_rule": "switch off, median of 3 rounds per timed page <= 5.0 s, both modes",
+  "m16_4_history": "m16_4 G4_PAGE_TIME_POSTGRESQL FAIL (Nut 5.35 s, Phat lai 5.32 s; parquet same run 6.50 s); m16_4 A1 UNDETERMINED. Labels unchanged."
+}

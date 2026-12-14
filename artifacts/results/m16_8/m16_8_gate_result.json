@@ -1,0 +1,197 @@
+{
+  "task": "m16_8",
+  "stage": "evidence",
+  "overall_status": "PASS",
+  "plan_commit": "0279a8d",
+  "deviations_commit": "none",
+  "order": {
+    "pytest_parquet": 2,
+    "page_time_parquet": 12
+  },
+  "gates": [
+    {
+      "gate_id": "G1_CLEAN_TREE",
+      "status": "PASS",
+      "observed": {
+        "dirs": [
+          "src",
+          "tests",
+          "experiments",
+          "config",
+          "db",
+          "dashboard"
+        ],
+        "porcelain": []
+      }
+    },
+    {
+      "gate_id": "G2_PYTEST_PARQUET",
+      "status": "PASS",
+      "observed": {
+        "rows": [
+          {
+            "mode": "parquet",
+            "folder": "iot",
+            "completed": true,
+            "attempts": 1,
+            "n_tests": 144,
+            "n_pass": 144,
+            "n_skipped": 0,
+            "n_failed": 0,
+            "failed": ""
+          },
+          {
+            "mode": "parquet",
+            "folder": "fusion",
+            "completed": true,
+            "attempts": 1,
+            "n_tests": 83,
+            "n_pass": 83,
+            "n_skipped": 0,
+            "n_failed": 0,
+            "failed": ""
+          },
+          {
+            "mode": "parquet",
+            "folder": "temporal",
+            "completed": true,
+            "attempts": 1,
+            "n_tests": 56,
+            "n_pass": 56,
+            "n_skipped": 0,
+            "n_failed": 0,
+            "failed": ""
+          },
+          {
+            "mode": "parquet",
+            "folder": "dashboard",
+            "completed": true,
+            "attempts": 1,
+            "n_tests": 214,
+            "n_pass": 214,
+            "n_skipped": 0,
+            "n_failed": 0,
+            "failed": ""
+          },
+          {
+            "mode": "parquet",
+            "folder": "db",
+            "completed": true,
+            "attempts": 1,
+            "n_tests": 67,
+            "n_pass": 2,
+            "n_skipped": 65,
+            "n_failed": 0,
+            "failed": ""
+          },
+          {
+            "mode": "parquet",
+            "folder": "lsa",
+            "completed": true,
+            "attempts": 1,
+            "n_tests": 4,
+            "n_pass": 4,
+            "n_skipped": 0,
+            "n_failed": 0,
+            "failed": ""
+          },
+          {
+            "mode": "parquet",
+            "folder": "pwp",
+            "completed": true,
+            "attempts": 1,
+            "n_tests": 63,
+            "n_pass": 63,
+            "n_skipped": 0,
+            "n_failed": 0,
+            "failed": ""
+          }
+        ]
+      }
+    },
+    {
+      "gate_id": "G3_PYTEST_POSTGRESQL",
+      "status": "PASS",
+      "observed": {
+        "lews_db_url_set": true,
+        "rows": [
+          {
+            "mode": "postgresql",
+            "folder": "db",
+            "completed": true,
+            "attempts": 1,
+            "n_tests": 67,
+            "n_pass": 67,
+            "n_skipped": 0,
+            "n_failed": 0,
+            "failed": ""
+          },
+          {
+            "mode": "postgresql",
+            "folder": "dashboard",
+            "completed": true,
+            "attempts": 1,
+            "n_tests": 214,
+            "n_pass": 214,
+            "n_skipped": 0,
+            "n_failed": 0,
+            "failed": ""
+          }
+        ],
+        "db_load": [
+          {
+            "module": "src.db.migrate",
+            "returncode": 0,
+            "tail": [
+              "migrate: applied ['001_init.sql', '002_views.sql', '003_mv_node_part.sql', '004_model_score.sql']"
+            ]
+          },
+          {
+            "module": "src.db.load",
+            "returncode": 0,
+            "tail": [
+              "load: 21 pack checks PASS; rows {'scenario': 3, 'qc_config': 2, 'run': 10, 'site': 6, 'node': 6, 'placement': 12, 'sensor': 24, 'reading': 260012, 'node_rain': 56736, 'qc_result': 520024, 'node_state': 243478, 'site_level': 680832, 'episode': 63, 'milestone': 14, 'model_truth': 5136}; model rows {'model': 1, 'model_score': 30816}; mv_node_part refreshed, 243478 rows"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "gate_id": "G4_SMOKE_INTEGRITY",
+      "status": "PASS",
+      "observed": {
+        "checks": [
+          {
+            "script": "scratch/test_src_imports.py",
+            "returncode": 0,
+            "tail": [
+              "",
+              "ALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!"
+            ]
+          },
+          {
+            "script": "scratch/verify_frozen_integrity.py",
+            "returncode": 0,
+            "tail": [
+              "",
+              "ALL FROZEN ARTIFACT CHECKS PASSED PERFECTLY!"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "gate_id": "G5_SCREENSHOTS",
+      "status": "PASS",
+      "observed": {
+        "expected_per_combination": 18,
+        "files": {
+          "parquet_ai0": 18,
+          "parquet_ai1": 18,
+          "postgresql_ai0": 18,
+          "postgresql_ai1": 18
+        }
+      }
+    }
+  ]
+}
