@@ -1,0 +1,25 @@
+{
+  "source": "results/m16_7",
+  "files": {
+    "m16_7_series.parquet": {
+      "sha256": "1fc0d10c37a292f8bfde825666ba8c4ec37f2ee6fb8c5127a01f728f0262369b",
+      "bytes": 543289
+    },
+    "m16_7_truth.parquet": {
+      "sha256": "4a9ace6922e53c35d569361eff6373b7ab95a6dcaa5e03aa0a40a744e9918ef7",
+      "bytes": 114242
+    },
+    "m16_7_milestones.csv": {
+      "sha256": "131be72e0aeb670b267f128ff9016e60626388322d4841328d18997e6180125f",
+      "bytes": 253
+    },
+    "m16_7_season_summary.csv": {
+      "sha256": "c45be3dc11fdca78746af790f71d7d8e39891e9b92abe5652d7cff7ce177db3a",
+      "bytes": 417
+    },
+    "m16_7_model_card.json": {
+      "sha256": "78e6913b0c633e26e6c8895ea432cba28de10bd149063c80611e22f0e04ad3ca",
+      "bytes": 5570
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": "m16_7",
+  "gates": {
+    "G1_MODEL": {
+      "gate_id": "G1_MODEL",
+      "status": "PASS",
+      "observed": {
+        "model": "R7",
+        "files_sha256_equal_manifest": true,
+        "feature_names_equal": true,
+        "n_features": 21,
+        "tau": 0.02758531617629184,
+        "tau_verdict": 0.02758531617629184
+      }
+    },
+    "G2_REPRODUCE": {
+      "gate_id": "G2_REPRODUCE",
+      "status": "PASS",
+      "observed": {
+        "run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2025",
+        "node_k": 0,
+        "episode_rows": [
+          56,
+          56
+        ],
+        "rows_equal_m14_7_episodes": true,
+        "main_cell_rows": 2,
+        "pack_alarms_give_main_cell_detections": true
+      }
+    },
+    "G3_NOT_IN_LEVELS": {
+      "gate_id": "G3_NOT_IN_LEVELS",
+      "status": "PASS",
+      "observed": {
+        "cases": 3,
+        "not_passed": []
+      }
+    },
+    "G4_DASHBOARD": {
+      "gate_id": "G4_DASHBOARD",
+      "status": "PASS",
+      "observed": {
+        "rc": 0,
+        "summary": [
+          "206 passed, 1 warning in 192.15s (0:03:12)"
+        ],
+        "cases": 206,
+        "test_shadow_r7_cases": 51,
+        "failed": [],
+        "skipped": 0
+      }
+    }
+  },
+  "overall_status": "PASS"
+}

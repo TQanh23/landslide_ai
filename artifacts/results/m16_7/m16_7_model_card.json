@@ -1,0 +1,147 @@
+{
+  "model_id": "m14_7_R7",
+  "milestone": "m14_7",
+  "name": "RF (Random Forest)",
+  "role": "SHADOW",
+  "output_type": "MODEL_OUTPUT",
+  "input_provenance": "SIMULATED_SENSOR",
+  "model_manifest": {
+    "path": "results/m14_7/m14_7_model_manifest.json",
+    "sha256": "fe4b933be3e22ab49d047bdf1d5e61fce7ef1bbe7359fb8518d83882baf5419d"
+  },
+  "files": [
+    {
+      "path": "models/R7_s17.joblib",
+      "seed": 17,
+      "sha256": "b6997766a87ddcf59057d543310439ff69a924ee26f995902a7c7febe1bd60ab"
+    }
+  ],
+  "seeds": [
+    17
+  ],
+  "params": {
+    "n_estimators": 300,
+    "min_samples_leaf": 100,
+    "max_features": "sqrt",
+    "max_samples": 0.5,
+    "n_jobs": -1
+  },
+  "label": "f24",
+  "score": "mean probability of the seeds",
+  "score_vi": "trung bình xác suất của các seed",
+  "features": [
+    "x_20",
+    "x_40",
+    "x_60",
+    "d7_20",
+    "d7_40",
+    "d7_60",
+    "d30_20",
+    "d30_40",
+    "d30_60",
+    "r3_20",
+    "r3_40",
+    "r3_60",
+    "r24_20",
+    "r24_40",
+    "r24_60",
+    "valid24_20",
+    "valid24_40",
+    "valid24_60",
+    "rain_1h",
+    "rain_24h",
+    "rain_72h"
+  ],
+  "training_table": {
+    "rows": 2750000,
+    "sha256": "44d0d1fc93f852fe4cd4f5811726733a285cb348770e951caf8744d5dab5eb50",
+    "path": "results/m14_7/m14_7_train_table.parquet",
+    "label": "f24 (soft) -> weights with m14_5 duplicate()",
+    "years": "TRAIN của m14_7 (cùng năm TRAIN của m14_5)"
+  },
+  "tau": {
+    "value": 0.02758531617629184,
+    "i": 36,
+    "rule": "SELECT (m14_7 rain), plan section 3; set by the select stage"
+  },
+  "verdict_m14_7": {
+    "Q14_7a": "AI_EARLIER_CONFIRMED",
+    "R7_branch": "EARLY_BETTER",
+    "dE12": 0.0501628664495114,
+    "dE12_min": 0.05
+  },
+  "verdict_m14_11": {
+    "Q14_11a": "BURDEN_NOT_WORSE",
+    "Q14_11b": "LATENCY_FEASIBLE",
+    "overall": "SHADOW_CANDIDATE_INSILICO",
+    "meaning": "đủ điều kiện tối thiểu để chạy song song với WSR trong mô phỏng; không phải sẵn sàng ngoài thực địa",
+    "R7_heavy_delta": {
+      "point": 0.004672364672364673,
+      "ci_low": -0.019279914529914528,
+      "ci_high": 0.029595916429249778,
+      "share_a": 0.05179487179487179,
+      "share_b": 0.047122507122507123,
+      "label": "BURDEN_NOT_WORSE",
+      "reference": "WSR_k1_r80"
+    }
+  },
+  "readiness_m14_11": {
+    "WSR": {
+      "n_false_median": 3.0,
+      "n_false_p90": 6.0,
+      "share_heavy": 0.0471225071225071,
+      "fa_pooled_30d": 0.5065465130682522,
+      "D": 0.4986970684039088,
+      "lead_median_h": 6.5,
+      "share_det_ge6h": 0.507184846505552
+    },
+    "R7": {
+      "n_false_median": 3.0,
+      "n_false_p90": 5.0,
+      "share_heavy": 0.0517948717948717,
+      "fa_pooled_30d": 0.5338845534497708,
+      "D": 0.6141693811074919,
+      "lead_median_h": 6.0,
+      "share_det_ge6h": 0.5258552108194113
+    },
+    "H5": {
+      "n_false_median": 32.0,
+      "n_false_p90": 51.0,
+      "share_heavy": 1.0,
+      "fa_pooled_30d": 5.646345844171931,
+      "D": 0.9263843648208469,
+      "lead_median_h": 31.0,
+      "share_det_ge6h": 0.9600914205344584
+    },
+    "R7_row_p99_s": 0.0500194819999784,
+    "R7_bytes": 224517721
+  },
+  "h5_history": "H5 (HGB của m14_5) chạy song song ở m16_5. Mưa ngày chia đều 24 giờ làm lộ tổng mưa trong ngày ở giờ đầu ngày UTC (m14_6 D17, artifacts/errata/m14_rain_shortcut.md). Với mưa trong ngày thật, H5 có 100 % nút-mùa nặng (hơn 1 báo sai / 30 ngày) và trung vị 32 báo sai mỗi nút-mùa (m14_11), nên m16_7 thay nó bằng R7.",
+  "node": {
+    "run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2025",
+    "node_k": 0,
+    "seed": 160430,
+    "site": "TT",
+    "year": 2025,
+    "split": "CONFIRM",
+    "rule": "năm CONFIRM muộn nhất của cấu hình chính ở TT có đợt FS < 1 ở ô chính (chọn chỉ theo sự thật, plan m16_7 mục 1)",
+    "main_cell": {
+      "soil": "ROSETTA3_Ks1",
+      "column": "B2p_150",
+      "z_cm": 150,
+      "c_kpa": 5.0,
+      "phi_deg": 30.0,
+      "beta_q": 50
+    }
+  },
+  "caption": "R7 chạy song song để so sánh, không dùng cho mức hiển thị; WSR là luật chính. Học trên cảm biến ảo của HYDRUS với mưa IMERG trong ngày (m14_7); 2025 là năm kiểm (CONFIRM), không dùng để chọn ngưỡng.",
+  "conclusion": "R7 chạy song song với WSR để so sánh. Trong mô phỏng, R7 đạt các điều kiện tối thiểu đã đăng ký trước để chạy song song (m14_11): không thêm báo sai cho người vận hành và chạy kịp nhịp đo. WSR vẫn là luật quyết định mức hiển thị. Kết quả chưa được kiểm chứng ngoài thực địa.",
+  "limits": [
+    "Sự thật là FS < 1 của một mô hình với đất, c′, φ′ giả định, không phải sạt lở thật.",
+    "Một nút, một mùa: số trên dashboard là mô tả, không thay kết quả gộp của m14_7, m14_11.",
+    "Lần chạy R7 dùng mưa IMERG; kịch bản `TT_2017` của dashboard dùng mưa ngày chia đều. Hai hình không cùng chuỗi, không so từng ô.",
+    "Nhãn Q14_7a của R7 sát ngưỡng (ΔE_12 +0,0502 so với +0,05). R7 chủ yếu dựa vào mưa (m14_9); mô hình chỉ mưa gần bằng R7 (m14_10, m14_11). Không chuyển được sang đất khác (m14_5).",
+    "R7 không qua QC, health hay fusion; chạy trên chuỗi đo thô như khi học."
+  ],
+  "statement": "Sự thật ở đây là FS < 1 của mô hình, không phải sạt lở thật. Prototype thử nghiệm, không tuyên bố vận hành."
+}
