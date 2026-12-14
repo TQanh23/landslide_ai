@@ -15,6 +15,7 @@ HEALTH_COLORS = {"VALID": "#D9D9D9", "DEGRADED": "#FDB863", "FAILED": "#B2182B",
 ALARM_COLORS = {"tắt": "#F0F0F0", "bật": "#542788", "không có": "#FFFFFF"}
 SHADOW_COLOR = "#8B7355"  # m16_5: neutral taupe, not a level, W1, W3 or WSR colour
 SHADOW_COLORS = {"tắt": "#F0F0F0", "WSR bật": ALARM_COLORS["bật"], "HGB bật": SHADOW_COLOR, "không có": "#FFFFFF"}
+AI_COLORS = {"tắt": "#F0F0F0", "WSR bật": ALARM_COLORS["bật"], "R7 bật": SHADOW_COLOR}  # m16_7, same neutral colour
 CHANNELS = (("20", "20 cm"), ("40", "40 cm"), ("60", "60 cm"), ("tilt", "nghiêng"))
 
 
@@ -119,6 +120,53 @@ def node_figure(ns: pd.DataFrame, sl: pd.DataFrame, scenario: str, t_mark=None, 
         if t is not None:
             fig.add_vline(x=float(ms([pd.Timestamp(t)])[0]), line=dict(color=c, width=1, dash=d))
     fig.update_layout(height=int(height_per_row * sum(heights[k] for k, _ in rows)) + 60, margin=dict(l=10, r=10, t=40, b=10),
+                      legend=dict(orientation="h", y=1.02, x=0, yanchor="bottom"), hovermode="x unified")
+    for i in range(1, len(rows) + 1):
+        fig.update_xaxes(type="date", showticklabels=i == len(rows), row=i, col=1)
+    for a in fig.layout.annotations:
+        a.font = dict(size=11)
+        a.x, a.xanchor = 0, "left"
+    return fig
+
+
+def shadow_figure(ser: pd.DataFrame, tr: pd.DataFrame, t_fs=None, height_per_row=100):
+    """m16_7: the R7 run of its own (m14_7 IMERG rain, node k = 0): values, rain, R72, R7 p with tau, WSR and R7 alarms
+    side by side, FS of the main cell. A second figure under the node figure: never the node of the m16_1 pack."""
+    Line = go.Scattergl if len(ser) > 5000 else go.Scatter  # noqa: N806
+    prov, rprov = ser["provenance"].iloc[0], ser["rain_provenance"].iloc[0]
+    run = ser["run"].iloc[0]
+    x = ms(ser["timestamp"])
+    rows = [("soil", f"Độ ẩm đất 20/40/60 cm · {prov} · lần chạy {run}, nút k = {int(ser['node_k'].iloc[0])}"),
+            ("rain", f"Mưa 10 phút (mm) · {rprov} (IMERG 30 phút × GPM ngày)"),
+            ("r72", f"Mưa 72 h (mm), vạch r = 80 mm · {rprov}"),
+            ("p", f"{data.AI_NAME}: xác suất p theo giờ, vạch τ = {ser['tau'].iloc[0]:.4f} · MODEL_OUTPUT, không dùng cho mức"),
+            ("alarm", f"Alarm WSR và R7 (thô) · {prov} · không dùng cho mức"),
+            ("fs", "FS theo giờ của ô chính, vạch FS = 1 · đầu ra mô hình (SIMULATED), không phải sạt lở thật")]
+    heights = {"soil": 2, "rain": 1, "r72": 1.2, "p": 1.4, "alarm": 0.8, "fs": 1.4}
+    fig = make_subplots(rows=len(rows), cols=1, shared_xaxes=True, vertical_spacing=0.04,
+                        subplot_titles=[t for _, t in rows], row_heights=[heights[k] for k, _ in rows])
+    r = {k: i + 1 for i, (k, _) in enumerate(rows)}
+    line = dict(width=1)
+    for tag, name, c in (("20", "20 cm", "#9ECAE1"), ("40", "40 cm", "#4292C6"), ("60", "60 cm", "#08306B")):
+        fig.add_trace(Line(x=x, y=f32(ser[f"value_{tag}"]), name=name, line={**line, "color": c}), row=r["soil"], col=1)
+    fig.add_trace(Line(x=x, y=f32(ser["rain_10min"]), name="mưa 10 phút", line={**line, "color": "#6BAED6"}),
+                  row=r["rain"], col=1)
+    fig.add_trace(Line(x=x, y=f32(ser["rain_72h"]), name="mưa 72 h", line={**line, "color": "#2171B5"}),
+                  row=r["r72"], col=1)
+    fig.add_hline(y=80, line=dict(color="#2171B5", dash="dot", width=1), row=r["r72"], col=1)
+    pm = ser[ser["p"].notna()]
+    fig.add_trace(Line(x=ms(pm["timestamp"]), y=f32(pm["p"]), name="R7 p", line={**line, "color": SHADOW_COLOR}),
+                  row=r["p"], col=1)
+    fig.add_hline(y=float(ser["tau"].iloc[0]), line=dict(color=SHADOW_COLOR, dash="dot", width=1), row=r["p"], col=1)
+    _strip(fig, r["alarm"], x, {"WSR": ser["wsr_alarm"].map({True: "WSR bật", False: "tắt"}),
+                                "R7": ser["r7_alarm"].map({True: "R7 bật", False: "tắt"})}, AI_COLORS)
+    if tr is not None and len(tr):
+        fig.add_trace(Line(x=ms(tr["timestamp_utc"]), y=f32(tr["fs"]), name="FS", line={**line, "color": "#000000"}),
+                      row=r["fs"], col=1)
+        fig.add_hline(y=1, line=dict(color="#000000", dash="dot", width=1), row=r["fs"], col=1)
+    for t in ([t_fs] if t_fs is not None and not isinstance(t_fs, (list, tuple)) else (t_fs or [])):
+        fig.add_vline(x=float(ms([pd.Timestamp(t)])[0]), line=dict(color="#B2182B", width=1, dash="dash"))
+    fig.update_layout(height=int(height_per_row * sum(heights.values())) + 60, margin=dict(l=10, r=10, t=40, b=10),
                       legend=dict(orientation="h", y=1.02, x=0, yanchor="bottom"), hovermode="x unified")
     for i in range(1, len(rows) + 1):
         fig.update_xaxes(type="date", showticklabels=i == len(rows), row=i, col=1)

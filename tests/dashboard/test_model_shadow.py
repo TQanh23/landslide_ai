@@ -3,9 +3,7 @@
 G4: HGB does not enter the display level: the level code (src/fusion/, src/temporal/, the level readers of
     src/dashboard/data.py and repository.py, db/migrations/002-003) never names the m16_5 pack, and the timeline is
     the same without the pack.
-G5: the node page renders with the HGB switch on and off at every scenario x QC x rule x node; the HGB layer appears
-    only at TT_2017 with the switch on, always with WSR on the same axis and the fixed caption; no forbidden word;
-    the numbers of the replay and about pages equal the m16_5 pack.
+G5: retired by m16_7 (the pages show R7, tests/dashboard/test_shadow_r7.py).
 """
 import inspect
 import json
@@ -81,48 +79,5 @@ class TestG4:
                                                                                      model=None).to_json()
 
 
-class TestG5:
-    @pytest.mark.parametrize("on", [False, True])
-    @pytest.mark.parametrize("scen,qc,rule,node", combos())
-    def test_node_page_with_switch(self, scen, qc, rule, node, on):
-        at = render("views/node.py", scen, qc, rule, node, node_shadow=on)
-        assert not at.exception, [e.value for e in at.exception]
-        figs = figures(at)
-        assert len(figs) == 1
-        shown = data.SHADOW_NAME in figs[0]
-        caps = " ".join(e.value for e in at.caption)
-        assert shown == (scen == data.SHADOW_SCENARIO and on)
-        assert (data.SHADOW_CAPTION in caps) == shown
-        if shown:  # WSR always on the same axis; one sensor provenance per figure
-            assert '"WSR"' in figs[0] and "SIMULATED_SENSOR" in figs[0] and "THIRD_PARTY_SENSOR" not in figs[0]
-        if scen != data.SHADOW_SCENARIO:
-            assert data.SHADOW_REASON[scen] in caps
-        assert not [w for w in FORBIDDEN if w in texts(at).lower()]
-
-    def test_switch_is_off_by_default(self):
-        at = render("views/node.py")
-        assert at.toggle(key="node_shadow").value is False
-        assert data.SHADOW_NAME not in figures(at)[0]
-
-    def test_replay_numbers_equal_the_pack(self):
-        at = render("views/replay.py")
-        assert not at.exception
-        m = {e.label: e.value for e in at.metric}
-        mm, su = data.model_milestones(), data.model_summary().set_index("detector")
-        for k in ("WSR_ON_FIRST", "HGB_ON_FIRST"):
-            assert m[f"Lead {k} đến t_FS (h)"] == data.num(mm.loc[mm["milestone"] == k, "lead_h"].iloc[0])
-        assert m["Giờ bật cả mùa, WSR (alarm thô, placeholder)"] == data.num(su.loc["WSR", "hours_on"])
-        assert m["Giờ bật cả mùa, HGB (τ i = 27)"] == data.num(su.loc["HGB", "hours_on"])
-        assert data.SHADOW_CAPTION in " ".join(e.value for e in at.caption)
-        assert not [w for w in FORBIDDEN if w in texts(at).lower()]
-
-    def test_about_numbers_equal_the_card(self):
-        at = render("views/about.py")
-        assert not at.exception
-        card, txt = data.model_card(), texts(at)
-        assert f"τ = {card['tau']['value']:.6f} (i = {card['tau']['i']})" in txt
-        assert f"`{card['verdict_m14_5']['Q14_5a']['verdict']}`" in txt
-        assert f"`{card['verdict_m14_5']['Q14_5b']['verdict']}`" in txt
-        assert card["conclusion"] in " ".join(e.value for e in at.info)
-        assert all(x in txt for x in card["limits"])
-        assert not [w for w in FORBIDDEN if w in txt.lower()]
+# m16_5 G5 (node page HGB layer, replay HGB metrics, about page m16_5 card) was retired by m16_7: the pages now show R7
+# (tests/dashboard/test_shadow_r7.py). The m16_5 pack and its PostgreSQL tables stay as a record; G4 above still holds.

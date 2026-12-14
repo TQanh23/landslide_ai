@@ -9,6 +9,8 @@ LEWS_DB_URL set they read the PostgreSQL copy of the pack, otherwise the pack fi
 bounds, experiment config, reports) are always read from the pack folder.
 m16_5: model_scores() (through the repository), model_milestones(), model_summary() and model_card() read the m16_5
 pack of the HGB shadow run (artifacts/results/m16_5/, M16_5_DATA_DIR); HGB never enters the levels.
+m16_7: shadow_series(), shadow_truth(), shadow_milestones(), shadow_summary() and shadow_card() read the m16_7 pack of
+the R7 shadow run (artifacts/results/m16_7/, M16_7_DATA_DIR); the pages show R7 instead of the m16_5 HGB.
 Experimental prototype: the levels are display states, not warnings; the truth is model FS < 1, not a real landslide.
 """
 import hashlib
@@ -312,3 +314,89 @@ def limits(name: str) -> list:
             break
     return out
 
+
+
+# ----------------------------------------------------------------------------- m16_7: R7 in shadow mode
+# The m16_7 pack (artifacts/decisions/m16_7_plan.md section 2): R7 of m14_7 scored on its own m14_7 run (IMERG rain),
+# read only for display next to WSR; nothing in it enters timeline(), the levels or the milestones above. It replaces
+# the m16_5 HGB on the pages (the m16_5 pack and its PostgreSQL tables stay as a record). Read from the pack files in
+# both repository modes (like the static files). No pack -> shadow_available() is False and the pages show no AI.
+MIRROR7 = REPO / "artifacts" / "results" / "m16_7"
+ENV_DIR7 = "M16_7_DATA_DIR"
+P7 = "m16_7_"
+AI_NAME = "R7 · chạy song song"
+AI_CAPTION = ("R7 chạy song song để so sánh, không dùng cho mức hiển thị; WSR là luật chính. Học trên cảm biến ảo của "
+              "HYDRUS với mưa IMERG trong ngày (m14_7); 2025 là năm kiểm (CONFIRM), không dùng để chọn ngưỡng.")  # plan 3
+AI_REASON = {"MCC_S1": "R7 không chạy ở MCC_S1: nút của simulator bể chứa m13_1 nằm ngoài miền huấn luyện của m14_7 "
+                       "(HYDRUS-1D, cảm biến ảo m14_3).",
+             "PUKRONGTA": "R7 không chạy ở PUKRONGTA: không có mưa mm nên không dựng được 3 đặc trưng mưa."}
+AI_TOGGLE = "Hiện AI chạy song song (R7)"
+
+
+def shadow_dir() -> Path:
+    d = os.environ.get(ENV_DIR7)
+    if not d:
+        return MIRROR7
+    p = Path(d)
+    return p if p.is_absolute() else REPO / p
+
+
+def shadow_available() -> bool:
+    """The m16_7 manifest and every file it lists are in the pack folder (not cached: tests switch the folder)."""
+    m = shadow_dir() / f"{P7}mirror_manifest.json"
+    if not m.exists():
+        return False
+    return all((shadow_dir() / f).exists() for f in json.loads(m.read_text(encoding="utf-8"))["files"])
+
+
+@cache
+def verify_shadow(d: str) -> dict:
+    """SHA256 of every m16_7 pack file against m16_7_mirror_manifest.json; ValueError on a mismatch."""
+    d = Path(d)
+    out = {}
+    for f, v in json.loads((d / f"{P7}mirror_manifest.json").read_text(encoding="utf-8"))["files"].items():
+        got = sha256(d / f)
+        if got != v["sha256"]:
+            raise ValueError(f"SHA256 mismatch for {d / f}: {got} != {v['sha256']} (m16_7_mirror_manifest.json)")
+        out[f] = got
+    return out
+
+
+def _shadow_file(d: str, name: str) -> Path:
+    verify_shadow(d)
+    return Path(d) / f"{P7}{name}"
+
+
+@cache
+def _shadow_read(d: str, name: str):
+    p = _shadow_file(d, name)
+    if name.endswith(".parquet"):
+        df = pd.read_parquet(p)
+        for c in ("timestamp", "timestamp_utc"):
+            if c in df.columns:
+                df[c] = pd.to_datetime(df[c], utc=True)
+        return df
+    if name.endswith(".csv"):
+        return pd.read_csv(p, float_precision="round_trip")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def shadow_series() -> pd.DataFrame:
+    """One row per 10-min bin of the R7 node: values, IMERG rain, WSR and R7 alarms, R7 p at hour-end bins."""
+    return _shadow_read(str(shadow_dir()), "series.parquet") if shadow_available() else pd.DataFrame()
+
+
+def shadow_truth() -> pd.DataFrame:
+    return _shadow_read(str(shadow_dir()), "truth.parquet") if shadow_available() else pd.DataFrame()
+
+
+def shadow_milestones() -> pd.DataFrame:
+    return _shadow_read(str(shadow_dir()), "milestones.csv") if shadow_available() else pd.DataFrame()
+
+
+def shadow_summary() -> pd.DataFrame:
+    return _shadow_read(str(shadow_dir()), "season_summary.csv") if shadow_available() else pd.DataFrame()
+
+
+def shadow_card() -> dict:
+    return _shadow_read(str(shadow_dir()), "model_card.json") if shadow_available() else {}
