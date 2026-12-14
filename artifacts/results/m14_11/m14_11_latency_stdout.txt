@@ -1,0 +1,3 @@
+#00011 2026-12-14T04:06:30+00:00 latency start
+#00012 2026-12-14T04:06:49+00:00 G2_MODELS PASS: {"sha256_equal_manifests": true, "feature_names_equal": {"H7": true, "R7": true, "H5": true, "RR": true, "H_S1": true, "R_S1": true, "H_S0": true, "R_S0": true}, "n_jobs1_max_abs_diff": {"H7": 0.0, "R7": 1.3877787807814457e-17, "H5": 0.0, "RR": 3.469446951953614e-18, "H_S1": 0.0, "R_S1": 6.938893903907228e-18, "H_S0": 0.0, "R_S0": 1.3877787807814457e-17}}
+#00013 2026-12-14T04:07:44+00:00 latency done: Q14_11b LATENCY_FEASIBLE; overall SHADOW_CANDIDATE_INSILICO

@@ -1,0 +1,190 @@
+{
+  "task": "m14_11",
+  "gates": {
+    "G0_INPUTS": {
+      "gate_id": "G0_INPUTS",
+      "status": "PASS",
+      "observed": {
+        "n_runs": 192,
+        "missing": [],
+        "n_missing": 0
+      }
+    },
+    "G2_MODELS": {
+      "gate_id": "G2_MODELS",
+      "status": "PASS",
+      "observed": {
+        "sha256_equal_manifests": true,
+        "feature_names_equal": {
+          "H7": true,
+          "R7": true,
+          "H5": true,
+          "RR": true,
+          "H_S1": true,
+          "R_S1": true,
+          "H_S0": true,
+          "R_S0": true
+        },
+        "n_jobs1_max_abs_diff": {
+          "H7": 0.0,
+          "R7": 1.3877787807814457e-17,
+          "H5": 0.0,
+          "RR": 3.469446951953614e-18,
+          "H_S1": 0.0,
+          "R_S1": 6.938893903907228e-18,
+          "H_S0": 0.0,
+          "R_S0": 1.3877787807814457e-17
+        }
+      }
+    },
+    "G1_REPRODUCE_DEV": {
+      "gate_id": "G1_REPRODUCE_DEV",
+      "status": "PASS",
+      "observed": {
+        "m14_7_episodes_WSR_k1_r80": {
+          "rows": [
+            0,
+            0
+          ],
+          "detected": [
+            0,
+            0
+          ],
+          "equal": true
+        },
+        "m14_7_episodes_H7": {
+          "rows": [
+            0,
+            0
+          ],
+          "detected": [
+            0,
+            0
+          ],
+          "equal": true
+        },
+        "m14_7_episodes_R7": {
+          "rows": [
+            0,
+            0
+          ],
+          "detected": [
+            0,
+            0
+          ],
+          "equal": true
+        },
+        "m14_7_episodes_H5": {
+          "rows": [
+            0,
+            0
+          ],
+          "detected": [
+            0,
+            0
+          ],
+          "equal": true
+        }
+      }
+    },
+    "G1_REPRODUCE": {
+      "gate_id": "G1_REPRODUCE",
+      "status": "PASS",
+      "observed": {
+        "m14_7_episodes_WSR_k1_r80": {
+          "rows": [
+            6140,
+            6140
+          ],
+          "detected": [
+            3062,
+            3062
+          ],
+          "equal": true
+        },
+        "m14_7_episodes_H7": {
+          "rows": [
+            6140,
+            6140
+          ],
+          "detected": [
+            3242,
+            3242
+          ],
+          "equal": true
+        },
+        "m14_7_episodes_R7": {
+          "rows": [
+            6140,
+            6140
+          ],
+          "detected": [
+            3771,
+            3771
+          ],
+          "equal": true
+        },
+        "m14_7_episodes_H5": {
+          "rows": [
+            6140,
+            6140
+          ],
+          "detected": [
+            5688,
+            5688
+          ],
+          "equal": true
+        },
+        "main_M_WSR_k1_r80": "equal",
+        "main_M_H7": "equal",
+        "main_M_R7": "equal",
+        "main_M_H_S1": "equal",
+        "main_M_R_S1": "equal",
+        "main_M_H_S0": "equal",
+        "main_M_R_S0": "equal",
+        "main_M_RR": "equal",
+        "main_S1_WSR_k1_r80": "equal",
+        "main_S1_WSR_k0_r80": "equal",
+        "main_S1_H_S1": "equal",
+        "main_S1_R_S1": "equal",
+        "main_S1_RR": "equal",
+        "main_S0_WSR_k1_r80": "equal",
+        "main_S0_WSR_k0_r80": "equal",
+        "main_S0_H_S0": "equal",
+        "main_S0_R_S0": "equal",
+        "main_S0_RR": "equal",
+        "main_M_H5": "equal",
+        "stable_false_M_WSR_k1_r80": "equal",
+        "stable_false_M_H7": "equal",
+        "stable_false_M_R7": "equal",
+        "stable_false_M_H_S1": "equal",
+        "stable_false_M_R_S1": "equal",
+        "stable_false_M_H_S0": "equal",
+        "stable_false_M_R_S0": "equal",
+        "stable_false_M_RR": "equal",
+        "stable_false_S0_WSR_k1_r80": "equal",
+        "stable_false_S0_H_S0": "equal",
+        "stable_false_S0_R_S0": "equal",
+        "stable_false_S0_RR": "equal",
+        "stable_false_S0_WSR_k0_r80": "equal",
+        "stable_false_S1_WSR_k1_r80": "equal",
+        "stable_false_S1_H_S1": "equal",
+        "stable_false_S1_R_S1": "equal",
+        "stable_false_S1_RR": "equal",
+        "stable_false_S1_WSR_k0_r80": "equal"
+      }
+    },
+    "G3_PYTEST": {
+      "gate_id": "G3_PYTEST",
+      "status": "PASS",
+      "observed": {
+        "returncode": 0,
+        "summary": "56 passed in 10.47s"
+      }
+    }
+  },
+  "overall_status": "PASS",
+  "plan_commit": "93db775",
+  "deviations_commit": "834150e",
+  "statement": "S\u1ef1 th\u1eadt \u1edf \u0111\u00e2y l\u00e0 FS < 1 c\u1ee7a m\u00f4 h\u00ecnh, kh\u00f4ng ph\u1ea3i s\u1ea1t l\u1edf th\u1eadt. Prototype th\u1eed nghi\u1ec7m, kh\u00f4ng tuy\u00ean b\u1ed1 v\u1eadn h\u00e0nh. m14_11 \u0111o m\u1ee9c s\u1eb5n s\u00e0ng ch\u1ea1y song song trong m\u00f4 ph\u1ecfng, kh\u00f4ng ch\u1ee9ng minh hi\u1ec7u n\u0103ng ngo\u00e0i th\u1ef1c \u0111\u1ecba."
+}

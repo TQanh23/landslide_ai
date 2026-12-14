@@ -1,0 +1,21 @@
+#00001 2026-12-14T03:50:48+00:00 dev start (input files, G2 models, G1 episode check on two runs; no summary)
+#00002 2026-12-14T03:50:48+00:00 G0_INPUTS PASS: {"n_runs": 192, "missing": [], "n_missing": 0}
+Traceback (most recent call last):
+  File "D:\landslide_ai\experiments\temporal\m14\run_m14_11_operational.py", line 726, in <module>
+    {"dev": stage_dev, "summarize": stage_summarize, "latency": stage_latency, "report": stage_report,
+  File "D:\landslide_ai\experiments\temporal\m14\run_m14_11_operational.py", line 373, in stage_dev
+    g2(model_set(), nodes[0]["F"])
+       ^^^^^^^^^^^
+  File "D:\landslide_ai\experiments\temporal\m14\run_m14_11_operational.py", line 293, in model_set
+    models = M10.Models()
+             ^^^^^^^^^^^^
+  File "D:\landslide_ai\experiments\temporal\m14\run_m14_10_clean_sensor.py", line 271, in __init__
+    self.m = dict(M7.Models7(h5=False).m)
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "D:\landslide_ai\experiments\temporal\m14\run_m14_7_hourly_rain.py", line 581, in __init__
+    if sha256(os.path.join(OUT, f["path"])) != f["sha256"]:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\landslide_ai\experiments\temporal\m14\run_m14_1_hydrus.py", line 110, in sha256
+    return hashlib.sha256(f.read()).hexdigest()
+                          ^^^^^^^^
+MemoryError

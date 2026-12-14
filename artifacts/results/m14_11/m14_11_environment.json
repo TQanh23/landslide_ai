@@ -1,0 +1,16 @@
+{
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cpu_count": 16,
+  "ram_bytes": 16869548032,
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scikit-learn": "1.8.0",
+    "pyarrow": "25.0.1",
+    "joblib": "1.5.3"
+  },
+  "git_head": "834150ec6e18a31a17e833339eb26f688fac7cc2",
+  "plan_sha256_lf": "5cad937e3ebb22ad9546c30791b2849793d9df96144df315dd80bc3a83238cde"
+}
