@@ -1,0 +1,59 @@
+{
+  "Q14_11a": {
+    "verdict": "BURDEN_NOT_WORSE",
+    "branches": {
+      "R7": {
+        "point": 0.004672364672364673,
+        "ci_low": -0.019279914529914528,
+        "ci_high": 0.029595916429249778,
+        "share_a": 0.05179487179487179,
+        "share_b": 0.047122507122507123,
+        "label": "BURDEN_NOT_WORSE",
+        "reference": "WSR_k1_r80"
+      },
+      "H7": {
+        "point": 0.03905033238366572,
+        "ci_low": 0.013561253561253562,
+        "ci_high": 0.06691619183285852,
+        "share_a": 0.08617283950617284,
+        "share_b": 0.047122507122507123,
+        "label": "BURDEN_WORSE",
+        "reference": "WSR_k1_r80"
+      },
+      "H5": {
+        "point": 0.9528774928774929,
+        "ci_low": 0.9293226495726495,
+        "ci_high": 0.9714154795821462,
+        "share_a": 1.0,
+        "share_b": 0.047122507122507123,
+        "label": "DESCRIPTIVE",
+        "reference": "WSR_k1_r80"
+      }
+    },
+    "unit": "(run, cell, node), level M",
+    "heavy": "false alarms per 30 d > 1.0",
+    "margin": 0.05,
+    "ci": [
+      1.25,
+      98.75
+    ],
+    "bootstrap": "runs within (soil, column), 2000, rng(17)"
+  },
+  "Q14_11b": {
+    "verdict": "LATENCY_FEASIBLE",
+    "failing": [],
+    "row_max_s": 1.0,
+    "season_max_s": 60.0,
+    "models": [
+      "R7",
+      "H7",
+      "H5"
+    ],
+    "run": "MCC_ROSETTA3_Ks1_B1_ET0_2001",
+    "node_k": 0
+  },
+  "overall": {
+    "verdict": "SHADOW_CANDIDATE_INSILICO",
+    "meaning": "\u0111\u1ee7 \u0111i\u1ec1u ki\u1ec7n t\u1ed1i thi\u1ec3u \u0111\u1ec3 ch\u1ea1y song song v\u1edbi WSR trong m\u00f4 ph\u1ecfng; kh\u00f4ng ph\u1ea3i s\u1eb5n s\u00e0ng ngo\u00e0i th\u1ef1c \u0111\u1ecba"
+  }
+}

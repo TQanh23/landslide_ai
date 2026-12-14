@@ -1,0 +1,5 @@
+#00003 2026-12-14T04:04:14+00:00 dev start (input files, G2 models, G1 episode check on two runs; no summary)
+#00004 2026-12-14T04:04:14+00:00 G0_INPUTS PASS: {"n_runs": 192, "missing": [], "n_missing": 0}
+#00005 2026-12-14T04:04:36+00:00 G2_MODELS PASS: {"sha256_equal_manifests": true, "feature_names_equal": {"H7": true, "R7": true, "H5": true, "RR": true, "H_S1": true, "R_S1": true, "H_S0": true, "R_S0": true}, "n_jobs1_max_abs_diff": {"H7": 0.0, "R7": 3.469446951953614e-18, "H5": 0.0, "RR": 6.938893903907228e-18, "H_S1": 0.0, "R_S1": 6.938893903907228e-18, "H_S0": 0.0, "R_S0": 1.3877787807814457e-17}}
+#00006 2026-12-14T04:04:36+00:00 G1_REPRODUCE_DEV PASS: {"m14_7_episodes_WSR_k1_r80": {"rows": [0, 0], "detected": [0, 0], "equal": true}, "m14_7_episodes_H7": {"rows": [0, 0], "detected": [0, 0], "equal": true}, "m14_7_episodes_R7": {"rows": [0, 0], "detected": [0, 0], "equal": true}, "m14_7_episodes_H5": {"rows": [0, 0], "detected": [0, 0], "equal": true}}
+#00007 2026-12-14T04:04:36+00:00 dev done
