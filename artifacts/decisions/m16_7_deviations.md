@@ -42,3 +42,23 @@ Kết quả trên cloud (14/12, Python 3.13, streamlit 1.66.1, không đặt `LE
 ## D8. Card có thêm `score_vi`
 
 `m14_7_model_manifest.json` ghi cách tính điểm bằng tiếng Anh ("mean probability of the seeds"). Card thêm khóa `score_vi` = "trung bình xác suất của các seed" để trang Về hệ thống hiện tiếng Việt. Khóa `score` gốc giữ nguyên.
+
+## D9. Câu kết luận viết lại sau lần chạy đầu; trang Nút hiện số báo sai của nút (14/12, sau PR #98)
+
+**Ghi sau khi đã thấy số.** PR #98 (lần chạy đầu của Quynh, G1–G4 PASS) cho thấy trên lần chạy hiển thị R7 có 5 đợt báo sai, WSR 2 (184 ngày, ô chính, cách chấm m14_7). Câu kết luận của plan mục 5 lại viết R7 "không thêm báo sai cho người vận hành".
+
+Câu đó nói nhiều hơn những gì Q14_11a đo được, ngay cả ở số gộp. Q14_11a đo tỷ lệ nút-mùa có hơn 1 báo sai / 30 ngày: R7 5,2 %, WSR 4,7 %, KTC trên +3,0 điểm phần trăm, trong biên +5. Báo sai gộp của R7 cũng cao hơn một chút (0,53 so với 0,51 / 30 ngày, m14_11). Plan m14_11 mục kết luận dùng cùng cụm từ đó. Plan ấy giữ nguyên; file câu chữ chương 5 (`m14_11_cau_viet_chuong5.md`) đã dùng số tỷ lệ nút-mùa.
+
+Sửa:
+- `CONCLUSION` của builder đổi thành: "R7 chạy song song với WSR để so sánh. Trong mô phỏng, R7 đạt các điều kiện tối thiểu đã đăng ký trước để chạy song song (m14_11): tỷ lệ nút-mùa có hơn 1 báo sai / 30 ngày là 5,2 % ở R7 và 4,7 % ở WSR, trong biên +5 điểm phần trăm đã đăng ký, và R7 chạy kịp nhịp đo. Ở từng nút, R7 có thể báo sai nhiều hơn hoặc ít hơn WSR. WSR vẫn là luật quyết định mức hiển thị. Kết quả chưa được kiểm chứng ngoài thực địa."
+- Trang Nút thêm một dòng dưới bảng mốc, đọc từ `m16_7_season_summary.csv` đã có trong gói: số đợt báo sai và giờ bật của WSR và R7 cả mùa ở lần chạy này.
+- Test mới: câu kết luận không còn "không thêm báo sai"; trang Nút có dòng số báo sai của từng bộ báo.
+
+Không đổi:
+- lần chạy hiển thị, τ, cách chấm, gate;
+- giới hạn của plan mục 5;
+- số trong gói (series, truth, milestones, season_summary).
+
+Chỉ card (`conclusion`) và report đổi. Vì vậy chạy lại `build` → `mirror` → `check` (tất định, G2 so lại với `m14_7_episodes.csv`).
+
+Hướng sửa là nói ít hơn, không nói nhiều hơn. Không có lựa chọn nào khác được thử.

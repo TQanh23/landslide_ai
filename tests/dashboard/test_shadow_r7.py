@@ -167,6 +167,9 @@ class TestG4:
         if shown:
             assert data.AI_NAME in figs[1] and '"WSR"' in figs[1] and on_pack["node"]["run"] in figs[1]
             assert "THIRD_PARTY_SENSOR" not in figs[1]
+        if shown:  # D9: this node's false alarms are shown next to the figure
+            su = data.shadow_summary()
+            assert all(f"{r.detector} {int(r.n_false_main_cell)} đợt báo sai" in caps for r in su.itertuples())
         if scen != data.SHADOW_SCENARIO:
             assert data.AI_REASON[scen] in caps
         assert not [w for w in FORBIDDEN if w in texts(at).lower()]
@@ -212,6 +215,10 @@ class TestBuilder:
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         return mod
+
+    def test_conclusion_does_not_overstate_q14_11a(self, B):
+        """D9: the card sentence states what Q14_11a measured (heavy node-season share), not "no extra false alarm"."""
+        assert "không thêm báo sai" not in B.CONCLUSION and "nút-mùa" in B.CONCLUSION
 
     def test_first_start_is_the_scorer_rule(self, B):
         a = np.zeros(1000, bool)
