@@ -1,0 +1,10 @@
+mode,folder,completed,attempts,n_tests,n_pass,n_skipped,n_failed,failed
+parquet,iot,True,1,144,144,0,0,
+parquet,fusion,True,1,83,83,0,0,
+parquet,temporal,True,1,56,56,0,0,
+parquet,dashboard,True,1,214,214,0,0,
+parquet,db,True,1,67,2,65,0,
+parquet,lsa,True,1,4,4,0,0,
+parquet,pwp,True,1,63,63,0,0,
+postgresql,db,True,1,67,67,0,0,
+postgresql,dashboard,True,1,214,214,0,0,

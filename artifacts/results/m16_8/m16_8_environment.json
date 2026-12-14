@@ -1,0 +1,27 @@
+{
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cpu_count": 16,
+  "ram_gib": 15.7,
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "pyarrow": "25.0.1",
+    "scikit-learn": "1.8.0",
+    "shap": "0.52.0",
+    "streamlit": "1.66.1",
+    "folium": "0.20.0",
+    "streamlit-folium": "0.27.4",
+    "plotly": "6.7.0",
+    "sqlalchemy": "2.1.8",
+    "psycopg": "3.3.8",
+    "psycopg2-binary": null,
+    "pytest": "9.1.1",
+    "playwright": "1.64.1"
+  },
+  "postgresql": "PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "docker": "Docker version 29.6.2, build dfc4efb",
+  "git_head": "6dce3d753d9e8d0f4a90a5eb8fc152f6bc3b3cec",
+  "git_branch": "m16_8"
+}

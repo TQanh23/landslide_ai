@@ -1,0 +1,181 @@
+#00001 2026-12-14T10:22:12+00:00 m16_8 evidence start; plan 0279a8d; deviations none; HEAD 6dce3d7; uncommitted in ('src', 'tests', 'experiments', 'config', 'db', 'dashboard'): none; LEWS_DB_URL set
+#00002 2026-12-14T10:22:14+00:00 mark: E3 pytest parquet start
+#00003 2026-12-14T10:22:37+00:00 pytest parquet tests/iot run 1: rc 0, completed True, 144 passed in 21.88s
+#00004 2026-12-14T10:22:41+00:00 pytest parquet tests/fusion run 1: rc 0, completed True, 83 passed in 2.76s
+#00005 2026-12-14T10:22:58+00:00 pytest parquet tests/temporal run 1: rc 0, completed True, 56 passed in 15.12s
+#00006 2026-12-14T10:27:19+00:00 pytest parquet tests/dashboard run 1: rc 0, completed True, 214 passed, 1 warning in 258.16s (0:04:18)
+#00007 2026-12-14T10:27:27+00:00 pytest parquet tests/db run 1: rc 0, completed True, 2 passed, 65 skipped in 0.66s
+#00008 2026-12-14T10:27:31+00:00 pytest parquet tests/lsa run 1: rc 0, completed True, 4 passed in 3.62s
+#00009 2026-12-14T10:28:43+00:00 pytest parquet tests/pwp run 1: rc 0, completed True, 63 passed in 67.57s (0:01:07)
+#00010 2026-12-14T10:28:56+00:00 scratch/test_src_imports.py: rc 0; ['', 'ALL SRC MODULE IMPORT & FUNCTIONAL TESTS PASSED!']
+#00011 2026-12-14T10:28:57+00:00 scratch/verify_frozen_integrity.py: rc 0; ['', 'ALL FROZEN ARTIFACT CHECKS PASSED PERFECTLY!']
+#00012 2026-12-14T10:28:57+00:00 mark: E4 page time parquet start
+#00013 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] MARK 0 server start (port 55731)
+#00014 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] page cold_start (first open of the app, not gated): 7.37 s
+#00015 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] MARK 1 cold start done
+#00016 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] page map: 2.42 s
+#00017 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] page node: 3.04 s
+#00018 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] page replay: 2.55 s
+#00019 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] page about: 1.30 s
+#00020 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] page replay_step6_low: 2.31 s
+#00021 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] page map_mcc_s1: 1.70 s
+#00022 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] page node_mcc_s1: 2.57 s
+#00023 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] page node_pukrongta: 2.52 s
+#00024 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] page map_placeholder: 1.77 s
+#00025 2026-12-14T10:30:09+00:00 [parquet ai0 round 1] MARK 2 server stopped
+#00026 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] MARK 3 server start (port 63806)
+#00027 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] page cold_start (first open of the app, not gated): 4.01 s
+#00028 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] MARK 4 cold start done
+#00029 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] page map: 1.70 s
+#00030 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] page node: 3.12 s
+#00031 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] page replay: 3.18 s
+#00032 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] page about: 1.35 s
+#00033 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] page replay_step6_low: 2.24 s
+#00034 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] page map_mcc_s1: 1.81 s
+#00035 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] page node_mcc_s1: 2.54 s
+#00036 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] page node_pukrongta: 2.53 s
+#00037 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] page map_placeholder: 1.75 s
+#00038 2026-12-14T10:31:12+00:00 [parquet ai0 round 2] MARK 5 server stopped
+#00039 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] MARK 6 server start (port 56776)
+#00040 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] page cold_start (first open of the app, not gated): 4.40 s
+#00041 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] MARK 7 cold start done
+#00042 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] page map: 1.74 s
+#00043 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] page node: 3.09 s
+#00044 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] page replay: 2.35 s
+#00045 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] page about: 1.33 s
+#00046 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] page replay_step6_low: 2.45 s
+#00047 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] page map_mcc_s1: 1.69 s
+#00048 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] page node_mcc_s1: 2.59 s
+#00049 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] page node_pukrongta: 2.48 s
+#00050 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] page map_placeholder: 1.35 s
+#00051 2026-12-14T10:32:14+00:00 [parquet ai0 round 3] MARK 8 server stopped
+#00052 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] MARK 9 server start (port 65372)
+#00053 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] page cold_start (first open of the app, not gated): 3.75 s
+#00054 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] MARK 10 cold start done
+#00055 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] page map: 1.71 s
+#00056 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] page node: 3.03 s
+#00057 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] page replay: 2.57 s
+#00058 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] page about: 1.39 s
+#00059 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] page replay_step6_low: 2.53 s
+#00060 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] page map_mcc_s1: 1.70 s
+#00061 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] page node_mcc_s1: 2.58 s
+#00062 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] page node_pukrongta: 2.56 s
+#00063 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] page map_placeholder: 1.68 s
+#00064 2026-12-14T10:33:18+00:00 [parquet ai1 round 1] MARK 11 server stopped
+#00065 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] MARK 12 server start (port 60229)
+#00066 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] page cold_start (first open of the app, not gated): 3.63 s
+#00067 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] MARK 13 cold start done
+#00068 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] page map: 1.68 s
+#00069 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] page node: 3.00 s
+#00070 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] page replay: 3.04 s
+#00071 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] page about: 1.27 s
+#00072 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] page replay_step6_low: 2.24 s
+#00073 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] page map_mcc_s1: 1.82 s
+#00074 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] page node_mcc_s1: 1.93 s
+#00075 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] page node_pukrongta: 2.51 s
+#00076 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] page map_placeholder: 1.71 s
+#00077 2026-12-14T10:34:19+00:00 [parquet ai1 round 2] MARK 14 server stopped
+#00078 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] MARK 15 server start (port 62641)
+#00079 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] page cold_start (first open of the app, not gated): 3.52 s
+#00080 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] MARK 16 cold start done
+#00081 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] page map: 1.71 s
+#00082 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] page node: 3.04 s
+#00083 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] page replay: 2.44 s
+#00084 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] page about: 1.29 s
+#00085 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] page replay_step6_low: 2.22 s
+#00086 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] page map_mcc_s1: 1.84 s
+#00087 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] page node_mcc_s1: 2.52 s
+#00088 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] page node_pukrongta: 2.49 s
+#00089 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] page map_placeholder: 1.63 s
+#00090 2026-12-14T10:35:20+00:00 [parquet ai1 round 3] MARK 17 server stopped
+#00091 2026-12-14T10:35:20+00:00 mark: database load (migrate, load) start
+#00092 2026-12-14T10:35:21+00:00 python -m src.db.migrate: rc 0; ["migrate: applied ['001_init.sql', '002_views.sql', '003_mv_node_part.sql', '004_model_score.sql']"]
+#00093 2026-12-14T10:36:19+00:00 python -m src.db.load: rc 0; ["load: 21 pack checks PASS; rows {'scenario': 3, 'qc_config': 2, 'run': 10, 'site': 6, 'node': 6, 'placement': 12, 'sensor': 24, 'reading': 260012, 'node_rain': 56736, 'qc_result': 520024, 'node_state': 243478, 'site_level': 680832, 'episode': 63, 'milestone': 14, 'model_truth': 5136}; model rows {'model': 1, 'model_score': 30816}; mv_node_part refreshed, 243478 rows"]
+#00094 2026-12-14T10:36:19+00:00 mark: E4 page time postgresql start
+#00095 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] MARK 18 server start (port 60925)
+#00096 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] page cold_start (first open of the app, not gated): 3.68 s
+#00097 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] MARK 19 cold start done
+#00098 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] page map: 2.70 s
+#00099 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] page node: 4.31 s
+#00100 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] page replay: 3.04 s
+#00101 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] page about: 2.62 s
+#00102 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] page replay_step6_low: 2.44 s
+#00103 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] page map_mcc_s1: 1.68 s
+#00104 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] page node_mcc_s1: 2.72 s
+#00105 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] page node_pukrongta: 2.86 s
+#00106 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] page map_placeholder: 1.67 s
+#00107 2026-12-14T10:37:27+00:00 [postgresql ai0 round 1] MARK 20 server stopped
+#00108 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] MARK 21 server start (port 52870)
+#00109 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] page cold_start (first open of the app, not gated): 4.26 s
+#00110 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] MARK 22 cold start done
+#00111 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] page map: 2.74 s
+#00112 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] page node: 3.05 s
+#00113 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] page replay: 3.73 s
+#00114 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] page about: 1.51 s
+#00115 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] page replay_step6_low: 2.95 s
+#00116 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] page map_mcc_s1: 2.18 s
+#00117 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] page node_mcc_s1: 2.85 s
+#00118 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] page node_pukrongta: 2.73 s
+#00119 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] page map_placeholder: 1.64 s
+#00120 2026-12-14T10:38:36+00:00 [postgresql ai0 round 2] MARK 23 server stopped
+#00121 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] MARK 24 server start (port 56191)
+#00122 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] page cold_start (first open of the app, not gated): 4.40 s
+#00123 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] MARK 25 cold start done
+#00124 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] page map: 2.64 s
+#00125 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] page node: 2.99 s
+#00126 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] page replay: 3.55 s
+#00127 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] page about: 2.03 s
+#00128 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] page replay_step6_low: 2.88 s
+#00129 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] page map_mcc_s1: 1.68 s
+#00130 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] page node_mcc_s1: 2.59 s
+#00131 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] page node_pukrongta: 2.68 s
+#00132 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] page map_placeholder: 1.64 s
+#00133 2026-12-14T10:39:43+00:00 [postgresql ai0 round 3] MARK 26 server stopped
+#00134 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] MARK 27 server start (port 64692)
+#00135 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] page cold_start (first open of the app, not gated): 4.12 s
+#00136 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] MARK 28 cold start done
+#00137 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] page map: 2.19 s
+#00138 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] page node: 2.68 s
+#00139 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] page replay: 3.87 s
+#00140 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] page about: 2.05 s
+#00141 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] page replay_step6_low: 2.91 s
+#00142 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] page map_mcc_s1: 2.27 s
+#00143 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] page node_mcc_s1: 2.95 s
+#00144 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] page node_pukrongta: 1.98 s
+#00145 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] page map_placeholder: 1.70 s
+#00146 2026-12-14T10:40:50+00:00 [postgresql ai1 round 1] MARK 29 server stopped
+#00147 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] MARK 30 server start (port 55847)
+#00148 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] page cold_start (first open of the app, not gated): 4.36 s
+#00149 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] MARK 31 cold start done
+#00150 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] page map: 2.73 s
+#00151 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] page node: 2.78 s
+#00152 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] page replay: 3.46 s
+#00153 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] page about: 1.46 s
+#00154 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] page replay_step6_low: 2.87 s
+#00155 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] page map_mcc_s1: 1.77 s
+#00156 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] page node_mcc_s1: 2.82 s
+#00157 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] page node_pukrongta: 2.77 s
+#00158 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] page map_placeholder: 1.68 s
+#00159 2026-12-14T10:41:57+00:00 [postgresql ai1 round 2] MARK 32 server stopped
+#00160 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] MARK 33 server start (port 51059)
+#00161 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] page cold_start (first open of the app, not gated): 4.10 s
+#00162 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] MARK 34 cold start done
+#00163 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] page map: 2.73 s
+#00164 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] page node: 2.43 s
+#00165 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] page replay: 3.75 s
+#00166 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] page about: 1.39 s
+#00167 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] page replay_step6_low: 2.38 s
+#00168 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] page map_mcc_s1: 1.70 s
+#00169 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] page node_mcc_s1: 2.66 s
+#00170 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] page node_pukrongta: 2.63 s
+#00171 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] page map_placeholder: 1.68 s
+#00172 2026-12-14T10:43:01+00:00 [postgresql ai1 round 3] MARK 35 server stopped
+#00173 2026-12-14T10:43:01+00:00 mark: E3 pytest postgresql start
+#00174 2026-12-14T10:45:36+00:00 pytest postgresql tests/db run 1: rc 0, completed True, 67 passed in 151.72s (0:02:31)
+#00175 2026-12-14T10:49:03+00:00 pytest postgresql tests/dashboard run 1: rc 0, completed True, 214 passed, 1 warning in 206.12s (0:03:26)
+#00176 2026-12-14T10:49:03+00:00 G1_CLEAN_TREE PASS
+#00177 2026-12-14T10:49:03+00:00 G2_PYTEST_PARQUET PASS
+#00178 2026-12-14T10:49:03+00:00 G3_PYTEST_POSTGRESQL PASS
+#00179 2026-12-14T10:49:03+00:00 G4_SMOKE_INTEGRITY PASS
+#00180 2026-12-14T10:49:03+00:00 G5_SCREENSHOTS PASS
+#00181 2026-12-14T10:49:03+00:00 overall FREEZE_EVIDENCE_COMPLETE []; page time PAGE_TIME_WITHIN_5S []
