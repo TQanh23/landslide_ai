@@ -98,9 +98,10 @@ def wait_ready(page, sel):
 
 
 def screens(out_dir, timed=True, shadow=False):
-    """shadow (m16_5 D5, D11): the node page opens with ?hgb=1, i.e. the HGB shadow switch on; default = m16_2."""
+    """shadow (m16_5 D5, D11): the node page opens with the shadow switch on; default = m16_2. m16_7 renamed the
+    query parameter from ?hgb=1 (H5, m16_5) to ?ai=1 (R7); the m16_5 timings were taken with ?hgb=1."""
     from playwright.sync_api import sync_playwright
-    pages = [(n, u + "?hgb=1" if shadow and n == "node" else u, s) for n, u, s in TIMED]
+    pages = [(n, u + "?ai=1" if shadow and n == "node" else u, s) for n, u, s in TIMED]
     shots = os.path.join(out_dir, "screens")
     os.makedirs(shots, exist_ok=True)
     port = free_port()

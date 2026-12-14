@@ -61,26 +61,31 @@ for name in ("m14_4", "m15_2", "m12_30", "m16_1"):
     st.markdown(f"**{name}** (`artifacts/results/{name}/{name}_report.md`)")
     st.markdown("\n".join(f"- {x}" for x in data.limits(name)))
 
-card = data.model_card()  # m16_5; every number below comes from m16_5_model_card.json
+card = data.shadow_card()  # m16_7; every number below comes from m16_7_model_card.json
 if card:
     st.subheader("AI chạy song song")
-    tr, tau = card["training_table"], card["tau"]
+    tau, v7, v11, rd = card["tau"], card["verdict_m14_7"], card["verdict_m14_11"], card["readiness_m14_11"]
     st.markdown(
-        f"- **Mô hình:** {card['name']} của {card['milestone']}, {len(card['seeds'])} seed {card['seeds']}, "
-        f"{card['score']}; vai trò `{card['role']}`, đầu ra `{card['output_type']}`.\n"
-        f"- **Huấn luyện:** cảm biến ảo của HYDRUS các năm {card['train_years'][0]}–{card['train_years'][-1]} "
-        f"({data.num(tr['rows'], 0)} dòng giờ, nhãn {tr['label']}), {len(card['features'])} đặc trưng từ chuỗi đo "
-        f"20/40/60 cm và mưa: {', '.join(f'`{f}`' for f in card['features'])}.\n"
-        f"- **Ngưỡng:** τ = {tau['value']:.6f} (i = {tau['i']}), quy tắc: {tau['rule']}\n"
-        f"- **Nút chạy song song:** `{card['node']['node_id']}` ({card['node']['hydrus_run']}, seed "
-        f"{card['node']['seed']}, tập {card['node']['split']}); {card['node']['note']}.")
-    v = card["verdict_m14_5"]
-    st.markdown("**Verdict m14_5 (nguyên văn):**\n"
-                f"- Q14_5a: `{v['Q14_5a']['verdict']}`. {v['Q14_5a']['rule']}\n"
-                f"- Q14_5b: `{v['Q14_5b']['verdict']}`. {v['Q14_5b']['rule']}\n\n"
-                f"{card['statement_m14_5']}\n\n"
-                "Kết quả m14_5 dựa trên mưa ngày chia đều 24 giờ, nên AI biết trước tổng mưa trong ngày ở giờ đầu ngày "
-                "UTC; xem `artifacts/errata/m14_rain_shortcut.md`.")
+        f"- **Mô hình:** {card['name']} của {card['milestone']} (R7), seed {', '.join(str(x) for x in card['seeds'])}, "
+        f"{card['params']['n_estimators']} cây, điểm = {card.get('score_vi', card['score'])}; vai trò `{card['role']}`, đầu ra `{card['output_type']}`.\n"
+        f"- **Huấn luyện:** cảm biến ảo của HYDRUS với mưa IMERG trong ngày, {card['training_table']['years']} "
+        f"({data.num(card['training_table']['rows'], 0)} dòng giờ), {len(card['features'])} đặc trưng: "
+        f"{', '.join(f'`{f}`' for f in card['features'])}.\n"
+        f"- **Ngưỡng:** τ = {tau['value']:.6f} (i = {tau['i']}), {tau['rule']}.\n"
+        f"- **Lần chạy hiển thị:** `{card['node']['run']}`, nút k = {card['node']['node_k']} (tập {card['node']['split']}); "
+        f"{card['node']['rule']}.")
+    st.markdown("**Kết quả đã đăng ký trước (nguyên văn nhãn):**\n"
+                f"- m14_7 Q14_7a: `{v7['Q14_7a']}`, nhánh R7 `{v7['R7_branch']}` "
+                f"(ΔE_12 {data.num(v7['dE12'], 4)} so với ngưỡng {data.num(v7['dE12_min'], 2)}, sát ngưỡng).\n"
+                f"- m14_11: Q14_11a `{v11['Q14_11a']}`, Q14_11b `{v11['Q14_11b']}`, nhãn tổng `{v11['overall']}` "
+                f"({v11['meaning']}).")
+    rows = [("Báo sai mỗi nút-mùa, trung vị", "n_false_median", 0, 1), ("Nút-mùa nặng (> 1 báo sai / 30 ngày), %",
+                                                                       "share_heavy", 1, 100),
+            ("Tỷ lệ đợt × nút bắt được", "D", 3, 1), ("Lead trung vị, h", "lead_median_h", 1, 1)]
+    st.dataframe(pd.DataFrame([{"Chỉ số (m14_11, CONFIRM, chuỗi đo)": n,
+                                **{d: data.num(rd[d][k] * f, nd) for d in ("WSR", "R7", "H5")}} for n, k, nd, f in rows]),
+                 hide_index=True, key="about_ai")
     st.info(card["conclusion"])
-    st.markdown("**Giới hạn (plan m16_5 mục 6, nguyên văn)**")
+    st.markdown(f"**Mô hình trước đây (H5):** {card['h5_history']}")
+    st.markdown("**Giới hạn (plan m16_7 mục 5, nguyên văn)**")
     st.markdown("\n".join(f"- {x}" for x in card["limits"]))

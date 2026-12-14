@@ -65,17 +65,7 @@ for col, qc in zip(cols, QCS):
                      [["milestone", "site_id", "time_utc", "lead_h", "value", "health_ok"]],
                      hide_index=True, key=f"table_{qc}")
 
-# m16_5: WSR and the HGB shadow run side by side (descriptive, one node, one season; HGB is not in the levels)
-if data.model_available():
-    st.subheader(f"{data.SHADOW_NAME} · so với WSR")
-    mm, su = data.model_milestones(), data.model_summary().set_index("detector")
-    lead = {m: mm.loc[mm["milestone"] == m, "lead_h"].iloc[0] for m in ("WSR_ON_FIRST", "HGB_ON_FIRST")}
-    a, b = st.columns(2)
-    a.metric("Lead WSR_ON_FIRST đến t_FS (h)", "—" if pd.isna(lead["WSR_ON_FIRST"]) else data.num(lead["WSR_ON_FIRST"]))
-    b.metric("Lead HGB_ON_FIRST đến t_FS (h)", "—" if pd.isna(lead["HGB_ON_FIRST"]) else data.num(lead["HGB_ON_FIRST"]))
-    a.metric("Giờ bật cả mùa, WSR (alarm thô, placeholder)", data.num(su.loc["WSR", "hours_on"]),
-             help=f"{data.num(su.loc['WSR', 'hours_on_per_30d'])} giờ / 30 ngày; {int(su.loc['WSR', 'n_episodes'])} đợt")
-    b.metric("Giờ bật cả mùa, HGB (τ i = 27)", data.num(su.loc["HGB", "hours_on"]),
-             help=f"{data.num(su.loc['HGB', 'hours_on_per_30d'])} giờ / 30 ngày; {int(su.loc['HGB', 'n_episodes'])} đợt")
-    st.caption(f"{data.SHADOW_CAPTION} Số trên đây là {su.loc['HGB', 'note']}. Nguồn: `m16_5_milestones.csv`, "
-               "`m16_5_season_summary.csv`; nút `SIMULATED_SENSOR`, p là đầu ra mô hình (`MODEL_OUTPUT`).")
+# m16_7: the AI shadow run (R7) is shown on the Nút page, on its own m14_7 run (the m16_5 HGB block is retired)
+if data.shadow_available():
+    st.caption(f"{data.AI_NAME}: xem trang Nút (bật \"{data.AI_TOGGLE}\"). R7 chạy trên lần chạy riêng của m14_7 với "
+               "mưa IMERG, không phải nút của trang này.")
