@@ -1,0 +1,3 @@
+detector,hours_on,hours_on_per_30d,n_alarm_episodes,n_false_main_cell,n_days_main_cell,false_per_30d_main_cell,note
+WSR_k1_r80,64.33333333333333,9.018691588785046,3,2,184,0.32608695652173914,"mô tả trên một nút, một mùa (CONFIRM 2025, ngoài mẫu chọn ngưỡng)"
+R7,27.0,3.7850467289719623,6,5,184,0.8152173913043478,"mô tả trên một nút, một mùa (CONFIRM 2025, ngoài mẫu chọn ngưỡng)"

@@ -1,0 +1,9 @@
+#00001 2026-12-14T06:29:06+00:00 build start: run TT_ROSETTA3_Ks1_B2p_150_ET0_2025, node k = 0, model R7 (plan sections 1, 2)
+#00002 2026-12-14T06:29:07+00:00 G1_MODEL PASS: {"model": "R7", "files_sha256_equal_manifest": true, "feature_names_equal": true, "n_features": 21, "tau": 0.02758531617629184, "tau_verdict": 0.02758531617629184}
+#00003 2026-12-14T06:29:08+00:00 G2_REPRODUCE PASS: {"run": "TT_ROSETTA3_Ks1_B2p_150_ET0_2025", "node_k": 0, "episode_rows": [56, 56], "rows_equal_m14_7_episodes": true, "main_cell_rows": 2, "pack_alarms_give_main_cell_detections": true}
+#00004 2026-12-14T06:29:09+00:00 build done: 30816 bins, 2 main-cell episode rows
+#00005 2026-12-14T06:32:38+00:00 pytest tests/dashboard rc 0: ['206 passed, 1 warning in 192.15s (0:03:12)']
+#00006 2026-12-14T06:32:38+00:00 G3_NOT_IN_LEVELS PASS: {"cases": 3, "not_passed": []}
+#00007 2026-12-14T06:32:38+00:00 G4_DASHBOARD PASS: {"rc": 0, "summary": ["206 passed, 1 warning in 192.15s (0:03:12)"], "cases": 206, "test_shadow_r7_cases": 51, "failed": [], "skipped": 0}
+#00008 2026-12-14T06:34:44+00:00 node page seconds_to_chart (descriptive, not a gate): switch off 2.77 s, switch on 3.03 s
+#00009 2026-12-14T06:34:44+00:00 gates: G1_MODEL PASS, G2_REPRODUCE PASS, G3_NOT_IN_LEVELS PASS, G4_DASHBOARD PASS; overall PASS
