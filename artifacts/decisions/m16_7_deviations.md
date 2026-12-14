@@ -62,3 +62,17 @@ Không đổi:
 Chỉ card (`conclusion`) và report đổi. Vì vậy chạy lại `build` → `mirror` → `check` (tất định, G2 so lại với `m14_7_episodes.csv`).
 
 Hướng sửa là nói ít hơn, không nói nhiều hơn. Không có lựa chọn nào khác được thử.
+
+## D10. Lần chạy lại của D9: `series.parquet` lệch ở mức làm tròn, so bằng dung sai (14/12, trước khi chạy `check`)
+
+**Ghi sau `build` và `mirror` của lần chạy lại, trước `check`.** Đã thấy: G1, G2 PASS (56/56 dòng đợt) và mọi số của gói, trùng lần chạy đầu. Quynh duyệt cách xử lý này trước khi chạy tiếp.
+
+Prompt của lần chạy lại đòi `m16_7_series.parquet` có SHA256 giống hệt bản của PR #98. Thực tế SHA256 khác (`cd3b1c28…` so với `1fc0d10c…`), nên lần chạy đã dừng trước `check`. So hai bản:
+
+- Chỉ 2 trong 20 cột khác: `p` (1652 trong 5136 giờ) và `score` = p − τ (225 giờ). Lệch tuyệt đối lớn nhất 1,4e−17.
+- Giờ có p gần τ nhất cách τ 1,1e−4. `p ≥ τ`, `wsr_alarm`, `r7_alarm` giống hệt ở mọi ô.
+- `truth.parquet`, `milestones.csv`, `season_summary.csv` giống hệt từng byte.
+
+Nguyên nhân: R7 được lưu với `n_jobs = -1`, nên thứ tự cộng xác suất của 300 cây đổi theo luồng. Gọi `predict_proba` 8 lần trên cùng dữ liệu ra 8 kết quả khác nhau ở mức bit với `n_jobs = -1`, và 1 kết quả với `n_jobs = 1`. Chữ "tất định" ở D9 vì vậy chỉ đúng tới sai số làm tròn.
+
+Xử lý: khi so `series.parquet` giữa hai lần chạy, `p` và `score` được lệch tối đa 1e−12, các cột khác phải giống hệt. Ba file dữ liệu còn lại vẫn phải giống hệt SHA256. Không sửa code, không chạy lại `build`; chạy tiếp `check`. Gate, lần chạy hiển thị, τ và cách chấm không đổi. Manifest của gói ghi SHA256 của bản mới.
