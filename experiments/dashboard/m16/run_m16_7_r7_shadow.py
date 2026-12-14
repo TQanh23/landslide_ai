@@ -58,10 +58,11 @@ G2_TOL = 1e-9
 DATA_FILES = ("series.parquet", "truth.parquet", "milestones.csv", "season_summary.csv", "model_card.json")
 PROV = {"provenance": "SIMULATED_SENSOR", "rain_provenance": "HISTORICAL_REMOTE_SENSING", "output_type": "MODEL_OUTPUT",
         "role": "SHADOW"}
-# plan section 5, verbatim
+# plan section 5, reworded by D9 (after the first build): the plan's "không thêm báo sai" said more than Q14_11a measures
 CONCLUSION = ("R7 chạy song song với WSR để so sánh. Trong mô phỏng, R7 đạt các điều kiện tối thiểu đã đăng ký trước để "
-              "chạy song song (m14_11): không thêm báo sai cho người vận hành và chạy kịp nhịp đo. WSR vẫn là luật quyết "
-              "định mức hiển thị. Kết quả chưa được kiểm chứng ngoài thực địa.")
+              "chạy song song (m14_11): tỷ lệ nút-mùa có hơn 1 báo sai / 30 ngày là 5,2 % ở R7 và 4,7 % ở WSR, trong "
+              "biên +5 điểm phần trăm đã đăng ký, và R7 chạy kịp nhịp đo. Ở từng nút, R7 có thể báo sai nhiều hơn hoặc "
+              "ít hơn WSR. WSR vẫn là luật quyết định mức hiển thị. Kết quả chưa được kiểm chứng ngoài thực địa.")
 LIMITS = [
     "Sự thật là FS < 1 của một mô hình với đất, c′, φ′ giả định, không phải sạt lở thật.",
     "Một nút, một mùa: số trên dashboard là mô tả, không thay kết quả gộp của m14_7, m14_11.",

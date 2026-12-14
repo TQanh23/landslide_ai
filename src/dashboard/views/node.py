@@ -84,3 +84,9 @@ if shadow:  # m16_7: R7 on its own m14_7 run (plan sections 1, 3)
                      key="shadow_ms")
         st.caption("Mốc ở ô chính: lần bật đầu tiên trong 72 h trước t_FS và lead (h), cách chấm của m14_7. Mô tả trên "
                    "một nút, một mùa; số gộp ở m14_7, m14_11 (trang Về hệ thống).")
+    su = data.shadow_summary()
+    if not su.empty:  # m16_7 D9: this node's season, next to the pooled sentence of the about page
+        st.caption("Cả mùa ở lần chạy này (" + str(int(su["n_days_main_cell"].iloc[0])) + " ngày, ô chính, cách chấm "
+                   "m14_7): " + "; ".join(f"{r.detector} {int(r.n_false_main_cell)} đợt báo sai, "
+                                          f"{data.num(r.hours_on, 1)} giờ bật" for r in su.itertuples())
+                   + ". Một nút, một mùa có thể khác số gộp; số gộp ở trang Về hệ thống.")
