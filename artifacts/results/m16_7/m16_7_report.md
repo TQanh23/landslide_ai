@@ -18,7 +18,7 @@ Lần chạy hiển thị: `TT_ROSETTA3_Ks1_B2p_150_ET0_2025`, nút k = 0 (seed 
 | WSR_k1_r80 | 64,3 | 9,0 | 3 | 2 |
 | R7 | 27,0 | 3,8 | 6 | 5 |
 
-R7 chạy song song với WSR để so sánh. Trong mô phỏng, R7 đạt các điều kiện tối thiểu đã đăng ký trước để chạy song song (m14_11): không thêm báo sai cho người vận hành và chạy kịp nhịp đo. WSR vẫn là luật quyết định mức hiển thị. Kết quả chưa được kiểm chứng ngoài thực địa.
+R7 chạy song song với WSR để so sánh. Trong mô phỏng, R7 đạt các điều kiện tối thiểu đã đăng ký trước để chạy song song (m14_11): tỷ lệ nút-mùa có hơn 1 báo sai / 30 ngày là 5,2 % ở R7 và 4,7 % ở WSR, trong biên +5 điểm phần trăm đã đăng ký, và R7 chạy kịp nhịp đo. Ở từng nút, R7 có thể báo sai nhiều hơn hoặc ít hơn WSR. WSR vẫn là luật quyết định mức hiển thị. Kết quả chưa được kiểm chứng ngoài thực địa.
 
 Giới hạn (plan mục 5, nguyên văn):
 - Sự thật là FS < 1 của một mô hình với đất, c′, φ′ giả định, không phải sạt lở thật.

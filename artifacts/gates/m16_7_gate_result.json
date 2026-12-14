@@ -42,10 +42,10 @@
       "observed": {
         "rc": 0,
         "summary": [
-          "206 passed, 1 warning in 192.15s (0:03:12)"
+          "207 passed, 1 warning in 240.29s (0:04:00)"
         ],
-        "cases": 206,
-        "test_shadow_r7_cases": 51,
+        "cases": 207,
+        "test_shadow_r7_cases": 52,
         "failed": [],
         "skipped": 0
       }
