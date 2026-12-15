@@ -44,8 +44,16 @@
       "sms_max_gsm7_units": 146
     },
     "G4_real_send": {
-      "status": "MANUAL_PENDING",
-      "how": "python -m src.notify test --channel zalo --send (LEWS_NOTIFY_SEND=1 in .env)"
+      "status": "PASS",
+      "channel": "sms (SMS Gateway for Android)",
+      "gateway_mode": "local",
+      "date_utc": "2026-12-15T06:47:14+00:00",
+      "provider_status": "SENT",
+      "detail": "gateway state Pending",
+      "recipient": "***0816",
+      "received_on_phone": true,
+      "real_send_attempts": 3,
+      "how": "python -m src.notify test --channel sms --send (LEWS_NOTIFY_SEND=1)"
     }
   },
   "overall_status": "PASS",
