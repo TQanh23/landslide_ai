@@ -39,7 +39,7 @@ Cách chọn: so blob trong git (`git ls-tree -r HEAD`). Giữ lại mọi file 
 
 Kèm theo:
 
-- Bỏ khóa API viết cứng (OpenWeather, OpenTopography) trong `notebooks/exploration/openweather_logger.ipynb`, `notebooks/exploration/slope_evelation.ipynb`, `HN_data/openweather_logger.py`; đọc từ biến môi trường như `.env.example`. Khóa cũ vẫn còn trong lịch sử git, nên phải đổi khóa ở nhà cung cấp.
+- Bỏ khóa API viết cứng (OpenWeather, OpenTopography) trong `notebooks/exploration/openweather_logger.ipynb`, `notebooks/exploration/slope_evelation.ipynb`, `HN_data/openweather_logger.py`; đọc từ biến môi trường `OPENWEATHER_API_KEY`, `OPENTOPOGRAPHY_API_KEY` (thêm dòng thứ hai vào `.env.example`). Khóa cũ vẫn còn trong lịch sử git, nên phải đổi khóa ở nhà cung cấp.
 - `.gitignore`: thêm `*.stackdump`.
 
 **Tầng 2 (chờ Quynh quyết).** Xóa khỏi `HEAD` các dữ liệu khám phá cũ không script nào đọc: `HN_data/` (11 file còn lại, 37,0 MB), `sapa_data/` (14,4 MB), `wsn_data/wsn_landslide_data*.csv` và ảnh PNG (6,8 MB). Giữ `wsn_data/Raw_Sensor_Data_Landslide_Monitoring.xlsx` (bản gốc Pukrongta, CC BY 4.0) và `shap_outputs/` (bản ghi LSA v1). Đặt tag `legacy-data-2026-12-15` trước khi xóa để lấy lại được. Lưu ý: `git pull` sẽ xóa các file này khỏi máy local.

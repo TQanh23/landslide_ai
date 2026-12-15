@@ -3,7 +3,7 @@ import pandas as pd
 from datetime import datetime
 import os
 
-API_KEY = os.getenv("OPENWEATHER_API_KEY", "93f3c3b11bb37919b6d493f25809579c")
+API_KEY = os.environ["OPENWEATHER_API_KEY"]  # set in .env, see .env.example
 CITY = os.getenv("OPENWEATHER_CITY", "Hanoi")
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))

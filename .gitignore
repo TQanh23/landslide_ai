@@ -21,3 +21,4 @@ results/
 .claude/
 !artifacts/results/
 .env
+*.stackdump
