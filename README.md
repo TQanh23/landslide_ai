@@ -2,6 +2,8 @@
 
 A milestone-driven research codebase for landslide early warning in northern Vietnam. It pairs a spatial susceptibility layer (LSA v1.0 is **SUPERSEDED**; the WHERE layer is being rebuilt in the lsa2_x branch, see [the lsa2_1 decision record](artifacts/gates/lsa2_1_decision_record.md)) with **temporal-trigger** and **IoT sensor** research layers. The fusion, warning-engine and dashboard layers exist only as interfaces and placeholders.
 
+> **Split on 2026-12-15:** the system part (src/, tests/, db/, Docker, dashboard) and the WHEN-side research it calls (experiments/iot, temporal/m14, fusion, dashboard, notify, pwp) continue in [`TQanh23/lews-system`](https://github.com/TQanh23/lews-system), split from this repo at `d48e7b9` with history. New system code goes there. This repo stays the archive: LSA v1/v2, NCKH, AI4CONS, notebooks, legacy data, and every commit or path cited before the split; its copy of the system code is frozen at `d48e7b9`.
+
 > **Scope:** This is an experimental research prototype. It has **not** been field-validated and must not be used as an operational or life-safety warning system.
 
 ---
