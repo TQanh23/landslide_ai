@@ -76,3 +76,18 @@ def level_legend():
     lv = data.levels()
     st.markdown("&nbsp;&nbsp;".join(swatch(v["color"], f"{k} ({v['name']})") for k, v in lv.items()),
                 unsafe_allow_html=True)
+
+
+MAP_SCOPES = ("Toàn tỉnh", "Quanh các nút")  # m16_9: province view (default) and the m16_2 node view
+NODE_PAD = (0.004, 0.006)  # m16_2 node view: +-lat, +-lon degrees around the mean site position
+
+
+def map_extent(scope: str, feats: list, bounds: dict) -> dict:
+    """Map frame of the Bản đồ page (m16_9). Pure: returns the folium fit_bounds of the scope and the node-view box."""
+    lat = sum(f["geometry"]["coordinates"][1] for f in feats) / len(feats)
+    lon = sum(f["geometry"]["coordinates"][0] for f in feats) / len(feats)
+    box = [[lat - NODE_PAD[0], lon - NODE_PAD[1]], [lat + NODE_PAD[0], lon + NODE_PAD[1]]]
+    if scope not in MAP_SCOPES:
+        raise ValueError(f"unknown map scope {scope!r}")
+    fit = [list(p) for p in bounds["bounds_folium"]] if scope == MAP_SCOPES[0] else box
+    return {"center": [lat, lon], "fit": fit, "node_box": box}

@@ -13,7 +13,7 @@ streamlit run src/dashboard/app.py     # từ thư mục gốc repo; mở http:/
 
 ## Năm trang (Streamlit + Folium + Plotly)
 
-- **Bản đồ:** lớp lsa2_8 (`m16_1_map.png`) và 3 vị trí nút, tô theo mức ghép tại thời điểm đang chọn. Màu nền là màu lớp nhạy cảm (dùng lại màu mức, m16_1 D7); mức của nút là vòng tròn viền đen. `PUKRONGTA` không có trên bản đồ.
+- **Bản đồ:** lớp lsa2_8 (`m16_1_map.png`) và 3 vị trí nút, tô theo mức ghép tại thời điểm đang chọn. Màu nền là màu lớp nhạy cảm (dùng lại màu mức, m16_1 D7); mức của nút là vòng tròn viền đen. `PUKRONGTA` không có trên bản đồ. m16_9: nút chọn "Phạm vi bản đồ": `Toàn tỉnh` (mặc định, thấy cả bản đồ mức nhạy cảm LSA v2 của Yên Bái, khung đen là vùng quanh nút) và `Quanh các nút` (khung ~1 km của m16_2); bảng lớp bật/tắt lớp nền. Mức nhạy cảm không phải mức cảnh báo.
 - **Nút:** độ ẩm 20/40/60 cm và M(t), mưa 10 phút và 72 h (vạch r = 80 mm), nghiêng, dải cờ QC, health, alarm W1/W3/WSR, mức ghép ở từng vị trí; `TT_2017` thêm FS và t_FS. Mặc định vẽ 14 ngày quanh thời điểm đang chọn.
 - **Phát lại TT 10/2017:** các mốc của `m16_1_milestones.csv`, hai dict QC cạnh nhau.
 - **Về hệ thống:** chuỗi xử lý, nguồn dữ liệu và provenance, tham số, giới hạn trích nguyên văn.
