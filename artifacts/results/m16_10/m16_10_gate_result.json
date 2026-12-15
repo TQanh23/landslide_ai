@@ -1,0 +1,53 @@
+{
+  "milestone": "m16_10",
+  "qc": "CALIBRATED_THIRD_PARTY_M12_30",
+  "rule": "wsr",
+  "config": {
+    "min_level": "WARNING",
+    "cooldown_h": 6,
+    "notify_degraded": false,
+    "max_messages_per_run": 20,
+    "default_channel": "dry_run",
+    "prefix": "[THU NGHIEM]",
+    "timezone_offset_h": 7,
+    "send_log": "results/m16_10/m16_10_send_log.jsonl",
+    "sms_gateway_path": "/3rdparty/v1/messages"
+  },
+  "gates": {
+    "G1_unit_tests": {
+      "status": "PASS",
+      "pytest": "32 passed in 0.43s"
+    },
+    "G2_no_logic_change": {
+      "status": "PASS",
+      "base": "4407dff",
+      "paths": [
+        "src/fusion",
+        "src/iot",
+        "src/temporal",
+        "src/dashboard",
+        "config/warning_config.yaml",
+        "db/"
+      ],
+      "diff_stat": "",
+      "m16_1_pack_verify": "PASS"
+    },
+    "G3_replay_dry_run": {
+      "status": "PASS",
+      "raise_cooldown0_equals_raw_crossings": true,
+      "texts_ok": true,
+      "n_notify_events": 40,
+      "raw_crossings_total": 71,
+      "notify_total_cooldown_h": 6,
+      "notify_total": 40,
+      "reduction_vs_raw": 0.437,
+      "sms_max_gsm7_units": 146
+    },
+    "G4_real_send": {
+      "status": "MANUAL_PENDING",
+      "how": "python -m src.notify test --channel zalo --send (LEWS_NOTIFY_SEND=1 in .env)"
+    }
+  },
+  "overall_status": "PASS",
+  "note": "G4 manual; overall covers G1-G3"
+}

@@ -84,7 +84,8 @@ landslide_ai/
 │   ├── iot/                   #   payload codec, ingestion, QC, health, causal features, simulator, pipeline
 │   ├── fusion/                #   fuse() decision table, spatial lookup, node temporal state
 │   ├── dashboard/             #   Streamlit test dashboard (m16_2, m16_5)
-│   └── db/                    #   PostgreSQL copy of the m16_1 pack (m16_4)
+│   ├── db/                    #   PostgreSQL copy of the m16_1 pack (m16_4)
+│   └── notify/                #   test notifications to the operator: Zalo Bot / SMS Gateway, dry-run by default (m16_10)
 ├── experiments/               # milestone scripts (the real pipeline)
 │   ├── lsa/m2 … m9/
 │   ├── temporal/m10/

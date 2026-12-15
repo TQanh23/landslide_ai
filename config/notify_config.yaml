@@ -1,0 +1,14 @@
+# m16_10 (artifacts/decisions/m16_10_plan.md): test notifications to the operator when a fused level rises.
+# Experimental prototype on simulated data: these are not landslide warnings to anyone. Broadcasting disaster
+# warnings to the public in Vietnam is done by the competent authorities (Law on Natural Disaster Prevention and
+# Control; Decision 18/2021/QD-TTg); this module only notifies the system operator.
+notify:
+  min_level: "WARNING"        # RAISE when an ordered level goes from below this to this or above
+  cooldown_h: 6               # per node x site: no new RAISE at a level <= the last notified one within this window
+  notify_degraded: false      # NODE_DEGRADED flaps 70-258 times per node-season in the m16_1 pack, so off by default
+  max_messages_per_run: 20    # cap on real sends per run (dry-run is not capped)
+  default_channel: "dry_run"  # dry_run | zalo | sms
+  prefix: "[THU NGHIEM]"
+  timezone_offset_h: 7        # times in messages are Vietnam time (UTC+7)
+  send_log: "results/m16_10/m16_10_send_log.jsonl"
+  sms_gateway_path: "/3rdparty/v1/messages"   # SMS Gateway for Android (capcom6); local mode may also serve /message
