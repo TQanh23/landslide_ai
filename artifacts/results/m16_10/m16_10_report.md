@@ -9,7 +9,7 @@ Cấu hình: `min_level` WARNING, `cooldown_h` 6, `notify_degraded` False, QC CA
 - **G1_unit_tests**: PASS
 - **G2_no_logic_change**: PASS
 - **G3_replay_dry_run**: PASS
-- **G4_real_send**: MANUAL_PENDING
+- **G4_real_send**: PASS (mục G4 cuối báo cáo)
 
 Replay dry-run: 71 lần chuyển thô lên ≥ WARNING, 40 tin với cooldown 6 h (giảm 44%). Tin SMS dài nhất 146 đơn vị GSM-7 (≤ 160, 1 tin).
 
@@ -41,3 +41,13 @@ Zalo:
 SMS:
 
 > [THU NGHIEM] LEWS MCC_S1 nut S1_9974 SITE_HIGH len WARNING 03/07/17 08:30 gio VN. Du lieu mo phong, khong phai canh bao chinh thuc.
+
+## G4 (gửi SMS thật, máy Quynh)
+
+- Trạng thái: **PASS**.
+- Kênh: SMS Gateway for Android, chế độ **local** (điện thoại và máy tính chung Wi-Fi).
+- Thời điểm gửi thành công: 2026-12-15T06:47:14+00:00 (UTC).
+- `provider_status`: `SENT` (`gateway state Pending`, app đã nhận lệnh).
+- Điện thoại nhận `***0816` đã nhận SMS "[THU NGHIEM] LEWS: tin kiem tra kenh sms. Khong phai canh bao." (Quynh xác nhận).
+- Số lần gửi thật: 3. Lần 1 `HTTP 404` (đường dẫn `/3rdparty/v1/messages`), lần 2 `HTTP 401` (password trong `.env` không khớp với app; Quynh sửa `.env`, agent kiểm tra lại bằng một `GET` không gửi tin), lần 3 `SENT`.
+- Deviation: **có D1**, đổi `sms_gateway_path` thành `/message` (`artifacts/decisions/m16_10_deviations.md`).

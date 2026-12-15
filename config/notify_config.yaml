@@ -11,4 +11,4 @@ notify:
   prefix: "[THU NGHIEM]"
   timezone_offset_h: 7        # times in messages are Vietnam time (UTC+7)
   send_log: "results/m16_10/m16_10_send_log.jsonl"
-  sms_gateway_path: "/3rdparty/v1/messages"   # SMS Gateway for Android (capcom6); local mode may also serve /message
+  sms_gateway_path: "/message"   # SMS Gateway for Android (capcom6); local mode may also serve /message
