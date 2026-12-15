@@ -1,22 +1,21 @@
-"""m16_9 gates G1-G4 (artifacts/decisions/m16_9_plan.md section 2): province view of the lsa2_8 map on the Bản đồ page."""
+"""m16_9 gates G1-G4 (artifacts/decisions/m16_9_plan.md section 2, as changed by D1 in m16_9_deviations.md):
+the Bản đồ page shows the whole lsa2_8 province map; the ~1 km node frame and its switch are gone."""
 import re
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from src.dashboard import data, ui
+from src.dashboard import data
 
 APP = str(data.REPO / "src" / "dashboard" / "app.py")
 FORBIDDEN = ("real-time", "emergency", "evacuat", "báo động", "sơ tán", "khẩn cấp")
 MAP_SCENARIOS = [s for s in data.SCENARIOS if s != "PUKRONGTA"]
 
 
-def render(scen, scope=None):
+def render(scen):
     at = AppTest.from_file(APP, default_timeout=180)
     at.session_state["scenario"] = scen
     at.session_state[f"node_{scen}"] = data.options()[scen]["nodes"][0]
-    if scope is not None:
-        at.session_state["map_scope"] = scope
     at.run()
     return at
 
@@ -27,12 +26,12 @@ def page_text(at):
 
 
 class TestG1Render:
-    @pytest.mark.parametrize("scope", ui.MAP_SCOPES)
     @pytest.mark.parametrize("scen", MAP_SCENARIOS)
-    def test_both_scopes_render(self, scen, scope):
-        at = render(scen, scope)
+    def test_renders_without_scope_switch(self, scen):
+        at = render(scen)
         assert not at.exception, [e.value for e in at.exception]
-        assert at.radio(key="map_scope").value == scope
+        assert "map_scope" not in at.session_state  # D1: no node-frame switch
+        assert not [r for r in at.radio if r.label == "Phạm vi bản đồ"]
 
     def test_pukrongta_still_stops(self):
         at = render("PUKRONGTA")
@@ -41,10 +40,6 @@ class TestG1Render:
 
 
 class TestG2Labels:
-    def test_default_scope_is_province(self):
-        at = render("TT_2017")
-        assert at.radio(key="map_scope").value == "Toàn tỉnh"
-
     @pytest.mark.parametrize("scen", MAP_SCENARIOS)
     def test_legend_says_susceptibility_not_warning(self, scen):
         low = page_text(render(scen)).lower()
@@ -66,23 +61,16 @@ class TestG2Labels:
 
 
 class TestG3Extent:
-    @pytest.mark.parametrize("scen", MAP_SCENARIOS)
-    def test_extents(self, scen):
-        b, feats = data.map_bounds(), data.sites(scen)
-        prov = ui.map_extent("Toàn tỉnh", feats, b)
-        near = ui.map_extent("Quanh các nút", feats, b)
-        assert prov["fit"] == [list(p) for p in b["bounds_folium"]]
-        lat, lon = near["center"]
-        assert near["fit"] == [[lat - 0.004, lon - 0.006], [lat + 0.004, lon + 0.006]]  # m16_2 frame
-        assert prov["node_box"] == near["fit"]
-        for f in feats:
-            x, y = f["geometry"]["coordinates"]
-            for fit in (prov["fit"], near["fit"]):
-                assert fit[0][0] <= y <= fit[1][0] and fit[0][1] <= x <= fit[1][1]
+    def test_map_frame_is_the_province(self):
+        src = (data.REPO / "src" / "dashboard" / "views" / "map.py").read_text(encoding="utf-8")
+        assert 'm.fit_bounds(b["bounds_folium"]' in src and "Quanh các nút" not in src
 
-    def test_unknown_scope(self):
-        with pytest.raises(ValueError):
-            ui.map_extent("x", data.sites("TT_2017"), data.map_bounds())
+    @pytest.mark.parametrize("scen", MAP_SCENARIOS)
+    def test_sites_inside_province_bounds(self, scen):
+        (s, w), (n, e) = data.map_bounds()["bounds_folium"]
+        for f in data.sites(scen):
+            x, y = f["geometry"]["coordinates"]
+            assert s <= y <= n and w <= x <= e
 
 
 class TestG4PackUnchanged:
