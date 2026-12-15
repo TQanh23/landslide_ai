@@ -2,6 +2,8 @@
 
 This file guides Claude Code when working in this repository.
 
+**Split on 2026-12-15:** the system code (`src/`, `tests/`, `db/`, Docker, dashboard) and the WHEN-side research (m11–m16, pwp) continue in `TQanh23/lews-system` (split from `d48e7b9` with history; see its `artifacts/decisions/sys_split_plan.md`). Do not add system or m1x code here; this repo is the archive for LSA v1/v2, NCKH, AI4CONS and everything cited before the split.
+
 ## What this is
 
 LandslideAI is a research codebase for an IoT-enabled spatio-temporal Landslide Early Warning System (LEWS) in northern Vietnam. The LSA dataset is `YenBai_LSA_spatial_dataset.csv`; Sa Pa survey data and Hanoi weather data are used in exploratory work. It has two separate questions:
