@@ -1,0 +1,97 @@
+{
+  "milestone": "lsa2_9",
+  "generated_utc": "2026-12-19T23:37:13+00:00",
+  "git_head": "3b0a706785aaa9aab9366d72d97ecdc4e8dfdbe6",
+  "plan_commit": "f8c8116fbe1f42e23ebe77edab9c2fb91f25f6b5",
+  "status": "PASS",
+  "gates": {
+    "G0": {
+      "pass": true,
+      "checks": {
+        "dataset 2018-06-23": true,
+        "dataset 2017-10-10": true,
+        "yenbai_polygon": true,
+        "mcc_positives": true
+      }
+    },
+    "G1": {
+      "pass": true,
+      "checks": {
+        "n_features_in_": true,
+        "feature_names_in_ == manifest": true,
+        "feature_names_in_ == encoded TRAIN columns": true,
+        "n_pos/n_neg": true,
+        "training_prediction_sha256": true
+      },
+      "model_status": "REBUILT",
+      "model_file_sha256": "075a1cffb1491aff7437b3b64adc7fe1cf0a25f0467561aa8be625b1b5400318",
+      "lsa2_8_model_sha256": "f9b5212dc597c35509c51de9f4060aa3a1e2ec20523acf988c1dff1e2ec6bd4c"
+    },
+    "G2": {
+      "pass": true,
+      "roc_auc_tt": 0.7982021543602426,
+      "lsa2_7_roc_auc_tt": 0.7982021543602426,
+      "n_tt": 2122,
+      "n_tt_pos": 1258
+    },
+    "G3": {
+      "pass": true,
+      "rows": [
+        {
+          "set": "TT",
+          "top_q": 0.1,
+          "n": 1258,
+          "capture": 0.5206677265500795,
+          "lsa2_8_capture": 0.5206677265500795,
+          "lsa2_8_n": 1258,
+          "pass": true
+        },
+        {
+          "set": "TT",
+          "top_q": 0.2,
+          "n": 1258,
+          "capture": 0.7241653418124007,
+          "lsa2_8_capture": 0.7241653418124007,
+          "lsa2_8_n": 1258,
+          "pass": true
+        },
+        {
+          "set": "MCC",
+          "top_q": 0.1,
+          "n": 1170,
+          "capture": 0.3316239316239316,
+          "lsa2_8_capture": 0.3316239316239316,
+          "lsa2_8_n": 1170,
+          "pass": true
+        },
+        {
+          "set": "MCC",
+          "top_q": 0.2,
+          "n": 1170,
+          "capture": 0.5957264957264957,
+          "lsa2_8_capture": 0.5957264957264957,
+          "lsa2_8_n": 1170,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "lonlat_lookup_d1": {
+    "n_points": 3292,
+    "n_on_pixel_edge": 607,
+    "n_other_pixel_class_by_lonlat": 14,
+    "all_differences_on_pixel_edges": true,
+    "capture_lonlat_TT": {
+      "top10": 0.5230524642289348,
+      "top20": 0.7225755166931638
+    },
+    "capture_lonlat_MCC": {
+      "top10": 0.33076923076923076,
+      "top20": 0.594017094017094
+    }
+  },
+  "notes": [
+    "lsa2_8 model file absent or different here; refitted with the manifest params in 0.2 s and saved to results/lsa2_9/lsa_v2_et_yenbai_lsa2_8_rebuilt.joblib (gitignored)"
+  ],
+  "runtime_s": 0.7
+}

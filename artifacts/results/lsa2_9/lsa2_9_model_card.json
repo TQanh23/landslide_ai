@@ -1,0 +1,217 @@
+{
+  "milestone": "lsa2_9",
+  "model": "lsa_v2_et_yenbai_lsa2_8",
+  "role": "Yen Bai province map (lsa2_8); the ExtraTrees evaluated in lsa2_7 (13 km buffer)",
+  "provenance": "HISTORICAL_EVENT",
+  "output_type": "RELATIVE_SUSCEPTIBILITY_RANK",
+  "note": "Experimental prototype; not field-validated; no operational use.",
+  "estimator": "sklearn.ensemble.ExtraTreesClassifier",
+  "params": {
+    "bootstrap": false,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 17,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "model_file": {
+    "name": "lsa_v2_et_yenbai_lsa2_8.joblib",
+    "lsa2_8_sha256": "f9b5212dc597c35509c51de9f4060aa3a1e2ec20523acf988c1dff1e2ec6bd4c",
+    "check": "feature_names_in_ and n_features_in_ equal this card; predict_proba(float64, n_jobs=1) on train_encoded reproduces training_prediction_sha256"
+  },
+  "training_prediction_sha256": "fed79797aabf877d58ca866e957d34ca7b97e8f9e4c3d18b8f5b10b88c3007e8",
+  "training_prediction_hash_method": "sha256 of predict_proba(X_train)[:, 1] as little-endian float64, n_jobs=1",
+  "raw_features_ordered": [
+    "elevation",
+    "slope",
+    "aspect",
+    "roughness",
+    "clay",
+    "gamma",
+    "landcover_2015",
+    "dist_to_river",
+    "dist_to_road"
+  ],
+  "one_hot": {
+    "feature": "landcover_2015",
+    "categories": [
+      40,
+      111,
+      112,
+      116,
+      122,
+      126
+    ],
+    "other_column": "landcover_2015_other",
+    "rule": "S2; classes not in the list -> other"
+  },
+  "feature_names_in_": [
+    "elevation",
+    "slope",
+    "aspect",
+    "roughness",
+    "clay",
+    "gamma",
+    "dist_to_river",
+    "dist_to_road",
+    "landcover_2015_40",
+    "landcover_2015_111",
+    "landcover_2015_112",
+    "landcover_2015_116",
+    "landcover_2015_122",
+    "landcover_2015_126",
+    "landcover_2015_other"
+  ],
+  "n_features_in_": 15,
+  "n_pos": 2908,
+  "n_neg": 3016,
+  "train_rule": "TRAIN = all 1:1 rows of 2018-06-23 + 1:1 rows of 2017-10-10 outside the Yen Bai polygon, minus rows closer than 13,000 m (EPSG:32648) to any test point (2017-10-10 1:1 rows inside Yen Bai; Mu Chang Chai rows of the lsa2_5 file inside Yen Bai)",
+  "training_domain": {
+    "numeric": {
+      "elevation": {
+        "min": 118.0,
+        "max": 2797.0
+      },
+      "slope": {
+        "min": 0.0,
+        "max": 67.0
+      },
+      "aspect": {
+        "min": 0.0,
+        "max": 359.0
+      },
+      "roughness": {
+        "min": 0.0,
+        "max": 124.0
+      },
+      "clay": {
+        "min": 25.0,
+        "max": 45.0
+      },
+      "gamma": {
+        "min": 7.9461,
+        "max": 15.7941
+      },
+      "dist_to_river": {
+        "min": 0.20969159935472256,
+        "max": 3250.3721218683854
+      },
+      "dist_to_road": {
+        "min": 0.998617016165996,
+        "max": 22152.553770590242
+      }
+    },
+    "landcover_2015_classes_in_train": [
+      30,
+      40,
+      50,
+      60,
+      90,
+      111,
+      112,
+      114,
+      115,
+      116,
+      121,
+      122,
+      126
+    ],
+    "rule": "outside if any numeric feature < TRAIN min or > TRAIN max, or the raw land-cover class does not occur in TRAIN (lsa2_8 plan rule 5, R8)"
+  },
+  "thresholds": {
+    "top10": 0.6,
+    "top20": 0.47,
+    "source": "lsa2_8_thresholds.csv",
+    "rule": "province pixel percentiles of the lsa2_8 map (np.quantile, method \"higher\"); class 1 = score >= top10, 2 = top20 <= score < top10, 3 = rest"
+  },
+  "classes": {
+    "1": "High (top 10%)",
+    "2": "Medium (top 10-20%)",
+    "3": "Low (rest)",
+    "0": "masked (water, missing data) or outside the province"
+  },
+  "expected": {
+    "G2_roc_auc_tt": 0.7982021543602426,
+    "G3_capture": [
+      {
+        "set": "TT",
+        "top_q": 0.1,
+        "n": 1258,
+        "capture": 0.5206677265500795
+      },
+      {
+        "set": "TT",
+        "top_q": 0.2,
+        "n": 1258,
+        "capture": 0.7241653418124007
+      },
+      {
+        "set": "MCC",
+        "top_q": 0.1,
+        "n": 1170,
+        "capture": 0.3316239316239316
+      },
+      {
+        "set": "MCC",
+        "top_q": 0.2,
+        "n": 1170,
+        "capture": 0.5957264957264957
+      }
+    ]
+  },
+  "interpretation_vi": [
+    "Bản đồ xếp hạng mức nhạy cảm tương đối trong tỉnh; không phải bản đồ hiểm họa, không phải xác suất xảy ra trượt lở, không dùng cho cảnh báo.",
+    "Mô hình học từ các sự kiện ngoài Yên Bái; hiệu năng chuyển giao đã báo ở lsa2_7 (Trạm Tấu ROC-AUC 0,798 [0,765; 0,831]; Mù Cang Chải lift top 20% khoảng 1,5). Vùng ngoài miền huấn luyện được đánh dấu và kém tin cậy hơn.",
+    "Bản đồ ưu tiên sườn hướng nam; vai trò của aspect chưa giải quyết (UNRESOLVED)."
+  ],
+  "files": {
+    "lsa2_9_train_encoded.parquet": {
+      "sha256": "c0a9e8b885454ac0425cd5ddb73dd96a94106422d89606491b3e3922ec46dce7",
+      "bytes": 171012
+    },
+    "lsa2_9_reference_points.parquet": {
+      "sha256": "ac7c71e782346443d27914b6b0a856475cbf0a4c8fb9c399535c95d1799bfe61",
+      "bytes": 233809
+    }
+  },
+  "lsa2_8_rasters": {
+    "lsa2_8_score_yenbai.tif": "e8af66595516d4c0255424c1ea8c6f6567a90cb3b54a7d5c12cea81079c20689",
+    "lsa2_8_classes_yenbai.tif": "21384092e2af3497a28c6134f4c438b35ec33527436a9fdf696087d4d349829f",
+    "lsa2_8_outside_domain_yenbai.tif": "d9960fbd90109cde03dfd214a1982dcea9485a219bdffc034902bb8b5e004add"
+  },
+  "sources": {
+    "lsa2_8_manifest": {
+      "path": "models/lsa/v2/lsa_v2_yenbai_lsa2_8_manifest.json",
+      "sha256": "6c35c64fa74dd538e7d285a40926ccd71f3d4c2698af9a234cdf263f11f59464"
+    },
+    "plan": "artifacts/decisions/lsa2_9_plan.md",
+    "plan_commit": "f8c8116fbe1f42e23ebe77edab9c2fb91f25f6b5"
+  },
+  "lonlat_lookup_note": {
+    "n_points": 3292,
+    "n_on_pixel_edge": 607,
+    "n_other_pixel_class_by_lonlat": 14,
+    "all_differences_on_pixel_edges": true,
+    "capture_lonlat_TT": {
+      "top10": 0.5230524642289348,
+      "top20": 0.7225755166931638
+    },
+    "capture_lonlat_MCC": {
+      "top10": 0.33076923076923076,
+      "top20": 0.594017094017094
+    }
+  }
+}

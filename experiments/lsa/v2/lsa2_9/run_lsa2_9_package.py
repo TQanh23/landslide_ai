@@ -42,7 +42,6 @@ L7_METRICS = Path('artifacts/results/lsa2_7/lsa2_7_tt_metrics.csv')
 CHECK = Path('experiments/lsa/v2/lsa2_8/check_lsa2_8_model_match.py')
 REBUILT = OUT / 'lsa_v2_et_yenbai_lsa2_8_rebuilt.joblib'
 SETS = {'TT': 'Tram Tau positives (2017-10-10)', 'MCC': 'Mu Cang Chai positives (2017-08-02)'}
-SNAP_DECIMALS = 6  # deviation D1
 CLASS_CODES = {1: 'top10', 2: 'top10_20', 3: 'rest', 0: 'masked_or_outside'}
 
 
@@ -107,14 +106,13 @@ def reference_points(m, yb):
     return ref
 
 
-def raster_at(path, lon, lat):
+def raster_at(path, lon=None, lat=None, x=None, y=None):
+    """Pixel value at WGS84 lon/lat, or at x, y in the raster CRS (D1: G3 reads by stored x, y as lsa2_8 did)."""
     with rasterio.open(path) as r:
-        to = Transformer.from_crs('EPSG:4326', r.crs, always_xy=True)
-        x, y = to.transform(np.asarray(lon, float), np.asarray(lat, float))
-        # D1: snap to 1 um before flooring; points stored on a pixel edge (x = 437645.0) come back from lon/lat as
-        # 437644.9999999998 and would fall in the neighbouring pixel
-        x, y = np.round(x, SNAP_DECIMALS), np.round(y, SNAP_DECIMALS)
-        col, row = ~r.transform * (x, y)
+        if x is None:
+            to = Transformer.from_crs('EPSG:4326', r.crs, always_xy=True)
+            x, y = to.transform(np.asarray(lon, float), np.asarray(lat, float))
+        col, row = ~r.transform * (np.asarray(x, float), np.asarray(y, float))
         row, col = np.floor(row).astype(int), np.floor(col).astype(int)
         band = r.read(1)
         ok = (row >= 0) & (col >= 0) & (row < band.shape[0]) & (col < band.shape[1])
@@ -180,9 +178,23 @@ def main():
         sys.exit(f'G2 FAIL {gates["G2"]}')
 
     # G3 capture from the class raster read by lon/lat reproduces lsa2_8
-    ref['map_class'] = raster_at(L8 / 'lsa2_8_classes_yenbai.tif', ref['lon'], ref['lat']).astype(int)
-    ref['map_score'] = raster_at(L8 / 'lsa2_8_score_yenbai.tif', ref['lon'], ref['lat'])
-    ref['map_outside_domain'] = raster_at(L8 / 'lsa2_8_outside_domain_yenbai.tif', ref['lon'], ref['lat']).astype(int)
+    xy = {'x': ref['x'], 'y': ref['y']}
+    ref['map_class'] = raster_at(L8 / 'lsa2_8_classes_yenbai.tif', **xy).astype(int)
+    ref['map_score'] = raster_at(L8 / 'lsa2_8_score_yenbai.tif', **xy)
+    ref['map_outside_domain'] = raster_at(L8 / 'lsa2_8_outside_domain_yenbai.tif', **xy).astype(int)
+    # D1: by lon/lat, points stored within ~1e-9 m of a pixel edge can fall in the neighbouring pixel (descriptive)
+    ref['map_class_lonlat'] = raster_at(L8 / 'lsa2_8_classes_yenbai.tif', ref['lon'], ref['lat']).astype(int)
+    with rasterio.open(L8 / 'lsa2_8_classes_yenbai.tif') as r:
+        c, w = ~r.transform * (ref['x'].to_numpy(), ref['y'].to_numpy())
+    edge = (np.abs(c - np.round(c)) < 1e-6) | (np.abs(w - np.round(w)) < 1e-6)
+    differ = ref['map_class_lonlat'] != ref['map_class']
+    lonlat_note = {'n_points': int(len(ref)), 'n_on_pixel_edge': int(edge.sum()),
+                   'n_other_pixel_class_by_lonlat': int(differ.sum()),
+                   'all_differences_on_pixel_edges': bool((~differ | edge).all())}
+    for key, name in SETS.items():
+        pos = ref[(ref['set'] == key) & (ref['label'] == 1)]
+        lonlat_note[f'capture_lonlat_{key}'] = {'top10': float(np.isin(pos['map_class_lonlat'], (1,)).mean()),
+                                               'top20': float(np.isin(pos['map_class_lonlat'], (1, 2)).mean())}
     cap = pd.read_csv(L8 / 'lsa2_8_capture.csv')
     g3 = []
     for key, name in SETS.items():
@@ -262,12 +274,13 @@ def main():
         'sources': {'lsa2_8_manifest': {'path': MANIFEST.as_posix(), 'sha256': sha256(MANIFEST)},
                     'plan': PLAN.as_posix(), 'plan_commit': git('log', '-1', '--format=%H', '--', PLAN.as_posix())},
     }
-    write_json(OUT / f'{P}model_card.json', card)
     status = 'PASS' if all(g['pass'] for g in gates.values()) else 'FAIL'
+    card['lonlat_lookup_note'] = lonlat_note
+    write_json(OUT / f'{P}model_card.json', card)
     write_json(OUT / f'{P}gate_result.json', {
         'milestone': 'lsa2_9', 'generated_utc': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'git_head': git('rev-parse', 'HEAD'), 'plan_commit': card['sources']['plan_commit'], 'status': status,
-        'gates': gates, 'notes': notes, 'runtime_s': round(time.time() - t0, 1)})
+        'gates': gates, 'lonlat_lookup_d1': lonlat_note, 'notes': notes, 'runtime_s': round(time.time() - t0, 1)})
     write_json(OUT / f'{P}environment.json', {
         'python': sys.version, 'platform': platform.platform(),
         'packages': {'numpy': np.__version__, 'pandas': pd.__version__, 'scikit-learn': sklearn.__version__,
@@ -288,7 +301,7 @@ def main():
          f'| G0 | SHA256 of the 2 lsa2_3 datasets, Yen Bai polygon, lsa2_5 positives | {"PASS" if gates["G0"]["pass"] else "FAIL"} |',
          f'| G1 | feature names and count, n_pos/n_neg, training prediction hash (invariant 7) | {"PASS" if gates["G1"]["pass"] else "FAIL"} |',
          f'| G2 | Trạm Tấu ROC-AUC {auc:.10f} = lsa2_7 {want_auc:.10f} (n = {len(tt)}) | {"PASS" if gates["G2"]["pass"] else "FAIL"} |',
-         f'| G3 | capture read from the class map by lon/lat = lsa2_8 (TT top 10% {pct(g3[0]["capture"])}, top 20% '
+         f'| G3 | capture read from the class map at stored x, y (D1) = lsa2_8 (TT top 10% {pct(g3[0]["capture"])}, top 20% '
          f'{pct(g3[1]["capture"])}; MCC {pct(g3[2]["capture"])}, {pct(g3[3]["capture"])}) | {"PASS" if gates["G3"]["pass"] else "FAIL"} |',
          '', '## Map pixel versus model on the point (descriptive, rule 3)', '',
          'The service has two paths: `/point` reads the lsa2_8 map pixel, `/predict` runs the model on features '
@@ -298,6 +311,12 @@ def main():
          '|---|---|---|---|---|---|']
     for r in desc.itertuples():
         L.append(f'| {r.set} | {r.label} | {r.n} | {r.corr_map_vs_model:.3f} | {r.mean_abs_diff:.3f} | {pct(r.class_agreement)} |')
+    ln = lonlat_note
+    L += ['', f'By WGS84 lon/lat (D1): {ln["n_other_pixel_class_by_lonlat"]} of {ln["n_points"]} points get another '
+          f'pixel class than by stored x, y; all lie on a pixel edge ({ln["n_on_pixel_edge"]} points within 1e-6 pixel '
+          f'of an edge), where the stored coordinates themselves carry ~1e-9 m of float noise. Capture by lon/lat: TT '
+          f'{pct(ln["capture_lonlat_TT"]["top10"])} / {pct(ln["capture_lonlat_TT"]["top20"])}, MCC '
+          f'{pct(ln["capture_lonlat_MCC"]["top10"])} / {pct(ln["capture_lonlat_MCC"]["top20"])}.']
     L += ['', '## Pack', '',
           '`lsa2_9_train_encoded.parquet` (TRAIN, 15 encoded columns + label: lets a service prove that the model file '
           'it loads is the lsa2_8 model by the prediction hash), `lsa2_9_reference_points.parquet` (Trạm Tấu test rows '
