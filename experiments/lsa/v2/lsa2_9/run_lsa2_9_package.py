@@ -158,7 +158,11 @@ def main():
           'feature_names_in_ == encoded TRAIN columns': names == list(X.columns),
           'n_pos/n_neg': (int(y.sum()), int((y == 0).sum())) == (m['n_pos'], m['n_neg']),
           'training_prediction_sha256': pred_hash(model, X) == m['training_prediction_sha256']}
+    # D2: a fully grown ExtraTrees (bootstrap False, min_samples_leaf 1) returns the TRAIN labels on TRAIN, so the
+    # training prediction hash only shows that the model memorises TRAIN; it does not tell one seed from another
+    p_train = model.predict_proba(X)[:, 1]
     gates['G1'] = {'pass': all(g1.values()), 'checks': g1, 'model_status': model_status,
+                   'training_predictions_equal_labels': bool(np.array_equal(p_train, y.astype(float))),
                    'model_file_sha256': sha256(model_file), 'lsa2_8_model_sha256': m['sha256']}
     if not gates['G1']['pass']:
         sys.exit(f'G1 FAIL {g1}')
@@ -168,6 +172,8 @@ def main():
     ref = reference_points(m, yb)
     enc = lambda df: chk.encode(df, m['raw_features_ordered'], m['one_hot']['feature'], m['one_hot']['categories'])
     ref['model_score'] = model.predict_proba(enc(ref))[:, 1]
+    # D2: hash of the predictions on the 3,292 reference points (never fitted): this one depends on the seed
+    ref_hash = hashlib.sha256(ref['model_score'].to_numpy().astype('<f8').tobytes()).hexdigest()
     tt = ref[ref['set'] == 'TT']
     auc = float(roc_auc_score(tt['label'], tt['model_score']))
     l7 = pd.read_csv(L7_METRICS)
@@ -249,6 +255,10 @@ def main():
                        'check': 'feature_names_in_ and n_features_in_ equal this card; predict_proba(float64, '
                                 'n_jobs=1) on train_encoded reproduces training_prediction_sha256'},
         'training_prediction_sha256': m['training_prediction_sha256'],
+        'reference_prediction_sha256': ref_hash,
+        'reference_prediction_source': model_status,
+        'reference_prediction_hash_method': 'sha256 of predict_proba(encoded reference points, file order)[:, 1] as '
+                                            'little-endian float64, n_jobs=1 (lsa2_9 D2)',
         'training_prediction_hash_method': m['training_prediction_hash_method'],
         'raw_features_ordered': m['raw_features_ordered'], 'one_hot': m['one_hot'],
         'feature_names_in_': m['feature_names_in_'], 'n_features_in_': m['n_features_in_'],
@@ -300,6 +310,8 @@ def main():
          '| Gate | Check | Result |', '|---|---|---|',
          f'| G0 | SHA256 of the 2 lsa2_3 datasets, Yen Bai polygon, lsa2_5 positives | {"PASS" if gates["G0"]["pass"] else "FAIL"} |',
          f'| G1 | feature names and count, n_pos/n_neg, training prediction hash (invariant 7) | {"PASS" if gates["G1"]["pass"] else "FAIL"} |',
+         '| G1b | prediction hash on the 3,292 reference points recorded in the model card (D2; from the '
+         f'{model_status} model) | recorded |',
          f'| G2 | Trạm Tấu ROC-AUC {auc:.10f} = lsa2_7 {want_auc:.10f} (n = {len(tt)}) | {"PASS" if gates["G2"]["pass"] else "FAIL"} |',
          f'| G3 | capture read from the class map at stored x, y (D1) = lsa2_8 (TT top 10% {pct(g3[0]["capture"])}, top 20% '
          f'{pct(g3[1]["capture"])}; MCC {pct(g3[2]["capture"])}, {pct(g3[3]["capture"])}) | {"PASS" if gates["G3"]["pass"] else "FAIL"} |',
@@ -327,6 +339,15 @@ def main():
           'The packaged model and map are the ones evaluated in lsa2_7 and lsa2_8, nothing more. The service ranks '
           'relative susceptibility inside Yên Bái; it is not a hazard map, not a probability of a landslide and not a '
           'warning. Transfer performance stays the lsa2_7 result (Trạm Tấu ROC-AUC 0,798 [0,765; 0,831]).']
+    L += ['', '## D2: what G1 can and cannot show', '',
+          'On TRAIN the model returns the labels exactly (training predictions equal labels: '
+          f'{gates["G1"]["training_predictions_equal_labels"]}), as any fully grown ExtraTrees (bootstrap off, '
+          'min_samples_leaf 1) does. The training prediction hash of the lsa2_8 manifest therefore proves that the file '
+          'is a 15-feature model that memorises this TRAIN, not that it is the seed-17 model. What ties the packaged '
+          'model to lsa2_7/lsa2_8 is G2: lsa2_7 reports the Trạm Tấu AUC per seed (17: 0.798202, 29: 0.798089, '
+          '41: 0.793536, 53: 0.795404, 67: 0.799063), and the match is exact. The card now also holds the prediction '
+          'hash on the reference points, which the service checks; on the machine that has the lsa2_8 file, '
+          'rerunning this script or `python -m lews.lsa check` with it shows whether the file and the refit agree.']
     if notes:
         L += ['', '## Notes', ''] + [f'- {n}' for n in notes]
     text = '\n'.join(L) + '\n'

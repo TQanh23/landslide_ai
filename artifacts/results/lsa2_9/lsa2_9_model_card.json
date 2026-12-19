@@ -33,6 +33,9 @@
     "check": "feature_names_in_ and n_features_in_ equal this card; predict_proba(float64, n_jobs=1) on train_encoded reproduces training_prediction_sha256"
   },
   "training_prediction_sha256": "fed79797aabf877d58ca866e957d34ca7b97e8f9e4c3d18b8f5b10b88c3007e8",
+  "reference_prediction_sha256": "afc6e05e2175b019ed51977a71b6dec2b3f2d3f5deacfca89230fc9d4e1727db",
+  "reference_prediction_source": "REBUILT",
+  "reference_prediction_hash_method": "sha256 of predict_proba(encoded reference points, file order)[:, 1] as little-endian float64, n_jobs=1 (lsa2_9 D2)",
   "training_prediction_hash_method": "sha256 of predict_proba(X_train)[:, 1] as little-endian float64, n_jobs=1",
   "raw_features_ordered": [
     "elevation",

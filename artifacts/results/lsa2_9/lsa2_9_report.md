@@ -8,6 +8,7 @@ Date: 2026-12-19. Plan: `artifacts/decisions/lsa2_9_plan.md` (f8c8116), committe
 |---|---|---|
 | G0 | SHA256 of the 2 lsa2_3 datasets, Yen Bai polygon, lsa2_5 positives | PASS |
 | G1 | feature names and count, n_pos/n_neg, training prediction hash (invariant 7) | PASS |
+| G1b | prediction hash on the 3,292 reference points recorded in the model card (D2; from the REBUILT model) | recorded |
 | G2 | Trạm Tấu ROC-AUC 0.7982021544 = lsa2_7 0.7982021544 (n = 2122) | PASS |
 | G3 | capture read from the class map at stored x, y (D1) = lsa2_8 (TT top 10% 52.07%, top 20% 72.42%; MCC 33.16%, 59.57%) | PASS |
 
@@ -30,6 +31,10 @@ By WGS84 lon/lat (D1): 14 of 3292 points get another pixel class than by stored 
 ## Interpretation (plan section 4)
 
 The packaged model and map are the ones evaluated in lsa2_7 and lsa2_8, nothing more. The service ranks relative susceptibility inside Yên Bái; it is not a hazard map, not a probability of a landslide and not a warning. Transfer performance stays the lsa2_7 result (Trạm Tấu ROC-AUC 0,798 [0,765; 0,831]).
+
+## D2: what G1 can and cannot show
+
+On TRAIN the model returns the labels exactly (training predictions equal labels: True), as any fully grown ExtraTrees (bootstrap off, min_samples_leaf 1) does. The training prediction hash of the lsa2_8 manifest therefore proves that the file is a 15-feature model that memorises this TRAIN, not that it is the seed-17 model. What ties the packaged model to lsa2_7/lsa2_8 is G2: lsa2_7 reports the Trạm Tấu AUC per seed (17: 0.798202, 29: 0.798089, 41: 0.793536, 53: 0.795404, 67: 0.799063), and the match is exact. The card now also holds the prediction hash on the reference points, which the service checks; on the machine that has the lsa2_8 file, rerunning this script or `python -m lews.lsa check` with it shows whether the file and the refit agree.
 
 ## Notes
 

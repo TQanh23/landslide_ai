@@ -1,7 +1,7 @@
 {
   "milestone": "lsa2_9",
-  "generated_utc": "2026-12-19T23:37:13+00:00",
-  "git_head": "3b0a706785aaa9aab9366d72d97ecdc4e8dfdbe6",
+  "generated_utc": "2026-12-19T23:42:43+00:00",
+  "git_head": "45a82c178935853911d7bab9d6e6c51d381971e8",
   "plan_commit": "f8c8116fbe1f42e23ebe77edab9c2fb91f25f6b5",
   "status": "PASS",
   "gates": {
@@ -24,6 +24,7 @@
         "training_prediction_sha256": true
       },
       "model_status": "REBUILT",
+      "training_predictions_equal_labels": true,
       "model_file_sha256": "075a1cffb1491aff7437b3b64adc7fe1cf0a25f0467561aa8be625b1b5400318",
       "lsa2_8_model_sha256": "f9b5212dc597c35509c51de9f4060aa3a1e2ec20523acf988c1dff1e2ec6bd4c"
     },
@@ -93,5 +94,5 @@
   "notes": [
     "lsa2_8 model file absent or different here; refitted with the manifest params in 0.2 s and saved to results/lsa2_9/lsa_v2_et_yenbai_lsa2_8_rebuilt.joblib (gitignored)"
   ],
-  "runtime_s": 0.7
+  "runtime_s": 0.9
 }
